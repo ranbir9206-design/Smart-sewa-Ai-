@@ -52,3 +52,15 @@ Send JSON to `/api/research` using a POST request. Supported language values are
 8. Run citation-quality and security tests before describing the feature as production-ready.
 
 Never enter Aadhaar/PAN numbers, passwords, OTPs, bank details, or confidential employee records into research prompts.
+
+## Document Intelligence
+
+`POST /api/document` is implemented in `functions/api/document.js`. It accepts user-pasted or otherwise extracted document text and a question, then drafts an answer grounded only in that supplied text.
+
+- Uses the existing server-side `OPENAI_API_KEY` and optional `OPENAI_MODEL` secrets.
+- Request body is limited to 60 KB; document text is limited to 45,000 characters.
+- Same-origin requests are accepted; cross-origin requests require an exact origin in `ALLOWED_ORIGINS`.
+- The endpoint treats document content as untrusted data and ignores prompt-like instructions inside it.
+- It does **not** accept or parse binary PDF/image files, perform OCR, or recover omitted pages, tables, images, signatures or attachments. Users must paste extracted text.
+- Do not send Aadhaar/PAN numbers, bank details, passwords, OTPs or confidential employee records. Important legal and service matters require checking the complete original document and human review.
+- The website's Document Intelligence panel is code-complete but requires deployment of the Pages Function and server-side `OPENAI_API_KEY` before it can work live.

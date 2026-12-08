@@ -32,6 +32,13 @@ class ProjectIntegrityTests(unittest.TestCase):
         cls.parser.feed(cls.source)
         cls.parser.close()
 
+    def test_share_market_centre_has_portfolio_calculator_and_research_checklist(self):
+        self.assertIn('id="share-market-centre"', self.source)
+        self.assertIn('function smCalculatePortfolio()', self.source)
+        self.assertIn('function smResetPortfolio()', self.source)
+        self.assertIn('id="smPortfolioResult" class="result" role="status" aria-live="polite"', self.source)
+        self.assertIn('Company Research Checklist', self.source)
+        self.assertIn('ਕੋਈ live market feed ਜਾਂ broker connection ਨਹੀਂ', self.source)
     def test_html_is_present_and_nonempty(self):
         self.assertTrue(HTML.exists())
         self.assertGreater(len(self.source), 10000)

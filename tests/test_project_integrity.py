@@ -411,7 +411,7 @@ def test_global_university_management_centre_has_admission_fee_attendance_and_pl
     assert 'function uniAnalyse()' in html
     assert 'function uniReset()' in html
     assert 'https://www.ugc.gov.in/' in html
-\n
+
 def test_global_school_digital_learning_centre_has_capacity_attendance_fees_and_learning_progress():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     assert 'id="global-school-digital-learning-centre"' in html

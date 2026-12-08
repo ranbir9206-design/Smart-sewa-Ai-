@@ -79,6 +79,7 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <a class="quick-link" href="#user-personal-dashboard"><span>👤</span> My Dashboard</a>
 <a class="quick-link" href="#global-expansion-centre"><span>🌍</span> Global Services</a>
 <a class="quick-link" href="#translation-centre"><span>🗣️</span> Translation Centre</a>
+<a class="quick-link" href="#voice-assistant-centre"><span>🎙️</span> Voice Assistant</a>
 </div></div></section>
 <section id="services"><div class="section-head"><div><h2 data-en="Explore our services" data-pa="ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ">ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ</h2><p class="sub" data-en="Useful guidance for employees, families and everyone." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।</p></div></div>
 <div class="grid" id="cards"><article class="card"><div class="icon">🎯</div><h3 data-en="Exam Preparation & Success Planner" data-pa="ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ">ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ</h3><p data-en="Build a study timetable, revision plan and practice routine for competitive, government, school and university exams." data-pa="ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।">ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।</p></article>
@@ -907,6 +908,43 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+
+<section id="voice-assistant-centre" style="margin-top:24px">
+<div class="tool">
+<h2>🎙️ SMART SEVA AI – Voice Assistant Centre</h2>
+<p class="sub">ਬੋਲ ਕੇ ਟੈਕਸਟ ਲਿਖੋ ਅਤੇ ਲਿਖਤ ਨੂੰ ਆਵਾਜ਼ ਵਿੱਚ ਸੁਣੋ। ਇਹ ਸਹੂਲਤ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਅਤੇ ਡਿਵਾਈਸ ਦੇ Speech APIs ਉੱਤੇ ਨਿਰਭਰ ਕਰਦੀ ਹੈ।</p>
+<div class="grid">
+<div class="card">
+<h3>🎤 Speech to Text</h3>
+<label for="voiceLanguage">ਬੋਲਣ ਦੀ ਭਾਸ਼ਾ</label>
+<select id="voiceLanguage"><option value="pa-IN">Punjabi</option><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="ur-PK">Urdu</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="es-ES">Spanish</option></select>
+<label for="voiceInputText">ਤੁਹਾਡਾ ਟੈਕਸਟ</label>
+<textarea id="voiceInputText" rows="6" maxlength="10000" placeholder="ਮਾਈਕ ਰਾਹੀਂ ਬੋਲੇ ਸ਼ਬਦ ਇੱਥੇ ਦਿਖਣਗੇ ਜਾਂ ਤੁਸੀਂ ਲਿਖ ਸਕਦੇ ਹੋ..."></textarea>
+<div class="utility-actions">
+<button class="btn" type="button" onclick="voiceStartListening()">🎙️ ਬੋਲਣਾ ਸ਼ੁਰੂ ਕਰੋ</button>
+<button class="utility-btn" type="button" onclick="voiceStopListening()">⏹️ ਰੋਕੋ</button>
+<button class="utility-btn" type="button" onclick="voiceCopyText()">ਕਾਪੀ ਕਰੋ</button>
+</div>
+<p id="voiceRecognitionStatus" class="sub" aria-live="polite">ਮਾਈਕ ਦੀ ਇਜਾਜ਼ਤ ਮਿਲਣ 'ਤੇ ਬੋਲਣਾ ਸ਼ੁਰੂ ਹੋਵੇਗਾ।</p>
+</div>
+<div class="card">
+<h3>🔊 Text to Speech</h3>
+<label for="voiceSpeakText">ਸੁਣਨ ਲਈ ਟੈਕਸਟ</label>
+<textarea id="voiceSpeakText" rows="6" maxlength="10000" placeholder="ਇੱਥੇ ਟੈਕਸਟ ਲਿਖੋ ਜਾਂ ਖੱਬੇ ਪਾਸੇ ਤੋਂ ਕਾਪੀ ਕਰੋ..."></textarea>
+<label for="voiceSpeakLanguage">ਆਵਾਜ਼ ਦੀ ਭਾਸ਼ਾ</label>
+<select id="voiceSpeakLanguage"><option value="pa-IN">Punjabi</option><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="ur-PK">Urdu</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="es-ES">Spanish</option></select>
+<div class="utility-actions">
+<button class="btn" type="button" onclick="voiceSpeak()">🔊 ਸੁਣੋ</button>
+<button class="utility-btn" type="button" onclick="voiceStopSpeaking()">⏹️ ਆਵਾਜ਼ ਰੋਕੋ</button>
+<button class="utility-btn" type="button" onclick="voiceSendToSpeech()">ਬੋਲਿਆ ਟੈਕਸਟ ਇੱਥੇ ਲਿਆਓ →</button>
+</div>
+<p id="voiceSpeechStatus" class="sub" aria-live="polite"></p>
+</div>
+</div>
+<p class="sub">ਗੋਪਨੀਯਤਾ ਅਤੇ ਸੀਮਾਵਾਂ: ਮਾਈਕ ਵਰਤਣ ਲਈ ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਇਜਾਜ਼ਤ ਲੋੜੀਂਦੀ ਹੈ। Speech recognition ਹਰ ਬ੍ਰਾਊਜ਼ਰ ਜਾਂ ਭਾਸ਼ਾ ਵਿੱਚ ਉਪਲਬਧ ਨਹੀਂ ਹੁੰਦੀ ਅਤੇ ਕੁਝ ਬ੍ਰਾਊਜ਼ਰ ਆਡੀਓ ਨੂੰ ਆਪਣੇ ਸਰਵਰਾਂ ਰਾਹੀਂ ਪ੍ਰੋਸੈਸ ਕਰ ਸਕਦੇ ਹਨ। ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਂ ਗੁਪਤ ਜਾਣਕਾਰੀ ਨਾ ਬੋਲੋ। ਇਹ ਸਹਾਇਕ ਆਪਣੇ ਆਪ AI ਜਵਾਬ ਨਹੀਂ ਦਿੰਦਾ; ਇਹ ਸਿਰਫ਼ ਬੋਲਣ ਅਤੇ ਸੁਣਨ ਦੇ ਟੂਲ ਹਨ।</p>
+</div>
+</section>
+
 </main><footer><strong>SMART SEVA AI</strong><br><small data-en="A digital seva initiative for employees, families and communities." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।</small><br><small>© 2026 SMART SEVA AI</small></footer>
 <script>
 
@@ -1372,6 +1410,46 @@ function translationCopyMessage(){
  else alert('ਕਾਪੀ ਸਹੂਲਤ ਉਪਲਬਧ ਨਹੀਂ।');
 }
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='translationInput')document.getElementById('translationCharCount').textContent=e.target.value.length;});
+
+
+let smartVoiceRecognition=null;
+function voiceStartListening(){
+ const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const status=document.getElementById('voiceRecognitionStatus');
+ if(!Rec){status.textContent='ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ Speech-to-Text ਉਪਲਬਧ ਨਹੀਂ। Safari/Chrome ਦੇ ਅਪਡੇਟ ਕੀਤੇ ਵਰਜਨ ਵਿੱਚ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';return;}
+ try{
+  if(smartVoiceRecognition){smartVoiceRecognition.stop();smartVoiceRecognition=null;}
+  const rec=new Rec();smartVoiceRecognition=rec;rec.lang=document.getElementById('voiceLanguage').value;rec.continuous=true;rec.interimResults=true;
+  rec.onstart=()=>status.textContent='ਸੁਣ ਰਿਹਾ ਹਾਂ… ਹੁਣ ਬੋਲੋ।';
+  rec.onresult=(event)=>{
+   let finalText='',interim='';
+   for(let i=event.resultIndex;i<event.results.length;i++){if(event.results[i].isFinal)finalText+=event.results[i][0].transcript+' ';else interim+=event.results[i][0].transcript;}
+   const box=document.getElementById('voiceInputText');
+   if(finalText)box.value=(box.value.trim()?box.value.trim()+' ':'')+finalText.trim();
+   status.textContent=interim?'ਸੁਣਿਆ ਜਾ ਰਿਹਾ ਹੈ: '+interim:'ਬੋਲਿਆ ਟੈਕਸਟ ਲਿਖ ਦਿੱਤਾ ਗਿਆ।';
+  };
+  rec.onerror=(event)=>{status.textContent='ਮਾਈਕ/ਸਪੀਚ ਸਮੱਸਿਆ: '+event.error+'. ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਮਾਈਕ ਇਜਾਜ਼ਤ ਜਾਂ ਭਾਸ਼ਾ ਸੈਟਿੰਗ ਜਾਂਚੋ।';};
+  rec.onend=()=>{if(status.textContent.startsWith('ਸੁਣ ਰਿਹਾ ਹਾਂ'))status.textContent='ਸੁਣਨਾ ਰੁਕ ਗਿਆ। ਲੋੜ ਹੋਵੇ ਤਾਂ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ।';};
+  rec.start();
+ }catch(e){status.textContent='Speech recognition ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕੀ। ਮਾਈਕ ਇਜਾਜ਼ਤ ਅਤੇ HTTPS ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ।';}
+}
+function voiceStopListening(){if(smartVoiceRecognition){try{smartVoiceRecognition.stop();}catch(e){}smartVoiceRecognition=null;}document.getElementById('voiceRecognitionStatus').textContent='ਸੁਣਨਾ ਰੋਕ ਦਿੱਤਾ ਗਿਆ।';}
+function voiceSpeak(){
+ const text=document.getElementById('voiceSpeakText').value.trim(),status=document.getElementById('voiceSpeechStatus');
+ if(!text){status.textContent='ਪਹਿਲਾਂ ਸੁਣਨ ਲਈ ਟੈਕਸਟ ਲਿਖੋ।';return;}
+ if(!('speechSynthesis' in window)){status.textContent='ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ Text-to-Speech ਉਪਲਬਧ ਨਹੀਂ।';return;}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);utterance.lang=document.getElementById('voiceSpeakLanguage').value;
+ utterance.onstart=()=>status.textContent='ਆਵਾਜ਼ ਚੱਲ ਰਹੀ ਹੈ…';utterance.onend=()=>status.textContent='ਪੜ੍ਹਨਾ ਪੂਰਾ ਹੋ ਗਿਆ।';utterance.onerror=()=>status.textContent='ਆਵਾਜ਼ ਚਲਾਉਣ ਵਿੱਚ ਸਮੱਸਿਆ ਆਈ।';
+ window.speechSynthesis.speak(utterance);
+}
+function voiceStopSpeaking(){if('speechSynthesis' in window)window.speechSynthesis.cancel();document.getElementById('voiceSpeechStatus').textContent='ਆਵਾਜ਼ ਰੋਕ ਦਿੱਤੀ ਗਈ।';}
+function voiceSendToSpeech(){document.getElementById('voiceSpeakText').value=document.getElementById('voiceInputText').value;document.getElementById('voiceSpeechStatus').textContent='ਬੋਲਿਆ ਟੈਕਸਟ ਸੁਣਨ ਵਾਲੇ ਬਾਕਸ ਵਿੱਚ ਆ ਗਿਆ।';}
+function voiceCopyText(){
+ const v=document.getElementById('voiceInputText').value;if(!v){alert('ਕਾਪੀ ਕਰਨ ਲਈ ਟੈਕਸਟ ਨਹੀਂ ਹੈ।');return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(()=>alert('ਟੈਕਸਟ ਕਾਪੀ ਹੋ ਗਿਆ।')).catch(()=>alert('ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕੀ।'));
+ else alert('ਕਾਪੀ ਸਹੂਲਤ ਉਪਲਬਧ ਨਹੀਂ।');
+}
 
 userLoadDashboard();
 spaLoad();

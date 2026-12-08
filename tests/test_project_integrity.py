@@ -368,6 +368,15 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('function waReset()', self.source)
         self.assertIn('https://cgwb.gov.in/', self.source)
 
+
+    def test_global_healthcare_hospital_management_centre_has_capacity_beds_staff_and_inventory(self):
+        self.assertIn('id="global-healthcare-hospital-management-centre"', self.source)
+        self.assertIn('id="hcOccupied"', self.source)
+        self.assertIn('id="hcDailyUse"', self.source)
+        self.assertIn('function hcAnalyse()', self.source)
+        self.assertIn('function hcReset()', self.source)
+        self.assertIn('https://www.mohfw.gov.in/', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 

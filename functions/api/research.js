@@ -49,7 +49,7 @@ export async function onRequestPost({ request, env }) {
   const asOfDate = cleanText(body.as_of_date, 10);
   const maxSources = Math.min(6, Math.max(1, Number.parseInt(body.max_sources, 10) || 5));
   if (question.length < 10) return json({ status: "error", error: "Please enter a research question of at least 10 characters." }, 400, headers);
-  if (asOfDate && !/^\\d{4}-\\d{2}-\\d{2}$/.test(asOfDate)) return json({ status: "error", error: "as_of_date must use YYYY-MM-DD format." }, 400, headers);
+  if (asOfDate && !/^\d{4}-\d{2}-\d{2}$/.test(asOfDate)) return json({ status: "error", error: "as_of_date must use YYYY-MM-DD format." }, 400, headers);
 
   const languageName = language === "pa" ? "Punjabi" : language === "hi" ? "Hindi" : "English";
   const searchQuery = [question, jurisdiction, asOfDate ? "applicable on " + asOfDate : ""].filter(Boolean).join(" ");
@@ -65,7 +65,7 @@ export async function onRequestPost({ request, env }) {
     const evidence = results.map((item, index) => ({
       id: "S" + (index + 1),
       title: cleanText(item.title, 240),
-      url: typeof item.url === "string" && /^https:\\/\\//i.test(item.url) ? item.url : "",
+      url: typeof item.url === "string" && /^https:\/\//i.test(item.url) ? item.url : "",
       content: cleanText(item.content, 2200),
       score: typeof item.score === "number" ? item.score : null
     })).filter(item => item.url && item.content);
@@ -80,7 +80,7 @@ export async function onRequestPost({ request, env }) {
       "For legal, employment, medical, tax, and financial questions, include a human-review warning and do not present the answer as professional advice.",
       "Return plain text only. Do not claim that sources are authoritative or current unless the excerpts establish that."
     ].join(" ");
-    const sourceText = evidence.map(item => "[" + item.id + "] " + item.title + "\\nURL: " + item.url + "\\nExcerpt: " + item.content).join("\\n\\n");
+    const sourceText = evidence.map(item => "[" + item.id + "] " + item.title + "\nURL: " + item.url + "\nExcerpt: " + item.content).join("\n\n");
     const aiResponse = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: { "Authorization": "Bearer " + env.OPENAI_API_KEY, "Content-Type": "application/json" },
@@ -88,7 +88,7 @@ export async function onRequestPost({ request, env }) {
         model: env.OPENAI_MODEL || "gpt-4.1-mini",
         temperature: 0.2,
         max_tokens: 1100,
-        messages: [{ role: "system", content: systemPrompt }, { role: "user", content: "Research question: " + question + "\\nJurisdiction: " + (jurisdiction || "not specified") + "\\nRequested as-of date: " + (asOfDate || "not specified") + "\\n\\nRetrieved source excerpts:\\n" + sourceText }]
+        messages: [{ role: "system", content: systemPrompt }, { role: "user", content: "Research question: " + question + "\nJurisdiction: " + (jurisdiction || "not specified") + "\nRequested as-of date: " + (asOfDate || "not specified") + "\n\nRetrieved source excerpts:\n" + sourceText }]
       })
     });
     if (!aiResponse.ok) return json({ status: "provider_error", error: "AI provider request failed. Search results were not converted into an answer." }, 502, headers);

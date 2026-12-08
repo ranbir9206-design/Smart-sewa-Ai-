@@ -76,6 +76,7 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <a class="quick-link" href="#knowledge-research-centre"><span>📚</span> Knowledge & Research</a>
 <a class="quick-link" href="#cyber-safety-centre"><span>🛡️</span> Cyber Safety</a>
 <a class="quick-link" href="#reminder-centre"><span>⏰</span> Reminders</a>
+<a class="quick-link" href="#user-personal-dashboard"><span>👤</span> My Dashboard</a>
 </div></div></section>
 <section id="services"><div class="section-head"><div><h2 data-en="Explore our services" data-pa="ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ">ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ</h2><p class="sub" data-en="Useful guidance for employees, families and everyone." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।</p></div></div>
 <div class="grid" id="cards"><article class="card"><div class="icon">🎯</div><h3 data-en="Exam Preparation & Success Planner" data-pa="ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ">ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ</h3><p data-en="Build a study timetable, revision plan and practice routine for competitive, government, school and university exams." data-pa="ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।">ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।</p></article>
@@ -794,6 +795,44 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+
+<section id="user-personal-dashboard" style="margin-top:24px" aria-labelledby="userDashboardTitle">
+<div class="tool">
+<h2 id="userDashboardTitle">👤 Smart User Account & Personal Dashboard</h2>
+<p class="sub">ਆਪਣਾ ਸਧਾਰਨ ਪ੍ਰੋਫਾਈਲ, ਵਰਤੋਂ ਦੀ ਕਿਸਮ ਅਤੇ ਪਸੰਦੀਦਾ ਸੇਵਾਵਾਂ ਇੱਕ ਥਾਂ ਰੱਖੋ।</p>
+<div class="grid">
+<div class="card">
+<h3>🪪 ਮੇਰਾ ਪ੍ਰੋਫਾਈਲ</h3>
+<label for="userDisplayName">ਦਿਖਾਉਣ ਲਈ ਨਾਮ (ਵਿਕਲਪਿਕ)</label>
+<input id="userDisplayName" maxlength="60" placeholder="ਆਪਣਾ ਨਾਮ ਜਾਂ ਨਿਕਨੇਮ">
+<label for="userCategory">ਤੁਸੀਂ ਕਿਹੜੀ ਸੇਵਾ ਵਰਤਦੇ ਹੋ?</label>
+<select id="userCategory"><option value="employee">ਕਰਮਚਾਰੀ</option><option value="student">ਵਿਦਿਆਰਥੀ</option><option value="family">ਪਰਿਵਾਰ / ਆਮ ਜਨਤਾ</option><option value="business">ਕਾਰੋਬਾਰ / HR</option><option value="other">ਹੋਰ</option></select>
+<label for="userPrefLang">ਪਸੰਦੀਦਾ ਭਾਸ਼ਾ</label>
+<select id="userPrefLang"><option value="pa">ਪੰਜਾਬੀ</option><option value="hi">ਹਿੰਦੀ</option><option value="en">English</option></select>
+<button class="btn" type="button" onclick="userSaveProfile()">ਪ੍ਰੋਫਾਈਲ ਸੰਭਾਲੋ</button>
+<p id="userProfileStatus" class="sub" aria-live="polite"></p>
+</div>
+<div class="card">
+<h3>📊 ਮੇਰਾ ਛੋਟਾ ਡੈਸ਼ਬੋਰਡ</h3>
+<p id="userWelcome" class="sub">SMART SEVA AI ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ।</p>
+<div id="userSummary" aria-live="polite"></div>
+<button class="utility-btn" type="button" onclick="userRefreshSummary()">↻ ਅੱਪਡੇਟ ਕਰੋ</button>
+</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>⭐ ਮੇਰੀਆਂ ਪਸੰਦੀਦਾ ਸੇਵਾਵਾਂ</h3>
+<label for="userFavSelect">ਸੇਵਾ ਚੁਣੋ</label>
+<select id="userFavSelect">
+<option value="employee-tools">Employee Tools</option><option value="exam-preparation">Exam Preparation</option><option value="leave-tools">Leave & Pay</option><option value="retirement-tools">Retirement Tools</option><option value="family-finance">Family Finance</option><option value="jobs-career">Jobs & Career</option><option value="public-services">Public Services</option><option value="law-advisory">Law Advisory</option><option value="document-generator">Document Generator</option><option value="personal-assistant-centre">Personal Assistant</option><option value="reminder-centre">Reminders</option><option value="cyber-safety-centre">Cyber Safety</option><option value="knowledge-research-centre">Knowledge & Research</option><option value="document-pdf-studio">PDF Studio</option>
+</select>
+button
+<button class="btn" type="button" onclick="userAddFavourite()">⭐ ਪਸੰਦੀਦਾ ਸੇਵਾ ਜੋੜੋ</button>
+<div id="userFavouriteList" class="quick-grid" style="margin-top:12px" aria-live="polite"></div>
+</div>
+<p class="sub">ਗੋਪਨੀਯਤਾ: ਇਹ ਸਿਰਫ਼ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਲੋਕਲ ਪ੍ਰੋਫਾਈਲ ਹੈ। ਹਾਲੇ ਅਸਲੀ Login, Password, Cloud Sync ਜਾਂ ਵੱਖ-ਵੱਖ ਡਿਵਾਈਸਾਂ ਵਿਚਕਾਰ ਡਾਟਾ Sync ਨਹੀਂ ਹੈ। ਇੱਥੇ Aadhaar, PAN, ਬੈਂਕ ਵੇਰਵੇ, ਪਾਸਵਰਡ ਜਾਂ OTP ਨਾ ਰੱਖੋ।</p>
+</div>
+</section>
+
 </main><footer><strong>SMART SEVA AI</strong><br><small data-en="A digital seva initiative for employees, families and communities." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।</small><br><small>© 2026 SMART SEVA AI</small></footer>
 <script>
 
@@ -1148,6 +1187,49 @@ function remExport(){
 
 remLoad();
 setInterval(remCheckDue,30000);
+
+const USER_PROFILE_KEY='smartSevaLocalProfileV1';
+const USER_FAV_KEY='smartSevaLocalFavouritesV1';
+const userFavNames={
+ 'employee-tools':'Employee Tools','exam-preparation':'Exam Preparation','leave-tools':'Leave & Pay','retirement-tools':'Retirement Tools','family-finance':'Family Finance','jobs-career':'Jobs & Career','public-services':'Public Services','law-advisory':'Law Advisory','document-generator':'Document Generator','personal-assistant-centre':'Personal Assistant','reminder-centre':'Reminders','cyber-safety-centre':'Cyber Safety','knowledge-research-centre':'Knowledge & Research','document-pdf-studio':'PDF Studio'
+};
+function userLoadDashboard(){
+ try{const p=JSON.parse(localStorage.getItem(USER_PROFILE_KEY)||'null');if(p){document.getElementById('userDisplayName').value=p.name||'';document.getElementById('userCategory').value=p.category||'employee';document.getElementById('userPrefLang').value=p.language||'pa';}}catch(e){}
+ userRenderFavourites();userRefreshSummary();userWelcomeUpdate();
+}
+function userSaveProfile(){
+ const p={name:document.getElementById('userDisplayName').value.trim(),category:document.getElementById('userCategory').value,language:document.getElementById('userPrefLang').value};
+ try{localStorage.setItem(USER_PROFILE_KEY,JSON.stringify(p));document.getElementById('userProfileStatus').textContent='ਪ੍ਰੋਫਾਈਲ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੰਭਾਲਿਆ ਗਿਆ।';}catch(e){document.getElementById('userProfileStatus').textContent='ਪ੍ਰੋਫਾਈਲ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।';return;}
+ userWelcomeUpdate();
+}
+function userWelcomeUpdate(){
+ let name='';try{name=JSON.parse(localStorage.getItem(USER_PROFILE_KEY)||'{}').name||'';}catch(e){}
+ document.getElementById('userWelcome').textContent=name?'ਸਤ ਸ੍ਰੀ ਅਕਾਲ, '+name+'! SMART SEVA AI ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ।':'SMART SEVA AI ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ।';
+}
+function userRefreshSummary(){
+ let tasks=0,reminders=0,done=0;
+ try{const a=JSON.parse(localStorage.getItem('smartSevaPersonalTasksV1')||'[]');if(Array.isArray(a)){tasks=a.length;done=a.filter(x=>x.done).length;}}catch(e){}
+ try{const a=JSON.parse(localStorage.getItem('smartSevaRemindersV1')||'[]');if(Array.isArray(a))reminders=a.filter(x=>!x.done).length;}catch(e){}
+ document.getElementById('userSummary').innerHTML='<p>🧭 ਨਿੱਜੀ ਕੰਮ: <strong>'+tasks+'</strong> (ਪੂਰੇ: '+done+')</p><p>⏰ ਬਾਕੀ ਰਿਮਾਈਂਡਰ: <strong>'+reminders+'</strong></p><p>⭐ ਪਸੰਦੀਦਾ ਸੇਵਾਵਾਂ: <strong>'+userGetFavourites().length+'</strong></p>';
+}
+function userGetFavourites(){try{const a=JSON.parse(localStorage.getItem(USER_FAV_KEY)||'[]');return Array.isArray(a)?a.filter(x=>Object.prototype.hasOwnProperty.call(userFavNames,x)):[];}catch(e){return [];}}
+function userAddFavourite(){
+ const id=document.getElementById('userFavSelect').value,favs=userGetFavourites();
+ if(!Object.prototype.hasOwnProperty.call(userFavNames,id)||favs.includes(id))return;
+ favs.push(id);try{localStorage.setItem(USER_FAV_KEY,JSON.stringify(favs));}catch(e){alert('ਪਸੰਦੀਦਾ ਸੇਵਾ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ।');return;}
+ userRenderFavourites();userRefreshSummary();
+}
+function userRemoveFavourite(id){
+ const favs=userGetFavourites().filter(x=>x!==id);localStorage.setItem(USER_FAV_KEY,JSON.stringify(favs));userRenderFavourites();userRefreshSummary();
+}
+function userRenderFavourites(){
+ const box=document.getElementById('userFavouriteList');if(!box)return;
+ const favs=userGetFavourites();
+ if(!favs.length){box.textContent='ਹਾਲੇ ਕੋਈ ਪਸੰਦੀਦਾ ਸੇਵਾ ਨਹੀਂ ਜੋੜੀ।';return;}
+ box.innerHTML=favs.map(id=>'<div class="utility-actions"><a class="quick-link" href="#'+id+'">'+userFavNames[id]+'</a><button class="utility-btn" type="button" onclick="userRemoveFavourite(\''+id+'\')">ਹਟਾਓ</button></div>').join('');
+}
+
+userLoadDashboard();
 spaLoad();
 nextQuiz();resetGuess();showTechTopic();renderExamProgress();nextExamQuestion();initSmartUtilities();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>

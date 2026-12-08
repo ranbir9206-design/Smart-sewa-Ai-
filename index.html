@@ -2378,6 +2378,49 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <li><a href="https://www.naredco.in/" target="_blank" rel="noopener noreferrer">NAREDCO</a></li>
 </ul>
 <p class="sub">All figures are planning estimates only. Actual quantities, structural safety, soil/foundation design, fire/electrical compliance, approvals, taxes, RERA obligations, title/ownership and valuation require qualified professionals and official records. Material prices are manually entered; no live market, land registry, GIS, contractor, project-management or property-listing integration is connected.</p></section>
+<section class="card" id="global-transport-vehicles-aviation-smart-mobility-centre"><h2>🚗 Global Transport, Vehicles, Aviation & Smart Mobility Centre</h2><p>Fleet operations, trip economics, EV charging, vehicle maintenance ਅਤੇ aviation capacity ਦੀ manual planning. ਇਹ live tracking, vehicle diagnosis, flight dispatch ਜਾਂ certified safety assessment ਨਹੀਂ।</p>
+<h3>1. Fleet & Trip Cost Calculator</h3><div class="grid">
+<label>Fleet / route name<input id="tmFleet" maxlength="120" placeholder="e.g. City delivery fleet"></label>
+<label>Number of vehicles<input id="tmVehicles" type="number" min="0" max="1000000" value="10"></label>
+<label>Distance per vehicle (km)<input id="tmDistance" type="number" min="0" max="10000000" step="0.1" value="100"></label>
+<label>Fuel efficiency (km/litre)<input id="tmEfficiency" type="number" min="0.01" max="1000" step="0.01" value="15"></label>
+<label>Fuel price (₹/litre)<input id="tmFuelPrice" type="number" min="0" max="100000" step="0.01" value="100"></label>
+<label>Toll / parking per vehicle (₹)<input id="tmToll" type="number" min="0" max="100000000" value="200"></label>
+<label>Driver / other cost per vehicle (₹)<input id="tmDriverCost" type="number" min="0" max="100000000" value="500"></label>
+</div>
+<h3>2. Electric Vehicle & Charging Planner</h3><div class="grid">
+<label>EV count<input id="tmEvCount" type="number" min="0" max="1000000" value="5"></label>
+<label>Battery capacity per EV (kWh)<input id="tmBattery" type="number" min="0" max="10000" step="0.1" value="60"></label>
+<label>Charging energy per EV/session (kWh)<input id="tmChargeEnergy" type="number" min="0" max="10000" step="0.1" value="30"></label>
+<label>Charger output (kW)<input id="tmChargerPower" type="number" min="0.01" max="100000" step="0.1" value="7.2"></label>
+<label>Electricity tariff (₹/kWh)<input id="tmTariff" type="number" min="0" max="100000" step="0.01" value="8"></label>
+<label>Charging efficiency (%)<input id="tmChargeEfficiency" type="number" min="1" max="100" step="0.1" value="90"></label>
+</div>
+<h3>3. Vehicle Maintenance & Service Planner</h3><div class="grid">
+<label>Current odometer (km)<input id="tmOdometer" type="number" min="0" max="1000000000" value="45000"></label>
+<label>Next service interval (km)<input id="tmServiceInterval" type="number" min="1" max="10000000" value="10000"></label>
+<label>Last service odometer (km)<input id="tmLastService" type="number" min="0" max="1000000000" value="40000"></label>
+<label>Estimated service cost (₹)<input id="tmServiceCost" type="number" min="0" max="100000000" value="8000"></label>
+</div>
+<h3>4. Aviation & Passenger Capacity Planner</h3><div class="grid">
+<label>Aircraft / route identifier<input id="tmAircraft" maxlength="120" placeholder="e.g. Route A"></label>
+<label>Available seats per flight<input id="tmSeats" type="number" min="0" max="100000" value="180"></label>
+<label>Expected passengers<input id="tmPassengers" type="number" min="0" max="1000000" value="150"></label>
+<label>Planned flights<input id="tmFlights" type="number" min="0" max="100000" value="4"></label>
+<label>Average flight duration (hours)<input id="tmFlightHours" type="number" min="0" max="1000" step="0.1" value="2"></label>
+<label>Estimated operating cost per flight (₹)<input id="tmFlightCost" type="number" min="0" max="100000000000" value="500000"></label>
+</div>
+<p><button type="button" onclick="tmAnalyse()">Generate mobility report</button> <button type="button" onclick="tmReset()">Reset</button></p><div id="tmResult" class="result" role="status" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ transport ਅਤੇ mobility report ਬਣਾਓ।</div>
+<h3>Official transport & aviation resources</h3><ul>
+<li><a href="https://morth.nic.in/" target="_blank" rel="noopener noreferrer">Ministry of Road Transport & Highways</a></li>
+<li><a href="https://parivahan.gov.in/" target="_blank" rel="noopener noreferrer">Parivahan</a></li>
+<li><a href="https://www.nhai.gov.in/" target="_blank" rel="noopener noreferrer">National Highways Authority of India</a></li>
+<li><a href="https://heavyindustries.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Heavy Industries</a></li>
+<li><a href="https://www.dgca.gov.in/" target="_blank" rel="noopener noreferrer">Directorate General of Civil Aviation</a></li>
+<li><a href="https://www.aai.aero/" target="_blank" rel="noopener noreferrer">Airports Authority of India</a></li>
+<li><a href="https://www.icao.int/" target="_blank" rel="noopener noreferrer">International Civil Aviation Organization</a></li>
+</ul>
+<p class="sub">Estimates use manually entered values. No live GPS, traffic, fuel prices, toll rates, vehicle registration, charging-network, airline schedule, flight tracking or maintenance-system integration is connected. Aviation figures are commercial capacity estimates only—not flight planning, airworthiness, crew duty, dispatch or operational safety guidance. Follow applicable transport laws and certified professional advice.</p></section>
 <script>
 
 
@@ -2961,6 +3004,23 @@ function reAnalyse(){
  out.textContent=report.join('\n');out.style.display='block';
 }
 function reReset(){[['reProject',''],['reArea',0],['reRate',0],['reLand',0],['reProfessional',0],['reContingency',0],['reSpent',0],['reCementBags',0],['reCementPrice',0],['reSteelKg',0],['reSteelPrice',0],['reBricks',0],['reBrickPrice',0],['reOtherMaterial',0],['rePurchase',0],['reRent',0],['reVacancy',0],['reAnnualExpense',0],['reTax',0],['reUnits',0],['reUnitMaintenance',0],['reMaintenanceBudget',0],['reMaintenanceSpent',0]].forEach(([id,v])=>document.getElementById(id).value=v);const out=document.getElementById('reResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ construction ਅਤੇ property report ਬਣਾਓ।';out.style.display='none';}
+
+function tmAnalyse(){
+ const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('tmResult');
+ const ids=['tmVehicles','tmDistance','tmEfficiency','tmFuelPrice','tmToll','tmDriverCost','tmEvCount','tmBattery','tmChargeEnergy','tmChargerPower','tmTariff','tmChargeEfficiency','tmOdometer','tmServiceInterval','tmLastService','tmServiceCost','tmSeats','tmPassengers','tmFlights','tmFlightHours','tmFlightCost'];
+ for(const id of ids){const e=$(id),v=Number(e.value);if(e.value===''||!Number.isFinite(v)||v<Number(e.min)||v>Number(e.max)){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}}
+ if(n('tmEfficiency')<=0||n('tmChargerPower')<=0||n('tmChargeEfficiency')<=0||n('tmServiceInterval')<=0){out.textContent='Fuel efficiency, charger power, charging efficiency ਅਤੇ service interval zero ਤੋਂ ਵੱਧ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';out.style.display='block';return;}
+ if(n('tmLastService')>n('tmOdometer')){out.textContent='Last service odometer current odometer ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ।';out.style.display='block';return;}
+ if(n('tmPassengers')>n('tmSeats')*n('tmFlights')){out.textContent='Expected passengers planned flights ਦੀ total seat capacity ਤੋਂ ਵੱਧ ਹਨ।';out.style.display='block';return;}
+ const money=v=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(v);
+ const km=n('tmDistance')*n('tmVehicles'),litres=km/n('tmEfficiency'),fuelCost=litres*n('tmFuelPrice'),fleetCost=fuelCost+n('tmVehicles')*(n('tmToll')+n('tmDriverCost'));
+ const gridEnergy=n('tmEvCount')*n('tmChargeEnergy')/(n('tmChargeEfficiency')/100),evCost=gridEnergy*n('tmTariff'),chargeHours=n('tmChargeEnergy')/n('tmChargerPower')/(n('tmChargeEfficiency')/100);
+ const nextDue=n('tmLastService')+n('tmServiceInterval'),remaining=nextDue-n('tmOdometer');
+ const capacity=n('tmSeats')*n('tmFlights'),load=n('tmPassengers')&&capacity?n('tmPassengers')/capacity*100:0,flightHours=n('tmFlights')*n('tmFlightHours'),aviationCost=n('tmFlights')*n('tmFlightCost');
+ const report=['TRANSPORT FLEET & TRIP','Fleet / route: '+($('tmFleet').value.trim()||'Not entered'),'Total fleet distance: '+km.toLocaleString('en-IN')+' km','Estimated fuel use: '+litres.toFixed(1)+' litres','Estimated fleet trip cost: '+money(fleetCost),'ELECTRIC VEHICLE CHARGING','Total grid energy required: '+gridEnergy.toFixed(1)+' kWh','Estimated charging electricity cost: '+money(evCost),'Estimated charging time per EV/session: '+chargeHours.toFixed(2)+' hours (idealized, before charger sharing or taper effects)','VEHICLE MAINTENANCE','Next service odometer: '+nextDue.toLocaleString('en-IN')+' km','Distance to next service: '+remaining.toLocaleString('en-IN')+' km','Estimated service cost: '+money(n('tmServiceCost')),'AVIATION CAPACITY (NON-OPERATIONAL ESTIMATE)','Aircraft / route: '+($('tmAircraft').value.trim()||'Not entered'),'Total passenger seat capacity: '+capacity.toLocaleString('en-IN'),'Expected passenger load factor: '+load.toFixed(1)+'%','Total planned flight hours: '+flightHours.toFixed(1),'Estimated operating cost: '+money(aviationCost),'Note: separate planning scenarios; do not combine these amounts unless they refer to the same reporting period.'];
+ out.textContent=report.join('\n');out.style.display='block';
+}
+function tmReset(){[['tmFleet',''],['tmVehicles',0],['tmDistance',0],['tmEfficiency',1],['tmFuelPrice',0],['tmToll',0],['tmDriverCost',0],['tmEvCount',0],['tmBattery',0],['tmChargeEnergy',0],['tmChargerPower',1],['tmTariff',0],['tmChargeEfficiency',1],['tmOdometer',0],['tmServiceInterval',1],['tmLastService',0],['tmServiceCost',0],['tmAircraft',''],['tmSeats',0],['tmPassengers',0],['tmFlights',0],['tmFlightHours',0],['tmFlightCost',0]].forEach(([id,v])=>document.getElementById(id).value=v);const out=document.getElementById('tmResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ transport ਅਤੇ mobility report ਬਣਾਓ।';out.style.display='none';}
 
 </script>
 </body></html>');

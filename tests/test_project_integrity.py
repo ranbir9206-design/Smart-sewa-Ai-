@@ -283,3 +283,15 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('rel="manifest" href="manifest.json"', self.source)
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+def test_company_intelligence_analysis_has_performance_risk_and_growth():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="company-intelligence-analysis"' in html
+    assert 'id="ciPrevRevenue"' in html
+    assert 'id="ciCurrentProfit"' in html
+    assert 'id="ciCashRisk"' in html
+    assert 'id="ciComplianceRisk"' in html
+    assert 'id="ciTargetRevenue"' in html
+    assert "function companyIntelligenceAnalyse()" in html
+    assert "function companyIntelligenceReset()" in html

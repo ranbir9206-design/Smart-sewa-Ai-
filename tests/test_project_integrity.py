@@ -186,6 +186,13 @@ class ProjectIntegrityTests(unittest.TestCase):
         for required in ["not implemented or live", "row level security", "auth.uid()", "ai_use_allowed", "two-user integration test", "service-role credentials", "not describe local-only memory as cloud-synced"]:
             self.assertIn(required.lower(), content.lower())
 
+    def test_service_search_has_accessible_clear_control(self):
+        self.assertIn('<div class="searchbox" role="search">', self.source)
+        self.assertIn('id="search" type="search" aria-label=', self.source)
+        self.assertIn('onclick="clearServiceSearch()"', self.source)
+        self.assertIn('function clearServiceSearch()', self.source)
+        self.assertIn('[hidden]{display:none!important}', self.source)
+
     def test_unique_html_ids_and_keyboard_skip_link(self):
         all_ids = re.findall(r'\bid="([^"]+)"', self.source)
         duplicates = sorted({item for item in all_ids if all_ids.count(item) > 1})

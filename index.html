@@ -1077,6 +1077,7 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <label for="userPrefLang">ਪਸੰਦੀਦਾ ਭਾਸ਼ਾ</label>
 <select id="userPrefLang"><option value="pa">ਪੰਜਾਬੀ</option><option value="hi">ਹਿੰਦੀ</option><option value="en">English</option></select>
 <button class="btn" type="button" onclick="userSaveProfile()">ਪ੍ਰੋਫਾਈਲ ਸੰਭਾਲੋ</button>
+<button class="utility-btn" type="button" onclick="userExportData()">⬇️ ਮੇਰਾ ਡਾਟਾ Export ਕਰੋ</button><button class="utility-btn" type="button" onclick="document.getElementById(&quot;userImportFile&quot;).click()">⬆️ ਡਾਟਾ Import ਕਰੋ</button><input id="userImportFile" type="file" accept="application/json,.json" hidden onchange="userImportData(event)">
 <p id="userProfileStatus" class="sub" aria-live="polite"></p>
 </div>
 <div class="card">
@@ -1891,6 +1892,28 @@ function userSaveProfile(){
  const p={name:document.getElementById('userDisplayName').value.trim(),category:document.getElementById('userCategory').value,language:document.getElementById('userPrefLang').value};
  try{localStorage.setItem(USER_PROFILE_KEY,JSON.stringify(p));document.getElementById('userProfileStatus').textContent='ਪ੍ਰੋਫਾਈਲ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੰਭਾਲਿਆ ਗਿਆ।';}catch(e){document.getElementById('userProfileStatus').textContent='ਪ੍ਰੋਫਾਈਲ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।';return;}
  userWelcomeUpdate();
+}
+function userExportData(){
+ const payload={format:'smart-seva-local-profile',version:1,exportedAt:new Date().toISOString(),profile:{name:document.getElementById('userDisplayName').value.trim(),category:document.getElementById('userCategory').value,language:document.getElementById('userPrefLang').value},favourites:userGetFavourites()};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='smart-seva-personal-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ document.getElementById('userProfileStatus').textContent='ਤੁਹਾਡਾ ਪ੍ਰੋਫਾਈਲ ਅਤੇ ਪਸੰਦੀਦਾ ਸੇਵਾਵਾਂ JSON ਫਾਈਲ ਵਿੱਚ Export ਹੋ ਗਏ ਹਨ।';
+}
+async function userImportData(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ const status=document.getElementById('userProfileStatus');
+ try{
+  if(file.size>50000)throw new Error('ਫਾਈਲ 50 KB ਤੋਂ ਵੱਡੀ ਹੈ।');
+  const data=JSON.parse(await file.text());
+  if(!data||data.format!=='smart-seva-local-profile'||data.version!==1||!data.profile||typeof data.profile!=='object'||!Array.isArray(data.favourites))throw new Error('ਇਹ SMART SEVA AI ਦੀ ਮਾਨਤਾ ਪ੍ਰਾਪਤ Export ਫਾਈਲ ਨਹੀਂ ਹੈ।');
+  const p=data.profile,validCategories=['employee','student','family','business','other'],validLanguages=['pa','hi','en'];
+  if(typeof p.name!=='string'||p.name.length>60||!validCategories.includes(p.category)||!validLanguages.includes(p.language))throw new Error('ਪ੍ਰੋਫਾਈਲ ਜਾਣਕਾਰੀ ਸਹੀ ਨਹੀਂ ਹੈ।');
+  if(data.favourites.length>Object.keys(userFavNames).length||data.favourites.some(x=>!Object.prototype.hasOwnProperty.call(userFavNames,x)))throw new Error('ਪਸੰਦੀਦਾ ਸੇਵਾਵਾਂ ਦੀ ਸੂਚੀ ਸਹੀ ਨਹੀਂ ਹੈ।');
+  document.getElementById('userDisplayName').value=p.name;document.getElementById('userCategory').value=p.category;document.getElementById('userPrefLang').value=p.language;
+  localStorage.setItem(USER_PROFILE_KEY,JSON.stringify(p));localStorage.setItem(USER_FAV_KEY,JSON.stringify([...new Set(data.favourites)]));
+  userRenderFavourites();userRefreshSummary();userWelcomeUpdate();status.textContent='ਪ੍ਰੋਫਾਈਲ ਅਤੇ ਪਸੰਦੀਦਾ ਸੇਵਾਵਾਂ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ Import ਹੋ ਗਈਆਂ ਹਨ।';
+ }catch(error){status.textContent='Import ਨਹੀਂ ਹੋਇਆ: '+(error.message||'ਫਾਈਲ ਦੀ ਜਾਂਚ ਕਰੋ।');}
+ finally{event.target.value='';}
 }
 function userWelcomeUpdate(){
  let name='';try{name=JSON.parse(localStorage.getItem(USER_PROFILE_KEY)||'{}').name||'';}catch(e){}

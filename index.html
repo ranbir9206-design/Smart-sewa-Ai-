@@ -2128,6 +2128,41 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <li><a href="https://www.unesco.org/en/open-educational-resources" target="_blank" rel="noopener noreferrer">UNESCO Open Educational Resources</a></li>
 </ul>
 <p class="sub">ਇਹ personal learning planner ਹੈ, accredited qualification, course completion certificate, journal peer review ਜਾਂ research originality ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ। Course fees, licence, copyright, source credibility ਅਤੇ publication rules ਅਸਲ provider ਤੋਂ verify ਕਰੋ। ਕੋਈ live LMS, library account, journal database ਜਾਂ plagiarism checker ਜੁੜਿਆ ਨਹੀਂ।</p></section>
+<section class="card" id="global-skill-development-training-certification-centre"><h2>🌍 Global Skill Development, Professional Training & Certification Centre</h2><p>Career skills, professional training, certification planning ਅਤੇ learning budget ਨੂੰ ਇਕ ਥਾਂ track ਕਰੋ। Assessment ਸਿਰਫ਼ self-rating ਹੈ; ਇਹ official qualification test ਨਹੀਂ।</p>
+<h3>Career & Skill Assessment</h3><div class="grid">
+<label>Career goal / target role<input id="sdGoal" maxlength="140" placeholder="e.g. Data analyst"></label>
+<label>Current experience (years)<input id="sdExperience" type="number" min="0" max="60" step="0.5" value="1"></label>
+<label>Technical / job skills (0–5)<input id="sdTechnical" type="number" min="0" max="5" step="1" value="2"></label>
+<label>Digital skills (0–5)<input id="sdDigital" type="number" min="0" max="5" step="1" value="3"></label>
+<label>Communication (0–5)<input id="sdCommunication" type="number" min="0" max="5" step="1" value="3"></label>
+<label>Problem solving (0–5)<input id="sdProblem" type="number" min="0" max="5" step="1" value="2"></label>
+<label>Teamwork (0–5)<input id="sdTeamwork" type="number" min="0" max="5" step="1" value="3"></label>
+</div>
+<h3>Training & Certification Planner</h3><div class="grid">
+<label>Course / certification name<input id="sdCourse" maxlength="140" placeholder="Course title"></label>
+<label>Provider / institution<input id="sdProvider" maxlength="120" placeholder="Training provider"></label>
+<label>Training hours planned<input id="sdHours" type="number" min="0" max="10000" value="40"></label>
+<label>Hours completed<input id="sdCompletedHours" type="number" min="0" max="10000" value="10"></label>
+<label>Course / exam fee (₹)<input id="sdFee" type="number" min="0" max="100000000" value="5000"></label>
+<label>Available training budget (₹)<input id="sdBudget" type="number" min="0" max="100000000" value="7000"></label>
+<label>Certification status<select id="sdStatus"><option>Not started</option><option>In progress</option><option>Exam booked</option><option>Completed</option><option>Renewal due</option></select></label>
+<label>Target completion date<input id="sdDate" type="date"></label>
+</div>
+<h3>Development Plan</h3><div class="grid">
+<label>Weekly learning hours<input id="sdWeekly" type="number" min="1" max="100" value="5"></label>
+<label>Priority<select id="sdPriority"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+<label>Next practical project / milestone<input id="sdMilestone" maxlength="180" placeholder="Build a portfolio project"></label>
+</div>
+<p><button type="button" onclick="sdAnalyse()">Generate skill & training plan</button> <button type="button" onclick="sdReset()">Reset</button></p><div id="sdResult" class="result" role="status" aria-live="polite">ਆਪਣੀ ਜਾਣਕਾਰੀ ਭਰ ਕੇ development plan ਬਣਾਓ।</div>
+<h3>Official learning & career resources</h3><ul>
+<li><a href="https://www.skillindiadigital.gov.in/" target="_blank" rel="noopener noreferrer">Skill India Digital Hub</a></li>
+<li><a href="https://nsdcindia.org/" target="_blank" rel="noopener noreferrer">National Skill Development Corporation</a></li>
+<li><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">National Career Service</a></li>
+<li><a href="https://swayam.gov.in/" target="_blank" rel="noopener noreferrer">SWAYAM online courses</a></li>
+<li><a href="https://www.nta.ac.in/" target="_blank" rel="noopener noreferrer">National Testing Agency</a></li>
+<li><a href="https://www.ilo.org/skills" target="_blank" rel="noopener noreferrer">ILO Skills & Employability</a></li>
+</ul>
+<p class="sub">ਇਹ planner self-assessment ਅਤੇ budget planning ਲਈ ਹੈ। ਇਹ ਕਿਸੇ certificate ਦੀ ਮਾਨਤਾ, job placement, exam eligibility ਜਾਂ professional licence ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ। Provider ਦੀ accreditation, syllabus, fees, refund policy, exam ਅਤੇ renewal rules ਸਿੱਧੇ verify ਕਰੋ। ਕੋਈ live training provider, exam booking ਜਾਂ certificate registry integration ਨਹੀਂ ਹੈ।</p></section>
 <script>
 
 
@@ -2602,6 +2637,23 @@ function olAnalyse(){
  out.textContent=lines.join('\n');out.style.display='block';
 }
 function olReset(){['olCourse','olPlatform','olBook','olTopic'].forEach(id=>document.getElementById(id).value='');[['olWeeks',8],['olHours',5],['olDone',0],['olTotal',20],['olPages',200],['olRead',0],['olSources',0],['olTarget',10]].forEach(([id,n])=>document.getElementById(id).value=n);document.getElementById('olStage').value='planning';const out=document.getElementById('olResult');out.textContent='ਆਪਣੇ ਅੰਕੜੇ ਭਰ ਕੇ progress report ਬਣਾਓ।';out.style.display='none';}
+
+function sdAnalyse(){
+ const get=id=>document.getElementById(id),num=id=>Number(get(id).value),out=get('sdResult');
+ const numeric=['sdExperience','sdTechnical','sdDigital','sdCommunication','sdProblem','sdTeamwork','sdHours','sdCompletedHours','sdFee','sdBudget','sdWeekly'];
+ for(const id of numeric){const el=get(id),n=Number(el.value);if(el.value===''||!Number.isFinite(n)||n<Number(el.min)||n>Number(el.max)){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}}
+ if(num('sdCompletedHours')>num('sdHours')){out.textContent='Completed training hours planned hours ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੇ।';out.style.display='block';return;}
+ const ratings=['sdTechnical','sdDigital','sdCommunication','sdProblem','sdTeamwork'].map(id=>({name:({sdTechnical:'Technical/job skills',sdDigital:'Digital skills',sdCommunication:'Communication',sdProblem:'Problem solving',sdTeamwork:'Teamwork'})[id],score:num(id)}));
+ const gaps=ratings.filter(x=>x.score<4).sort((a,b)=>a.score-b.score);
+ const avg=ratings.reduce((a,b)=>a+b.score,0)/ratings.length;
+ const hours=num('sdHours'),done=num('sdCompletedHours'),weekly=num('sdWeekly'),remaining=hours-done;
+ const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
+ const fee=num('sdFee'),budget=num('sdBudget');
+ const course=get('sdCourse').value.trim(),goal=get('sdGoal').value.trim();
+ const plan=['Skill Development & Certification Plan','Career goal: '+(goal||'Not entered'),'Experience: '+num('sdExperience')+' years','Average self-rating: '+avg.toFixed(1)+'/5','Priority skill gaps: '+(gaps.length?gaps.slice(0,3).map(x=>x.name+' ('+x.score+'/5)').join(', '):'No low-rated area; keep practising'),'Training: '+(course||'Not entered')+' — '+get('sdProvider').value.trim(),'Training progress: '+done+'/'+hours+' hours ('+(hours?done/hours*100:0).toFixed(1)+'%)','Estimated time remaining: '+(weekly?Math.ceil(remaining/weekly):0)+' weeks at '+weekly+' hours/week','Course fee: '+money(fee),'Budget: '+money(budget),'Budget check: '+(fee<=budget?'Within entered budget':'Budget shortfall '+money(fee-budget)),'Certification status: '+get('sdStatus').value,'Target date: '+(get('sdDate').value||'Not set'),'Priority: '+get('sdPriority').value,'Next milestone: '+(get('sdMilestone').value.trim()||'Complete one practical assignment and review progress'),'Suggested action: choose one priority skill gap, practise weekly and save evidence of completed work.','Note: self-ratings and estimates only; independently verify certification recognition and provider details.'];
+ out.textContent=plan.join('\n');out.style.display='block';
+}
+function sdReset(){['sdGoal','sdCourse','sdProvider','sdDate','sdMilestone'].forEach(id=>document.getElementById(id).value='');[['sdExperience',0],['sdTechnical',0],['sdDigital',0],['sdCommunication',0],['sdProblem',0],['sdTeamwork',0],['sdHours',40],['sdCompletedHours',0],['sdFee',0],['sdBudget',0],['sdWeekly',5]].forEach(([id,n])=>document.getElementById(id).value=n);document.getElementById('sdStatus').selectedIndex=0;document.getElementById('sdPriority').value='Medium';const out=document.getElementById('sdResult');out.textContent='ਆਪਣੀ ਜਾਣਕਾਰੀ ਭਰ ਕੇ development plan ਬਣਾਓ।';out.style.display='none';}
 
 </script>
 </body></html>');

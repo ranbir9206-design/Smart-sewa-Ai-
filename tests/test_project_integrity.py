@@ -1,0 +1,70 @@
+import re
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+HTML = ROOT / "index.html"
+
+
+class AnchorParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("id"):
+            self.ids.add(attrs["id"])
+        if tag == "a" and attrs.get("href", "").startswith("#"):
+            self.links.append(attrs["href"][1:])
+
+
+class ProjectIntegrityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = HTML.read_text(encoding="utf-8")
+        cls.parser = AnchorParser()
+        cls.parser.feed(cls.source)
+        cls.parser.close()
+
+    def test_html_is_present_and_nonempty(self):
+        self.assertTrue(HTML.exists())
+        self.assertGreater(len(self.source), 10000)
+
+    def test_primary_navigation_targets_exist(self):
+        required = {
+            "services",
+            "ai-assistant",
+            "business-centre",
+            "company-hr-management",
+            "enterprise-industry-centre",
+            "advanced-tech-centre",
+            "smart-future-research-hub",
+            "employee-service-navigator",
+        }
+        self.assertFalse(required - self.parser.ids,
+                         f"Missing section IDs: {sorted(required - self.parser.ids)}")
+
+    def test_internal_navigation_links_resolve(self):
+        missing = sorted(set(self.parser.links) - self.parser.ids)
+        self.assertFalse(missing, f"Broken in-page links: {missing}")
+
+    def test_research_and_chat_routes_exist(self):
+        self.assertTrue((ROOT / "functions" / "api" / "research.js").exists())
+        self.assertTrue((ROOT / "functions" / "api" / "chat.js").exists())
+
+    def test_no_common_secret_assignment_in_frontend(self):
+        patterns = [
+            r"(?i)sk-[A-Za-z0-9_-]{20,}",
+            r"(?i)TAVILY_API_KEY\s*[:=]\s*['\"][^'\"]+",
+            r"(?i)OPENAI_API_KEY\s*[:=]\s*['\"][^'\"]+",
+        ]
+        for pattern in patterns:
+            self.assertIsNone(re.search(pattern, self.source),
+                              f"Possible hard-coded secret matched: {pattern}")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

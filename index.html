@@ -73,6 +73,7 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <a class="quick-link" href="#date-calculator"><span>🗓️</span> Date Calculator</a>
 <a class="quick-link" href="#fun-gaming-tech"><span>🎮</span> Fun & Technology</a>
 <a class="quick-link" href="#personal-assistant-centre"><span>🧭</span> Personal Assistant</a>
+<a class="quick-link" href="#knowledge-research-centre"><span>📚</span> Knowledge & Research</a>
 </div></div></section>
 <section id="services"><div class="section-head"><div><h2 data-en="Explore our services" data-pa="ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ">ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ</h2><p class="sub" data-en="Useful guidance for employees, families and everyone." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।</p></div></div>
 <div class="grid" id="cards"><article class="card"><div class="icon">🎯</div><h3 data-en="Exam Preparation & Success Planner" data-pa="ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ">ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ</h3><p data-en="Build a study timetable, revision plan and practice routine for competitive, government, school and university exams." data-pa="ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।">ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।</p></article>
@@ -634,6 +635,51 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+
+<section id="knowledge-research-centre" style="margin-top:24px" aria-labelledby="knowledgeTitle">
+<div class="tool">
+<h2 id="knowledgeTitle">📚 Smart Knowledge & Research Centre | ਗਿਆਨ ਅਤੇ ਖੋਜ ਕੇਂਦਰ</h2>
+<p class="sub">ਕਿਸੇ ਵਿਸ਼ੇ ਬਾਰੇ ਸਵਾਲ ਤਿਆਰ ਕਰੋ, ਭਰੋਸੇਯੋਗ ਸਰੋਤ ਚੁਣੋ ਅਤੇ ਜਾਣਕਾਰੀ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।</p>
+<div class="grid">
+<div class="card">
+<h3>🔎 Research Question Builder</h3>
+<label for="krTopic">ਆਪਣਾ ਸਵਾਲ ਜਾਂ ਵਿਸ਼ਾ ਲਿਖੋ</label>
+<textarea id="krTopic" rows="4" maxlength="500" placeholder="ਉਦਾਹਰਨ: ਸਰਕਾਰੀ ਕਰਮਚਾਰੀਆਂ ਲਈ ਮੈਡੀਕਲ ਛੁੱਟੀ ਦੇ ਨਿਯਮ"></textarea>
+<label for="krCategory">ਵਿਸ਼ੇ ਦੀ ਕਿਸਮ</label>
+<select id="krCategory"><option value="general">ਆਮ ਜਾਣਕਾਰੀ</option><option value="government">ਸਰਕਾਰੀ ਯੋਜਨਾ / ਨਿਯਮ</option><option value="employment">ਨੌਕਰੀ / ਸਰਵਿਸ ਨਿਯਮ</option><option value="education">ਸਿੱਖਿਆ / ਇਮਤਿਹਾਨ</option><option value="technology">AI / ਤਕਨਾਲੋਜੀ</option><option value="health">ਸਿਹਤ ਜਾਣਕਾਰੀ</option><option value="finance">ਵਿੱਤ / ਟੈਕਸ</option></select>
+<label for="krLanguage">ਖੋਜ ਦੀ ਭਾਸ਼ਾ</label>
+<select id="krLanguage"><option value="Punjabi">ਪੰਜਾਬੀ</option><option value="Hindi">ਹਿੰਦੀ</option><option value="English">English</option></select>
+<button class="btn" type="button" onclick="krBuildSearch()">ਖੋਜ ਤਿਆਰ ਕਰੋ</button>
+<div id="krOutput" class="sub" aria-live="polite" style="margin-top:12px">ਤੁਹਾਡਾ ਖੋਜ ਸਵਾਲ ਇੱਥੇ ਤਿਆਰ ਹੋਵੇਗਾ।</div>
+</div>
+<div class="card">
+<h3>🛡️ ਜਾਣਕਾਰੀ ਦੀ ਤਸਦੀਕ</h3>
+<ul>
+<li>ਸਰਕਾਰੀ ਨਿਯਮ ਲਈ ਮੂਲ ਸਰਕਾਰੀ ਹੁਕਮ / ਨੋਟੀਫਿਕੇਸ਼ਨ ਪੜ੍ਹੋ।</li>
+<li>ਜਾਰੀ ਕਰਨ ਵਾਲੇ ਵਿਭਾਗ, ਮਿਤੀ, ਨੰਬਰ ਅਤੇ ਲਾਗੂ ਖੇਤਰ ਦੀ ਜਾਂਚ ਕਰੋ।</li>
+<li>ਪੁਰਾਣੇ ਨਿਯਮਾਂ ਅਤੇ ਸੋਸ਼ਲ ਮੀਡੀਆ ਪੋਸਟਾਂ ਨੂੰ ਅੰਤਿਮ ਸਬੂਤ ਨਾ ਮੰਨੋ।</li>
+<li>ਮਹੱਤਵਪੂਰਨ ਕਾਨੂੰਨੀ, ਸਿਹਤ ਜਾਂ ਵਿੱਤੀ ਫੈਸਲੇ ਤੋਂ ਪਹਿਲਾਂ ਯੋਗ ਮਾਹਿਰ ਨਾਲ ਪੁਸ਼ਟੀ ਕਰੋ।</li>
+<li>AI ਤੋਂ ਮਿਲੀ ਜਾਣਕਾਰੀ ਨੂੰ ਮੂਲ ਸਰੋਤ ਨਾਲ ਮਿਲਾਓ।</li>
+</ul>
+</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>🌐 ਭਰੋਸੇਯੋਗ ਸ਼ੁਰੂਆਤੀ ਸਰੋਤ</h3>
+<div class="quick-grid">
+<a class="quick-link" href="https://www.india.gov.in/" target="_blank" rel="noopener">🇮🇳 National Portal of India</a>
+<a class="quick-link" href="https://www.mygov.in/" target="_blank" rel="noopener">🤝 MyGov</a>
+<a class="quick-link" href="https://www.punjab.gov.in/" target="_blank" rel="noopener">🏛️ Punjab Government</a>
+<a class="quick-link" href="https://www.ncs.gov.in/" target="_blank" rel="noopener">💼 National Career Service</a>
+<a class="quick-link" href="https://www.swayam.gov.in/" target="_blank" rel="noopener">🎓 SWAYAM Learning</a>
+<a class="quick-link" href="https://www.rbi.org.in/" target="_blank" rel="noopener">🏦 Reserve Bank of India</a>
+<a class="quick-link" href="https://www.who.int/" target="_blank" rel="noopener">❤️ World Health Organization</a>
+<a class="quick-link" href="https://www.meity.gov.in/" target="_blank" rel="noopener">💻 Ministry of Electronics & IT</a>
+</div>
+<p class="sub">ਇਹ ਸਰੋਤਾਂ ਦੇ ਸ਼ੁਰੂਆਤੀ ਲਿੰਕ ਹਨ; ਕਿਸੇ ਖਾਸ ਸੇਵਾ ਦੀ ਮੌਜੂਦਾ ਉਪਲਬਧਤਾ ਜਾਂ ਯੋਗਤਾ ਦੀ ਵੱਖਰੇ ਤੌਰ ’ਤੇ ਜਾਂਚ ਕਰੋ।</p>
+</div>
+</div>
+</section>
+
 </main><footer><strong>SMART SEVA AI</strong><br><small data-en="A digital seva initiative for employees, families and communities." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।</small><br><small>© 2026 SMART SEVA AI</small></footer>
 <script>
 
@@ -857,6 +903,19 @@ function spaExport(){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='smart-seva-personal-tasks.csv';a.click();URL.revokeObjectURL(a.href);
 }
 function spaClear(){if(!spaTasks.length)return;if(!confirm('ਕੀ ਤੁਸੀਂ ਸਾਰੇ ਕੰਮ ਹਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?'))return;spaTasks=[];spaSaveTasks();spaRenderTasks();}
+
+
+function krBuildSearch(){
+ const topic=document.getElementById('krTopic').value.trim(),category=document.getElementById('krCategory').value,language=document.getElementById('krLanguage').value,out=document.getElementById('krOutput');
+ if(!topic){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਸਵਾਲ ਜਾਂ ਵਿਸ਼ਾ ਲਿਖੋ।';return;}
+ const hints={general:'reliable sources',government:'official government notification eligibility application',employment:'official service rules circular notification',education:'official syllabus admission scholarship notification',technology:'research documentation latest developments',health:'WHO official health guidance',finance:'official regulator tax rules consumer guidance'};
+ const query=topic+' '+hints[category]+' '+language;
+ const url='https://www.google.com/search?q='+encodeURIComponent(query);
+ out.innerHTML='<p>ਤੁਹਾਡਾ ਖੋਜ ਵਾਕ ਤਿਆਰ ਹੈ:</p><p><strong>'+krEscape(query)+'</strong></p><button class="utility-btn" type="button" onclick="krCopySearch()">📋 Copy Search</button> <a class="utility-btn" style="display:inline-block;text-decoration:none" href="'+url+'" target="_blank" rel="noopener">🌐 Search Web</a>';
+ window.smartSevaResearchQuery=query;
+}
+function krCopySearch(){const q=window.smartSevaResearchQuery||'';if(!q)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(q).then(()=>alert('ਖੋਜ ਵਾਕ ਕਾਪੀ ਹੋ ਗਿਆ।')).catch(()=>alert(q));}else alert(q);}
+function krEscape(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 spaLoad();
 nextQuiz();resetGuess();showTechTopic();renderExamProgress();nextExamQuestion();initSmartUtilities();

@@ -1,0 +1,53 @@
+# SMART SEVA AI — Research Backend Setup
+
+**Status:** Backend route code has been added to the repository. It is not live until the site is deployed on a compatible Cloudflare Pages project and the required secrets are configured.
+
+## Route
+
+`POST /api/research` is implemented in `functions/api/research.js`.
+
+## Required server-side secrets
+
+Configure these in the hosting provider's Pages project settings. Do not put them in `index.html`, browser JavaScript, GitHub commits, or public configuration files.
+
+- `TAVILY_API_KEY` — search-provider API key.
+- `OPENAI_API_KEY` — OpenAI API key for evidence-based answer drafting.
+- `OPENAI_MODEL` — optional model override; defaults to `gpt-4.1-mini`.
+- `ALLOWED_ORIGINS` — comma-separated exact website origins, such as `https://your-site.example`. Set this to the real production origin before enabling browser calls. Do not use `*`.
+
+Provider accounts may require billing and usage limits. Review their current pricing and set provider-side spending limits before testing with real users.
+
+## Request example
+
+```json
+{
+  "question": "What official source explains the current leave rules?",
+  "language": "en",
+  "jurisdiction": "IN-PB",
+  "as_of_date": "2026-12-08",
+  "max_sources": 5
+}
+```
+
+Send JSON to `/api/research` using a POST request. Supported language values are `pa`, `hi`, and `en`. The route returns `answered`, `insufficient_evidence`, `not_configured`, or a controlled error status.
+
+## Current limitations
+
+- The route uses search-result excerpts. It does not yet fetch and parse full original pages or PDFs.
+- The answer cites retrieved sources using IDs such as `[S1]`; automated claim-to-citation validation is not yet implemented.
+- Search results may include weak or outdated sources. Users must open and verify the original documents.
+- Rate limiting, persistent audit storage, monitoring, and a human-review queue still need to be added before public production use.
+- The current frontend Research Brief Builder is still a manual notes tool; it has not yet been connected to this API.
+
+## Safe deployment checklist
+
+1. Deploy the repository as a Cloudflare Pages project with Functions enabled.
+2. Add the secrets above through the hosting dashboard.
+3. Set `ALLOWED_ORIGINS` to the exact deployed website origin.
+4. Test with non-sensitive public questions only.
+5. Confirm the no-key case returns `503 not_configured` and provider failures do not produce fabricated citations.
+6. Confirm API keys never appear in browser source, network responses, or repository files.
+7. Add rate limiting and usage caps before allowing public access.
+8. Run citation-quality and security tests before describing the feature as production-ready.
+
+Never enter Aadhaar/PAN numbers, passwords, OTPs, bank details, or confidential employee records into research prompts.

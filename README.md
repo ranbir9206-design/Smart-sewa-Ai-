@@ -68,3 +68,13 @@ The Lovable project exists and is published. The current Lovable workspace repor
 ## Disclaimer
 
 SMART SEVA AI is a product under development. Planned capabilities are not claims that those services are already operational. Users should verify important employment, legal, financial, and government-service information with the relevant official authority.
+
+
+## Current website foundation
+
+The repository now includes a responsive Punjabi/English starter website with service discovery and a monthly savings calculator. It also includes:
+- `manifest.json` for installable Progressive Web App (PWA) metadata.
+- `sw.js` for caching the core website shell and supporting basic offline reopening after the first successful visit.
+- Service-worker registration in `index.html`.
+
+This is an early front-end foundation. It does not yet include a connected AI backend, user accounts, live government-data integrations, or production-grade security. Those must be added and tested before public service use.

@@ -365,6 +365,65 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 
 
 
+
+<section id="trusted-hr-knowledge-engine" style="margin-top:24px">
+<div class="tool">
+<h2>📚 SMART SEVA AI — Trusted HR Knowledge Engine</h2>
+<p class="sub">ਸਰਕਾਰੀ ਅਤੇ ਸੰਸਥਾਗਤ HR ਨਿਯਮਾਂ ਲਈ ਭਰੋਸੇਯੋਗ ਸਰੋਤ ਲੱਭਣ ਦਾ ਸਹਾਇਕ। ਇਹ ਸਰੋਤ-ਖੋਜ ਟੂਲ ਹੈ—ਖੋਜ ਨਤੀਜੇ ਆਪਣੇ ਆਪ ਤਸਦੀਕਸ਼ੁਦਾ ਨਹੀਂ ਹੁੰਦੇ।</p>
+<div class="grid">
+<div class="card">
+<h3>Official Source Search</h3>
+<label for="thkeSource">ਸਰੋਤ ਚੁਣੋ</label>
+<select id="thkeSource">
+<option value="dopt.gov.in">ਕੇਂਦਰੀ ਸਰਕਾਰ — DoPT (dopt.gov.in)</option>
+<option value="labour.gov.in">ਕੇਂਦਰੀ ਕਿਰਤ ਮੰਤਰਾਲਾ (labour.gov.in)</option>
+<option value="epfindia.gov.in">EPFO (epfindia.gov.in)</option>
+<option value="esic.gov.in">ESIC (esic.gov.in)</option>
+<option value="indiacode.nic.in">India Code ਕਾਨੂੰਨ (indiacode.nic.in)</option>
+<option value="egazette.gov.in">ਭਾਰਤ ਦਾ e-Gazette (egazette.gov.in)</option>
+<option value="punjab.gov.in">ਪੰਜਾਬ ਸਰਕਾਰ (punjab.gov.in)</option>
+<option value="bbmb.gov.in">BBMB (bbmb.gov.in)</option>
+<option value="rbi.org.in">RBI (rbi.org.in)</option>
+<option value="sebi.gov.in">SEBI (sebi.gov.in)</option>
+<option value="custom">ਹੋਰ ਸਰਕਾਰੀ ਸਰੋਤ (ਆਪਣਾ domain)</option>
+</select>
+<div id="thkeCustomWrap" style="display:none"><label for="thkeCustomDomain">Domain (ਉਦਾਹਰਨ: example.gov.in)</label><input id="thkeCustomDomain" maxlength="180" placeholder="example.gov.in"></div>
+<label for="thkeTopic">HR ਵਿਸ਼ਾ</label>
+<select id="thkeTopic"><option>Leave rules / ਛੁੱਟੀ ਨਿਯਮ</option><option>Pay fixation / ਤਨਖਾਹ ਫਿਕਸੇਸ਼ਨ</option><option>Increment / ਤਰੱਕੀ</option><option>Pension / Gratuity</option><option>Service rules / ਸਰਵਿਸ ਨਿਯਮ</option><option>Disciplinary rules / ਅਨੁਸ਼ਾਸਨੀ ਨਿਯਮ</option><option>Recruitment / ਭਰਤੀ</option><option>Allowances / ਭੱਤੇ</option><option>Latest circular / ਨਵਾਂ ਸਰਕੂਲਰ</option></select>
+<label for="thkeQuery">ਖਾਸ ਸਵਾਲ ਜਾਂ ਨਿਯਮ ਨੰਬਰ</label><input id="thkeQuery" maxlength="300" placeholder="ਜਿਵੇਂ paternity leave, Rule 8, circular number">
+<button class="btn" type="button" onclick="thkeSearch()">ਚੁਣੇ ਸਰੋਤ ਵਿੱਚ ਖੋਜੋ</button>
+<p id="thkeStatus" class="sub" aria-live="polite"></p>
+</div>
+<div class="card">
+<h3>Official HR & Legal Libraries</h3>
+<ul>
+<li><a href="https://dopt.gov.in/" target="_blank" rel="noopener noreferrer">DoPT — Central Government Personnel</a></li>
+<li><a href="https://labour.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Labour & Employment</a></li>
+<li><a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener noreferrer">EPFO — Employees' Provident Fund</a></li>
+<li><a href="https://www.esic.gov.in/" target="_blank" rel="noopener noreferrer">ESIC — Employees' State Insurance</a></li>
+<li><a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer">India Code — Central & State Acts</a></li>
+<li><a href="https://egazette.gov.in/" target="_blank" rel="noopener noreferrer">e-Gazette of India</a></li>
+<li><a href="https://punjab.gov.in/" target="_blank" rel="noopener noreferrer">Punjab Government</a></li>
+<li><a href="https://bbmb.gov.in/" target="_blank" rel="noopener noreferrer">Bhakra Beas Management Board</a></li>
+<li><a href="https://rbi.org.in/" target="_blank" rel="noopener noreferrer">Reserve Bank of India</a></li>
+<li><a href="https://www.sebi.gov.in/" target="_blank" rel="noopener noreferrer">SEBI</a></li>
+</ul>
+</div>
+</div>
+<div class="card" style="margin-top:12px">
+<h3>ਦਸਤਾਵੇਜ਼ ਤਸਦੀਕ ਕਰਨ ਦੀ 5-ਕਦਮੀ ਜਾਂਚ</h3>
+<ol>
+<li>URL ਦਾ ਅਸਲ domain ਉਪਰਲੇ ਸਰਕਾਰੀ/ਸੰਸਥਾਗਤ domain ਨਾਲ ਮਿਲਾਓ।</li>
+<li>ਆਰਡਰ/ਸਰਕੂਲਰ ਨੰਬਰ, ਜਾਰੀ ਕਰਨ ਵਾਲਾ ਅਧਿਕਾਰੀ ਅਤੇ ਮਿਤੀ ਜਾਂਚੋ।</li>
+<li>Effective date, amendments, corrigenda ਅਤੇ supersession clauses ਪੜ੍ਹੋ।</li>
+<li>ਦੇਖੋ ਕਿ ਨਿਯਮ ਤੁਹਾਡੇ employer, cadre ਅਤੇ service category ਉੱਤੇ ਲਾਗੂ ਹੈ ਜਾਂ ਨਹੀਂ।</li>
+<li>HR/ਸਮਰੱਥ ਅਥਾਰਟੀ ਤੋਂ ਲਿਖਤੀ ਪੁਸ਼ਟੀ ਲਵੋ; ਸਿਰਫ਼ search snippet ਦੇ ਆਧਾਰ 'ਤੇ ਫੈਸਲਾ ਨਾ ਕਰੋ।</li>
+</ol>
+<p class="sub">ਸੀਮਾ: ਇਹ ਮੋਡੀਊਲ ਸਰੋਤ ਖੋਲ੍ਹਣ ਅਤੇ ਖੋਜ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ। ਇਹ ਸਿੱਧਾ ਸਰਕਾਰੀ ਡਾਟਾਬੇਸ API, live circular feed ਜਾਂ ਆਪਣੇ ਆਪ verified legal database ਨਾਲ ਜੁੜਿਆ ਨਹੀਂ ਹੈ।</p>
+</div>
+</div>
+</section>
+
 <section id="universal-hr-intelligence" style="margin-top:24px">
 <div class="tool">
 <h2>🌐 SMART SEVA AI — Universal HR Intelligence</h2>
@@ -2170,6 +2229,22 @@ async function diExtractPdf(){
  finally{if(worker){try{await worker.terminate();}catch(e){}}button.disabled=false;}
 }
 async 
+
+document.addEventListener('DOMContentLoaded',function(){const sel=document.getElementById('thkeSource');if(sel)sel.addEventListener('change',function(){document.getElementById('thkeCustomWrap').style.display=this.value==='custom'?'block':'none';});});
+function thkeSearch(){
+ const select=document.getElementById('thkeSource');
+ let domain=select.value==='custom'?document.getElementById('thkeCustomDomain').value.trim():select.value;
+ const query=document.getElementById('thkeQuery').value.trim();
+ const topic=document.getElementById('thkeTopic').value;
+ const status=document.getElementById('thkeStatus');
+ if(!domain){status.textContent='ਕਿਰਪਾ ਕਰਕੇ domain ਭਰੋ।';return;}
+ if(!/^(?=.{3,180}$)([a-z0-9-]+\.)+[a-z]{2,}$/i.test(domain)){status.textContent='ਸਹੀ domain ਲਿਖੋ—https:// ਜਾਂ path ਨਾ ਜੋੜੋ।';return;}
+ if(select.value==='custom'&&!/(\.gov\.in|\.nic\.in|\.org\.in)$/i.test(domain)){status.textContent='Custom domain ਲਈ .gov.in, .nic.in ਜਾਂ .org.in ਵਰਤੋ; ਹੋਰ domain ਦੀ ਅਧਿਕਾਰਤਤਾ ਵੱਖਰੇ ਤੌਰ ਤੇ ਜਾਂਚੋ।';return;}
+ const terms=[topic,query].filter(Boolean).join(' ');
+ const url='https://www.google.com/search?q='+encodeURIComponent('site:'+domain+' '+terms);
+ window.open(url,'_blank','noopener,noreferrer');
+ status.textContent='ਖੋਜ ਖੁੱਲ੍ਹ ਗਈ। ਨਤੀਜੇ ਵਿੱਚ ਹਰ ਪੰਨੇ ਦਾ ਅਸਲ domain ਅਤੇ ਮੂਲ ਸਰਕੂਲਰ/PDF ਜ਼ਰੂਰ ਜਾਂਚੋ।';
+}
 function uhiBuildCase(){
  const get=id=>document.getElementById(id).value.trim();
  const fields=[['ਸੰਸਥਾ ਦੀ ਕਿਸਮ','uhiSector'],['ਵਿਭਾਗ / ਕੰਪਨੀ','uhiOrg'],['ਅਹੁਦਾ / ਕੈਡਰ','uhiRole'],['ਨੌਕਰੀ ਦੀ ਸਥਿਤੀ','uhiService'],['ਕੇਸ ਦੀ ਕਿਸਮ','uhiTopic'],['ਮੁੱਖ ਸਮੱਸਿਆ ਅਤੇ ਮੰਗ','uhiIssue'],['ਨਿਯਮ / ਸਰਕੂਲਰ ਹਵਾਲਾ','uhiRule'],['ਮੌਜੂਦ ਦਸਤਾਵੇਜ਼','uhiEvidence'],['ਬਾਕੀ ਦਸਤਾਵੇਜ਼ / ਜਾਣਕਾਰੀ','uhiMissing'],['ਸੁਝਾਏ ਅਗਲੇ ਕਦਮ ਦੀ ਚੋਣ','uhiGoal']];

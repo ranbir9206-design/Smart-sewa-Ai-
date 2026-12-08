@@ -194,3 +194,10 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Supplier scorecard summarizes user-entered ratings for quality, delivery, price, service, and compliance.
 - Manual shipment tracker formats a user-entered reference, carrier, status, ETA, and notes. It does not connect to live carrier tracking, GPS, ERP, WMS, or supplier verification.
 - Includes official customs, trade facilitation, and product identification resources. All estimates and self-assessments require independent verification.
+
+
+## Global Manufacturing & Industrial Automation Centre
+
+- Factory planner estimates net machine hours, theoretical capacity, planned load, target attainment, quality yield, a simplified capacity-times-quality indicator, total entered production cost, and cost per good unit.
+- Validates non-negative inputs, downtime against available hours, and good units against actual output. User-entered estimates only; no PLC/IoT/SCADA/MES/ERP connection, predictive maintenance, live machine telemetry, or certified engineering audit.
+- Links to BIS, DPIIT, UNIDO, and ISO standards resources. Verify current product standards, machine safety, electrical, labour, and environmental obligations with qualified professionals and official authorities.

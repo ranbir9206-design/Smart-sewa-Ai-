@@ -1451,6 +1451,13 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+
+<section id="personal-ai-memory" aria-labelledby="pamTitle"><div class="section-head"><div><h2 id="pamTitle">🧠 Personal AI Memory — ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਕੇਂਦਰ</h2><p class="sub">ਆਪਣੀਆਂ ਚੁਣੀਆਂ ਹੋਈਆਂ ਪਸੰਦਾਂ ਅਤੇ ਕੰਮ ਦੇ ਨੋਟ ਇਸੇ ਡਿਵਾਈਸ ਉੱਤੇ ਸੰਭਾਲੋ।</p></div></div>
+<div class="tool"><div class="notice"><strong>Privacy:</strong> ਇਹ ਪਹਿਲਾ local-only prototype ਹੈ। ਜਾਣਕਾਰੀ ਇਸ browser ਦੇ localStorage ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ; ਕਿਸੇ server ਜਾਂ AI ਨੂੰ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ। Shared device ਉੱਤੇ ਗੁਪਤ, ਵਿੱਤੀ, ਮੈਡੀਕਲ ਜਾਂ ਪਛਾਣ-ਸੰਬੰਧੀ ਜਾਣਕਾਰੀ ਨਾ ਰੱਖੋ। Browser data ਮਿਟਣ ਨਾਲ ਇਹ ਰਿਕਾਰਡ ਵੀ ਮਿਟ ਸਕਦੇ ਹਨ।</div>
+<div class="row" style="margin-top:14px"><div class="field"><label for="pamCategory">ਕਿਸਮ</label><select id="pamCategory"><option value="preference">ਪਸੰਦ / Preference</option><option value="project">Project note</option><option value="work">Work preference</option><option value="learning">Learning goal</option><option value="other">ਹੋਰ</option></select></div><div class="field"><label for="pamText">ਨੋਟ (ਵੱਧ ਤੋਂ ਵੱਧ 500 ਅੱਖਰ)</label><input id="pamText" maxlength="500" placeholder="ਉਦਾਹਰਨ: ਜਵਾਬ ਪੰਜਾਬੀ ਵਿੱਚ ਪਸੰਦ ਹਨ"></div></div>
+<label style="display:flex;gap:9px;align-items:flex-start;margin-top:12px"><input id="pamConsent" type="checkbox" style="margin-top:5px"> ਮੈਂ ਸਹਿਮਤ ਹਾਂ ਕਿ ਇਹ ਨੋਟ ਸਿਰਫ਼ ਇਸ browser ਦੇ ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਸੰਭਾਲਿਆ ਜਾਵੇ।</label>
+<div class="utility-actions" style="margin-top:12px"><button class="btn" type="button" style="margin:0" onclick="pamSave()">ਨੋਟ ਸੰਭਾਲੋ</button><button type="button" class="btn" style="margin:0;background:#dce8f5" onclick="pamExport()">Export JSON</button><button type="button" class="btn" style="margin:0;background:#fee2e2;color:#7f1d1d" onclick="pamClearAll()">ਸਾਰੇ ਨੋਟ ਮਿਟਾਓ</button></div>
+<p id="pamStatus" role="status" aria-live="polite"></p><div id="pamList" aria-live="polite"></div></div></section>
 </main><footer><strong>SMART SEVA AI</strong><br><small data-en="A digital seva initiative for employees, families and communities." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।</small><br><small>© 2026 SMART SEVA AI</small></footer>
 <script>
 
@@ -2352,5 +2359,15 @@ async function diAnalyseDocument(){
  }catch(e){status.textContent='Network ਜਾਂ deployment ਸਮੱਸਿਆ। /api/document route ਦੀ ਉਪਲਬਧਤਾ ਜਾਂਚੋ।';}
  finally{button.disabled=false;}
 }
-</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+// Personal AI Memory prototype: explicit consent, device-local storage only.
+const PAM_KEY='smartSevaPersonalMemoryV1';
+function pamRead(){try{const value=JSON.parse(localStorage.getItem(PAM_KEY)||'[]');return Array.isArray(value)?value.filter(x=>x&&typeof x.id==='string'&&typeof x.text==='string'&&typeof x.category==='string').slice(0,30):[];}catch(e){return [];}}
+function pamRender(){const list=document.getElementById('pamList');if(!list)return;list.replaceChildren();const items=pamRead();if(!items.length){list.textContent='ਹਾਲੇ ਕੋਈ ਨੋਟ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ।';return;}items.forEach(item=>{const row=document.createElement('div');row.className='card';row.style.marginTop='10px';const title=document.createElement('strong');title.textContent=item.category+' · '+new Date(item.createdAt).toLocaleString();const body=document.createElement('p');body.textContent=item.text;const del=document.createElement('button');del.type='button';del.textContent='ਇਹ ਨੋਟ ਮਿਟਾਓ';del.addEventListener('click',()=>pamDelete(item.id));row.append(title,body,del);list.appendChild(row);});}
+function pamSave(){const textValue=document.getElementById('pamText').value.trim(),category=document.getElementById('pamCategory').value,status=document.getElementById('pamStatus');if(!document.getElementById('pamConsent').checked){status.textContent='ਪਹਿਲਾਂ local storage ਲਈ ਆਪਣੀ ਸਹਿਮਤੀ ਦਿਓ।';return;}if(textValue.length<3){status.textContent='ਘੱਟੋ-ਘੱਟ 3 ਅੱਖਰਾਂ ਦਾ ਨੋਟ ਲਿਖੋ।';return;}const items=pamRead();if(items.length>=30){status.textContent='ਵੱਧ ਤੋਂ ਵੱਧ 30 ਨੋਟ ਰੱਖੇ ਜਾ ਸਕਦੇ ਹਨ। ਪਹਿਲਾਂ ਕੋਈ ਨੋਟ ਮਿਟਾਓ।';return;}items.unshift({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),category,text:textValue,createdAt:new Date().toISOString()});try{localStorage.setItem(PAM_KEY,JSON.stringify(items));document.getElementById('pamText').value='';status.textContent='ਨੋਟ ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਸੰਭਾਲਿਆ ਗਿਆ।';pamRender();}catch(e){status.textContent='Browser storage ਉਪਲਬਧ ਨਹੀਂ ਜਾਂ ਭਰ ਚੁੱਕੀ ਹੈ।';}}
+function pamDelete(id){const items=pamRead().filter(item=>item.id!==id);localStorage.setItem(PAM_KEY,JSON.stringify(items));document.getElementById('pamStatus').textContent='ਨੋਟ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ।';pamRender();}
+function pamClearAll(){if(!window.confirm('ਕੀ ਤੁਸੀਂ ਇਸ browser ਵਿੱਚ SMART SEVA AI ਦੇ ਸਾਰੇ local memory notes ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?'))return;localStorage.removeItem(PAM_KEY);document.getElementById('pamStatus').textContent='ਸਾਰੇ local notes ਮਿਟਾ ਦਿੱਤੇ ਗਏ।';pamRender();}
+function pamExport(){const blob=new Blob([JSON.stringify(pamRead(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='smart-seva-personal-memory.json';a.click();URL.revokeObjectURL(url);document.getElementById('pamStatus').textContent='Local notes ਦੀ export ਫਾਈਲ ਤਿਆਰ ਹੈ।';}
+document.addEventListener('DOMContentLoaded',pamRender);
+</script>
 </body></html>

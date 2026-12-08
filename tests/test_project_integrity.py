@@ -281,6 +281,15 @@ class ProjectIntegrityTests(unittest.TestCase):
             if asset != "./":
                 self.assertTrue((ROOT / asset.removeprefix("./")).is_file(), f"Missing core asset: {asset}")
         self.assertIn('rel="manifest" href="manifest.json"', self.source)
+
+    def test_company_financial_competitor_comparison_validates_and_compares_ratios(self):
+        self.assertIn('id="company-financial-competitor"', self.source)
+        self.assertIn('id="fcRevenueA"', self.source)
+        self.assertIn('id="fcCurrentLiabilitiesB"', self.source)
+        self.assertIn('function companyFinancialCompare()', self.source)
+        self.assertIn('function companyFinancialReset()', self.source)
+        self.assertIn('function fcEscape(s)', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 

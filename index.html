@@ -56,6 +56,7 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <a class="quick-link" href="#leave-tools"><span>📅</span> Leave & Pay</a>
 <a class="quick-link" href="#retirement-tool"><span>🏁</span> Retirement</a>
 <a class="quick-link" href="#family-finance"><span>💰</span> Family Finance</a>
+<a class="quick-link" href="#family-life-centre"><span>🏡</span> Family & Personal Life</a>
 <a class="quick-link" href="#education-career"><span>🎓</span> Education</a>
 <a class="quick-link" href="#career-guidance"><span>🚀</span> Jobs & Career</a>
 <a class="quick-link" href="#public-services"><span>🏛️</span> Public Services</a>
@@ -433,6 +434,34 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+
+<section id="family-life-centre">
+<h2>🏡 SMART SEVA AI – Family & Personal Life Centre</h2>
+<p class="sub">ਪਰਿਵਾਰਕ ਰੁਟੀਨ, ਘਰੇਲੂ ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਅਤੇ ਮਹੱਤਵਪੂਰਨ ਮਿਤੀਆਂ ਨੂੰ ਸਧਾਰਨ ਢੰਗ ਨਾਲ ਯੋਜਨਾਬੱਧ ਕਰੋ।</p>
+<div class="grid">
+<div class="tool">
+<h3>📅 Family Weekly Routine Planner</h3>
+<p class="sub">ਘਰ ਦੇ ਕੰਮ ਅਤੇ ਹਫ਼ਤੇ ਦੀਆਂ ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਲਿਖੋ।</p>
+<label for="familyTask">ਕੰਮ / ਜ਼ਿੰਮੇਵਾਰੀ</label><input id="familyTask" maxlength="120" placeholder="ਜਿਵੇਂ ਰਾਸ਼ਨ ਲਿਆਉਣਾ, ਬਿੱਲ ਭਰਨਾ">
+<label for="familyPerson">ਜ਼ਿੰਮੇਵਾਰ ਵਿਅਕਤੀ (ਨਾਮ ਜਾਂ ਰੋਲ)</label><input id="familyPerson" maxlength="80" placeholder="ਜਿਵੇਂ ਮਾਤਾ ਜੀ / ਮੈਂ">
+<label for="familyDay">ਦਿਨ</label><select id="familyDay"><option>ਸੋਮਵਾਰ</option><option>ਮੰਗਲਵਾਰ</option><option>ਬੁੱਧਵਾਰ</option><option>ਵੀਰਵਾਰ</option><option>ਸ਼ੁੱਕਰਵਾਰ</option><option>ਸ਼ਨੀਵਾਰ</option><option>ਐਤਵਾਰ</option></select>
+<button class="btn" type="button" onclick="addFamilyRoutine()">ਕੰਮ ਸ਼ਾਮਲ ਕਰੋ</button>
+<div id="familyRoutineList" class="result" aria-live="polite">ਹਾਲੇ ਕੋਈ ਕੰਮ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤਾ।</div>
+<button class="btn" type="button" style="background:#e7eef6" onclick="clearFamilyRoutine()">ਸੂਚੀ ਸਾਫ਼ ਕਰੋ</button>
+</div>
+<div class="tool">
+<h3>🎂 Important Family Dates Tracker</h3>
+<p class="sub">ਜਨਮਦਿਨ, ਵਰ੍ਹੇਗੰਢ, ਫੀਸ ਜਾਂ renewal ਦੀਆਂ ਮਿਤੀਆਂ ਦਾ ਨਿੱਜੀ ਯਾਦ-ਰਿਕਾਰਡ ਬਣਾਓ।</p>
+<label for="familyEvent">ਮੌਕੇ / ਯਾਦ-ਦਿਹਾਨੀ ਦਾ ਨਾਮ</label><input id="familyEvent" maxlength="120" placeholder="ਜਿਵੇਂ ਜਨਮਦਿਨ / ਬੀਮਾ renewal">
+<label for="familyEventDate">ਮਿਤੀ</label><input id="familyEventDate" type="date">
+<button class="btn" type="button" onclick="addFamilyDate()">ਮਿਤੀ ਸ਼ਾਮਲ ਕਰੋ</button>
+<div id="familyDateList" class="result" aria-live="polite">ਹਾਲੇ ਕੋਈ ਮਿਤੀ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤੀ।</div>
+<button class="btn" type="button" style="background:#e7eef6" onclick="clearFamilyDates()">ਮਿਤੀਆਂ ਸਾਫ਼ ਕਰੋ</button>
+</div>
+</div>
+<div class="notice">ਇਹ ਦੋਵੇਂ ਸੂਚੀਆਂ ਸਿਰਫ਼ ਇਸ ਪੰਨੇ ਦੀ ਮੌਜੂਦਾ ਵਰਤੋਂ ਦੌਰਾਨ ਰਹਿੰਦੀਆਂ ਹਨ; refresh ਜਾਂ ਪੰਨਾ ਬੰਦ ਕਰਨ ’ਤੇ ਮਿਟ ਸਕਦੀਆਂ ਹਨ। ਇੱਥੇ Aadhaar/PAN, ਬੈਂਕ ਵੇਰਵੇ, ਪਾਸਵਰਡ, OTP ਜਾਂ ਹੋਰ ਗੁਪਤ ਜਾਣਕਾਰੀ ਨਾ ਲਿਖੋ। ਇਹ ਟੂਲ ਆਪਣੇ ਆਪ notification ਜਾਂ reminder ਨਹੀਂ ਭੇਜਦਾ।</div>
+</section>
+
 <section id="law-advisory">
 <h2 data-en="Legal Advisory & Rights Guide" data-pa="ਕਾਨੂੰਨੀ ਸਲਾਹ ਅਤੇ ਹੱਕਾਂ ਬਾਰੇ ਮਾਰਗਦਰਸ਼ਨ">ਕਾਨੂੰਨੀ ਸਲਾਹ ਅਤੇ ਹੱਕਾਂ ਬਾਰੇ ਮਾਰਗਦਰਸ਼ਨ</h2>
 <p class="sub" data-en="Understand common legal topics, prepare questions and organise documents before approaching an advocate or authority." data-pa="ਵਕੀਲ ਜਾਂ ਸੰਬੰਧਿਤ ਅਥਾਰਟੀ ਕੋਲ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਆਮ ਕਾਨੂੰਨੀ ਵਿਸ਼ਿਆਂ ਨੂੰ ਸਮਝੋ, ਸਵਾਲ ਤਿਆਰ ਕਰੋ ਅਤੇ ਦਸਤਾਵੇਜ਼ ਇਕੱਠੇ ਕਰੋ।">ਵਕੀਲ ਜਾਂ ਸੰਬੰਧਿਤ ਅਥਾਰਟੀ ਕੋਲ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਆਮ ਕਾਨੂੰਨੀ ਵਿਸ਼ਿਆਂ ਨੂੰ ਸਮਝੋ, ਸਵਾਲ ਤਿਆਰ ਕਰੋ ਅਤੇ ਦਸਤਾਵੇਜ਼ ਇਕੱਠੇ ਕਰੋ।</p>
@@ -735,6 +764,13 @@ function calcHrSalary(){const b=Math.max(0,Number(document.getElementById('hrBas
 
 
 
+let familyRoutineItems=[],familyDateItems=[];
+function renderFamilyRoutine(){const box=document.getElementById('familyRoutineList');box.replaceChildren();if(!familyRoutineItems.length){box.textContent='ਹਾਲੇ ਕੋਈ ਕੰਮ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤਾ।';return}familyRoutineItems.forEach((item,index)=>{const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ddd';const label=document.createElement('span');label.textContent=item.day+' — '+item.task+' ('+item.person+')';const del=document.createElement('button');del.type='button';del.className='utility-btn';del.textContent='ਹਟਾਓ';del.onclick=()=>{familyRoutineItems.splice(index,1);renderFamilyRoutine()};row.append(label,del);box.appendChild(row)})}
+function addFamilyRoutine(){const task=document.getElementById('familyTask').value.trim(),person=document.getElementById('familyPerson').value.trim()||'ਨਿਰਧਾਰਤ ਨਹੀਂ',day=document.getElementById('familyDay').value;if(!task){alert('ਕਿਰਪਾ ਕਰਕੇ ਕੰਮ ਦਾ ਨਾਮ ਲਿਖੋ।');return}familyRoutineItems.push({task,person,day});document.getElementById('familyTask').value='';renderFamilyRoutine()}
+function clearFamilyRoutine(){familyRoutineItems=[];renderFamilyRoutine()}
+function renderFamilyDates(){const box=document.getElementById('familyDateList');box.replaceChildren();if(!familyDateItems.length){box.textContent='ਹਾਲੇ ਕੋਈ ਮਿਤੀ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤੀ।';return}familyDateItems.sort((a,b)=>a.date.localeCompare(b.date));familyDateItems.forEach((item,index)=>{const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ddd';const label=document.createElement('span');label.textContent=item.date+' — '+item.name;const del=document.createElement('button');del.type='button';del.className='utility-btn';del.textContent='ਹਟਾਓ';del.onclick=()=>{familyDateItems.splice(index,1);renderFamilyDates()};row.append(label,del);box.appendChild(row)})}
+function addFamilyDate(){const name=document.getElementById('familyEvent').value.trim(),date=document.getElementById('familyEventDate').value;if(!name||!date){alert('ਕਿਰਪਾ ਕਰਕੇ ਮੌਕੇ ਦਾ ਨਾਮ ਅਤੇ ਮਿਤੀ ਦੋਵੇਂ ਭਰੋ।');return}familyDateItems.push({name,date});document.getElementById('familyEvent').value='';document.getElementById('familyEventDate').value='';renderFamilyDates()}
+function clearFamilyDates(){familyDateItems=[];renderFamilyDates()}
 function makeBusinessStarterPlan(){const type=document.getElementById('bizType').value,budget=Number(document.getElementById('bizBudget').value),customer=document.getElementById('bizCustomer').value.trim(),skill=document.getElementById('bizSkill').value.trim(),box=document.getElementById('bizPlanResult');box.style.display='block';if(document.getElementById('bizBudget').value===''||!Number.isFinite(budget)||budget<0){box.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਸ਼ੁਰੂਆਤੀ ਬਜਟ ਭਰੋ।';return}box.textContent='ਤੁਹਾਡਾ ਮੁੱਢਲਾ ਕਾਰੋਬਾਰੀ ਪਲਾਨ\\nਕਿਸਮ: '+type+'\\nਬਜਟ: ₹'+budget.toLocaleString('en-IN')+'\\nਗਾਹਕ: '+(customer||'ਪਹਿਲਾਂ ਗਾਹਕ ਵਰਗ ਨਿਰਧਾਰਤ ਕਰੋ')+'\\nਹੁਨਰ: '+(skill||'ਆਪਣੇ ਹੁਨਰ ਅਤੇ ਸਿਖਲਾਈ ਦੀ ਪਛਾਣ ਕਰੋ')+'\\n\\nਅਗਲੇ 7 ਕਦਮ:\\n1. ਘੱਟੋ-ਘੱਟ 10 ਸੰਭਾਵੀ ਗਾਹਕਾਂ ਨਾਲ ਗੱਲ ਕਰਕੇ ਅਸਲ ਮੰਗ ਸਮਝੋ।\\n2. 3 ਮੁਕਾਬਲੇਦਾਰਾਂ ਦੀ ਕੀਮਤ ਅਤੇ ਸੇਵਾ ਦੀ ਤੁਲਨਾ ਕਰੋ।\\n3. ਸ਼ੁਰੂ ਵਿੱਚ ਛੋਟਾ pilot ਜਾਂ sample ਚਲਾ ਕੇ ਫੀਡਬੈਕ ਲਵੋ।\\n4. ਸਾਜ਼ੋ-ਸਾਮਾਨ, ਕਿਰਾਇਆ, ਕੱਚਾ ਮਾਲ ਅਤੇ ਚੱਲਦੇ ਖਰਚੇ ਲਿਖੋ।\\n5. ਹਰ ਉਤਪਾਦ/ਸੇਵਾ ਦੀ ਲਾਗਤ ਅਤੇ ਵਿਕਰੀ ਕੀਮਤ ਤੈਅ ਕਰੋ।\\n6. ਲੋੜੀਂਦੇ ਲਾਇਸੈਂਸ/ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਦੀ ਅਧਿਕਾਰਤ ਪੁਸ਼ਟੀ ਕਰੋ।\\n7. ਸਾਰੇ ਬਿੱਲ, ਆਮਦਨ ਅਤੇ ਖਰਚੇ ਦਾ ਰਿਕਾਰਡ ਰੱਖੋ।\\n\\nਇਹ ਯੋਜਨਾ ਸਿਰਫ਼ ਸ਼ੁਰੂਆਤੀ ਮਾਰਗਦਰਸ਼ਨ ਹੈ; ਮੁਨਾਫ਼ੇ ਜਾਂ ਸਫਲਤਾ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ।'}
 function calculateBusinessProfit(){const ids=['bizSetup','bizFixed','bizVariable','bizPrice','bizUnits'],vals=ids.map(id=>document.getElementById(id).value),box=document.getElementById('bizProfitResult');box.style.display='block';if(vals.some(v=>v===''||!Number.isFinite(Number(v))||Number(v)<0)){box.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਖਰਚੇ ਅਤੇ ਵਿਕਰੀ ਦੇ ਅੰਕ ਸਿਫ਼ਰ ਜਾਂ ਉਸ ਤੋਂ ਵੱਧ ਭਰੋ।';return}const [setup,fixed,variable,price,units]=vals.map(Number),margin=price-variable,revenue=price*units,cost=fixed+variable*units,profit=revenue-cost;let text='ਮਹੀਨਾਵਾਰ ਵਿਕਰੀ: ₹'+revenue.toLocaleString('en-IN')+'\\nਅੰਦਾਜ਼ਨ ਕੁੱਲ ਚੱਲਦਾ ਖਰਚਾ: ₹'+cost.toLocaleString('en-IN')+'\\nਅੰਦਾਜ਼ਨ ਮਹੀਨਾਵਾਰ ਨਤੀਜਾ: ₹'+profit.toLocaleString('en-IN')+(profit>=0?' ਮੁਨਾਫ਼ਾ':' ਘਾਟਾ')+'\\nਸ਼ੁਰੂਆਤੀ ਨਿਵੇਸ਼: ₹'+setup.toLocaleString('en-IN');if(margin>0){const breakeven=Math.ceil(fixed/margin);text+='\\nBreak-even ਵਿਕਰੀ: ਲਗਭਗ '+breakeven+' ਯੂਨਿਟ/ਮਹੀਨਾ';if(profit>0)text+='\\nਸ਼ੁਰੂਆਤੀ ਨਿਵੇਸ਼ ਵਾਪਸੀ ਦਾ ਸਧਾਰਨ ਅੰਦਾਜ਼ਾ: '+(setup/profit).toFixed(1)+' ਮਹੀਨੇ (ਜੇ ਇਹੀ ਮੁਨਾਫ਼ਾ ਜਾਰੀ ਰਹੇ)'}else{text+='\\nBreak-even: ਮੌਜੂਦਾ ਕੀਮਤ ਅਤੇ ਪ੍ਰਤੀ ਯੂਨਿਟ ਖਰਚੇ ਨਾਲ ਸੰਭਵ ਨਹੀਂ; ਕੀਮਤ/ਲਾਗਤ ਦੀ ਮੁੜ ਜਾਂਚ ਕਰੋ।'}box.textContent=text+'\\n\\nਨੋਟ: ਇਹ ਸਧਾਰਨ ਅੰਦਾਜ਼ਾ ਹੈ; ਟੈਕਸ, ਵਿਆਜ, depreciation, ਮੌਸਮੀ ਮੰਗ ਅਤੇ ਹੋਰ ਖਰਚੇ ਸ਼ਾਮਲ ਨਹੀਂ।'}
 function makeEmployeeRightsChecklist(){const sector=document.getElementById('employeeSector').value,concern=document.getElementById('employeeConcern').value,state=document.getElementById('employeeRuleState').value.trim()||'ਦਰਜ ਨਹੀਂ',box=document.getElementById('employeeRightsResult');const common=['ਨਿਯੁਕਤੀ ਪੱਤਰ / employment contract ਅਤੇ ਲਾਗੂ ਨਿਯਮਾਂ ਦੀ ਕਾਪੀ ਲਵੋ।','ਸੰਬੰਧਿਤ service book/HR record, ਤਨਖਾਹ ਸਲਿੱਪਾਂ ਅਤੇ ਪਹਿਲਾਂ ਹੋਈ ਲਿਖਤੀ ਪੱਤਰਚਾਰ ਇਕੱਠੀ ਕਰੋ।','ਮਾਮਲੇ ਦੀ timeline ਅਤੇ ਆਪਣੀ ਗਿਣਤੀ/ਦਾਅਵੇ ਦਾ ਆਧਾਰ ਲਿਖੋ।','ਆਪਣੇ ਵਿਭਾਗ/HR ਤੋਂ ਲਾਗੂ ਨਿਯਮ, circular ਅਤੇ ਫੈਸਲੇ ਦੀ ਲਿਖਤੀ ਕਾਪੀ ਮੰਗੋ।','ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਕਰਨ ਦੀ ਰਸੀਦ ਅਤੇ ਜਵਾਬ ਸੰਭਾਲੋ; appeal/limitation ਦੀ ਮਿਆਦ ਤੁਰੰਤ ਪੁੱਛੋ।'];const specific={'ਤਨਖਾਹ / ਬਕਾਇਆ':['ਤਨਖਾਹ ਸਲਿੱਪ, attendance/ਡਿਊਟੀ ਰਿਕਾਰਡ, pay fixation ਅਤੇ ਬਕਾਇਆ ਗਿਣਤੀ ਮਿਲਾਓ।'],'ਛੁੱਟੀ / Leave Account':['Leave account extract, sanction orders, leave rules ਅਤੇ balance calculation ਜਾਂਚੋ।'],'ਪੈਨਸ਼ਨ / ਰਿਟਾਇਰਮੈਂਟ':['Qualifying service, nomination, pension papers, NPS/OPS applicability ਅਤੇ retirement orders ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।'],'ਤਰੱਕੀ / ਤਨਖਾਹ ਫਿਕਸੇਸ਼ਨ':['Recruitment rules, seniority list, eligibility, DPC/selection orders ਅਤੇ pay-fixation statement ਜਾਂਚੋ।'],'PF / Gratuity / ESI':['PF/ESI statements, wage records, service period ਅਤੇ ਲਾਗੂ coverage ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।'],'ਤਬਾਦਲਾ / ਡਿਊਟੀ / ਕੰਮ ਦੀਆਂ ਸ਼ਰਤਾਂ':['Transfer/duty order, contract/service rules, representation ਅਤੇ speaking order ਦੀ ਕਾਪੀ ਰੱਖੋ।'],'ਅਨੁਸ਼ਾਸਨ / Show Cause / ਵਿਭਾਗੀ ਜਾਂਚ':['Show-cause notice, charge-sheet, relied-upon documents ਅਤੇ ਜਵਾਬ ਦੀ ਆਖਰੀ ਮਿਤੀ ਧਿਆਨ ਨਾਲ ਜਾਂਚੋ; ਸਮੇਂ ਸਿਰ ਜਵਾਬ ਦਿਓ।'],'ਸੇਵਾ ਸਮਾਪਤੀ / Resignation':['Termination/resignation letter, notice period, final settlement ਅਤੇ appeal/grievance route ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।'],'ਕਾਰਜਸਥਲ ਸੁਰੱਖਿਆ / ਭੇਦਭਾਵ':['ਘਟਨਾਵਾਂ ਦੀ ਤਾਰੀਖ, ਗਵਾਹ, ਸੁਰੱਖਿਅਤ ਸਬੂਤ ਅਤੇ ਸੰਸਥਾ ਦੀ complaint policy ਵੇਖੋ; ਤੁਰੰਤ ਖ਼ਤਰੇ ਵਿੱਚ ਸਹਾਇਤਾ ਲਵੋ।']};box.style.display='block';box.textContent='ਰੁਜ਼ਗਾਰ: '+sector+' | ਰਾਜ/ਖੇਤਰ: '+state+'\\nਮਾਮਲਾ: '+concern+'\\n\\nਖਾਸ ਜਾਂਚ:\\n• '+(specific[concern]||[]).join('\\n• ')+'\\n\\nਆਮ ਕਦਮ:\\n• '+common.join('\\n• ')+'\\n\\nਇਹ ਆਮ checklist ਹੈ। ਸਹੀ ਹੱਕ/ਮਿਆਦ ਲਾਗੂ ਕਾਨੂੰਨ, service rules, contract ਅਤੇ ਤੱਥਾਂ ਦੀ ਜਾਂਚ ਤੋਂ ਬਾਅਦ ਹੀ ਨਿਰਧਾਰਤ ਹੋਣਗੇ।'}

@@ -60,6 +60,7 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertTrue((ROOT / "functions" / "api" / "document.js").exists())
         self.assertTrue((ROOT / "functions" / "api" / "compare.js").exists())
         self.assertTrue((ROOT / "functions" / "api" / "chat.js").exists())
+        self.assertTrue((ROOT / "functions" / "api" / "status.js").exists())
         self.assertTrue((ROOT / "SMART_CENTRAL_AI_BRAIN.md").exists())
 
     def test_backend_request_safety_guards_exist(self):
@@ -84,6 +85,12 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('parsed.protocol !== "https:"', research)
         self.assertIn('host.endsWith("." + domain)', research)
         self.assertIn("official_candidate, source_scope })", research)
+        status = (ROOT / "functions" / "api" / "status.js").read_text(encoding="utf-8")
+        self.assertIn("onRequestGet", status)
+        self.assertIn("openai_api_key", status)
+        self.assertIn("tavily_api_key", status)
+        self.assertIn("No secret values", status)
+        self.assertNotIn("OPENAI_API_KEY:", status)
         self.assertIn("function thkeAskAI()", self.source)
         self.assertIn("domain_scope:'trusted_hr'", self.source)
         pages = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")

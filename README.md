@@ -345,3 +345,15 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Manual estimates only: no live material prices, property listings, GIS/land registry, contractor, project management or valuation integration.
 - Not a structural design, bill of quantities, safety certificate, property valuation, title check, legal/tax opinion or approval. Consult qualified professionals and verify local building codes, permits, ownership and RERA obligations.
 - The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.
+
+
+## Global Transport, Vehicles, Aviation & Smart Mobility Centre
+
+- Fleet and trip cost estimator using entered vehicle count, distance, fuel efficiency, fuel price, tolls and driver/other costs.
+- EV charging energy, electricity cost and idealized per-session charging-time estimator.
+- Vehicle service interval and next-service odometer planner.
+- Aviation passenger seat capacity, load-factor and flight-hour/cost estimates for commercial planning only.
+- Official navigation to MoRTH, Parivahan, NHAI, Ministry of Heavy Industries, DGCA, AAI and ICAO.
+- Manual estimates only: no live GPS, traffic, fuel/toll prices, vehicle registry, charging-network, airline schedule, flight tracking or fleet-maintenance integration.
+- Aviation calculations are not flight planning, airworthiness, crew duty, dispatch or operational safety advice. Follow applicable laws and qualified professional guidance.
+- The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.

@@ -78,6 +78,7 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <a class="quick-link" href="#reminder-centre"><span>⏰</span> Reminders</a>
 <a class="quick-link" href="#user-personal-dashboard"><span>👤</span> My Dashboard</a>
 <a class="quick-link" href="#global-expansion-centre"><span>🌍</span> Global Services</a>
+<a class="quick-link" href="#translation-centre"><span>🗣️</span> Translation Centre</a>
 </div></div></section>
 <section id="services"><div class="section-head"><div><h2 data-en="Explore our services" data-pa="ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ">ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ</h2><p class="sub" data-en="Useful guidance for employees, families and everyone." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।</p></div></div>
 <div class="grid" id="cards"><article class="card"><div class="icon">🎯</div><h3 data-en="Exam Preparation & Success Planner" data-pa="ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ">ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ</h3><p data-en="Build a study timetable, revision plan and practice routine for competitive, government, school and university exams." data-pa="ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।">ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।</p></article>
@@ -869,6 +870,43 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+
+<section id="translation-centre" style="margin-top:24px">
+<div class="tool">
+<h2>🗣️ SMART SEVA AI – Translation & Communication Centre</h2>
+<p class="sub">ਚਿੱਠੀਆਂ, ਦਫ਼ਤਰੀ ਸੁਨੇਹੇ ਅਤੇ ਆਮ ਲਿਖਤ ਨੂੰ ਵੱਖ-ਵੱਖ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਸਮਝਣ ਅਤੇ ਅਨੁਵਾਦ ਕਰਨ ਲਈ ਸਹਾਇਕ ਕੇਂਦਰ।</p>
+<div class="grid">
+<div class="card">
+<h3>✍️ ਆਪਣਾ ਟੈਕਸਟ ਦਿਓ</h3>
+<label for="translationInput">ਟੈਕਸਟ / ਚਿੱਠੀ / ਸੁਨੇਹਾ</label>
+<textarea id="translationInput" rows="7" maxlength="12000" placeholder="ਇੱਥੇ ਆਪਣਾ ਟੈਕਸਟ ਲਿਖੋ ਜਾਂ ਪੇਸਟ ਕਰੋ..."></textarea>
+<p class="sub"><span id="translationCharCount">0</span>/12000 ਅੱਖਰ</p>
+<label for="translationTarget">ਕਿਸ ਭਾਸ਼ਾ ਵਿੱਚ ਅਨੁਵਾਦ ਕਰਨਾ ਹੈ?</label>
+<select id="translationTarget">
+<option value="pa">ਪੰਜਾਬੀ</option><option value="hi">ਹਿੰਦੀ</option><option value="en">English</option><option value="ur">اردو / Urdu</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option><option value="ar">Arabic</option><option value="it">Italian</option><option value="pt">Portuguese</option><option value="zh-CN">Chinese (Simplified)</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="ru">Russian</option>
+</select>
+<button class="btn" type="button" onclick="translationOpenProvider()">🌐 ਅਨੁਵਾਦ ਖੋਲ੍ਹੋ</button>
+<button class="utility-btn" type="button" onclick="translationCopySource()">ਮੂਲ ਟੈਕਸਟ ਕਾਪੀ ਕਰੋ</button>
+</div>
+<div class="card">
+<h3>📨 ਦਫ਼ਤਰੀ ਸੰਚਾਰ ਤਿਆਰ ਕਰੋ</h3>
+<label for="communicationType">ਸੰਚਾਰ ਦੀ ਕਿਸਮ</label>
+<select id="communicationType"><option value="leave">ਛੁੱਟੀ ਲਈ ਬੇਨਤੀ</option><option value="status">ਅਰਜ਼ੀ ਦੀ ਸਥਿਤੀ ਪੁੱਛਣਾ</option><option value="document">ਦਸਤਾਵੇਜ਼ ਮੰਗਣੇ</option><option value="meeting">ਮੀਟਿੰਗ ਦੀ ਬੇਨਤੀ</option><option value="complaint">ਸ਼ਿਕਾਇਤ / ਸਮੱਸਿਆ ਦਰਜ ਕਰਨੀ</option><option value="thankyou">ਧੰਨਵਾਦ ਸੁਨੇਹਾ</option></select>
+<label for="communicationDetails">ਮੁੱਖ ਵੇਰਵਾ (ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਨਾ ਲਿਖੋ)</label>
+<textarea id="communicationDetails" rows="4" maxlength="1500" placeholder="ਮਕਸਦ, ਮਿਤੀ ਜਾਂ ਛੋਟਾ ਵੇਰਵਾ..."></textarea>
+<button class="btn" type="button" onclick="translationBuildMessage()">ਮਸੌਦਾ ਬਣਾਓ</button>
+<textarea id="communicationOutput" rows="6" readonly placeholder="ਤੁਹਾਡਾ ਮਸੌਦਾ ਇੱਥੇ ਆਵੇਗਾ"></textarea>
+<button class="utility-btn" type="button" onclick="translationCopyMessage()">ਮਸੌਦਾ ਕਾਪੀ ਕਰੋ</button>
+</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>🔤 ਭਾਸ਼ਾ ਸਹਾਇਤਾ</h3>
+<p>Punjabi • Hindi • English • Urdu • French • German • Spanish • Arabic • Italian • Portuguese • Chinese • Japanese • Korean • Russian</p>
+<p class="sub">ਅਨੁਵਾਦ ਲਈ ਬਾਹਰੀ Google Translate ਸੇਵਾ ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਖੁੱਲ੍ਹੇਗੀ। ਇਸ ਕਰਕੇ ਅਨੁਵਾਦ ਦੀ ਗੁਣਵੱਤਾ, ਉਪਲਬਧਤਾ ਅਤੇ ਡਾਟਾ ਹੈਂਡਲਿੰਗ ਉਸ ਸੇਵਾ ਦੇ ਨਿਯਮਾਂ ਅਧੀਨ ਹਨ। ਗੁਪਤ ਸਰਕਾਰੀ, ਕਰਮਚਾਰੀ, ਮੈਡੀਕਲ, ਪਛਾਣ ਜਾਂ ਬੈਂਕ ਜਾਣਕਾਰੀ ਬਾਹਰੀ ਸੇਵਾ ਵਿੱਚ ਪੇਸਟ ਨਾ ਕਰੋ। ਕਾਨੂੰਨੀ ਜਾਂ ਅਧਿਕਾਰਕ ਦਸਤਾਵੇਜ਼ ਲਈ ਪ੍ਰਮਾਣਿਤ ਅਨੁਵਾਦਕ ਤੋਂ ਜਾਂਚ ਕਰਵਾਓ।</p>
+</div>
+</div>
+</section>
+
 </main><footer><strong>SMART SEVA AI</strong><br><small data-en="A digital seva initiative for employees, families and communities." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।</small><br><small>© 2026 SMART SEVA AI</small></footer>
 <script>
 
@@ -1298,6 +1336,42 @@ function globalCopyGuide(){
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(globalGuideText).then(()=>alert('ਗਾਈਡ ਕਾਪੀ ਹੋ ਗਈ।')).catch(()=>alert('ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕੀ; ਟੈਕਸਟ ਚੁਣ ਕੇ ਕਾਪੀ ਕਰੋ।'));}
  else{alert('ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਕਾਪੀ ਸਹੂਲਤ ਉਪਲਬਧ ਨਹੀਂ।');}
 }
+
+
+const translationTemplates={
+ leave:'ਸਤਿਕਾਰਯੋਗ ਸਰ/ਮੈਡਮ,\\n\\nਕਿਰਪਾ ਕਰਕੇ ਮੈਨੂੰ [ਮਿਤੀ] ਤੋਂ [ਮਿਤੀ] ਤੱਕ ਛੁੱਟੀ ਮਨਜ਼ੂਰ ਕਰਨ ਦੀ ਕਿਰਪਾ ਕਰੋ।\\n\\nਧੰਨਵਾਦ।',
+ status:'ਸਤਿਕਾਰਯੋਗ ਸਰ/ਮੈਡਮ,\\n\\nਮੈਂ ਆਪਣੀ ਅਰਜ਼ੀ ਦੀ ਮੌਜੂਦਾ ਸਥਿਤੀ ਬਾਰੇ ਜਾਣਕਾਰੀ ਲੈਣਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ। ਕਿਰਪਾ ਕਰਕੇ ਅਗਲੀ ਕਾਰਵਾਈ ਬਾਰੇ ਦੱਸਣ ਦੀ ਕਿਰਪਾ ਕਰੋ।\\n\\nਧੰਨਵਾਦ।',
+ document:'ਸਤਿਕਾਰਯੋਗ ਸਰ/ਮੈਡਮ,\\n\\nਕਿਰਪਾ ਕਰਕੇ ਮੈਨੂੰ ਲੋੜੀਂਦੇ ਦਸਤਾਵੇਜ਼/ਸਰਟੀਫਿਕੇਟ ਦੀ ਕਾਪੀ ਜਾਰੀ ਕਰਨ ਦੀ ਕਿਰਪਾ ਕਰੋ।\\n\\nਧੰਨਵਾਦ।',
+ meeting:'ਸਤਿਕਾਰਯੋਗ ਸਰ/ਮੈਡਮ,\\n\\nਮੈਂ [ਵਿਸ਼ੇ] ਬਾਰੇ ਗੱਲਬਾਤ ਲਈ ਸੁਵਿਧਾਜਨਕ ਸਮੇਂ ਮੀਟਿੰਗ ਦੀ ਬੇਨਤੀ ਕਰਦਾ/ਕਰਦੀ ਹਾਂ।\\n\\nਧੰਨਵਾਦ।',
+ complaint:'ਸਤਿਕਾਰਯੋਗ ਸਰ/ਮੈਡਮ,\\n\\nਮੈਂ [ਸਮੱਸਿਆ] ਬਾਰੇ ਤੁਹਾਡੇ ਧਿਆਨ ਵਿੱਚ ਲਿਆਉਣਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ। ਕਿਰਪਾ ਕਰਕੇ ਮਾਮਲੇ ਦੀ ਜਾਂਚ ਕਰਕੇ ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਕਾਰਵਾਈ ਕਰਨ ਦੀ ਕਿਰਪਾ ਕਰੋ।\\n\\nਧੰਨਵਾਦ।',
+ thankyou:'ਤੁਹਾਡੀ ਮਦਦ ਅਤੇ ਸਹਿਯੋਗ ਲਈ ਦਿਲੋਂ ਧੰਨਵਾਦ।'
+};
+function translationOpenProvider(){
+ const input=document.getElementById('translationInput').value.trim();
+ if(!input){alert('ਪਹਿਲਾਂ ਟੈਕਸਟ ਲਿਖੋ।');return;}
+ const lang=document.getElementById('translationTarget').value;
+ const url='https://translate.google.com/?sl=auto&tl='+encodeURIComponent(lang)+'&text='+encodeURIComponent(input)+'&op=translate';
+ window.open(url,'_blank','noopener');
+}
+function translationCopySource(){
+ const v=document.getElementById('translationInput').value;
+ if(!v){alert('ਕਾਪੀ ਕਰਨ ਲਈ ਟੈਕਸਟ ਨਹੀਂ ਹੈ।');return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(()=>alert('ਮੂਲ ਟੈਕਸਟ ਕਾਪੀ ਹੋ ਗਿਆ।')).catch(()=>alert('ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕੀ।'));
+ else alert('ਕਾਪੀ ਸਹੂਲਤ ਉਪਲਬਧ ਨਹੀਂ।');
+}
+function translationBuildMessage(){
+ const type=document.getElementById('communicationType').value;
+ const details=document.getElementById('communicationDetails').value.trim();
+ const body=translationTemplates[type].replace(/\\n/g,'\n');
+ document.getElementById('communicationOutput').value=body+(details?'\n\nਵੇਰਵਾ: '+details:'');
+}
+function translationCopyMessage(){
+ const v=document.getElementById('communicationOutput').value;
+ if(!v){alert('ਪਹਿਲਾਂ ਮਸੌਦਾ ਬਣਾਓ।');return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(()=>alert('ਮਸੌਦਾ ਕਾਪੀ ਹੋ ਗਿਆ।')).catch(()=>alert('ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕੀ।'));
+ else alert('ਕਾਪੀ ਸਹੂਲਤ ਉਪਲਬਧ ਨਹੀਂ।');
+}
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='translationInput')document.getElementById('translationCharCount').textContent=e.target.value.length;});
 
 userLoadDashboard();
 spaLoad();

@@ -227,3 +227,12 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Validates numeric ranges and prevents occupied beds exceeding staffed beds. Escapes user-entered facility and supply names in rendered output.
 - This is an administrative planning aid only, not diagnosis, triage, treatment, prescribing, clinical staffing guidance, medicine safety advice or emergency decision support. Never enter patient names or identifiable health records.
 - Official resource links include MoHFW, National Health Authority, NABH, WHO and CDSCO. No patient record system, hospital information system, e-prescription, pharmacy database, live bed feed, appointment booking or clinical device integration is connected.
+
+
+## Shared AI companion across modules
+
+- Functional modules receive a contextual AI panel that sends the module identifier, a short excerpt of visible module context and the user's question to the central `POST /api/chat` endpoint.
+- Central AI domain guidance now includes healthcare administration and environment/sustainability topics, with privacy, clinical-safety and emissions-estimate caveats.
+- The panels do not independently connect to live sensors, hospital systems, market feeds or external databases. AI answers depend on a configured backend and should not be treated as verified records or professional determinations.
+- Deployment requirement: host the project with Cloudflare Pages Functions and configure `OPENAI_API_KEY` as a server-side secret. GitHub Pages alone cannot run `/api/chat`; never place API keys in browser code or commit them.
+- “Keep updating with AI” is an ongoing product direction, not an automatic background update guarantee. New modules can use the same shared AI companion; ongoing improvements require reviewed code changes, tests and successful deployment.

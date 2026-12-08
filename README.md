@@ -1,3 +1,10 @@
+## AI Personal Tutor
+
+- Adds a student-facing tutor form with study level, subject, teaching style (simple examples, step-by-step, guided quiz or exam notes) and a bounded question field.
+- Sends the composed learning request to the existing `/api/chat` endpoint; the endpoint's configured language and safety behaviour apply.
+- Requires a compatible deployed backend and configured AI provider secret for live responses. The static GitHub Pages site alone cannot execute the server function.
+- AI explanations may be wrong; students should verify important facts, calculations and syllabus requirements against textbooks and official sources.
+
 ## Smart Revision & Mock Test Tools
 
 - Adds a spaced-revision date suggester (initial study, +1, +7 and +30 days) and a mock-test score/accuracy calculator with configurable positive and negative marking.

@@ -20,6 +20,10 @@ India-first multilingual digital support platform for employees, families, stude
 - SMART MIND research roadmap for responsible brain–computer interface exploration
 - SMART SPACE research roadmap for future lunar and Martian settlement
 - SMART Research Brief Builder for recording user-provided source notes and open questions
+- Trusted HR Knowledge Engine with curated official-source search
+- AI HR Policy Expert interface connected to the source-grounded `/api/research` endpoint
+- Universal HR Case Brief builder and employee-benefit estimate tools
+- Rule and circular comparison endpoint for user-supplied excerpts
 
 
 ## Innovation and future-research status
@@ -30,18 +34,19 @@ SMART MIND and SMART SPACE are research roadmaps, not implemented brain–comput
 
 ## AI connection and deployment
 
-The AI chat interface expects a server endpoint at `/api/chat`. The endpoint is located at `functions/api/chat.js` and is designed for Cloudflare Pages Functions.
+The AI chat interface expects a server endpoint at `/api/chat`. The endpoint is located at `functions/api/chat.js` and is designed for Cloudflare Pages Functions. The research endpoint at `/api/research` supports general research and a `trusted_hr` mode that filters results against a configured HR-domain allowlist and rechecks result hostnames server-side. HR source filtering is not proof that a page is current or applicable to a particular employee.
 
 Live AI responses require:
 1. Deploying the project with a compatible serverless backend.
 2. Configuring an encrypted `OPENAI_API_KEY` environment secret in the hosting provider.
 3. Checking API availability, model access, usage limits and billing.
+4. For source-grounded research, also configuring an encrypted `TAVILY_API_KEY` secret.
 
 Never put secret API keys in browser-side HTML or commit them to this repository. The presence of the frontend and endpoint source code does not mean that live AI is already connected.
 
 ## Deployment and PWA status
 
-This repository contains website source code. A public deployment/live URL is not confirmed by the repository alone.
+This repository contains website source code. The repository includes a GitHub Pages workflow in `.github/workflows/pages.yml`. A workflow run must complete successfully before treating the site as deployed; this README alone does not confirm a public live URL. Automatic deployment is handled by `pages.yml`; the legacy Jekyll workflow is manual-only to avoid competing automatic deployments.
 
 PWA installation and offline behaviour depend on HTTPS hosting, correct server configuration and browser support. Test these features on the deployed website before announcing them as available.
 
@@ -64,3 +69,12 @@ Open `index.html` in a browser for a basic static preview. Features requiring se
 3. Add verified, source-linked knowledge for selected Indian employee and citizen services.
 4. Deploy the static site and backend securely when hosting and API credentials are available.
 5. Expand country-by-country only after local laws, official sources and translations can be maintained reliably.
+
+
+## Consolidated release documentation
+
+See [SMART SEVA AI Consolidated Release](SMART_SEVA_AI_CONSOLIDATED_RELEASE.md) for the current module inventory, research request contract, server-side configuration requirements, limitations and release verification rules.
+
+## Trusted HR Knowledge Engine
+
+The HR research interface is available in the website source under `#trusted-hr-knowledge-engine`. It sends employer/cadre context, jurisdiction, optional as-of date and the user's question to `/api/research`. In `trusted_hr` mode, the backend applies both provider-side domain filtering and independent HTTPS hostname allowlist validation. Results include source links and an explicit human-review warning. It does not replace checking the complete original order, amendments, service regulations or employer-specific adoption.

@@ -400,3 +400,14 @@ def test_shared_contextual_ai_companion_is_attached_to_modules_and_uses_central_
     assert "fetch('/api/chat'" in html
     assert "healthcare" in api
     assert "environment_sustainability" in api
+
+
+def test_global_university_management_centre_has_admission_fee_attendance_and_placement_planning():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="global-university-management-centre"' in html
+    assert 'id="uniMarks"' in html
+    assert 'id="uniAttended"' in html
+    assert 'id="uniCreditsDone"' in html
+    assert 'function uniAnalyse()' in html
+    assert 'function uniReset()' in html
+    assert 'https://www.ugc.gov.in/' in html

@@ -1813,6 +1813,78 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+
+<section id="global-export-import-trade-centre" style="margin-top:24px">
+<h2>🌐 Global Export–Import & International Trade Centre</h2>
+<p class="sub">Export planning, landed-cost estimation, trade-readiness checks, documentation and market research. Calculations use manually entered figures and are estimates only.</p>
+<div class="grid">
+<div class="tool">
+<h3>📦 Export Landed-Cost & Pricing Calculator</h3>
+<label for="eitProduct">Product / commodity</label><input id="eitProduct" maxlength="120">
+<label for="eitOrigin">Export country</label><input id="eitOrigin" maxlength="80" value="India">
+<label for="eitDestination">Destination country</label><input id="eitDestination" maxlength="80">
+<label for="eitQuantity">Quantity (units)</label><input id="eitQuantity" type="number" min="0.0001" max="1000000000" step="any">
+<label for="eitUnitCost">Cost per unit (local currency)</label><input id="eitUnitCost" type="number" min="0" max="100000000000" step="any">
+<label for="eitPacking">Packaging / handling total</label><input id="eitPacking" type="number" min="0" max="100000000000" step="any">
+<label for="eitFreight">Freight / shipping total</label><input id="eitFreight" type="number" min="0" max="100000000000" step="any">
+<label for="eitInsurance">Insurance total</label><input id="eitInsurance" type="number" min="0" max="100000000000" step="any">
+<label for="eitDuty">Estimated import duty & taxes (%)</label><input id="eitDuty" type="number" min="0" max="100" step="any" value="0">
+<label for="eitOther">Other charges total</label><input id="eitOther" type="number" min="0" max="100000000000" step="any">
+<label for="eitMargin">Target profit margin (%)</label><input id="eitMargin" type="number" min="0" max="90" step="any" value="15">
+<button class="btn" type="button" onclick="eitCalculateCost()">Calculate Landed Cost</button>
+<div id="eitCostOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Duty/tax is applied to product value + freight + insurance as a simplified estimate. Actual customs valuation, HS code, origin rules, Incoterms, GST/VAT and fees can differ.</p>
+</div>
+<div class="tool">
+<h3>🧾 Export Readiness Checklist</h3>
+<label for="eitBusiness">Business / exporter name</label><input id="eitBusiness" maxlength="120">
+<label for="eitCountry">Exporter country</label><input id="eitCountry" maxlength="80" value="India">
+<div id="eitDocs" class="checklist">
+<label><input type="checkbox"> Business registration and tax details checked</label>
+<label><input type="checkbox"> Exporter registration / licence requirements checked</label>
+<label><input type="checkbox"> Product classification / HS code confirmed</label>
+<label><input type="checkbox"> Destination-country import rules and standards checked</label>
+<label><input type="checkbox"> Sanctions, restricted-party and end-use screening completed</label>
+<label><input type="checkbox"> Buyer identity, credit and references verified</label>
+<label><input type="checkbox"> Proforma invoice and sales contract agreed</label>
+<label><input type="checkbox"> Incoterms, payment method and currency risk agreed</label>
+<label><input type="checkbox"> Packing list, commercial invoice and origin documents prepared</label>
+<label><input type="checkbox"> Customs filing, insurance and shipment booking arranged</label>
+</div>
+<button class="btn" type="button" onclick="eitCheckReadiness()">Check Export Readiness</button>
+<div id="eitReadinessOut" class="result" role="status" aria-live="polite"></div>
+</div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="tool">
+<h3>🔎 Trade Market Opportunity Comparison</h3>
+<label for="eitMarketA">Market A / destination</label><input id="eitMarketA" maxlength="80">
+<label for="eitDemandA">Demand evidence score (1–5)</label><select id="eitDemandA"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+<label for="eitAccessA">Market access ease (1–5)</label><select id="eitAccessA"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+<label for="eitRiskA">Trade / regulatory risk (1–5; 5 = high risk)</label><select id="eitRiskA"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+<label for="eitMarketB">Market B / destination</label><input id="eitMarketB" maxlength="80">
+<label for="eitDemandB">Demand evidence score (1–5)</label><select id="eitDemandB"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+<label for="eitAccessB">Market access ease (1–5)</label><select id="eitAccessB"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+<label for="eitRiskB">Trade / regulatory risk (1–5; 5 = high risk)</label><select id="eitRiskB"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+<button class="btn" type="button" onclick="eitCompareMarkets()">Compare Markets</button>
+<div id="eitMarketOut" class="result" role="status" aria-live="polite"></div>
+</div>
+<div class="tool">
+<h3>🏛️ Official Trade Research & Compliance Links</h3>
+<ul>
+<li><a href="https://www.dgft.gov.in/" target="_blank" rel="noopener noreferrer">India DGFT</a> — foreign trade policy, IEC and export guidance.</li>
+<li><a href="https://www.icegate.gov.in/" target="_blank" rel="noopener noreferrer">ICEGATE</a> — Indian customs electronic services.</li>
+<li><a href="https://www.indiantradeportal.in/" target="_blank" rel="noopener noreferrer">Indian Trade Portal</a> — trade information and market access.</li>
+<li><a href="https://www.wto.org/" target="_blank" rel="noopener noreferrer">World Trade Organization</a> — trade rules and resources.</li>
+<li><a href="https://comtradeplus.un.org/" target="_blank" rel="noopener noreferrer">UN Comtrade</a> — international merchandise trade statistics.</li>
+<li><a href="https://www.trade.gov/" target="_blank" rel="noopener noreferrer">International Trade Administration</a> — market and export guidance.</li>
+<li><a href="https://www.wcoomd.org/" target="_blank" rel="noopener noreferrer">World Customs Organization</a> — customs standards and HS resources.</li>
+</ul>
+<p class="sub">The links are research starting points, not a determination that a product is permitted. Confirm current rules with the relevant customs authority and a qualified customs professional before shipping.</p>
+</div>
+</div>
+</section>
+
 <script>
 
 
@@ -2801,6 +2873,30 @@ function fcMoney(n){return new Intl.NumberFormat('en-IN',{style:'currency',curre
 function fcEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 
+
+
+function eitEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function eitVal(id,max=1e11){const n=Number(document.getElementById(id).value);return Number.isFinite(n)&&n>=0&&n<=max?n:null;}
+function eitCalculateCost(){
+ const get=id=>document.getElementById(id),product=get('eitProduct').value.trim(),origin=get('eitOrigin').value.trim(),dest=get('eitDestination').value.trim(),q=eitVal('eitQuantity',1e9),unit=eitVal('eitUnitCost'),pack=eitVal('eitPacking'),freight=eitVal('eitFreight'),ins=eitVal('eitInsurance'),duty=eitVal('eitDuty',100),other=eitVal('eitOther'),margin=eitVal('eitMargin',90),out=get('eitCostOut');
+ if(!product||product.length>120||!origin||origin.length>80||!dest||dest.length>80||q===null||q<=0||[unit,pack,freight,ins,duty,other,margin].some(v=>v===null)){out.textContent='ਸਾਰੇ ਵੇਰਵੇ ਭਰੋ; quantity positive ਅਤੇ percentages ਸਹੀ ਹੋਣ।';return;}
+ const goods=q*unit,customsBase=goods+freight+ins,importTax=customsBase*duty/100,total=goods+pack+freight+ins+importTax+other,perUnit=total/q,sell=perUnit/(1-margin/100);
+ if(![goods,customsBase,importTax,total,perUnit,sell].every(Number.isFinite)){out.textContent='ਇਹ ਅੰਕੜੇ ਬਹੁਤ ਵੱਡੇ ਹਨ; ਕਿਰਪਾ ਕਰਕੇ ਜਾਂਚੋ।';return;}
+ const fmt=n=>n.toLocaleString(undefined,{maximumFractionDigits:2});
+ out.innerHTML='<h4>'+eitEsc(product)+': Estimated Landed Cost</h4><p>'+eitEsc(origin)+' → '+eitEsc(dest)+'</p><p>Goods value: '+fmt(goods)+'<br>Customs base (simplified): '+fmt(customsBase)+'<br>Estimated duty/tax: '+fmt(importTax)+'<br>Packaging, freight, insurance & other charges included</p><p><strong>Total estimated landed cost: '+fmt(total)+'</strong><br>Cost per unit: '+fmt(perUnit)+'<br>Indicative selling price at '+margin+'% margin: '+fmt(sell)+'</p><p class="sub">Currency is whatever currency you entered; no FX conversion is performed.</p>';
+}
+function eitCheckReadiness(){
+ const name=document.getElementById('eitBusiness').value.trim(),country=document.getElementById('eitCountry').value.trim(),out=document.getElementById('eitReadinessOut'),checks=[...document.querySelectorAll('#eitDocs input[type="checkbox"]')],done=checks.filter(x=>x.checked).length;
+ if(!name||name.length>120||!country||country.length>80){out.textContent='Business name ਅਤੇ exporter country ਭਰੋ।';return;}
+ out.innerHTML='<h4>'+eitEsc(name)+' — '+eitEsc(country)+'</h4><p>Checklist: <strong>'+done+'/'+checks.length+'</strong> marked complete.</p><p>'+(done===checks.length?'All checklist items marked. Verify every item with supporting documents before dispatch.':'ਹਾਲੇ '+(checks.length-done)+' checklist points ਬਾਕੀ ਹਨ। Shipment ਤੋਂ ਪਹਿਲਾਂ ਸਾਰੇ ਲਾਗੂ ਕਾਨੂੰਨੀ ਅਤੇ customs requirements ਪੂਰੇ ਕਰੋ.')+'</p><p class="sub">Tick marks are self-reported and are not proof of legal compliance.</p>';
+}
+function eitCompareMarkets(){
+ const get=id=>document.getElementById(id),a=get('eitMarketA').value.trim(),b=get('eitMarketB').value.trim(),out=get('eitMarketOut');
+ if(!a||!b||a.length>80||b.length>80){out.textContent='ਦੋਵੇਂ market names ਭਰੋ।';return;}
+ const score=(d,x,r)=>(Number(d)*0.4+Number(x)*0.3+(6-Number(r))*0.3)*20;
+ const sa=score(get('eitDemandA').value,get('eitAccessA').value,get('eitRiskA').value),sb=score(get('eitDemandB').value,get('eitAccessB').value,get('eitRiskB').value);
+ out.innerHTML='<h4>Indicative Market Comparison</h4><p>'+eitEsc(a)+': '+sa.toFixed(0)+'/100<br>'+eitEsc(b)+': '+sb.toFixed(0)+'/100</p><p>'+(sa===sb?'ਦੋਵੇਂ markets ਦੇ entered scores ਬਰਾਬਰ ਹਨ.':eitEsc(sa>sb?a:b)+' ਦਾ entered score ਉੱਚਾ ਹੈ.')+'</p><p class="sub">Scores are based only on your ratings, not live trade statistics or verified demand. Validate using official trade data and local experts.</p>';
+}
 
 function gsiEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function gsiNum(id,max=1e11){const v=Number(document.getElementById(id).value);return Number.isFinite(v)&&v>=0&&v<=max?v:null;}

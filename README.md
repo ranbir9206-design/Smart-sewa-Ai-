@@ -140,3 +140,10 @@ The HR research interface is available in the website source under `#trusted-hr-
 ## Language preference
 
 The interface offers Punjabi, Hindi and English selection. The chosen language is saved locally in the current browser. Punjabi and English strings are available for the main translated interface; where a Hindi translation is not yet supplied, the interface falls back to Punjabi rather than silently switching that text to English. Language coverage remains a continuing improvement task.
+
+
+### Company Performance, Risk & Growth Analysis
+
+- Local calculator compares previous/current revenue and profit, computes revenue change and profit margins, and provides a five-area self-assessed business risk score.
+- Includes a simple monthly compound-growth projection toward a user-entered revenue target and records the growth budget.
+- Uses only figures entered in the browser; it has no live company-data, credit-rating, accounting, ERP, or market-data integration. Results are estimates, not audit, legal, credit, or investment advice.

@@ -483,6 +483,38 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </section>
 
 
+
+<section id="enterprise-industry-centre" style="margin-top:24px">
+<h2>🏢 SMART ENTERPRISE & INDUSTRY CENTRE</h2>
+<p class="sub">Startup ਤੋਂ ਲੈ ਕੇ ਵੱਡੀਆਂ ਕੰਪਨੀਆਂ, multinational firms ਅਤੇ enterprise teams ਤੱਕ—planning, operations, people, finance ਅਤੇ growth ਲਈ ਸਾਂਝਾ workspace।</p>
+<div class="grid">
+<div class="tool"><h3>🏭 Company Growth & Scale Planner</h3>
+<label for="entScale">ਸੰਸਥਾ ਦਾ ਪੱਧਰ</label><select id="entScale"><option>Startup / ਨਵਾਂ ਕਾਰੋਬਾਰ</option><option>Small Business</option><option>Medium Enterprise</option><option>Large Company</option><option>Multinational / Global Enterprise</option><option>Public Sector / Government Organisation</option></select>
+<label for="entIndustry">ਉਦਯੋਗ</label><select id="entIndustry"><option>IT & Technology</option><option>Manufacturing</option><option>Retail & E-commerce</option><option>Banking & Finance</option><option>Healthcare</option><option>Education</option><option>Energy & Infrastructure</option><option>Agriculture & Food</option><option>Media & Entertainment</option><option>Transport & Logistics</option><option>Other</option></select>
+<label for="entGoal">ਮੁੱਖ ਟੀਚਾ</label><select id="entGoal"><option>ਵਿਕਰੀ ਅਤੇ ਗਾਹਕ ਵਧਾਉਣਾ</option><option>ਨਵੇਂ ਸ਼ਹਿਰਾਂ/ਦੇਸ਼ਾਂ ਵਿੱਚ ਵਿਸਥਾਰ</option><option>ਖਰਚੇ ਘਟਾਉਣਾ ਅਤੇ productivity</option><option>ਨਵੇਂ ਉਤਪਾਦ/ਸੇਵਾਵਾਂ ਲਾਂਚ ਕਰਨਾ</option><option>ਡਿਜ਼ਿਟਲ transformation</option><option>ਕਰਮਚਾਰੀ ਅਤੇ HR ਪ੍ਰਬੰਧਨ</option><option>Compliance ਅਤੇ risk management</option></select>
+<label for="entTeam">ਕਰਮਚਾਰੀਆਂ ਦੀ ਗਿਣਤੀ (ਅੰਦਾਜ਼ਨ)</label><input id="entTeam" type="number" min="0" max="10000000" placeholder="ਜਿਵੇਂ 250">
+<button class="btn" type="button" onclick="entBuildPlan()">Growth Plan ਬਣਾਓ</button><div id="entPlanOut" class="result" aria-live="polite"></div></div>
+<div class="tool"><h3>📊 Enterprise KPI Planner</h3><label for="entKpiName">KPI / ਮਾਪਦੰਡ</label><input id="entKpiName" maxlength="100" placeholder="ਜਿਵੇਂ Monthly Sales"><label for="entKpiTarget">ਟੀਚਾ</label><input id="entKpiTarget" type="number" placeholder="ਜਿਵੇਂ 100000"><label for="entKpiActual">ਮੌਜੂਦਾ ਨਤੀਜਾ</label><input id="entKpiActual" type="number" placeholder="ਜਿਵੇਂ 75000"><button class="btn" type="button" onclick="entCalcKpi()">Progress ਕੱਢੋ</button><div id="entKpiOut" class="result" aria-live="polite"></div></div>
+<div class="tool"><h3>🛡️ Enterprise Readiness Checklist</h3>
+<label><input type="checkbox"> Governance, roles ਅਤੇ approval matrix</label><br><label><input type="checkbox"> Finance controls ਅਤੇ audit trail</label><br><label><input type="checkbox"> HR policies ਅਤੇ employee safety</label><br><label><input type="checkbox"> Data privacy ਅਤੇ cybersecurity plan</label><br><label><input type="checkbox"> Vendor / supply-chain risk review</label><br><label><input type="checkbox"> Business continuity ਅਤੇ disaster recovery</label><br><label><input type="checkbox"> Applicable licences, tax ਅਤੇ legal compliance verify</label><br><label><input type="checkbox"> Customer feedback ਅਤੇ quality process</label></div>
+</div>
+<div class="notice">ਇਹ planning prototype ਹੈ; ERP, payroll, accounting ਜਾਂ corporate databases ਨਾਲ live integration ਨਹੀਂ। Large enterprise deployment ਤੋਂ ਪਹਿਲਾਂ role-based access, audit logs, encryption, backup ਅਤੇ independent security testing ਲੋੜੀਂਦੇ ਹਨ।</div>
+</section>
+
+<section id="music-film-industry-centre" style="margin-top:24px">
+<h2>🎬 SMART MUSIC & FILM INDUSTRY CENTRE</h2>
+<p class="sub">ਗਾਇਕਾਂ, musicians, composers, lyricists, studios, production houses, filmmakers, actors, creators ਅਤੇ distributors ਲਈ project planning tools।</p>
+<div class="grid">
+<div class="tool"><h3>🎵 Music Project Planner</h3><label for="mfMusicType">ਪ੍ਰੋਜੈਕਟ ਦੀ ਕਿਸਮ</label><select id="mfMusicType"><option>Single / Music Video</option><option>Album / EP</option><option>Live Concert / Tour</option><option>Background Score</option><option>Podcast / Audio Show</option><option>Independent Artist Launch</option></select><label for="mfMusicStage">ਮੌਜੂਦਾ ਪੜਾਅ</label><select id="mfMusicStage"><option>Idea & Composition</option><option>Lyrics & Arrangement</option><option>Recording</option><option>Mixing & Mastering</option><option>Video Production</option><option>Distribution & Release</option><option>Promotion & Tour</option></select><label for="mfMusicBudget">ਅੰਦਾਜ਼ਨ ਬਜਟ (₹)</label><input id="mfMusicBudget" type="number" min="0" placeholder="ਜਿਵੇਂ 100000"><button class="btn" type="button" onclick="mfMakeMusicPlan()">Music Roadmap ਬਣਾਓ</button><div id="mfMusicOut" class="result" aria-live="polite"></div></div>
+<div class="tool"><h3>🎥 Film & Video Production Planner</h3><label for="mfFilmType">ਪ੍ਰੋਜੈਕਟ</label><select id="mfFilmType"><option>Feature Film</option><option>Short Film</option><option>Documentary</option><option>Web Series</option><option>Music Video</option><option>Advertisement / Brand Film</option><option>Animation / VFX Project</option></select><label for="mfFilmStage">ਪੜਾਅ</label><select id="mfFilmStage"><option>Concept & Script</option><option>Development & Permissions</option><option>Pre-production & Casting</option><option>Shooting / Production</option><option>Editing, Sound & VFX</option><option>Certification & Distribution</option><option>Release & Marketing</option></select><label for="mfFilmBudget">ਅੰਦਾਜ਼ਨ ਬਜਟ (₹)</label><input id="mfFilmBudget" type="number" min="0" placeholder="ਜਿਵੇਂ 2500000"><button class="btn" type="button" onclick="mfMakeFilmPlan()">Film Roadmap ਬਣਾਓ</button><div id="mfFilmOut" class="result" aria-live="polite"></div></div>
+<div class="tool"><h3>💰 Production Budget & Revenue Estimator</h3><label for="mfCost">ਕੁੱਲ project cost (₹)</label><input id="mfCost" type="number" min="0"><label for="mfRevenue">ਅੰਦਾਜ਼ਨ gross revenue (₹)</label><input id="mfRevenue" type="number" min="0"><label for="mfShare">Platform / distributor share (%)</label><input id="mfShare" type="number" min="0" max="100" value="30"><button class="btn" type="button" onclick="mfCalcFinance()">ਅੰਦਾਜ਼ਨ ਨਤੀਜਾ ਕੱਢੋ</button><div id="mfFinanceOut" class="result" aria-live="polite"></div><p class="sub">ਇਹ ਸਧਾਰਨ ਅੰਦਾਜ਼ਾ ਹੈ; tax, marketing, advances, recoupment ਅਤੇ royalty terms ਸ਼ਾਮਲ ਨਾ ਵੀ ਹੋ ਸਕਦੇ ਹਨ।</p></div>
+<div class="tool"><h3>📜 Music & Film Rights Checklist</h3><label><input type="checkbox"> Script, lyrics ਅਤੇ composition ownership agreements</label><br><label><input type="checkbox"> Singer, actor, musician ਅਤੇ crew contracts</label><br><label><input type="checkbox"> Master recording ਅਤੇ publishing rights</label><br><label><input type="checkbox"> Music, footage, image ਅਤੇ location permissions</label><br><label><input type="checkbox"> Distribution, streaming ਅਤੇ territory rights</label><br><label><input type="checkbox"> Credits, royalty split ਅਤੇ payment terms ਲਿਖਤੀ ਰੂਪ ਵਿੱਚ</label><br><label><input type="checkbox"> ਲੋੜ ਅਨੁਸਾਰ releases, insurance ਅਤੇ certification</label><p class="sub">Copyright, licensing ਅਤੇ performer rights ਦੇਸ਼ ਅਨੁਸਾਰ ਵੱਖਰੇ ਹਨ; release ਤੋਂ ਪਹਿਲਾਂ qualified legal review ਕਰਵਾਓ।</p></div>
+<div class="tool"><h3>📣 Artist / Film Promotion Planner</h3><label for="mfAudience">Target audience</label><input id="mfAudience" maxlength="140" placeholder="ਜਿਵੇਂ Punjabi music fans"><label for="mfPlatforms">ਮੁੱਖ platform</label><select id="mfPlatforms"><option>YouTube & Music Streaming</option><option>Instagram / Short Video</option><option>OTT / Film Festivals</option><option>Live Events & Radio</option><option>Multi-platform Campaign</option></select><label for="mfLaunch">ਲਾਂਚ ਦਾ ਟੀਚਾ</label><select id="mfLaunch"><option>Audience awareness</option><option>Streams / Views</option><option>Ticket sales</option><option>Distribution / Licensing deal</option><option>Artist / Brand growth</option></select><button class="btn" type="button" onclick="mfMakePromoPlan()">Promotion Plan ਬਣਾਓ</button><div id="mfPromoOut" class="result" aria-live="polite"></div></div>
+</div>
+<div class="notice">ਇਹ industry planning tools ਹਨ—ਕਿਸੇ record label, studio, OTT, cinema chain ਜਾਂ distributor ਨਾਲ live integration ਨਹੀਂ ਅਤੇ views, streams ਜਾਂ revenue ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ।</div>
+</section>
+
+
 <section id="family-life-centre">
 <h2>🏡 SMART SEVA AI – Family & Personal Life Centre</h2>
 <p class="sub">ਪਰਿਵਾਰਕ ਰੁਟੀਨ, ਘਰੇਲੂ ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਅਤੇ ਮਹੱਤਵਪੂਰਨ ਮਿਤੀਆਂ ਨੂੰ ਸਧਾਰਨ ਢੰਗ ਨਾਲ ਯੋਜਨਾਬੱਧ ਕਰੋ।</p>
@@ -1848,6 +1880,38 @@ function sfExportIdeas(){
 spaLoad();
 nextQuiz();resetGuess();showTechTopic();renderExamProgress();nextExamQuestion();initSmartUtilities();
 </script><script>
+
+function entBuildPlan(){
+ const scale=document.getElementById('entScale').value,industry=document.getElementById('entIndustry').value,goal=document.getElementById('entGoal').value,team=document.getElementById('entTeam').value;
+ const steps=['ਮੌਜੂਦਾ ਹਾਲਤ, ਗਾਹਕ ਅਤੇ ਮੁਕਾਬਲੇ ਦਾ baseline ਤਿਆਰ ਕਰੋ','3–5 ਮਾਪਣਯੋਗ KPI ਅਤੇ ਜ਼ਿੰਮੇਵਾਰ owners ਨਿਰਧਾਰਤ ਕਰੋ','Finance, HR, operations ਅਤੇ customer service ਦੀ review ਕਰੋ','Data security, compliance ਅਤੇ business continuity ਦੀ ਜਾਂਚ ਕਰੋ','ਛੋਟਾ pilot ਚਲਾਓ, ਨਤੀਜੇ ਮਾਪੋ ਅਤੇ ਫਿਰ scale ਕਰੋ'];
+ document.getElementById('entPlanOut').textContent='ਸੰਸਥਾ: '+scale+'\nਉਦਯੋਗ: '+industry+'\nਟੀਚਾ: '+goal+'\nਕਰਮਚਾਰੀ: '+(team||'ਦਰਜ ਨਹੀਂ')+'\n\nਅਗਲੇ ਕਦਮ:\n'+steps.map((x,i)=>(i+1)+'. '+x).join('\n');
+}
+function entCalcKpi(){
+ const name=document.getElementById('entKpiName').value.trim()||'KPI',target=Number(document.getElementById('entKpiTarget').value),actual=Number(document.getElementById('entKpiActual').value),out=document.getElementById('entKpiOut');
+ if(!Number.isFinite(target)||!Number.isFinite(actual)||target<=0||actual<0){out.textContent='ਸਹੀ positive target ਅਤੇ zero ਜਾਂ ਵੱਧ actual ਦਰਜ ਕਰੋ।';return;}
+ out.textContent=name+': '+(actual/target*100).toFixed(1)+'% of target\nGap: '+(target-actual).toLocaleString('en-IN');
+}
+function mfMakeMusicPlan(){
+ const type=document.getElementById('mfMusicType').value,stage=document.getElementById('mfMusicStage').value,budget=Number(document.getElementById('mfMusicBudget').value);
+ const steps=['Project brief, audience ਅਤੇ creative direction ਤੈਅ ਕਰੋ','Lyrics/composition ਅਤੇ contributor agreements ਲਿਖਤੀ ਕਰੋ','Recording, editing, mixing ਅਤੇ mastering schedule ਬਣਾਓ','Master, artwork, metadata ਅਤੇ distribution permissions verify ਕਰੋ','Release calendar, promotion ਅਤੇ performance metrics ਤੈਅ ਕਰੋ'];
+ document.getElementById('mfMusicOut').textContent='Project: '+type+'\nਪੜਾਅ: '+stage+'\nBudget: ₹'+(Number.isFinite(budget)?budget.toLocaleString('en-IN'):'0')+'\n\nRoadmap:\n'+steps.map((x,i)=>(i+1)+'. '+x).join('\n');
+}
+function mfMakeFilmPlan(){
+ const type=document.getElementById('mfFilmType').value,stage=document.getElementById('mfFilmStage').value,budget=Number(document.getElementById('mfFilmBudget').value);
+ const steps=['Concept, script ਅਤੇ rights clearance','Producer, cast, crew ਅਤੇ preliminary budget','Schedule, locations, permissions ਅਤੇ safety plan','Production, footage backup ਅਤੇ daily cost tracking','Post-production, sound, subtitles ਅਤੇ quality review','Certification, distribution strategy ਅਤੇ release campaign'];
+ document.getElementById('mfFilmOut').textContent='Project: '+type+'\nਪੜਾਅ: '+stage+'\nBudget: ₹'+(Number.isFinite(budget)?budget.toLocaleString('en-IN'):'0')+'\n\nRoadmap:\n'+steps.map((x,i)=>(i+1)+'. '+x).join('\n');
+}
+function mfCalcFinance(){
+ const cost=Number(document.getElementById('mfCost').value),revenue=Number(document.getElementById('mfRevenue').value),share=Number(document.getElementById('mfShare').value),out=document.getElementById('mfFinanceOut');
+ if(![cost,revenue,share].every(Number.isFinite)||cost<0||revenue<0||share<0||share>100){out.textContent='ਸਹੀ ਰਕਮਾਂ ਅਤੇ 0–100% share ਦਰਜ ਕਰੋ।';return;}
+ const net=revenue*(1-share/100),profit=net-cost;
+ out.textContent='Gross revenue: ₹'+revenue.toLocaleString('en-IN')+'\nShare deduction: ₹'+(revenue-net).toLocaleString('en-IN')+'\nEstimated balance before other costs/tax: ₹'+net.toLocaleString('en-IN')+'\nEstimated surplus / loss after entered cost: ₹'+profit.toLocaleString('en-IN')+'\nਇਹ estimate ਹੈ, guaranteed income ਨਹੀਂ।';
+}
+function mfMakePromoPlan(){
+ const audience=document.getElementById('mfAudience').value.trim()||'Target audience define ਕਰੋ',platform=document.getElementById('mfPlatforms').value,goal=document.getElementById('mfLaunch').value;
+ document.getElementById('mfPromoOut').textContent='Audience: '+audience+'\nPlatforms: '+platform+'\nGoal: '+goal+'\n\n1. Audience research ਅਤੇ comparable releases ਦਾ ਅਧਿਐਨ ਕਰੋ।\n2. Teaser, trailer, artwork ਅਤੇ short clips ਦਾ calendar ਬਣਾਓ।\n3. Release ਤੋਂ ਪਹਿਲਾਂ media, creator ਅਤੇ community outreach ਕਰੋ।\n4. Release ਤੋਂ ਬਾਅਦ engagement, watch time, streams ਜਾਂ ticket sales ਮਾਪੋ।\n5. ਅਸਲ ਨਤੀਜਿਆਂ ਦੇ ਆਧਾਰ ’ਤੇ campaign ਸੁਧਾਰੋ।';
+}
+
 async function slrRunResearch(){
  const question=document.getElementById('slrQuestion').value.trim();
  const status=document.getElementById('slrStatus');

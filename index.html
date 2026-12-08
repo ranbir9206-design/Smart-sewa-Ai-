@@ -2232,6 +2232,37 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <li><a href="https://darpg.gov.in/" target="_blank" rel="noopener noreferrer">Department of Administrative Reforms & Public Grievances</a></li>
 </ul>
 <p class="sub">ਇਹ internal planning ਅਤੇ aggregate monitoring tool ਹੈ; ਕੋਈ official government portal, grievance filing, case-management system, statutory SLA ruling, audit ਜਾਂ budget sanction ਨਹੀਂ। ਅਸਲ service deadlines, eligibility ਅਤੇ procedures ਸੰਬੰਧਤ ਸਰਕਾਰੀ notification/ਵਿਭਾਗ ਤੋਂ verify ਕਰੋ।</p></section>
+<section class="card" id="global-banking-insurance-financial-services-centre"><h2>🏦 Global Banking, Insurance & Financial Services Centre</h2><p>Loan EMI, deposit interest, household banking cash-flow ਅਤੇ insurance coverage planning ਲਈ manual calculators. ਇਹ estimates ਹਨ—bank/insurer ਦੀ official quote, policy wording ਜਾਂ financial advice ਨਹੀਂ।</p>
+<h3>1. Loan EMI & Repayment Planner</h3><div class="grid">
+<label>Loan amount (₹)<input id="bfLoan" type="number" min="1" max="100000000000" value="500000"></label>
+<label>Annual interest rate (%)<input id="bfRate" type="number" min="0" max="100" step="0.01" value="9"></label>
+<label>Loan tenure (years)<input id="bfYears" type="number" min="0.1" max="50" step="0.1" value="5"></label>
+</div>
+<h3>2. Bank Deposit Interest Estimator</h3><div class="grid">
+<label>Deposit principal (₹)<input id="bfDeposit" type="number" min="0" max="100000000000" value="100000"></label>
+<label>Annual interest rate (%)<input id="bfDepositRate" type="number" min="0" max="100" step="0.01" value="6.5"></label>
+<label>Deposit term (years)<input id="bfDepositYears" type="number" min="0" max="50" step="0.1" value="3"></label>
+<label>Compounding frequency<select id="bfFrequency"><option value="1">Yearly</option><option value="2">Half-yearly</option><option value="4" selected>Quarterly</option><option value="12">Monthly</option></select></label>
+</div>
+<h3>3. Insurance Coverage & Premium Affordability Planner</h3><div class="grid">
+<label>Estimated annual household income (₹)<input id="bfIncome" type="number" min="0" max="100000000000" value="600000"></label>
+<label>Annual household expenses (₹)<input id="bfExpenses" type="number" min="0" max="100000000000" value="360000"></label>
+<label>Existing liquid savings (₹)<input id="bfSavings" type="number" min="0" max="100000000000" value="200000"></label>
+<label>Outstanding loans (₹)<input id="bfDebt" type="number" min="0" max="100000000000" value="300000"></label>
+<label>Existing life cover (₹)<input id="bfCover" type="number" min="0" max="100000000000" value="500000"></label>
+<label>Proposed annual premium (₹)<input id="bfPremium" type="number" min="0" max="100000000000" value="12000"></label>
+<label>Years of income replacement to model<input id="bfYearsCover" type="number" min="0" max="50" value="10"></label>
+</div>
+<p><button type="button" onclick="bfAnalyse()">Calculate financial estimates</button> <button type="button" onclick="bfReset()">Reset</button></p><div id="bfResult" class="result" role="status" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ banking ਅਤੇ insurance estimates ਵੇਖੋ।</div>
+<h3>Official financial consumer resources</h3><ul>
+<li><a href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer">Reserve Bank of India</a></li>
+<li><a href="https://www.rbi.org.in/commonperson/English/Scripts/Home.aspx" target="_blank" rel="noopener noreferrer">RBI — Financial Education</a></li>
+<li><a href="https://www.dicgc.org.in/" target="_blank" rel="noopener noreferrer">DICGC — Deposit Insurance</a></li>
+<li><a href="https://irdai.gov.in/" target="_blank" rel="noopener noreferrer">IRDAI — Insurance regulator</a></li>
+<li><a href="https://www.policyholder.gov.in/" target="_blank" rel="noopener noreferrer">IRDAI Policyholder resources</a></li>
+<li><a href="https://www.npci.org.in/" target="_blank" rel="noopener noreferrer">NPCI — Digital payments</a></li>
+</ul>
+<p class="sub">Loan and deposit results use simplified rate assumptions and exclude taxes, fees, changing rates, prepayments and product-specific rules. The life-cover gap is a basic income-years + debt − savings − existing-cover illustration, not an insurance recommendation or underwriting decision. Premium affordability is only compared with annual income. Verify current deposit-insurance limits, rates, exclusions, waiting periods and policy terms directly with regulated institutions. Never enter bank account numbers, card details, PINs, passwords, OTPs, Aadhaar or policyholder personal data.</p></section>
 <script>
 
 
@@ -2754,6 +2785,25 @@ function govAnalyse(){
  out.textContent=report.join('\n');out.style.display='block';
 }
 function govReset(){['govDepartment','govService','govPeriod'].forEach(id=>document.getElementById(id).value='');[['govReceived',0],['govResolved',0],['govPending',0],['govOverdue',0],['govSla',15],['govAverageDays',0],['govNew',0],['govVerification',0],['govApproval',0],['govCompleted',0],['govStaff',0],['govBudget',0],['govSpent',0]].forEach(([id,v])=>document.getElementById(id).value=v);const out=document.getElementById('govResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ ਵਿਭਾਗੀ ਰਿਪੋਰਟ ਬਣਾਓ।';out.style.display='none';}
+
+function bfAnalyse(){
+ const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('bfResult');
+ const ids=['bfLoan','bfRate','bfYears','bfDeposit','bfDepositRate','bfDepositYears','bfIncome','bfExpenses','bfSavings','bfDebt','bfCover','bfPremium','bfYearsCover'];
+ for(const id of ids){const e=$(id),v=Number(e.value);if(e.value===''||!Number.isFinite(v)||v<Number(e.min)||v>Number(e.max)){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}}
+ const loan=n('bfLoan'),rate=n('bfRate')/1200,months=Math.round(n('bfYears')*12);
+ const emi=rate===0?loan/months:loan*rate*Math.pow(1+rate,months)/(Math.pow(1+rate,months)-1);
+ const total=emi*months,interest=total-loan;
+ const principal=n('bfDeposit'),dr=n('bfDepositRate')/100,years=n('bfDepositYears'),freq=Number($('bfFrequency').value);
+ const maturity=principal*Math.pow(1+dr/freq,freq*years);
+ const income=n('bfIncome'),expenses=n('bfExpenses'),savings=n('bfSavings'),debt=n('bfDebt'),cover=n('bfCover'),premium=n('bfPremium'),replaceYears=n('bfYearsCover');
+ if(expenses>income){out.textContent='Household expenses annual income ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋਣੀਆਂ ਚਾਹੀਦੀਆਂ; values ਜਾਂਚੋ।';out.style.display='block';return;}
+ const gap=Math.max(0,income*replaceYears+debt-savings-cover);
+ const money=v=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(v);
+ const pct=(a,b)=>b?(a/b*100).toFixed(2)+'%':'N/A';
+ const report=['BANKING & INSURANCE ESTIMATE REPORT','LOAN REPAYMENT','Estimated monthly EMI: '+money(emi),'Total repayment: '+money(total),'Estimated total interest: '+money(interest),'Number of monthly instalments: '+months,'DEPOSIT ESTIMATE','Estimated maturity value: '+money(maturity),'Estimated interest earned: '+money(maturity-principal),'Compounding periods per year: '+freq,'INSURANCE PLANNING (ILLUSTRATIVE)','Annual household surplus before premium: '+money(income-expenses),'Proposed premium / annual income: '+pct(premium,income),'Basic illustrative life-cover gap: '+money(gap),'Cover-gap model: (annual income × selected years) + debt − savings − existing cover, floored at zero.','Review exclusions, waiting periods, claim conditions and affordability before choosing a financial product.'];
+ out.textContent=report.join('\n');out.style.display='block';
+}
+function bfReset(){[['bfLoan',0],['bfRate',0],['bfYears',1],['bfDeposit',0],['bfDepositRate',0],['bfDepositYears',1],['bfIncome',0],['bfExpenses',0],['bfSavings',0],['bfDebt',0],['bfCover',0],['bfPremium',0],['bfYearsCover',0]].forEach(([id,v])=>document.getElementById(id).value=v);document.getElementById('bfFrequency').value='4';const out=document.getElementById('bfResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ banking ਅਤੇ insurance estimates ਵੇਖੋ।';out.style.display='none';}
 
 </script>
 </body></html>');

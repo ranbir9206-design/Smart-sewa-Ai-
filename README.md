@@ -1,3 +1,8 @@
+## Business Cash Flow Planner
+
+- A local-only 12-month forecast estimates cash receipts, operating expenses, loan instalments and closing cash balance using user-entered monthly growth assumptions.
+- This is a simplified planning model, not accounting, tax, credit or investment advice. It does not connect to bank accounts or verify actual collections and liabilities.
+
 # SMART SEVA AI
 
 India-first multilingual digital support platform for employees, families, students, organisations and the public. Initial interface languages: Punjabi, Hindi and English, with a long-term goal of responsible country-by-country expansion.

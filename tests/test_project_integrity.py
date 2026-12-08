@@ -46,6 +46,15 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('id="mfRevenueMixResult" class="result" role="status" aria-live="polite"', self.source)
         self.assertIn('breakEven=retention>0?totalCost/retention:null', self.source)
         self.assertIn('Streaming / digital revenue', self.source)
+    def test_ai_personal_tutor_has_validated_inputs_and_chat_backend(self):
+        self.assertIn('id="ai-personal-tutor"', self.source)
+        self.assertIn('function askPersonalTutor()', self.source)
+        self.assertIn('id="tutorQuestion"', self.source)
+        self.assertIn('maxlength="1800"', self.source)
+        self.assertIn("fetch('/api/chat'", self.source)
+        self.assertIn("styles={simple:", self.source)
+        self.assertIn("AI Tutor ਲਈ ਸਰਵਰ ਉੱਤੇ /api/chat", self.source)
+
     def test_smart_revision_and_mock_score_tools_validate_inputs(self):
         self.assertIn('id="smart-revision-mock-centre"', self.source)
         self.assertIn('function makeRevisionSchedule()', self.source)

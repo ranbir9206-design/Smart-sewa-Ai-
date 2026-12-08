@@ -1708,6 +1708,50 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <div class="utility-actions" style="margin-top:12px"><button class="btn" type="button" style="margin:0" onclick="pamSave()">ਨੋਟ ਸੰਭਾਲੋ</button><button type="button" class="btn" style="margin:0;background:#dce8f5" onclick="pamExport()">Export JSON</button><button type="button" class="btn" style="margin:0;background:#fee2e2;color:#7f1d1d" onclick="pamClearAll()">ਸਾਰੇ ਨੋਟ ਮਿਟਾਓ</button></div>
 <p id="pamStatus" role="status" aria-live="polite"></p><div id="pamList" aria-live="polite"></div></div></section>
 </main><footer><strong>SMART SEVA AI</strong><br><small data-en="A digital seva initiative for employees, families and communities." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।</small><br><small>© 2026 SMART SEVA AI</small></footer>
+
+<section id="global-company-opportunity-finder" style="margin-top:24px">
+<h2>🌐 Global Company Database & Business Opportunity Finder</h2>
+<p class="sub">ਕੰਪਨੀ ਦੀ ਜਾਣਕਾਰੀ, ਵਿੱਤੀ ਸੰਕੇਤ ਅਤੇ ਕਾਰੋਬਾਰੀ ਮੌਕੇ ਇੱਕ structured due-diligence worksheet ਵਿੱਚ ਜਾਂਚੋ। ਆਪਣਾ verified data ਦਰਜ ਕਰੋ।</p>
+<div class="grid">
+<div class="tool">
+<h3>🏢 Company Research Profile</h3>
+<label for="gcoName">ਕੰਪਨੀ ਦਾ ਨਾਮ</label><input id="gcoName" maxlength="120" placeholder="Company / Startup name">
+<label for="gcoCountry">ਦੇਸ਼</label><input id="gcoCountry" maxlength="80" placeholder="Country">
+<label for="gcoSector">ਉਦਯੋਗ</label><select id="gcoSector"><option>IT & Software</option><option>Manufacturing</option><option>Agriculture & Food</option><option>Energy</option><option>Healthcare & Pharma</option><option>Finance & FinTech</option><option>Retail & E-commerce</option><option>Media & Entertainment</option><option>Transport & Logistics</option><option>Education</option><option>Infrastructure</option><option>Other</option></select>
+<label for="gcoWebsite">Official website / filing source</label><input id="gcoWebsite" type="url" maxlength="300" placeholder="https://...">
+<label for="gcoRevenue">ਸਾਲਾਨਾ ਆਮਦਨ (USD)</label><input id="gcoRevenue" type="number" min="0" max="100000000000000" step="0.01">
+<label for="gcoProfit">ਸਾਲਾਨਾ ਨੈੱਟ ਨਫ਼ਾ/ਘਾਟਾ (USD)</label><input id="gcoProfit" type="number" min="-100000000000000" max="100000000000000" step="0.01">
+<label for="gcoDebt">ਕੁੱਲ ਕਰਜ਼ਾ (USD)</label><input id="gcoDebt" type="number" min="0" max="100000000000000" step="0.01">
+<label for="gcoEmployees">ਕਰਮਚਾਰੀ (ਅੰਦਾਜ਼ਾ)</label><input id="gcoEmployees" type="number" min="0" max="100000000" step="1">
+<label for="gcoNotes">ਖੋਜ ਨੋਟਸ / ਜੋਖਮ</label><textarea id="gcoNotes" maxlength="1600" rows="3" placeholder="Auditor remarks, ownership, customers, litigation, source date..."></textarea>
+</div>
+<div class="tool">
+<h3>🚀 Business Opportunity Scorecard</h3>
+<label for="gcoDemand">ਗਾਹਕ ਮੰਗ (1 ਘੱਟ – 5 ਉੱਚੀ)</label><select id="gcoDemand"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+<label for="gcoGrowth">ਮਾਰਕੀਟ ਵਾਧਾ (1–5)</label><select id="gcoGrowth"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+<label for="gcoCompetition">ਮੁਕਾਬਲੇ ਦਾ ਮੌਕਾ (1–5; 5 = ਘੱਟ ਮੁਕਾਬਲਾ)</label><select id="gcoCompetition"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+<label for="gcoRegulation">ਨਿਯਮਾਂ ਦੀ ਸੌਖ (1–5; 5 = ਸੌਖੇ)</label><select id="gcoRegulation"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+<label for="gcoExecution">ਟੀਮ / execution readiness (1–5)</label><select id="gcoExecution"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+<label for="gcoCapital">ਉਪਲਬਧ ਪੂੰਜੀ (USD)</label><input id="gcoCapital" type="number" min="0" max="100000000000000" step="0.01">
+<label for="gcoStartupCost">ਸ਼ੁਰੂਆਤੀ ਲਾਗਤ (USD)</label><input id="gcoStartupCost" type="number" min="0" max="100000000000000" step="0.01">
+<button class="btn" type="button" onclick="globalCompanyAssess()">Company & Opportunity Analyse ਕਰੋ</button>
+<button class="utility-btn" type="button" onclick="globalCompanyReset()">ਸਾਫ਼ ਕਰੋ</button>
+<div id="gcoResult" class="result" role="status" aria-live="polite"></div>
+</div>
+</div>
+<div class="tool" style="margin-top:14px">
+<h3>🔎 Official Company Research Portals</h3>
+<ul>
+<li><a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">India Ministry of Corporate Affairs</a> — company master data and filings.</li>
+<li><a href="https://www.bseindia.com/" target="_blank" rel="noopener noreferrer">BSE India</a> and <a href="https://www.nseindia.com/" target="_blank" rel="noopener noreferrer">NSE India</a> — listed-company disclosures.</li>
+<li><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener noreferrer">US SEC EDGAR</a> — US issuer filings.</li>
+<li><a href="https://find-and-update.company-information.service.gov.uk/" target="_blank" rel="noopener noreferrer">UK Companies House</a> — UK company records.</li>
+<li><a href="https://www.sedarplus.ca/" target="_blank" rel="noopener noreferrer">Canada SEDAR+</a> — Canadian public issuer filings.</li>
+</ul>
+<p class="sub">ਇਹ live company database ਜਾਂ automatic company lookup ਨਹੀਂ ਹੈ। Company name/website ਨੂੰ official registry ਅਤੇ audited filings ਨਾਲ verify ਕਰੋ। Scorecard ਤੁਹਾਡੇ self-entered estimates ਉੱਤੇ ਆਧਾਰਿਤ ਹੈ; ਇਹ investment advice, credit rating ਜਾਂ guarantee ਨਹੀਂ।</p>
+</div>
+</section>
+
 <script>
 
 
@@ -2694,6 +2738,32 @@ function farmReset(){['farmCropName','farmArea','farmYield','farmPrice','farmInp
 
 function fcMoney(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);}
 function fcEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+
+function gcoEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function globalCompanyAssess(){
+ const get=id=>document.getElementById(id),name=get('gcoName').value.trim(),country=get('gcoCountry').value.trim(),website=get('gcoWebsite').value.trim(),notes=get('gcoNotes').value.trim();
+ const revenue=Number(get('gcoRevenue').value),profit=Number(get('gcoProfit').value),debt=Number(get('gcoDebt').value),employees=Number(get('gcoEmployees').value),capital=Number(get('gcoCapital').value),startup=Number(get('gcoStartupCost').value);
+ const out=get('gcoResult');
+ const amounts=[revenue,profit,debt,employees,capital,startup];
+ if(!name||name.length>120||!country||country.length>80||!amounts.every(Number.isFinite)||revenue<0||revenue>1e14||Math.abs(profit)>1e14||debt<0||debt>1e14||employees<0||employees>1e8||!Number.isInteger(employees)||capital<0||capital>1e14||startup<0||startup>1e14){
+  out.textContent='ਕੰਪਨੀ ਦਾ ਨਾਮ, ਦੇਸ਼ ਅਤੇ ਸਾਰੇ ਅੰਕ ਸਹੀ ਭਰੋ। ਕਰਜ਼ਾ/ਆਮਦਨ/ਪੂੰਜੀ non-negative ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।';return;
+ }
+ if(website){try{const u=new URL(website);if(!['http:','https:'].includes(u.protocol))throw new Error();}catch(e){out.textContent='Website/source ਲਈ ਸਹੀ http ਜਾਂ https URL ਦਿਓ।';return;}}
+ const ratings=['gcoDemand','gcoGrowth','gcoCompetition','gcoRegulation','gcoExecution'].map(id=>Number(get(id).value));
+ if(!ratings.every(v=>Number.isInteger(v)&&v>=1&&v<=5)){out.textContent='ਸਾਰੇ score 1 ਤੋਂ 5 ਵਿਚਕਾਰ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';return;}
+ const score=Math.round(ratings.reduce((s,v)=>s+v,0)/25*100);
+ const margin=revenue>0?(profit/revenue*100):null, debtRatio=revenue>0?debt/revenue:null, capitalGap=Math.max(0,startup-capital);
+ const verdict=score>=80?'ਮਜ਼ਬੂਤ ਸ਼ੁਰੂਆਤੀ ਸੰਕੇਤ — ਡੂੰਘੀ ਜਾਂਚ ਕਰੋ':score>=60?'ਦਰਮਿਆਨਾ ਮੌਕਾ — ਕਮਜ਼ੋਰੀਆਂ ਦੀ ਜਾਂਚ ਕਰੋ':'ਉੱਚੀ ਸਾਵਧਾਨੀ — assumptions ਮੁੜ ਜਾਂਚੋ';
+ const link=website?'<p>ਦਿੱਤਾ source: <a href="'+gcoEscape(website)+'" target="_blank" rel="noopener noreferrer">'+gcoEscape(website)+'</a></p>':'<p>Official filing/source URL ਹਾਲੇ ਨਹੀਂ ਦਿੱਤਾ।</p>';
+ out.innerHTML='<h4>'+gcoEscape(name)+' — Research Snapshot</h4><p><strong>'+gcoEscape(country)+' · '+gcoEscape(get('gcoSector').value)+'</strong></p><p>Opportunity score: <strong>'+score+'/100</strong> — '+verdict+'</p><ul><li>Revenue: $'+revenue.toLocaleString('en-US')+'</li><li>Net profit/loss: $'+profit.toLocaleString('en-US')+(margin===null?'':' ('+margin.toFixed(1)+'% margin)')+'</li><li>Debt: $'+debt.toLocaleString('en-US')+(debtRatio===null?'':' ('+debtRatio.toFixed(2)+' × annual revenue)')+'</li><li>Employees: '+employees.toLocaleString('en-US')+'</li><li>Capital gap vs startup cost: $'+capitalGap.toLocaleString('en-US')+'</li></ul>'+link+(notes?'<p><strong>Research notes:</strong> '+gcoEscape(notes)+'</p>':'')+'<p class="sub">Weighted equally across demand, growth, competition opportunity, regulatory ease and execution readiness. Not a valuation or forecast.</p>';
+}
+function globalCompanyReset(){
+ ['gcoName','gcoCountry','gcoWebsite','gcoRevenue','gcoProfit','gcoDebt','gcoEmployees','gcoNotes','gcoCapital','gcoStartupCost'].forEach(id=>document.getElementById(id).value='');
+ ['gcoDemand','gcoGrowth','gcoCompetition','gcoRegulation','gcoExecution'].forEach(id=>document.getElementById(id).value='3');
+ document.getElementById('gcoSector').selectedIndex=0;
+ document.getElementById('gcoResult').textContent='Company profile ਭਰ ਕੇ research score ਬਣਾਓ।';
+}
 
 function gbrEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function globalBusinessCompare(){

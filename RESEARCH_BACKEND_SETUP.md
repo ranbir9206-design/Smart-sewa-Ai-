@@ -2,9 +2,11 @@
 
 **Status:** Backend route code has been added to the repository. It is not live until the site is deployed on a compatible Cloudflare Pages project and the required secrets are configured.
 
-## Route
+## Routes
 
-`POST /api/research` is implemented in `functions/api/research.js`.
+- `GET /api/status` is implemented in `functions/api/status.js`. It reports whether required environment variables are present for each backend capability. It never returns secret values and does not make billable provider calls; a green configuration flag does not prove provider connectivity.
+- `POST /api/research` is implemented in `functions/api/research.js`.
+- `POST /api/chat`, `POST /api/document` and `POST /api/compare` are implemented in their matching files under `functions/api/`.
 
 ## Required server-side secrets
 
@@ -46,10 +48,11 @@ Send JSON to `/api/research` using a POST request. Supported language values are
 2. Add the secrets above through the hosting dashboard.
 3. Set `ALLOWED_ORIGINS` to the exact deployed website origin.
 4. Test with non-sensitive public questions only.
-5. Confirm the no-key case returns `503 not_configured`, same-origin requests work, unapproved cross-origin requests are rejected, and provider failures do not produce fabricated citations.
-6. Confirm API keys never appear in browser source, network responses, or repository files.
-7. Add rate limiting and usage caps before allowing public access.
-8. Run citation-quality and security tests before describing the feature as production-ready.
+5. Open `/api/status` and confirm it reports configuration flags only; it must not expose secret values.
+6. Confirm the no-key case returns `503 not_configured`, same-origin requests work, unapproved cross-origin requests are rejected, and provider failures do not produce fabricated citations.
+7. Confirm API keys never appear in browser source, network responses, or repository files.
+8. Add rate limiting and usage caps before allowing public access.
+9. Run citation-quality and security tests before describing the feature as production-ready.
 
 Never enter Aadhaar/PAN numbers, passwords, OTPs, bank details, or confidential employee records into research prompts.
 

@@ -49,7 +49,7 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 
 <section id="smart-dashboard" aria-labelledby="dashboardTitle" style="margin-top:22px">
 <div class="tool">
-<div class="dashboard-bar"><div><h2 id="dashboardTitle">⚡ Smart Quick Access | ਤੁਰੰਤ ਸੇਵਾਵਾਂ</h2><p class="sub">ਆਪਣੀ ਲੋੜ ਵਾਲਾ ਸੈਕਸ਼ਨ ਸਿੱਧਾ ਖੋਲ੍ਹੋ।</p></div><div class="utility-actions"><span id="connectionStatus" role="status">● ਕਨੈਕਸ਼ਨ ਜਾਂਚ ਰਿਹਾ ਹੈ</span><button class="utility-btn" id="themeToggle" type="button" aria-pressed="false" onclick="toggleTheme()">🌙 Dark Mode</button></div></div>
+<div class="dashboard-bar"><div><h2 id="dashboardTitle">⚡ Smart Quick Access | ਤੁਰੰਤ ਸੇਵਾਵਾਂ</h2><p class="sub">ਆਪਣੀ ਲੋੜ ਵਾਲਾ ਸੈਕਸ਼ਨ ਸਿੱਧਾ ਖੋਲ੍ਹੋ।</p></div><div class="utility-actions"><span id="connectionStatus" role="status">● ਕਨੈਕਸ਼ਨ ਜਾਂਚ ਰਿਹਾ ਹੈ</span><button class="utility-btn" id="installAppBtn" type="button" onclick="installSmartApp()">📲 Install App</button><button class="utility-btn" id="themeToggle" type="button" aria-pressed="false" onclick="toggleTheme()">🌙 Dark Mode</button></div></div>
 <div class="quick-grid">
 <a class="quick-link" href="#exam-preparation"><span>🎯</span> Exam Preparation</a>
 <a class="quick-link" href="#employee-tools"><span>🧑‍💼</span> Employee Tools</a>
@@ -450,6 +450,12 @@ function nextExamQuestion(){
  const box=document.getElementById('examQuizChoices');box.replaceChildren();
  q.a.forEach((v,i)=>{const b=document.createElement('button');b.className='btn';b.style.margin='4px';b.textContent=v;b.onclick=()=>{if(examQAnswered)return;examQAnswered=true;if(i===q.c){examQScore++;document.getElementById('examQuizScore').textContent=examQScore}document.getElementById('examQuizFeedback').textContent=(i===q.c?'ਸਹੀ ਜਵਾਬ! ✅ ':'ਸਹੀ ਜਵਾਬ: '+q.a[q.c]+'. ')+q.e;box.querySelectorAll('button').forEach(x=>x.disabled=true)};box.appendChild(b)});
 }
+
+
+let smartInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();smartInstallPrompt=event;const b=document.getElementById('installAppBtn');if(b)b.textContent='📲 Install SMART SEVA AI'});
+window.addEventListener('appinstalled',()=>{smartInstallPrompt=null;const b=document.getElementById('installAppBtn');if(b)b.textContent='✅ App Installed'});
+async function installSmartApp(){if(smartInstallPrompt){smartInstallPrompt.prompt();await smartInstallPrompt.userChoice;smartInstallPrompt=null;return}const ua=navigator.userAgent||'';if(/iPhone|iPad|iPod/i.test(ua)){alert('iPhone ਉੱਤੇ Safari ਵਿੱਚ Share ਬਟਨ ਦਬਾਓ, ਫਿਰ “Add to Home Screen” ਚੁਣੋ।')}else{alert('ਜੇ Install ਵਿਕਲਪ ਨਹੀਂ ਆ ਰਿਹਾ, ਤਾਂ ਪਹਿਲਾਂ ਵੈੱਬਸਾਈਟ ਨੂੰ HTTPS ਉੱਤੇ ਖੋਲ੍ਹੋ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਦੇ menu ਵਿੱਚ “Install app” ਜਾਂ “Add to Home Screen” ਵੇਖੋ।')}}
 
 function toggleTheme(){const dark=document.body.classList.toggle('dark-mode');try{localStorage.setItem('smartSevaTheme',dark?'dark':'light')}catch(e){}const b=document.getElementById('themeToggle');b.setAttribute('aria-pressed',String(dark));b.textContent=dark?'☀️ Light Mode':'🌙 Dark Mode'}
 function initSmartUtilities(){let dark=false;try{dark=localStorage.getItem('smartSevaTheme')==='dark'}catch(e){}if(dark){document.body.classList.add('dark-mode');const b=document.getElementById('themeToggle');if(b){b.setAttribute('aria-pressed','true');b.textContent='☀️ Light Mode'}}const status=document.getElementById('connectionStatus');const update=()=>{status.textContent=navigator.onLine?'● Online':'● Offline — saved page may still work';status.style.color=navigator.onLine?'#b9f6ca':'#ffe0a6'};update();window.addEventListener('online',update);window.addEventListener('offline',update)}

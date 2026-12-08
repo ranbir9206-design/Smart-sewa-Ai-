@@ -494,3 +494,16 @@ def test_global_legal_services_law_justice_centre_has_case_timeline_documents_an
     assert "function lawReset()" in html
     assert "https://www.indiacode.nic.in/" in html
     assert "https://ecourts.gov.in/" in html
+
+
+def test_global_agriculture_dairy_livestock_food_processing_centre_has_crop_dairy_and_processing_tools():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="global-agriculture-dairy-livestock-food-processing-centre"' in html
+    assert 'id="agArea"' in html
+    assert 'id="agAnimals"' in html
+    assert 'id="agMilk"' in html
+    assert 'id="agRaw"' in html
+    assert "function agAnalyse()" in html
+    assert "function agReset()" in html
+    assert "https://www.fssai.gov.in/" in html
+    assert "https://www.nddb.coop/" in html

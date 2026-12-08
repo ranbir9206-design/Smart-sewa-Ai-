@@ -2037,6 +2037,36 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div><p><button type="button" onclick="hcAnalyse()">Analyse facility operations</button> <button type="button" onclick="hcReset()">Reset</button></p><div id="hcResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ operational estimate ਬਣਾਓ।</div>
 <h3>Official healthcare resources</h3><ul><li><a href="https://www.mohfw.gov.in/" target="_blank" rel="noopener">Ministry of Health & Family Welfare, India</a></li><li><a href="https://www.nha.gov.in/" target="_blank" rel="noopener">National Health Authority</a></li><li><a href="https://www.nabh.co/" target="_blank" rel="noopener">NABH quality and accreditation</a></li><li><a href="https://www.who.int/" target="_blank" rel="noopener">World Health Organization</a></li><li><a href="https://cdsco.gov.in/" target="_blank" rel="noopener">Central Drugs Standard Control Organisation</a></li></ul>
 <p class="sub">ਇਹ ਸਿਰਫ਼ administrative planning tool ਹੈ। ਇਹ diagnosis, triage, treatment, prescription, clinical staffing standard, medicine safety, infection-control protocol ਜਾਂ emergency decision ਨਹੀਂ ਦਿੰਦਾ। ਸਥਾਨਕ ਕਾਨੂੰਨ, clinical governance ਅਤੇ qualified healthcare professionals ਦੀਆਂ ਹਦਾਇਤਾਂ ਲਾਜ਼ਮੀ ਹਨ।</p></section>
+<section class="card" id="global-university-management-centre"><h2>🎓 Global University & Higher Education Management Centre</h2><p>University planning ਲਈ admissions, fee affordability, attendance, academic progress ਅਤੇ placement readiness ਦੇ calculators। ਅਸਲ eligibility ਅਤੇ policies ਸੰਸਥਾ ਦੇ ਅਧਿਕਾਰਤ ਨਿਯਮਾਂ ਨਾਲ verify ਕਰੋ।</p>
+<h3>Admission & Eligibility Planning</h3><div class="grid">
+<label>University / Institution<input id="uniName" maxlength="100" placeholder="University name"></label>
+<label>Programme / Course<input id="uniCourse" maxlength="100" placeholder="Programme name"></label>
+<label>Applicant qualifying marks (%)<input id="uniMarks" type="number" min="0" max="100" step="0.01" value="75"></label>
+<label>Published minimum marks (%)<input id="uniCutoff" type="number" min="0" max="100" step="0.01" value="60"></label>
+<label>Required subject prerequisites met?<select id="uniPrereq"><option value="yes">Yes</option><option value="no">No / Not confirmed</option></select></label>
+</div>
+<h3>Fee & Scholarship Planner</h3><div class="grid">
+<label>Annual tuition fee (₹)<input id="uniTuition" type="number" min="0" max="100000000" value="80000"></label>
+<label>Other annual fees (₹)<input id="uniOtherFee" type="number" min="0" max="100000000" value="15000"></label>
+<label>Annual scholarship / aid (₹)<input id="uniAid" type="number" min="0" max="100000000" value="25000"></label>
+<label>Study duration (years)<input id="uniYears" type="number" min="1" max="15" step="1" value="3"></label>
+</div>
+<h3>Attendance & Academic Progress</h3><div class="grid">
+<label>Classes held<input id="uniHeld" type="number" min="0" max="1000000" value="100"></label>
+<label>Classes attended<input id="uniAttended" type="number" min="0" max="1000000" value="85"></label>
+<label>Required attendance (%)<input id="uniRequired" type="number" min="0" max="100" step="0.1" value="75"></label>
+<label>Completed credits<input id="uniCreditsDone" type="number" min="0" max="10000" value="60"></label>
+<label>Total programme credits<input id="uniCreditsTotal" type="number" min="1" max="10000" value="120"></label>
+</div>
+<h3>Placement Readiness</h3><div class="grid">
+<label>Technical / subject skills (0–5)<input id="uniSkill1" type="number" min="0" max="5" step="0.5" value="3"></label>
+<label>Communication (0–5)<input id="uniSkill2" type="number" min="0" max="5" step="0.5" value="3"></label>
+<label>Problem solving (0–5)<input id="uniSkill3" type="number" min="0" max="5" step="0.5" value="3"></label>
+<label>Projects / internship experience (0–5)<input id="uniSkill4" type="number" min="0" max="5" step="0.5" value="2"></label>
+</div>
+<p><button type="button" onclick="uniAnalyse()">Analyse university plan</button> <button type="button" onclick="uniReset()">Reset</button></p><div id="uniResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ university planning report ਬਣਾਓ।</div>
+<h3>Official higher education resources</h3><ul><li><a href="https://www.ugc.gov.in/" target="_blank" rel="noopener">University Grants Commission (UGC)</a></li><li><a href="https://www.education.gov.in/" target="_blank" rel="noopener">Ministry of Education, India</a></li><li><a href="https://www.aicte-india.org/" target="_blank" rel="noopener">AICTE</a></li><li><a href="https://www.naac.gov.in/" target="_blank" rel="noopener">NAAC</a></li><li><a href="https://www.nirfindia.org/" target="_blank" rel="noopener">NIRF</a></li><li><a href="https://scholarships.gov.in/" target="_blank" rel="noopener">National Scholarship Portal</a></li></ul>
+<p class="sub">ਇਹ planning estimates ਹਨ, admission offer, official merit list, scholarship sanction, attendance eligibility, GPA/CGPA conversion ਜਾਂ placement guarantee ਨਹੀਂ। University prospectus, current regulations ਅਤੇ authorised offices ਤੋਂ ਪੁਸ਼ਟੀ ਕਰੋ।</p></section>
 <script>
 
 
@@ -2466,6 +2496,20 @@ function smartModuleAIInstall(){
  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',smartModuleAIInstall);else smartModuleAIInstall();
+
+
+function uniAnalyse(){
+ const ids=['uniMarks','uniCutoff','uniTuition','uniOtherFee','uniAid','uniYears','uniHeld','uniAttended','uniRequired','uniCreditsDone','uniCreditsTotal','uniSkill1','uniSkill2','uniSkill3','uniSkill4'];
+ const v=ids.map(id=>Number(document.getElementById(id).value));
+ const limits=[100,100,1e8,1e8,1e8,15,1e6,1e6,100,10000,10000,5,5,5,5],out=document.getElementById('uniResult');
+ if(v.some((n,i)=>!Number.isFinite(n)||n<0||n>limits[i])||v[5]<1||!Number.isInteger(v[5])||!Number.isInteger(v[6])||!Number.isInteger(v[7])||v[7]>v[6]||v[10]<1||v[9]>v[10]){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾ ਵਿੱਚ ਭਰੋ। Attended classes held ਤੋਂ ਵੱਧ ਅਤੇ completed credits total credits ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੇ।';return;}
+ const [marks,cutoff,tuition,otherFee,aid,years,held,attended,required,creditsDone,creditsTotal,...skills]=v;
+ if(aid>tuition+otherFee){out.textContent='Scholarship/aid ਕੁੱਲ annual fees ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੀ।';return;}
+ const prereq=document.getElementById('uniPrereq').value==='yes',meetsMarks=marks>=cutoff,admission=meetsMarks&&prereq,attendance=held>0?attended/held*100:null,attendanceNeeded=attendance!==null&&attendance<required&&required<100?Math.ceil((required*held-attended)/(1-required/100)):0,annualNet=tuition+otherFee-aid,totalNet=annualNet*years,creditProgress=creditsDone/creditsTotal*100,skillAvg=skills.reduce((a,b)=>a+b,0)/skills.length,esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+ const name=esc(document.getElementById('uniName').value.trim()||'University'),course=esc(document.getElementById('uniCourse').value.trim()||'Programme');
+ out.innerHTML='<h3>'+name+' — '+course+'</h3><p>Admission screening: <strong>'+(admission?'Entered marks and prerequisite meet the entered criteria':'Criteria not yet met / prerequisite unconfirmed')+'</strong>. This is not an admission decision.</p><p>Annual net fee after entered aid: <strong>'+money(annualNet)+'</strong>; indicative total for '+years+' years: <strong>'+money(totalNet)+'</strong> (assumes fees and aid do not change).</p><p>Attendance: <strong>'+(attendance===null?'No classes recorded':attendance.toFixed(1)+'%')+'</strong> versus entered target '+required+'%'+(attendanceNeeded>0?'; at least '+attendanceNeeded+' additional consecutive attended classes with no further absences would be needed to reach target.':'')+'</p><p>Credit completion: <strong>'+creditProgress.toFixed(1)+'%</strong> ('+creditsDone+'/'+creditsTotal+')</p><p>Self-rated placement skill average: <strong>'+skillAvg.toFixed(1)+'/5</strong>. Use the lowest-rated skill areas to plan practice.</p><p class="sub">Attendance projection assumes every next class is attended. Admission criteria may include category, entrance tests, subject combinations, domicile and other conditions not modelled here. Fees may change; no GPA conversion or placement probability is inferred.</p>';
+}
+function uniReset(){const d={uniMarks:'75',uniCutoff:'60',uniTuition:'80000',uniOtherFee:'15000',uniAid:'25000',uniYears:'3',uniHeld:'100',uniAttended:'85',uniRequired:'75',uniCreditsDone:'60',uniCreditsTotal:'120',uniSkill1:'3',uniSkill2:'3',uniSkill3:'3',uniSkill4:'2'};Object.entries(d).forEach(([id,val])=>document.getElementById(id).value=val);document.getElementById('uniName').value='';document.getElementById('uniCourse').value='';document.getElementById('uniPrereq').value='yes';document.getElementById('uniResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ university planning report ਬਣਾਓ।';}
 
 </script>
 </body></html>');

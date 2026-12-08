@@ -209,3 +209,12 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Validates numeric ranges and ensures recycled/diverted waste does not exceed generated waste. All results are screening estimates, not verified GHG inventories, pollution compliance reports, carbon credits or regulatory filings.
 - Official resources include MoEFCC, CPCB, IPCC, UNEP and GHG Protocol. Confirm current emission factors, reporting boundaries, local permits, waste rules and environmental obligations with competent authorities.
 - No live pollution sensor, weather/climate feed, utility data, emissions registry, carbon-credit marketplace or compliance filing integration is connected.
+
+
+## Global Water Management & Smart Agriculture Centre
+
+- Estimate seasonal crop irrigation requirement from user-entered crop water demand, effective rainfall, farm area and application efficiency; compare gross water requirement with available water.
+- Estimate entered water, pumping and crop-input costs, crop revenue and an indicative margin using manually supplied yield and sale price.
+- Validates numeric ranges and positive farm area/efficiency. Uses 1 mm over 1 acre = approximately 4.0469 m³.
+- Official resources: Central Ground Water Board, India-WRIS, IMD, Punjab Agriculture Department and ICAR. Verify crop-specific coefficients, local weather, soil conditions, water quality and groundwater rules with competent authorities.
+- No live weather, rainfall, soil moisture, groundwater level, mandi prices, satellite data, irrigation controller or farm sensor integration is connected.

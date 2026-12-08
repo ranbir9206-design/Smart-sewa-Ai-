@@ -2067,6 +2067,36 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <p><button type="button" onclick="uniAnalyse()">Analyse university plan</button> <button type="button" onclick="uniReset()">Reset</button></p><div id="uniResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ university planning report ਬਣਾਓ।</div>
 <h3>Official higher education resources</h3><ul><li><a href="https://www.ugc.gov.in/" target="_blank" rel="noopener">University Grants Commission (UGC)</a></li><li><a href="https://www.education.gov.in/" target="_blank" rel="noopener">Ministry of Education, India</a></li><li><a href="https://www.aicte-india.org/" target="_blank" rel="noopener">AICTE</a></li><li><a href="https://www.naac.gov.in/" target="_blank" rel="noopener">NAAC</a></li><li><a href="https://www.nirfindia.org/" target="_blank" rel="noopener">NIRF</a></li><li><a href="https://scholarships.gov.in/" target="_blank" rel="noopener">National Scholarship Portal</a></li></ul>
 <p class="sub">ਇਹ planning estimates ਹਨ, admission offer, official merit list, scholarship sanction, attendance eligibility, GPA/CGPA conversion ਜਾਂ placement guarantee ਨਹੀਂ। University prospectus, current regulations ਅਤੇ authorised offices ਤੋਂ ਪੁਸ਼ਟੀ ਕਰੋ।</p></section>
+<section class="card" id="global-school-digital-learning-centre"><h2>🏫 Global School & Digital Learning Management Centre</h2><p>School operations ਲਈ class capacity, attendance, fee planning, exam performance ਅਤੇ homework progress ਦੇ calculators। ਇੱਥੇ ਬੱਚਿਆਂ ਦੇ ਪੂਰੇ ਨਾਂ, ਪਤੇ, contact details ਜਾਂ ਹੋਰ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਨਾ ਭਰੋ।</p>
+<h3>Classroom & Student Planning</h3><div class="grid">
+<label>School / Campus<input id="schCampus" maxlength="100" placeholder="School name"></label>
+<label>Class / Grade<input id="schGrade" maxlength="50" placeholder="e.g. Grade 8"></label>
+<label>Enrolled learners<input id="schEnrolled" type="number" min="0" max="1000000" value="40"></label>
+<label>Available classrooms<input id="schRooms" type="number" min="0" max="100000" value="2"></label>
+<label>Safe planning capacity per room<input id="schCapacity" type="number" min="1" max="1000" value="30"></label>
+</div>
+<h3>Attendance Management</h3><div class="grid">
+<label>School days held<input id="schDaysHeld" type="number" min="0" max="1000" value="100"></label>
+<label>Days attended<input id="schDaysAttended" type="number" min="0" max="1000" value="88"></label>
+<label>Attendance target (%)<input id="schAttendanceTarget" type="number" min="0" max="100" step="0.1" value="75"></label>
+</div>
+<h3>School Fee Planner</h3><div class="grid">
+<label>Tuition fee per term (₹)<input id="schTuition" type="number" min="0" max="100000000" value="12000"></label>
+<label>Other fees per term (₹)<input id="schOtherFee" type="number" min="0" max="100000000" value="3000"></label>
+<label>Scholarship / concession (₹)<input id="schAid" type="number" min="0" max="100000000" value="2000"></label>
+<label>Terms per academic year<input id="schTerms" type="number" min="1" max="6" value="2"></label>
+<label>Fee already paid (₹)<input id="schPaid" type="number" min="0" max="100000000" value="5000"></label>
+</div>
+<h3>Exam & Learning Progress</h3><div class="grid">
+<label>Maximum exam marks<input id="schMaxMarks" type="number" min="1" max="100000" value="100"></label>
+<label>Marks obtained<input id="schMarks" type="number" min="0" max="100000" value="78"></label>
+<label>Previous exam percentage<input id="schPrevious" type="number" min="0" max="100" step="0.01" value="70"></label>
+<label>Homework tasks assigned<input id="schTasks" type="number" min="0" max="100000" value="20"></label>
+<label>Homework tasks completed<input id="schCompleted" type="number" min="0" max="100000" value="16"></label>
+</div>
+<p><button type="button" onclick="schAnalyse()">Generate school report</button> <button type="button" onclick="schReset()">Reset</button></p><div id="schResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ school planning report ਬਣਾਓ।</div>
+<h3>Official education resources</h3><ul><li><a href="https://www.education.gov.in/" target="_blank" rel="noopener">Ministry of Education, India</a></li><li><a href="https://www.cbse.gov.in/" target="_blank" rel="noopener">CBSE</a></li><li><a href="https://ncert.nic.in/" target="_blank" rel="noopener">NCERT</a></li><li><a href="https://samagra.education.gov.in/" target="_blank" rel="noopener">Samagra Shiksha</a></li><li><a href="https://www.unesco.org/en/education" target="_blank" rel="noopener">UNESCO Education</a></li></ul>
+<p class="sub">ਇਹ ਸਿਰਫ਼ school administration ਅਤੇ learning progress planning ਲਈ ਹੈ। ਇਹ official attendance register, report card, board result, fee demand notice, student assessment ਜਾਂ school safety approval ਨਹੀਂ। ਸੰਸਥਾ ਦੇ ਨਿਯਮ ਅਤੇ ਅਧਿਕਾਰਤ records ਹੀ ਅੰਤਿਮ ਹਨ।</p></section>
 <script>
 
 
@@ -2510,6 +2540,23 @@ function uniAnalyse(){
  out.innerHTML='<h3>'+name+' — '+course+'</h3><p>Admission screening: <strong>'+(admission?'Entered marks and prerequisite meet the entered criteria':'Criteria not yet met / prerequisite unconfirmed')+'</strong>. This is not an admission decision.</p><p>Annual net fee after entered aid: <strong>'+money(annualNet)+'</strong>; indicative total for '+years+' years: <strong>'+money(totalNet)+'</strong> (assumes fees and aid do not change).</p><p>Attendance: <strong>'+(attendance===null?'No classes recorded':attendance.toFixed(1)+'%')+'</strong> versus entered target '+required+'%'+(attendanceNeeded>0?'; at least '+attendanceNeeded+' additional consecutive attended classes with no further absences would be needed to reach target.':'')+'</p><p>Credit completion: <strong>'+creditProgress.toFixed(1)+'%</strong> ('+creditsDone+'/'+creditsTotal+')</p><p>Self-rated placement skill average: <strong>'+skillAvg.toFixed(1)+'/5</strong>. Use the lowest-rated skill areas to plan practice.</p><p class="sub">Attendance projection assumes every next class is attended. Admission criteria may include category, entrance tests, subject combinations, domicile and other conditions not modelled here. Fees may change; no GPA conversion or placement probability is inferred.</p>';
 }
 function uniReset(){const d={uniMarks:'75',uniCutoff:'60',uniTuition:'80000',uniOtherFee:'15000',uniAid:'25000',uniYears:'3',uniHeld:'100',uniAttended:'85',uniRequired:'75',uniCreditsDone:'60',uniCreditsTotal:'120',uniSkill1:'3',uniSkill2:'3',uniSkill3:'3',uniSkill4:'2'};Object.entries(d).forEach(([id,val])=>document.getElementById(id).value=val);document.getElementById('uniName').value='';document.getElementById('uniCourse').value='';document.getElementById('uniPrereq').value='yes';document.getElementById('uniResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ university planning report ਬਣਾਓ।';}
+
+
+function schAnalyse(){
+ const ids=['schEnrolled','schRooms','schCapacity','schDaysHeld','schDaysAttended','schAttendanceTarget','schTuition','schOtherFee','schAid','schTerms','schPaid','schMaxMarks','schMarks','schPrevious','schTasks','schCompleted'];
+ const v=ids.map(id=>Number(document.getElementById(id).value));
+ const limits=[1e6,1e5,1000,1000,1000,100,1e8,1e8,1e8,6,1e8,1e5,1e5,100,1e5,1e5],out=document.getElementById('schResult');
+ if(v.some((n,i)=>!Number.isFinite(n)||n<0||n>limits[i])||v[2]<1||v[9]<1||!Number.isInteger(v[9])||v[11]<1||v[12]>v[11]||v[4]>v[3]||v[15]>v[14]){
+  out.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾ ਵਿੱਚ ਭਰੋ। Attended days held ਤੋਂ, completed homework assigned tasks ਤੋਂ ਅਤੇ marks maximum marks ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੇ।';return;
+ }
+ const [enrolled,rooms,roomCapacity,daysHeld,daysAttended,attendanceTarget,tuition,otherFee,aid,terms,paid,maxMarks,marks,previous,tasks,completed]=v;
+ if(aid>tuition+otherFee){out.textContent='Scholarship / concession ਇੱਕ term ਦੀ ਕੁੱਲ fees ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੀ।';return;}
+ const totalCapacity=rooms*roomCapacity,capacityGap=Math.max(0,enrolled-totalCapacity),attendance=daysHeld?daysAttended/daysHeld*100:null,attendanceGap=attendance!==null&&attendance<attendanceTarget&&attendanceTarget<100?Math.ceil((attendanceTarget*daysHeld-daysAttended)/(1-attendanceTarget/100)):0,netTerm=tuition+otherFee-aid,annualFee=netTerm*terms,balance=Math.max(0,annualFee-paid),examPct=marks/maxMarks*100,change=examPct-previous,homeworkPct=tasks?completed/tasks*100:null;
+ const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+ const campus=esc(document.getElementById('schCampus').value.trim()||'School'),grade=esc(document.getElementById('schGrade').value.trim()||'Class');
+ out.innerHTML='<h3>'+campus+' — '+grade+'</h3><p>Enrolment: <strong>'+enrolled+'</strong>; planned classroom capacity: <strong>'+totalCapacity+'</strong>; capacity gap: <strong>'+capacityGap+'</strong></p><p>Attendance: <strong>'+(attendance===null?'No days recorded':attendance.toFixed(1)+'%')+'</strong> against target '+attendanceTarget+'%'+(attendanceGap>0?'; illustrative consecutive attended days needed to reach target: '+attendanceGap: '')+'</p><p>Net fee per term: <strong>'+money(netTerm)+'</strong>; estimated annual fee: <strong>'+money(annualFee)+'</strong>; balance after entered payment: <strong>'+money(balance)+'</strong></p><p>Exam result: <strong>'+examPct.toFixed(1)+'%</strong>; change from previous entered percentage: <strong>'+(change>=0?'+':'')+change.toFixed(1)+' percentage points</strong></p><p>Homework completion: <strong>'+(homeworkPct===null?'No tasks recorded':homeworkPct.toFixed(1)+'%')+'</strong></p><p class="sub">Attendance projection assumes every next school day is attended. Classroom capacity is a user-defined planning value, not a statutory class-size standard. Fee estimates assume terms and fees remain unchanged; school-specific exemptions and due dates are not modelled.</p>';
+}
+function schReset(){const d={schEnrolled:'40',schRooms:'2',schCapacity:'30',schDaysHeld:'100',schDaysAttended:'88',schAttendanceTarget:'75',schTuition:'12000',schOtherFee:'3000',schAid:'2000',schTerms:'2',schPaid:'5000',schMaxMarks:'100',schMarks:'78',schPrevious:'70',schTasks:'20',schCompleted:'16'};Object.entries(d).forEach(([id,val])=>document.getElementById(id).value=val);['schCampus','schGrade'].forEach(id=>document.getElementById(id).value='');document.getElementById('schResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ school planning report ਬਣਾਓ।';}
 
 </script>
 </body></html>');

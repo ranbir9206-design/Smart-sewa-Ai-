@@ -58,6 +58,7 @@ class ProjectIntegrityTests(unittest.TestCase):
     def test_research_and_chat_routes_exist(self):
         self.assertTrue((ROOT / "functions" / "api" / "research.js").exists())
         self.assertTrue((ROOT / "functions" / "api" / "document.js").exists())
+        self.assertTrue((ROOT / "functions" / "api" / "compare.js").exists())
         self.assertTrue((ROOT / "functions" / "api" / "chat.js").exists())
         self.assertTrue((ROOT / "SMART_CENTRAL_AI_BRAIN.md").exists())
 
@@ -79,6 +80,14 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn("arrayBuffer()", document)
         self.assertIn("untrusted", document)
         self.assertIn("/api/document", self.source)
+        self.assertIn("/api/compare", self.source)
+        self.assertIn("rule-circular-comparison", self.source)
+        comparison = (ROOT / "functions" / "api" / "compare.js").read_text(encoding="utf-8")
+        self.assertIn("MAX_BODY_BYTES", comparison)
+        self.assertIn("arrayBuffer()", comparison)
+        self.assertIn("allowedOrigin", comparison)
+        self.assertIn("untrusted data", comparison)
+        self.assertIn("supersession", comparison)
         self.assertIn("diExtractPdf", self.source)
         self.assertIn("pdfjsLib", self.source)
         self.assertIn("eng+hin+pan", self.source)

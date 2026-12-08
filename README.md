@@ -268,3 +268,13 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Links to SWAYAM, e-PG Pathshala, National Digital Library of India, DOAB, DOAJ, Google Scholar and UNESCO open educational resources.
 - Calculations use only values entered in the browser. No LMS, library account, paid journal database, plagiarism checker, course certificate, journal peer-review or research originality verification is connected. Check provider fees, licences, copyright and source credibility independently.
 - The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.
+
+
+## Global Skill Development, Professional Training & Certification Centre
+
+- Provides a five-area self-rating for technical/job, digital, communication, problem-solving and teamwork skills; highlights up to three lowest-rated areas as practice priorities.
+- Tracks a target career, experience, course/provider, planned and completed training hours, weekly study time, certification status and target date.
+- Compares entered course fees with a user-entered training budget and estimates remaining learning weeks from planned weekly hours.
+- Official resources include Skill India Digital Hub, NSDC, National Career Service, SWAYAM, NTA and ILO skills resources.
+- Self-assessment and budget estimates only; no certificate accreditation verification, exam booking, licence validation, provider connection, job placement or certificate-registry integration.
+- The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.

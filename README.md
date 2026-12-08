@@ -201,3 +201,11 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Factory planner estimates net machine hours, theoretical capacity, planned load, target attainment, quality yield, a simplified capacity-times-quality indicator, total entered production cost, and cost per good unit.
 - Validates non-negative inputs, downtime against available hours, and good units against actual output. User-entered estimates only; no PLC/IoT/SCADA/MES/ERP connection, predictive maintenance, live machine telemetry, or certified engineering audit.
 - Links to BIS, DPIIT, UNIDO, and ISO standards resources. Verify current product standards, machine safety, electrical, labour, and environmental obligations with qualified professionals and official authorities.
+
+
+## Global Environment, Climate Change & Sustainability Centre
+
+- Estimate monthly and annual electricity/fuel emissions using user-entered emission factors; track water consumption, waste diversion, remaining waste, annual savings and simple green-project payback.
+- Validates numeric ranges and ensures recycled/diverted waste does not exceed generated waste. All results are screening estimates, not verified GHG inventories, pollution compliance reports, carbon credits or regulatory filings.
+- Official resources include MoEFCC, CPCB, IPCC, UNEP and GHG Protocol. Confirm current emission factors, reporting boundaries, local permits, waste rules and environmental obligations with competent authorities.
+- No live pollution sensor, weather/climate feed, utility data, emissions registry, carbon-credit marketplace or compliance filing integration is connected.

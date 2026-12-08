@@ -520,3 +520,16 @@ def test_global_real_estate_construction_infrastructure_property_centre_has_budg
     assert "function reReset()" in html
     assert "https://bis.gov.in/" in html
     assert "https://rera.gov.in/" in html
+
+
+def test_global_transport_vehicles_aviation_smart_mobility_centre_has_fleet_ev_maintenance_and_capacity_tools():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="global-transport-vehicles-aviation-smart-mobility-centre"' in html
+    assert 'id="tmVehicles"' in html
+    assert 'id="tmEvCount"' in html
+    assert 'id="tmServiceInterval"' in html
+    assert 'id="tmSeats"' in html
+    assert "function tmAnalyse()" in html
+    assert "function tmReset()" in html
+    assert "https://parivahan.gov.in/" in html
+    assert "https://www.dgca.gov.in/" in html

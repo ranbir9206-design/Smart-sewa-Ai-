@@ -340,9 +340,13 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <div class="card">
 <label for="diDocName">ਦਸਤਾਵੇਜ਼ ਦਾ ਨਾਮ (ਵਿਕਲਪਿਕ)</label>
 <input id="diDocName" maxlength="160" placeholder="ਜਿਵੇਂ BBMB Office Order No. ...">
+<label for="diPdfFile">PDF ਅਪਲੋਡ ਕਰੋ (ਵੱਧ ਤੋਂ ਵੱਧ 8 MB)</label>
+<input id="diPdfFile" type="file" accept="application/pdf,.pdf">
+<button class="btn" id="diExtractBtn" type="button" style="margin:8px 0" onclick="diExtractPdf()">📄 PDF ਪੜ੍ਹੋ ਅਤੇ ਟੈਕਸਟ ਕੱਢੋ</button>
+<p id="diExtractStatus" class="sub" aria-live="polite">PDF ਦੇ ਪੰਨੇ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਪੜ੍ਹੇ ਜਾਣਗੇ। ਸਕੈਨ ਕੀਤੇ ਪੰਨਿਆਂ ਲਈ OCR ਦੀ ਕੋਸ਼ਿਸ਼ ਹੋਵੇਗੀ।</p>
 <label for="diText">ਦਸਤਾਵੇਜ਼ ਦਾ ਟੈਕਸਟ</label>
-<textarea id="diText" rows="12" maxlength="45000" placeholder="PDF/ਸਰਕੂਲਰ ਵਿੱਚੋਂ ਲੋੜੀਂਦਾ ਟੈਕਸਟ ਕਾਪੀ ਕਰਕੇ ਇੱਥੇ ਪੇਸਟ ਕਰੋ।"></textarea>
-<p class="sub">ਵੱਧ ਤੋਂ ਵੱਧ 45,000 ਅੱਖਰ। ਇਹ ਟੂਲ ਇਸ ਵੇਲੇ PDF ਫਾਈਲ ਆਪਣੇ ਆਪ ਨਹੀਂ ਪੜ੍ਹਦਾ; PDF ਵਿੱਚੋਂ ਟੈਕਸਟ ਕਾਪੀ ਕਰਨਾ ਪਵੇਗਾ।</p>
+<textarea id="diText" rows="12" maxlength="45000" placeholder="PDF ਵਿੱਚੋਂ ਕੱਢਿਆ ਟੈਕਸਟ ਇੱਥੇ ਆਵੇਗਾ; ਲੋੜ ਹੋਵੇ ਤਾਂ ਸੋਧੋ ਜਾਂ ਪੇਸਟ ਕਰੋ।"></textarea>
+<p class="sub">ਵੱਧ ਤੋਂ ਵੱਧ 45,000 ਅੱਖਰ ਅਤੇ 8 PDF ਪੰਨੇ। OCR ਦੀ ਸਹੀਤਾ ਸਕੈਨ ਦੀ ਗੁਣਵੱਤਾ ਅਤੇ ਭਾਸ਼ਾ ਉੱਤੇ ਨਿਰਭਰ ਕਰਦੀ ਹੈ।</p>
 </div>
 <div class="card">
 <label for="diQuestion">ਤੁਸੀਂ ਕੀ ਜਾਣਨਾ ਚਾਹੁੰਦੇ ਹੋ?</label>
@@ -2011,6 +2015,58 @@ async function slrRunResearch(){
  }finally{button.disabled=false;}
 }
 
+let diPdfJsPromise=null;
+let diTesseractPromise=null;
+function diLoadScript(src){
+ return new Promise((resolve,reject)=>{
+  const existing=[...document.scripts].find(x=>x.src===src);
+  if(existing){if(existing.dataset.loaded==='1'){resolve();return;}existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return;}
+  const script=document.createElement('script');script.src=src;script.async=true;
+  script.onload=()=>{script.dataset.loaded='1';resolve();};script.onerror=()=>reject(new Error('ਲਾਇਬ੍ਰੇਰੀ ਲੋਡ ਨਹੀਂ ਹੋਈ।'));
+  document.head.appendChild(script);
+ });
+}
+async function diGetPdfJs(){
+ if(!diPdfJsPromise)diPdfJsPromise=(async()=>{await diLoadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';return pdfjsLib;})();
+ return diPdfJsPromise;
+}
+async function diGetTesseract(){
+ if(!diTesseractPromise)diTesseractPromise=(async()=>{await diLoadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');return Tesseract;})();
+ return diTesseractPromise;
+}
+async function diExtractPdf(){
+ const input=document.getElementById('diPdfFile'),status=document.getElementById('diExtractStatus'),button=document.getElementById('diExtractBtn'),output=document.getElementById('diText');
+ const file=input.files&&input.files[0];
+ if(!file){status.textContent='ਪਹਿਲਾਂ PDF ਫਾਈਲ ਚੁਣੋ।';return;}
+ if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){status.textContent='ਸਿਰਫ਼ PDF ਫਾਈਲ ਚੁਣੋ।';return;}
+ if(file.size>8*1024*1024){status.textContent='PDF 8 MB ਤੋਂ ਵੱਡੀ ਹੈ। ਛੋਟੀ ਫਾਈਲ ਚੁਣੋ।';return;}
+ button.disabled=true;output.value='';status.textContent='PDF ਖੋਲ੍ਹੀ ਜਾ ਰਹੀ ਹੈ…';
+ let worker=null;
+ try{
+  const pdfjs=await diGetPdfJs(),bytes=await file.arrayBuffer(),pdf=await pdfjs.getDocument({data:bytes}).promise;
+  if(pdf.numPages>8)throw new Error('ਇਸ ਵਰਜਨ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ 8 ਪੰਨੇ ਪੜ੍ਹੇ ਜਾ ਸਕਦੇ ਹਨ। PDF ਨੂੰ ਛੋਟੇ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡੋ।');
+  let allText='';
+  for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
+   status.textContent='ਪੰਨਾ '+pageNo+'/'+pdf.numPages+' ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ…';
+   const page=await pdf.getPage(pageNo),content=await page.getTextContent();
+   let pageText=content.items.map(x=>x.str||'').join(' ').trim();
+   if(pageText.length<35){
+    status.textContent='ਪੰਨਾ '+pageNo+' ਸਕੈਨ ਲੱਗਦਾ ਹੈ — OCR ਚੱਲ ਰਿਹਾ ਹੈ…';
+    if(!worker){const T=await diGetTesseract();worker=await T.createWorker('eng+hin+pan');}
+    const viewport=page.getViewport({scale:1.35}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+    canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+    await page.render({canvasContext:ctx,viewport}).promise;
+    const result=await worker.recognize(canvas);pageText=(result.data&&result.data.text||'').trim();
+    canvas.width=canvas.height=1;
+   }
+   allText+='\n\n[ਪੰਨਾ '+pageNo+']\n'+pageText;
+   if(allText.length>45000){allText=allText.slice(0,45000);break;}
+  }
+  output.value=allText.trim();document.getElementById('diDocName').value=file.name;
+  status.textContent='ਪੜ੍ਹਨਾ ਪੂਰਾ। '+pdf.numPages+' ਪੰਨੇ ਪ੍ਰੋਸੈਸ ਕੀਤੇ। ਕਿਰਪਾ ਕਰਕੇ ਟੈਕਸਟ ਦੀ ਜਾਂਚ ਕਰੋ।';
+ }catch(error){status.textContent=error.message||'PDF ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।';}
+ finally{if(worker){try{await worker.terminate();}catch(e){}}button.disabled=false;}
+}
 async function diAnalyseDocument(){
  const name=document.getElementById('diDocName').value.trim();
  const documentText=document.getElementById('diText').value.trim();

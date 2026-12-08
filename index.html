@@ -2336,6 +2336,48 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <li><a href="https://www.pau.edu/" target="_blank" rel="noopener noreferrer">Punjab Agricultural University</a></li>
 </ul>
 <p class="sub">All calculations are indicative and exclude taxes, financing, depreciation, spoilage, seasonal yield variation and contract-specific deductions unless entered. Milk yield, feed ration, animal health, crop inputs and processing yields must be checked with qualified local experts. Food businesses must verify applicable FSSAI licensing, hygiene, labelling and local requirements. No live mandi prices, weather, soil, veterinary records, sensors or food-supply APIs are connected.</p></section>
+<section class="card" id="global-real-estate-construction-infrastructure-property-management-centre"><h2>🏗️ Global Real Estate, Construction, Infrastructure & Property Management Centre</h2><p>Construction budget, material quantity, property rental yield ਅਤੇ maintenance planning ਲਈ manual estimates. ਇਹ engineer, architect, quantity surveyor, valuer ਜਾਂ legal title verification ਦਾ ਬਦਲ ਨਹੀਂ।</p>
+<h3>1. Construction Project Budget Planner</h3><div class="grid">
+<label>Project / building type<input id="reProject" maxlength="120" placeholder="e.g. Residential building"></label>
+<label>Built-up area (sq ft)<input id="reArea" type="number" min="0" max="100000000" step="0.1" value="2000"></label>
+<label>Estimated construction rate (₹/sq ft)<input id="reRate" type="number" min="0" max="1000000" step="0.01" value="1800"></label>
+<label>Land / site cost (₹)<input id="reLand" type="number" min="0" max="100000000000" value="1000000"></label>
+<label>Professional / approval costs (₹)<input id="reProfessional" type="number" min="0" max="100000000000" value="100000"></label>
+<label>Contingency (%)<input id="reContingency" type="number" min="0" max="100" step="0.1" value="10"></label>
+<label>Actual project spend to date (₹)<input id="reSpent" type="number" min="0" max="1000000000000" value="500000"></label>
+</div>
+<h3>2. Basic Material Quantity Estimator</h3><p>ਇਹ user-entered quantity ਅਤੇ rate ਦੇ ਆਧਾਰ ਉੱਤੇ estimate ਹੈ; structural design ਜਾਂ engineering bill of quantities ਨਹੀਂ।</p><div class="grid">
+<label>Cement bags required<input id="reCementBags" type="number" min="0" max="100000000" step="0.1" value="500"></label>
+<label>Cement price per bag (₹)<input id="reCementPrice" type="number" min="0" max="100000" step="0.01" value="400"></label>
+<label>Steel quantity (kg)<input id="reSteelKg" type="number" min="0" max="1000000000" step="0.1" value="5000"></label>
+<label>Steel price per kg (₹)<input id="reSteelPrice" type="number" min="0" max="100000" step="0.01" value="65"></label>
+<label>Brick / block quantity (units)<input id="reBricks" type="number" min="0" max="1000000000" value="10000"></label>
+<label>Price per brick / block (₹)<input id="reBrickPrice" type="number" min="0" max="100000" step="0.01" value="8"></label>
+<label>Other material allowance (₹)<input id="reOtherMaterial" type="number" min="0" max="100000000000" value="150000"></label>
+</div>
+<h3>3. Rental Property & Investment Performance</h3><div class="grid">
+<label>Property purchase / acquisition cost (₹)<input id="rePurchase" type="number" min="0" max="1000000000000" value="5000000"></label>
+<label>Monthly rent received (₹)<input id="reRent" type="number" min="0" max="1000000000" value="30000"></label>
+<label>Annual vacancy allowance (months)<input id="reVacancy" type="number" min="0" max="12" step="0.1" value="1"></label>
+<label>Annual maintenance & other expenses (₹)<input id="reAnnualExpense" type="number" min="0" max="100000000000" value="60000"></label>
+<label>Annual property tax / insurance (₹)<input id="reTax" type="number" min="0" max="100000000000" value="30000"></label>
+</div>
+<h3>4. Property Maintenance Planner</h3><div class="grid">
+<label>Number of units / properties<input id="reUnits" type="number" min="0" max="1000000" value="10"></label>
+<label>Average monthly maintenance per unit (₹)<input id="reUnitMaintenance" type="number" min="0" max="10000000" value="1500"></label>
+<label>Annual maintenance budget (₹)<input id="reMaintenanceBudget" type="number" min="0" max="100000000000" value="200000"></label>
+<label>Annual maintenance spend (₹)<input id="reMaintenanceSpent" type="number" min="0" max="100000000000" value="75000"></label>
+</div>
+<p><button type="button" onclick="reAnalyse()">Generate property & construction report</button> <button type="button" onclick="reReset()">Reset</button></p><div id="reResult" class="result" role="status" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ construction ਅਤੇ property report ਬਣਾਓ।</div>
+<h3>Official standards & property resources</h3><ul>
+<li><a href="https://bis.gov.in/" target="_blank" rel="noopener noreferrer">Bureau of Indian Standards</a></li>
+<li><a href="https://mohua.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Housing & Urban Affairs</a></li>
+<li><a href="https://rera.gov.in/" target="_blank" rel="noopener noreferrer">RERA resources</a></li>
+<li><a href="https://pmay-urban.gov.in/" target="_blank" rel="noopener noreferrer">PMAY Urban</a></li>
+<li><a href="https://cpwd.gov.in/" target="_blank" rel="noopener noreferrer">Central Public Works Department</a></li>
+<li><a href="https://www.naredco.in/" target="_blank" rel="noopener noreferrer">NAREDCO</a></li>
+</ul>
+<p class="sub">All figures are planning estimates only. Actual quantities, structural safety, soil/foundation design, fire/electrical compliance, approvals, taxes, RERA obligations, title/ownership and valuation require qualified professionals and official records. Material prices are manually entered; no live market, land registry, GIS, contractor, project-management or property-listing integration is connected.</p></section>
 <script>
 
 
@@ -2904,6 +2946,21 @@ function agAnalyse(){
  out.textContent=report.join('\n');out.style.display='block';
 }
 function agReset(){[['agCrop',''],['agArea',0],['agYield',0],['agPrice',0],['agInputCost',0],['agOtherCost',0],['agAnimals',0],['agMilk',0],['agMilkPrice',0],['agDays',0],['agFeed',0],['agDairyOther',0],['agRaw',0],['agProcessYield',0],['agProductPrice',0],['agRawCost',0],['agProcessCost',0],['agBatchOther',0]].forEach(([id,v])=>document.getElementById(id).value=v);const out=document.getElementById('agResult');out.textContent='ਆਪਣੇ ਅੰਕੜੇ ਭਰ ਕੇ farm, dairy ਅਤੇ processing report ਬਣਾਓ।';out.style.display='none';}
+
+function reAnalyse(){
+ const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('reResult');
+ const ids=['reArea','reRate','reLand','reProfessional','reContingency','reSpent','reCementBags','reCementPrice','reSteelKg','reSteelPrice','reBricks','reBrickPrice','reOtherMaterial','rePurchase','reRent','reVacancy','reAnnualExpense','reTax','reUnits','reUnitMaintenance','reMaintenanceBudget','reMaintenanceSpent'];
+ for(const id of ids){const e=$(id),v=Number(e.value);if(e.value===''||!Number.isFinite(v)||v<Number(e.min)||v>Number(e.max)){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}}
+ const base=n('reArea')*n('reRate'),cont=base*n('reContingency')/100,projectTotal=base+cont+n('reLand')+n('reProfessional');
+ const materials=n('reCementBags')*n('reCementPrice')+n('reSteelKg')*n('reSteelPrice')+n('reBricks')*n('reBrickPrice')+n('reOtherMaterial');
+ const annualGross=n('reRent')*(12-n('reVacancy')),annualNet=annualGross-n('reAnnualExpense')-n('reTax');
+ const grossYield=n('rePurchase')?annualGross/n('rePurchase')*100:0,netYield=n('rePurchase')?annualNet/n('rePurchase')*100:0;
+ const maintenancePlan=n('reUnits')*n('reUnitMaintenance')*12;
+ const money=v=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(v);
+ const report=['REAL ESTATE & CONSTRUCTION ESTIMATE','Project: '+($('reProject').value.trim()||'Not entered'),'Built-up area: '+n('reArea').toLocaleString('en-IN')+' sq ft','Base construction estimate: '+money(base),'Contingency allowance: '+money(cont),'Land/site + professional costs: '+money(n('reLand')+n('reProfessional')),'Indicative project budget: '+money(projectTotal),'Actual spend entered: '+money(n('reSpent')),'Indicative budget remaining: '+money(projectTotal-n('reSpent')),'MATERIAL ESTIMATE','Cement cost: '+money(n('reCementBags')*n('reCementPrice')),'Steel cost: '+money(n('reSteelKg')*n('reSteelPrice')),'Brick/block cost: '+money(n('reBricks')*n('reBrickPrice')),'Other material allowance: '+money(n('reOtherMaterial')),'Total entered material estimate: '+money(materials),'RENTAL PROPERTY','Annual gross rent after vacancy allowance: '+money(annualGross),'Annual net rent after entered expenses: '+money(annualNet),'Gross rental yield: '+grossYield.toFixed(2)+'%','Indicative net rental yield: '+netYield.toFixed(2)+'%','PROPERTY MAINTENANCE','Annual maintenance plan: '+money(maintenancePlan),'Annual maintenance budget: '+money(n('reMaintenanceBudget')),'Actual maintenance spend: '+money(n('reMaintenanceSpent')),'Maintenance budget balance: '+money(n('reMaintenanceBudget')-n('reMaintenanceSpent')),'Note: construction total and material estimate are separate views and must not be added together if material costs are already included in the construction rate.'];
+ out.textContent=report.join('\n');out.style.display='block';
+}
+function reReset(){[['reProject',''],['reArea',0],['reRate',0],['reLand',0],['reProfessional',0],['reContingency',0],['reSpent',0],['reCementBags',0],['reCementPrice',0],['reSteelKg',0],['reSteelPrice',0],['reBricks',0],['reBrickPrice',0],['reOtherMaterial',0],['rePurchase',0],['reRent',0],['reVacancy',0],['reAnnualExpense',0],['reTax',0],['reUnits',0],['reUnitMaintenance',0],['reMaintenanceBudget',0],['reMaintenanceSpent',0]].forEach(([id,v])=>document.getElementById(id).value=v);const out=document.getElementById('reResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ construction ਅਤੇ property report ਬਣਾਓ।';out.style.display='none';}
 
 </script>
 </body></html>');

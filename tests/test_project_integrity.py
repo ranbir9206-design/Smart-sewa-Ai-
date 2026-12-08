@@ -174,6 +174,15 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('id="examCategory"', self.source)
         self.assertIn('id="interviewCategory"', self.source)
 
+    def test_service_worker_never_caches_api_or_unknown_routes(self):
+        worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+        self.assertIn('CACHE_NAME = "smart-seva-ai-v5"', worker)
+        self.assertIn('url.pathname.startsWith("/api/")', worker)
+        self.assertIn('url.origin !== self.location.origin', worker)
+        self.assertIn('if (request.method !== "GET") return', worker)
+        self.assertIn('if (!STATIC_ASSET.test(url.pathname)) return', worker)
+        self.assertNotIn('caches.match("./index.html")', worker.split('if (!STATIC_ASSET.test(url.pathname)) return;')[1])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

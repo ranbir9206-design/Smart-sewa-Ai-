@@ -322,3 +322,14 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Organiser only: no legal advice, automated limitation calculation, court filing, live case-status integration or lawyer-client document storage.
 - Do not enter names, addresses, phone numbers, case numbers, Aadhaar, confidential facts or privileged documents. Verify current law and deadlines with official sources and a qualified lawyer/legal-aid service.
 - The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.
+
+
+## Global Agriculture, Dairy, Livestock & Food Processing Centre
+
+- Crop area, yield, selling price, input costs and indicative crop margin calculator.
+- Dairy herd milk-volume, milk revenue, feed-cost and other-expense planner.
+- Food-processing batch raw-material quantity, usable yield, finished output, sales and cost estimator.
+- Official resources for Agriculture & Farmers Welfare, AGMARKNET, ICAR, Animal Husbandry & Dairying, NDDB, FSSAI, MoFPI and Punjab Agricultural University.
+- Manual estimates only: no live mandi prices, weather, soil, animal-health, sensor, veterinary or food-supply integrations.
+- Results exclude many taxes, finance, depreciation, spoilage and seasonal factors. Seek qualified agronomy/veterinary advice and verify FSSAI licensing, hygiene, labelling and local requirements before operating a food business.
+- The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.

@@ -147,3 +147,10 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Local calculator compares previous/current revenue and profit, computes revenue change and profit margins, and provides a five-area self-assessed business risk score.
 - Includes a simple monthly compound-growth projection toward a user-entered revenue target and records the growth budget.
 - Uses only figures entered in the browser; it has no live company-data, credit-rating, accounting, ERP, or market-data integration. Results are estimates, not audit, legal, credit, or investment advice.
+
+
+## Financial Health & Competitor Comparison
+
+- Compares two user-entered company profiles using revenue, net profit, profit margin, debt, cash, and current ratio.
+- Validates numeric inputs, safely escapes company names in the report, and provides a side-by-side table with simple comparative indicators.
+- This is not a credit rating, audit, valuation, or investment recommendation. Use comparable reporting periods and audited statements; sector context and cash-flow quality matter.

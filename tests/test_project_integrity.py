@@ -433,3 +433,14 @@ def test_global_online_learning_library_research_centre_has_validated_trackers_a
     assert "function olReset()" in html
     assert "https://ndl.iitkgp.ac.in/" in html
     assert "https://doaj.org/" in html
+
+
+def test_global_skill_development_training_certification_centre_has_assessment_budget_and_plan():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="global-skill-development-training-certification-centre"' in html
+    assert 'id="sdTechnical"' in html
+    assert 'id="sdCompletedHours"' in html
+    assert 'id="sdBudget"' in html
+    assert "function sdAnalyse()" in html
+    assert "function sdReset()" in html
+    assert "https://www.skillindiadigital.gov.in/" in html

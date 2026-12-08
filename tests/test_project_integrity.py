@@ -151,6 +151,13 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn("@media(prefers-reduced-motion:reduce)", self.source)
         self.assertIn("scroll-behavior:auto!important", self.source)
 
+    def test_unified_search_covers_service_cards_and_quick_links(self):
+        self.assertIn("document.querySelectorAll('#cards .card')", self.source)
+        self.assertIn("document.querySelectorAll('.quick-grid .quick-link')", self.source)
+        self.assertIn("role','status'", self.source)
+        self.assertIn("e.key==='Enter'", self.source)
+        self.assertIn("ਕੋਈ ਮਿਲਦੀ ਸੇਵਾ ਨਹੀਂ ਮਿਲੀ", self.source)
+
     def test_no_common_secret_assignment_in_frontend(self):
         patterns = [
             r"(?i)sk-[A-Za-z0-9_-]{20,}",

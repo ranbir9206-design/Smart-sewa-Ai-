@@ -169,3 +169,11 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Adds a five-factor opportunity scorecard covering customer demand, market growth, competitive opportunity, regulatory ease, and execution readiness, plus a startup capital-gap estimate.
 - Links to official company research portals including India's MCA, BSE/NSE, US SEC EDGAR, UK Companies House, and Canada's SEDAR+.
 - All profile values and ratings are user-entered. This is not a live global company database, automated registry lookup, audited analysis, credit rating, valuation, or investment recommendation. Verify filings and source dates independently.
+
+
+## Global Startup, Investment & Partnership Centre
+
+- Startup launch planner captures market, problem, customer, stage, budget, and runway, then produces a practical validation checklist.
+- Investor-readiness self-assessment covers customer traction, product, team, financial records, and legal/IP/governance preparation.
+- Partnership due-diligence checklist covers identity, ownership, financial claims, references, litigation/sanctions, IP/data rights, and contract/exit terms.
+- Links to official startup, finance, securities, IP, and entrepreneurship resources. No investor matching, funding guarantee, partner verification, or live investment database is provided; all scores are self-assessments and require independent evidence.

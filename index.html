@@ -2097,6 +2097,37 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <p><button type="button" onclick="schAnalyse()">Generate school report</button> <button type="button" onclick="schReset()">Reset</button></p><div id="schResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ school planning report ਬਣਾਓ।</div>
 <h3>Official education resources</h3><ul><li><a href="https://www.education.gov.in/" target="_blank" rel="noopener">Ministry of Education, India</a></li><li><a href="https://www.cbse.gov.in/" target="_blank" rel="noopener">CBSE</a></li><li><a href="https://ncert.nic.in/" target="_blank" rel="noopener">NCERT</a></li><li><a href="https://samagra.education.gov.in/" target="_blank" rel="noopener">Samagra Shiksha</a></li><li><a href="https://www.unesco.org/en/education" target="_blank" rel="noopener">UNESCO Education</a></li></ul>
 <p class="sub">ਇਹ ਸਿਰਫ਼ school administration ਅਤੇ learning progress planning ਲਈ ਹੈ। ਇਹ official attendance register, report card, board result, fee demand notice, student assessment ਜਾਂ school safety approval ਨਹੀਂ। ਸੰਸਥਾ ਦੇ ਨਿਯਮ ਅਤੇ ਅਧਿਕਾਰਤ records ਹੀ ਅੰਤਿਮ ਹਨ।</p></section>
+<section class="card" id="global-online-learning-library-research-centre"><h2>🌐 Global Online Learning, E-Library & Research Centre</h2><p>Online course planning, reading progress ਅਤੇ research project organization ਲਈ learning workspace। ਕੋਈ account ਜਾਂ student identity data ਨਾ ਭਰੋ।</p>
+<h3>Online Learning Plan</h3><div class="grid">
+<label>Course / Subject<input id="olCourse" maxlength="120" placeholder="e.g. Python basics"></label>
+<label>Learning platform<input id="olPlatform" maxlength="100" placeholder="Platform or institution"></label>
+<label>Course duration (weeks)<input id="olWeeks" type="number" min="1" max="520" value="8"></label>
+<label>Study hours per week<input id="olHours" type="number" min="1" max="100" value="5"></label>
+<label>Lessons completed<input id="olDone" type="number" min="0" max="10000" value="4"></label>
+<label>Total lessons<input id="olTotal" type="number" min="1" max="10000" value="20"></label>
+</div>
+<h3>E-Library Reading Tracker</h3><div class="grid">
+<label>Book / resource title<input id="olBook" maxlength="160" placeholder="Title"></label>
+<label>Total pages / units<input id="olPages" type="number" min="1" max="1000000" value="200"></label>
+<label>Pages / units completed<input id="olRead" type="number" min="0" max="1000000" value="50"></label>
+</div>
+<h3>Research Project Planner</h3><div class="grid">
+<label>Research topic<input id="olTopic" maxlength="180" placeholder="Your research question"></label>
+<label>Research stage<select id="olStage"><option value="planning">Planning</option><option value="sources">Collecting sources</option><option value="analysis">Analysis</option><option value="writing">Writing</option><option value="review">Review</option></select></label>
+<label>Verified sources collected<input id="olSources" type="number" min="0" max="10000" value="3"></label>
+<label>Research target sources<input id="olTarget" type="number" min="1" max="10000" value="10"></label>
+</div>
+<p><button type="button" onclick="olAnalyse()">Create learning & research report</button> <button type="button" onclick="olReset()">Reset</button></p><div id="olResult" class="result" role="status" aria-live="polite">ਆਪਣੇ ਅੰਕੜੇ ਭਰ ਕੇ progress report ਬਣਾਓ।</div>
+<h3>Open learning & research libraries</h3><ul>
+<li><a href="https://swayam.gov.in/" target="_blank" rel="noopener noreferrer">SWAYAM — Indian online courses</a></li>
+<li><a href="https://epgp.inflibnet.ac.in/" target="_blank" rel="noopener noreferrer">e-PG Pathshala — higher education resources</a></li>
+<li><a href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener noreferrer">National Digital Library of India</a></li>
+<li><a href="https://www.doabooks.org/" target="_blank" rel="noopener noreferrer">Directory of Open Access Books</a></li>
+<li><a href="https://doaj.org/" target="_blank" rel="noopener noreferrer">Directory of Open Access Journals</a></li>
+<li><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar — discover research</a></li>
+<li><a href="https://www.unesco.org/en/open-educational-resources" target="_blank" rel="noopener noreferrer">UNESCO Open Educational Resources</a></li>
+</ul>
+<p class="sub">ਇਹ personal learning planner ਹੈ, accredited qualification, course completion certificate, journal peer review ਜਾਂ research originality ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ। Course fees, licence, copyright, source credibility ਅਤੇ publication rules ਅਸਲ provider ਤੋਂ verify ਕਰੋ। ਕੋਈ live LMS, library account, journal database ਜਾਂ plagiarism checker ਜੁੜਿਆ ਨਹੀਂ।</p></section>
 <script>
 
 
@@ -2557,6 +2588,20 @@ function schAnalyse(){
  out.innerHTML='<h3>'+campus+' — '+grade+'</h3><p>Enrolment: <strong>'+enrolled+'</strong>; planned classroom capacity: <strong>'+totalCapacity+'</strong>; capacity gap: <strong>'+capacityGap+'</strong></p><p>Attendance: <strong>'+(attendance===null?'No days recorded':attendance.toFixed(1)+'%')+'</strong> against target '+attendanceTarget+'%'+(attendanceGap>0?'; illustrative consecutive attended days needed to reach target: '+attendanceGap: '')+'</p><p>Net fee per term: <strong>'+money(netTerm)+'</strong>; estimated annual fee: <strong>'+money(annualFee)+'</strong>; balance after entered payment: <strong>'+money(balance)+'</strong></p><p>Exam result: <strong>'+examPct.toFixed(1)+'%</strong>; change from previous entered percentage: <strong>'+(change>=0?'+':'')+change.toFixed(1)+' percentage points</strong></p><p>Homework completion: <strong>'+(homeworkPct===null?'No tasks recorded':homeworkPct.toFixed(1)+'%')+'</strong></p><p class="sub">Attendance projection assumes every next school day is attended. Classroom capacity is a user-defined planning value, not a statutory class-size standard. Fee estimates assume terms and fees remain unchanged; school-specific exemptions and due dates are not modelled.</p>';
 }
 function schReset(){const d={schEnrolled:'40',schRooms:'2',schCapacity:'30',schDaysHeld:'100',schDaysAttended:'88',schAttendanceTarget:'75',schTuition:'12000',schOtherFee:'3000',schAid:'2000',schTerms:'2',schPaid:'5000',schMaxMarks:'100',schMarks:'78',schPrevious:'70',schTasks:'20',schCompleted:'16'};Object.entries(d).forEach(([id,val])=>document.getElementById(id).value=val);['schCampus','schGrade'].forEach(id=>document.getElementById(id).value='');document.getElementById('schResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ school planning report ਬਣਾਓ।';}
+
+function olAnalyse(){
+ const v=id=>Number(document.getElementById(id).value);
+ const course=document.getElementById('olCourse').value.trim(),book=document.getElementById('olBook').value.trim(),topic=document.getElementById('olTopic').value.trim();
+ const weeks=v('olWeeks'),hours=v('olHours'),done=v('olDone'),total=v('olTotal'),pages=v('olPages'),read=v('olRead'),sources=v('olSources'),target=v('olTarget');
+ const fields=['olWeeks','olHours','olDone','olTotal','olPages','olRead','olSources','olTarget'];
+ const out=document.getElementById('olResult');
+ for(const id of fields){const el=document.getElementById(id),n=Number(el.value);if(el.value===''||!Number.isFinite(n)||n<Number(el.min)||n>Number(el.max)){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}}
+ if(done>total||read>pages||sources>target){out.textContent='Completed lessons/pages/sources ਆਪਣੇ total/target ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੇ।';out.style.display='block';return;}
+ const lessonPct=done/total*100,readingPct=read/pages*100,sourcePct=sources/target*100;
+ const lines=['Learning & Research Progress Report',course?'Course: '+course:'Course: not entered','Platform: '+(document.getElementById('olPlatform').value.trim()||'not entered'),'Planned study time: '+(weeks*hours)+' hours over '+weeks+' weeks','Lessons completed: '+done+'/'+total+' ('+lessonPct.toFixed(1)+'%)',book?'Reading: '+book+' — '+read+'/'+pages+' ('+readingPct.toFixed(1)+'%)':'Reading progress: '+readingPct.toFixed(1)+'%','Research topic: '+(topic||'not entered'),'Research stage: '+document.getElementById('olStage').selectedOptions[0].text,'Sources collected: '+sources+'/'+target+' ('+sourcePct.toFixed(1)+'%)','Next step: '+(lessonPct<100?'Continue the next lesson and record completion.':'Review course notes and complete the final assessment, if provided.'),'Research reminder: verify each source, publication date, author and citation before relying on it.'];
+ out.textContent=lines.join('\n');out.style.display='block';
+}
+function olReset(){['olCourse','olPlatform','olBook','olTopic'].forEach(id=>document.getElementById(id).value='');[['olWeeks',8],['olHours',5],['olDone',0],['olTotal',20],['olPages',200],['olRead',0],['olSources',0],['olTarget',10]].forEach(([id,n])=>document.getElementById(id).value=n);document.getElementById('olStage').value='planning';const out=document.getElementById('olResult');out.textContent='ਆਪਣੇ ਅੰਕੜੇ ਭਰ ਕੇ progress report ਬਣਾਓ।';out.style.display='none';}
 
 </script>
 </body></html>');

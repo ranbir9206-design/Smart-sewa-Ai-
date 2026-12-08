@@ -363,6 +363,39 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </section>
 
 
+
+<section id="employee-benefits-calculator" style="margin-top:24px">
+<div class="tool">
+<h2>🧾 SMART SEVA AI — Employee Rights & Benefits Calculator</h2>
+<p class="sub">ਗ੍ਰੈਚੁਟੀ, ਛੁੱਟੀ encashment ਅਤੇ ਬਕਾਇਆ ਤਨਖਾਹ ਦਾ ਅੰਦਾਜ਼ਾ। ਹਰ ਫਾਰਮੂਲੇ ਲਈ ਆਪਣੇ ਵਿਭਾਗ/ਸੰਸਥਾ ਵੱਲੋਂ ਲਾਗੂ ਦਰਾਂ ਅਤੇ ਯੋਗਤਾ ਭਰੋ।</p>
+<div class="grid">
+<div class="card">
+<h3>ਗ੍ਰੈਚੁਟੀ ਦਾ ਅੰਦਾਜ਼ਾ</h3>
+<label for="ebWage">ਆਖਰੀ Basic + DA (₹/ਮਹੀਨਾ)</label><input id="ebWage" type="number" min="0" step="0.01" placeholder="60000">
+<label for="ebYears">ਯੋਗ ਸੇਵਾ ਦੇ ਸਾਲ (ਅੰਦਾਜ਼ੇ ਲਈ)</label><input id="ebYears" type="number" min="0" max="60" step="0.5" placeholder="20">
+<label for="ebFormula">ਮਹੀਨਾਵਾਰ ਤਨਖਾਹ ਦਾ ਕਿੰਨਾ ਹਿੱਸਾ ਪ੍ਰਤੀ ਸਾਲ? (15/26 ਲਈ 15)</label><input id="ebFormula" type="number" min="0" max="31" step="0.01" value="15">
+<label for="ebDivisor">ਫਾਰਮੂਲੇ ਦਾ divisor (15/26 ਲਈ 26)</label><input id="ebDivisor" type="number" min="1" max="366" step="1" value="26">
+</div>
+<div class="card">
+<h3>ਛੁੱਟੀ Encashment ਦਾ ਅੰਦਾਜ਼ਾ</h3>
+<label for="ebLeaveDays">Encashment ਲਈ ਯੋਗ ਦਿਨ</label><input id="ebLeaveDays" type="number" min="0" max="1000" step="0.5" value="0">
+<label for="ebLeaveWage">ਲਾਗੂ ਮਹੀਨਾਵਾਰ ਤਨਖਾਹ (₹)</label><input id="ebLeaveWage" type="number" min="0" step="0.01" placeholder="60000">
+<label for="ebLeaveDivisor">ਦਿਨਾਂ ਦਾ divisor (ਆਪਣੇ ਨਿਯਮ ਅਨੁਸਾਰ)</label><input id="ebLeaveDivisor" type="number" min="1" max="366" value="30">
+</div>
+<div class="card">
+<h3>ਤਨਖਾਹ ਬਕਾਇਆ / Arrears</h3>
+<label for="ebMonthlyDiff">ਮਹੀਨਾਵਾਰ ਫਰਕ (₹)</label><input id="ebMonthlyDiff" type="number" step="0.01" placeholder="ਉਦਾਹਰਨ 2500">
+<label for="ebMonths">ਬਕਾਇਆ ਮਹੀਨੇ</label><input id="ebMonths" type="number" min="0" max="600" step="1" value="0">
+<label for="ebOther">ਹੋਰ ਲਾਭ/ਕਟੌਤੀ ਜੋੜੋ ਜਾਂ ਘਟਾਓ (₹)</label><input id="ebOther" type="number" step="0.01" value="0">
+</div>
+</div>
+<button class="btn" type="button" onclick="employeeBenefitsCalc()">ਕੁੱਲ ਅੰਦਾਜ਼ਾ ਕੱਢੋ</button>
+<button class="btn" type="button" style="background:#e7eef6;color:#18324b" onclick="employeeBenefitsReset()">ਰੀਸੈੱਟ</button>
+<div class="result" id="ebResult" aria-live="polite" style="white-space:pre-wrap"></div>
+<p class="sub">ਇਹ ਸਿਰਫ਼ ਦਿੱਤੇ ਅੰਕਾਂ ਦੀ ਗਣਿਤੀ ਗਿਣਤੀ ਹੈ। ਇਹ ਆਪਣੇ ਆਪ ਕਿਸੇ ਕਾਨੂੰਨ ਅਧੀਨ ਯੋਗਤਾ, ਪੈਨਸ਼ਨ, ਸਰਕਾਰੀ ਸਕੀਮ, gratuity ceiling, leave limit, tax ਜਾਂ ਅਧਿਕਾਰ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰਦਾ। ਵੱਖ-ਵੱਖ ਸਰਕਾਰੀ/ਨਿੱਜੀ ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਫਾਰਮੂਲਾ ਬਦਲ ਸਕਦਾ ਹੈ।</p>
+</div>
+</section>
+
 <section id="rule-circular-comparison" style="margin-top:24px" aria-labelledby="ruleCompareTitle">
 <div class="tool">
 <h2 id="ruleCompareTitle">⚖️ SMART AI — Rule & Circular Comparison Engine</h2>
@@ -2099,7 +2132,24 @@ async function diExtractPdf(){
  }catch(error){status.textContent=error.message||'PDF ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।';}
  finally{if(worker){try{await worker.terminate();}catch(e){}}button.disabled=false;}
 }
-async function rcCompare(){
+async function employeeBenefitsCalc(){
+ const val=id=>Number(document.getElementById(id).value||0);
+ const wage=val('ebWage'),years=val('ebYears'),numerator=val('ebFormula'),divisor=val('ebDivisor');
+ const leaveDays=val('ebLeaveDays'),leaveWage=val('ebLeaveWage'),leaveDivisor=val('ebLeaveDivisor');
+ const diff=val('ebMonthlyDiff'),months=val('ebMonths'),other=val('ebOther');
+ const result=document.getElementById('ebResult');
+ const ids=['ebWage','ebYears','ebFormula','ebDivisor','ebLeaveDays','ebLeaveWage','ebLeaveDivisor','ebMonthlyDiff','ebMonths','ebOther'];
+ for(const id of ids){const el=document.getElementById(id);if(el.value!==''&&!Number.isFinite(Number(el.value))){result.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਅੰਕ ਭਰੋ।';return;}if(Number(el.value)<Number(el.min||0)||Number(el.value)>Number(el.max||Infinity)){result.textContent='ਕਿਸੇ ਅੰਕ ਦੀ ਦਿੱਤੀ ਸੀਮਾ ਠੀਕ ਨਹੀਂ।';return;}}
+ if(divisor<=0||leaveDivisor<=0){result.textContent='Divisor ਸਿਫ਼ਰ ਤੋਂ ਵੱਧ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।';return;}
+ const gratuity=wage* numerator/divisor*years;
+ const leave=leaveWage/leaveDivisor*leaveDays;
+ const arrears=diff*months;
+ const total=gratuity+leave+arrears+other;
+ const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);
+ result.textContent='ਗ੍ਰੈਚੁਟੀ ਦਾ ਅੰਦਾਜ਼ਾ: '+money(gratuity)+'\nਛੁੱਟੀ Encashment: '+money(leave)+'\nਤਨਖਾਹ ਬਕਾਇਆ: '+money(arrears)+'\nਹੋਰ ਜੋੜ/ਘਟਾਓ: '+money(other)+'\n------------------------------\nਕੁੱਲ ਅੰਦਾਜ਼ਨ ਰਕਮ: '+money(total)+'\n\nਇਹ ਅੰਦਾਜ਼ਾ ਤੁਹਾਡੇ ਵੱਲੋਂ ਦਿੱਤੇ ਫਾਰਮੂਲਿਆਂ ਅਤੇ ਅੰਕਾਂ ਉੱਤੇ ਆਧਾਰਿਤ ਹੈ; ਅਧਿਕਾਰਤ ਹੱਕ ਜਾਂ ਮਨਜ਼ੂਰੀ ਨਹੀਂ।';
+}
+function employeeBenefitsReset(){['ebWage','ebYears','ebLeaveDays','ebLeaveWage','ebMonthlyDiff','ebMonths','ebOther'].forEach(id=>document.getElementById(id).value='');document.getElementById('ebFormula').value='15';document.getElementById('ebDivisor').value='26';document.getElementById('ebLeaveDivisor').value='30';document.getElementById('ebResult').textContent='';}
+function rcCompare(){
  const oldText=document.getElementById('rcOldText').value.trim(),newText=document.getElementById('rcNewText').value.trim();
  const oldName=document.getElementById('rcOldName').value.trim(),newName=document.getElementById('rcNewName').value.trim();
  const focus=document.getElementById('rcFocus').value.trim(),language=document.getElementById('rcLanguage').value;

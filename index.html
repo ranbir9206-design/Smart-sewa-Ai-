@@ -364,6 +364,43 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 
 
 
+
+<section id="universal-hr-intelligence" style="margin-top:24px">
+<div class="tool">
+<h2>🌐 SMART SEVA AI — Universal HR Intelligence</h2>
+<p class="sub">ਸਰਕਾਰੀ ਅਤੇ ਪ੍ਰਾਈਵੇਟ ਕਰਮਚਾਰੀਆਂ ਦੇ HR ਕੇਸ ਨੂੰ ਇੱਕੋ ਫਾਰਮੈਟ ਵਿੱਚ ਤਿਆਰ ਕਰੋ: ਸੇਵਾ ਵੇਰਵਾ, ਸਮੱਸਿਆ, ਨਿਯਮ, ਸਬੂਤ ਅਤੇ ਅਗਲੇ ਕਦਮ।</p>
+<div class="grid">
+<div class="card">
+<h3>ਕਰਮਚਾਰੀ ਅਤੇ ਸੰਸਥਾ</h3>
+<label for="uhiSector">ਸੰਸਥਾ ਦੀ ਕਿਸਮ</label><select id="uhiSector"><option>ਕੇਂਦਰੀ ਸਰਕਾਰ</option><option>ਰਾਜ ਸਰਕਾਰ</option><option>PSU / ਬੋਰਡ / ਨਿਗਮ</option><option>ਪ੍ਰਾਈਵੇਟ ਕੰਪਨੀ</option><option>ਹੋਰ</option></select>
+<label for="uhiOrg">ਵਿਭਾਗ / ਕੰਪਨੀ</label><input id="uhiOrg" maxlength="160" placeholder="ਵਿਭਾਗ ਜਾਂ ਕੰਪਨੀ ਦਾ ਨਾਮ">
+<label for="uhiRole">ਅਹੁਦਾ / ਕੈਡਰ</label><input id="uhiRole" maxlength="120" placeholder="ਅਹੁਦਾ">
+<label for="uhiService">ਨੌਕਰੀ ਦੀ ਸਥਿਤੀ</label><select id="uhiService"><option>ਨਿਯਮਤ</option><option>ਕੰਟਰੈਕਟ</option><option>ਆਊਟਸੋਰਸ</option><option>ਪ੍ਰੋਬੇਸ਼ਨ</option><option>ਰਿਟਾਇਰਡ</option><option>ਹੋਰ / ਪਤਾ ਨਹੀਂ</option></select>
+</div>
+<div class="card">
+<h3>HR ਕੇਸ ਦੀ ਜਾਣਕਾਰੀ</h3>
+<label for="uhiTopic">ਕੇਸ ਦੀ ਕਿਸਮ</label><select id="uhiTopic"><option>ਤਨਖਾਹ / Pay fixation</option><option>ਛੁੱਟੀ / Leave</option><option>ਇੰਕਰੀਮੈਂਟ / ਤਰੱਕੀ</option><option>ਪੈਨਸ਼ਨ / Gratuity</option><option>ਸਰਵਿਸ ਬੁੱਕ / Seniority</option><option>ਭੱਤੇ / Allowances</option><option>ਅਨੁਸ਼ਾਸਨੀ ਕਾਰਵਾਈ</option><option>ਹੋਰ</option></select>
+<label for="uhiIssue">ਮੁੱਖ ਸਮੱਸਿਆ ਅਤੇ ਮੰਗ</label><textarea id="uhiIssue" rows="4" maxlength="3000" placeholder="ਤੱਥ, ਮਿਤੀਆਂ ਅਤੇ ਤੁਸੀਂ ਕੀ ਹੱਲ ਚਾਹੁੰਦੇ ਹੋ—ਸੰਖੇਪ ਵਿੱਚ ਲਿਖੋ।"></textarea>
+<label for="uhiRule">ਲਾਗੂ ਨਿਯਮ / ਸਰਕੂਲਰ ਦਾ ਹਵਾਲਾ (ਜੇ ਪਤਾ ਹੋਵੇ)</label><textarea id="uhiRule" rows="3" maxlength="2000" placeholder="ਨਿਯਮ ਨੰਬਰ, ਸਰਕੂਲਰ ਨੰਬਰ, ਮਿਤੀ ਜਾਂ ਧਾਰਾ"></textarea>
+</div>
+<div class="card">
+<h3>ਸਬੂਤ ਅਤੇ ਅਗਲੇ ਕਦਮ</h3>
+<label for="uhiEvidence">ਮੌਜੂਦ ਦਸਤਾਵੇਜ਼</label><textarea id="uhiEvidence" rows="3" maxlength="2000" placeholder="ਜਿਵੇਂ ਨਿਯੁਕਤੀ ਪੱਤਰ, ਤਨਖਾਹ ਸਲਿੱਪ, ਸਰਵਿਸ ਬੁੱਕ ਐਂਟਰੀ, ਹੁਕਮ"></textarea>
+<label for="uhiMissing">ਕਿਹੜੇ ਦਸਤਾਵੇਜ਼ / ਜਾਣਕਾਰੀ ਬਾਕੀ ਹਨ?</label><textarea id="uhiMissing" rows="3" maxlength="2000" placeholder="ਜੋ ਰਿਕਾਰਡ ਅਜੇ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋਇਆ"></textarea>
+<label for="uhiGoal">ਅਗਲਾ ਕਦਮ</label><select id="uhiGoal"><option>HR ਤੋਂ ਲਿਖਤੀ ਸਪਸ਼ਟੀਕਰਨ</option><option>ਸਰਵਿਸ ਰਿਕਾਰਡ ਦੀ ਜਾਂਚ</option><option>ਨਿਯਮ/ਸਰਕੂਲਰ ਦੀ ਪੁਸ਼ਟੀ</option><option>ਪ੍ਰਤੀਨਿਧਤਾ / ਅਰਜ਼ੀ ਤਿਆਰ ਕਰਨੀ</option><option>ਅਪੀਲ / ਸ਼ਿਕਾਇਤ ਦੀ ਸੰਭਾਵਨਾ ਜਾਂਚਣੀ</option></select>
+</div>
+</div>
+<div class="utility-actions" style="margin-top:10px;flex-wrap:wrap">
+<button class="btn" type="button" onclick="uhiBuildCase()">HR Case Brief ਬਣਾਓ</button>
+<button class="btn" type="button" style="background:#e7eef6;color:#18324b" onclick="uhiCopyCase()">ਕਾਪੀ ਕਰੋ</button>
+<button class="btn" type="button" style="background:#e7eef6;color:#18324b" onclick="uhiDownloadCase()">TXT ਡਾਊਨਲੋਡ</button>
+</div>
+<textarea id="uhiOutput" rows="14" readonly maxlength="12000" style="width:100%;margin-top:12px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit" placeholder="ਤੁਹਾਡਾ HR ਕੇਸ ਬ੍ਰੀਫ ਇੱਥੇ ਤਿਆਰ ਹੋਵੇਗਾ।"></textarea>
+<p id="uhiStatus" class="sub" aria-live="polite"></p>
+<p class="sub">ਗੋਪਨੀਯਤਾ: ਇਹ ਬ੍ਰੀਫ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਤਿਆਰ ਹੁੰਦਾ ਹੈ; ਇਹ ਫਾਰਮ ਆਪਣੇ ਆਪ ਸਰਵਰ ਨੂੰ ਡਾਟਾ ਨਹੀਂ ਭੇਜਦਾ। ਕਰਮਚਾਰੀ ID, Aadhaar, PAN, ਬੈਂਕ ਵੇਰਵੇ ਜਾਂ ਮੈਡੀਕਲ ਰਿਕਾਰਡ ਵਰਗੀ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਨਾ ਭਰੋ। ਇਹ HR ਕੇਸ ਤਿਆਰ ਕਰਨ ਦਾ ਸਹਾਇਕ ਹੈ, ਅਧਿਕਾਰਤ ਕਾਨੂੰਨੀ/ਵਿਭਾਗੀ ਫੈਸਲਾ ਨਹੀਂ।</p>
+</div>
+</section>
+
 <section id="employee-benefits-calculator" style="margin-top:24px">
 <div class="tool">
 <h2>🧾 SMART SEVA AI — Employee Rights & Benefits Calculator</h2>
@@ -2132,7 +2169,22 @@ async function diExtractPdf(){
  }catch(error){status.textContent=error.message||'PDF ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।';}
  finally{if(worker){try{await worker.terminate();}catch(e){}}button.disabled=false;}
 }
-async function employeeBenefitsCalc(){
+async 
+function uhiBuildCase(){
+ const get=id=>document.getElementById(id).value.trim();
+ const fields=[['ਸੰਸਥਾ ਦੀ ਕਿਸਮ','uhiSector'],['ਵਿਭਾਗ / ਕੰਪਨੀ','uhiOrg'],['ਅਹੁਦਾ / ਕੈਡਰ','uhiRole'],['ਨੌਕਰੀ ਦੀ ਸਥਿਤੀ','uhiService'],['ਕੇਸ ਦੀ ਕਿਸਮ','uhiTopic'],['ਮੁੱਖ ਸਮੱਸਿਆ ਅਤੇ ਮੰਗ','uhiIssue'],['ਨਿਯਮ / ਸਰਕੂਲਰ ਹਵਾਲਾ','uhiRule'],['ਮੌਜੂਦ ਦਸਤਾਵੇਜ਼','uhiEvidence'],['ਬਾਕੀ ਦਸਤਾਵੇਜ਼ / ਜਾਣਕਾਰੀ','uhiMissing'],['ਸੁਝਾਏ ਅਗਲੇ ਕਦਮ ਦੀ ਚੋਣ','uhiGoal']];
+ const missing=fields.filter(([label,id])=>!get(id)&&['uhiOrg','uhiRole','uhiIssue'].includes(id)).map(x=>x[0]);
+ if(missing.length){document.getElementById('uhiStatus').textContent='ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ ਇਹ ਭਰੋ: '+missing.join(', ');return;}
+ const now=new Date().toLocaleDateString('en-IN');
+ const lines=['SMART SEVA AI — HR CASE BRIEF','ਤਿਆਰ ਕਰਨ ਦੀ ਮਿਤੀ: '+now,'','ਕਰਮਚਾਰੀ ਅਤੇ ਸੰਸਥਾ'];
+ fields.forEach(([label,id])=>lines.push(label+': '+(get(id)||'ਦਿੱਤਾ ਨਹੀਂ ਗਿਆ')));
+ lines.push('','ਕੇਸ ਜਾਂਚ ਲਈ ਲਾਜ਼ਮੀ ਪੁਸ਼ਟੀ','1. ਨਿਯਮ/ਸਰਕੂਲਰ ਦਾ ਪੂਰਾ ਅਤੇ ਮੌਜੂਦਾ ਸੰਸਕਰਣ ਪ੍ਰਾਪਤ ਕਰੋ।','2. ਨਿਯੁਕਤੀ, ਸੇਵਾ ਮਿਆਦ ਅਤੇ ਸੰਬੰਧਤ ਆਰਡਰ ਅਸਲ ਰਿਕਾਰਡ ਨਾਲ ਮਿਲਾਓ।','3. ਯੋਗਤਾ, ਲਾਗੂ ਮਿਤੀ, ਅਪਵਾਦ ਅਤੇ ਅਪੀਲ ਦੀ ਸਮਾਂ-ਸੀਮਾ HR/ਸਮਰੱਥ ਅਧਿਕਾਰੀ ਤੋਂ ਪੁਸ਼ਟ ਕਰੋ।','4. ਸਾਰੇ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀਆਂ ਕਾਪੀਆਂ ਅਤੇ ਅਰਜ਼ੀਆਂ ਦੀ ਪ੍ਰਾਪਤੀ ਦਾ ਸਬੂਤ ਸੰਭਾਲੋ.','', 'ਨੋਟ: ਇਹ ਤੱਥਾਂ ਦਾ ਸੰਗ੍ਰਹਿ ਹੈ, ਨਿਯਮਾਂ ਦੀ ਕਾਨੂੰਨੀ ਵਿਆਖਿਆ ਜਾਂ ਹੱਕ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ।');
+ document.getElementById('uhiOutput').value=lines.join('\n');
+ document.getElementById('uhiStatus').textContent='HR Case Brief ਤਿਆਰ ਹੈ। ਜਮ੍ਹਾਂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਾਰੇ ਤੱਥ ਅਤੇ ਨਿਯਮ ਜਾਂਚੋ।';
+}
+async function uhiCopyCase(){const el=document.getElementById('uhiOutput');if(!el.value){uhiBuildCase();if(!el.value)return;}try{await navigator.clipboard.writeText(el.value);document.getElementById('uhiStatus').textContent='ਕੇਸ ਬ੍ਰੀਫ ਕਾਪੀ ਹੋ ਗਿਆ।';}catch(e){el.select();document.execCommand('copy');document.getElementById('uhiStatus').textContent='ਕੇਸ ਬ੍ਰੀਫ ਕਾਪੀ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ ਗਈ।';}}
+function uhiDownloadCase(){const el=document.getElementById('uhiOutput');if(!el.value){uhiBuildCase();if(!el.value)return;}const blob=new Blob([el.value],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SMART-SEVA-HR-Case-Brief.txt';a.click();URL.revokeObjectURL(a.href);document.getElementById('uhiStatus').textContent='ਕੇਸ ਬ੍ਰੀਫ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ।';}
+function employeeBenefitsCalc(){
  const val=id=>Number(document.getElementById(id).value||0);
  const wage=val('ebWage'),years=val('ebYears'),numerator=val('ebFormula'),divisor=val('ebDivisor');
  const leaveDays=val('ebLeaveDays'),leaveWage=val('ebLeaveWage'),leaveDivisor=val('ebLeaveDivisor');

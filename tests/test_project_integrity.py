@@ -533,3 +533,16 @@ def test_global_transport_vehicles_aviation_smart_mobility_centre_has_fleet_ev_m
     assert "function tmReset()" in html
     assert "https://parivahan.gov.in/" in html
     assert "https://www.dgca.gov.in/" in html
+
+
+def test_global_tourism_travel_hotels_hospitality_centre_has_trip_hotel_tour_and_staffing_tools():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="global-tourism-travel-hotels-hospitality-management-centre"' in html
+    assert 'id="thPeople"' in html
+    assert 'id="thOccupied"' in html
+    assert 'id="thGuests"' in html
+    assert 'id="thCapacity"' in html
+    assert "function thAnalyse()" in html
+    assert "function thReset()" in html
+    assert "https://tourism.gov.in/" in html
+    assert "https://www.incredibleindia.gov.in/" in html

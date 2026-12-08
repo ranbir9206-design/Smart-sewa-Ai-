@@ -1995,6 +1995,23 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <label>Estimated annual savings (₹)<input id="esSavings" type="number" min="0" max="100000000000" value="25000"></label>
 </div><p><button type="button" onclick="esAnalyse()">Calculate sustainability profile</button> <button type="button" onclick="esReset()">Reset</button></p><div id="esResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ sustainability profile ਬਣਾਓ।</div>
 <h3>Official environment & climate resources</h3><ul><li><a href="https://moef.gov.in/" target="_blank" rel="noopener">Ministry of Environment, Forest and Climate Change</a></li><li><a href="https://cpcb.nic.in/" target="_blank" rel="noopener">Central Pollution Control Board</a></li><li><a href="https://www.ipcc.ch/" target="_blank" rel="noopener">IPCC climate science</a></li><li><a href="https://www.unep.org/" target="_blank" rel="noopener">UN Environment Programme</a></li><li><a href="https://ghgprotocol.org/" target="_blank" rel="noopener">GHG Protocol</a></li></ul><p class="sub">ਇਹ screening estimate ਹੈ, verified greenhouse-gas inventory, regulatory filing, pollution test ਜਾਂ carbon credit calculation ਨਹੀਂ। Emission factors ਅਤੇ organisational boundaries ਨੂੰ ਮੌਜੂਦਾ official/recognised methodology ਨਾਲ verify ਕਰੋ।</p></section>
+<section class="card" id="global-water-smart-agriculture-centre"><h2>💧 Global Water Management & Smart Agriculture Centre</h2><p>ਖੇਤੀਬਾੜੀ ਲਈ irrigation demand, rainfall contribution, water budget ਅਤੇ crop economics ਦੇ ਮੁੱਢਲੇ ਅੰਦਾਜ਼ੇ।</p>
+<div class="grid">
+<label>Farm / Project name<input id="waFarm" maxlength="100" placeholder="ਉਦਾਹਰਨ: Wheat field"></label>
+<label>Crop name<input id="waCrop" maxlength="60" placeholder="ਉਦਾਹਰਨ: Wheat"></label>
+<label>Farm area (acres)<input id="waArea" type="number" min="0.01" max="1000000" step="0.01" value="5"></label>
+<label>Crop water requirement (mm/season)<input id="waRequirement" type="number" min="0" max="100000" value="450"></label>
+<label>Effective rainfall (mm/season)<input id="waRain" type="number" min="0" max="100000" value="120"></label>
+<label>Irrigation efficiency (%)<input id="waEfficiency" type="number" min="1" max="100" value="60"></label>
+<label>Available water (m³/season)<input id="waAvailable" type="number" min="0" max="100000000000" value="5000"></label>
+<label>Water cost (₹/m³)<input id="waWaterCost" type="number" min="0" max="1000000" step="0.01" value="2"></label>
+<label>Electricity/pumping cost (₹/season)<input id="waPumpCost" type="number" min="0" max="100000000000" value="8000"></label>
+<label>Other crop input cost (₹/acre)<input id="waInputCost" type="number" min="0" max="100000000000" value="12000"></label>
+<label>Expected yield (quintal/acre)<input id="waYield" type="number" min="0" max="1000000" step="0.01" value="18"></label>
+<label>Expected sale price (₹/quintal)<input id="waPrice" type="number" min="0" max="1000000000" step="0.01" value="2200"></label>
+</div><p><button type="button" onclick="waAnalyse()">Calculate water & crop plan</button> <button type="button" onclick="waReset()">Reset</button></p><div id="waResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ ਪਾਣੀ ਅਤੇ ਫਸਲ ਦਾ ਅੰਦਾਜ਼ਾ ਲਵੋ।</div>
+<h3>Official water, weather and agriculture resources</h3><ul><li><a href="https://cgwb.gov.in/" target="_blank" rel="noopener">Central Ground Water Board</a></li><li><a href="https://indiawris.gov.in/" target="_blank" rel="noopener">India-WRIS water resources</a></li><li><a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">India Meteorological Department</a></li><li><a href="https://agri.punjab.gov.in/" target="_blank" rel="noopener">Punjab Agriculture Department</a></li><li><a href="https://icar.org.in/" target="_blank" rel="noopener">ICAR</a></li></ul>
+<p class="sub">ਇਹ planning estimate ਹੈ, crop-specific agronomy advice, groundwater permission, soil/water quality test ਜਾਂ irrigation engineering design ਨਹੀਂ। Crop coefficient, soil type, growth stage ਅਤੇ local climate ਮੁਤਾਬਕ ਅਸਲ ਲੋੜ ਬਦਲਦੀ ਹੈ।</p></section>
 <script>
 
 
@@ -2366,6 +2383,21 @@ function esAnalyse(){
  out.innerHTML='<h3>'+esc(document.getElementById('esProject').value.trim()||'Sustainability profile')+'</h3><p>Estimated electricity emissions: <strong>'+electricityEm.toFixed(2)+' kg CO₂e/month</strong></p><p>Estimated fuel emissions: <strong>'+fuelEm.toFixed(2)+' kg CO₂e/month</strong></p><p>Combined estimated emissions: <strong>'+monthly.toFixed(2)+' kg CO₂e/month</strong> | <strong>'+(annual/1000).toFixed(3)+' tonnes CO₂e/year</strong></p><p>Water use entered: <strong>'+water.toFixed(2)+' kL/month</strong></p><p>Waste diversion rate: <strong>'+diversion.toFixed(1)+'%</strong> | Remaining waste: <strong>'+netWaste.toFixed(2)+' kg/month</strong></p><p>Annual savings entered: <strong>'+money(savings)+'</strong></p><p>Simple investment payback: <strong>'+(payback===null?'Not available':payback.toFixed(1)+' years')+'</strong></p><p class="sub">Only the entered electricity and fuel sources are counted. Water and waste are tracked separately and are not added to CO₂e. No scope 3, refrigerants, land-use, supply-chain or lifecycle emissions are included.</p>';
 }
 function esReset(){const d={esElectricity:'1200',esGridFactor:'0.7',esFuel:'100',esFuelFactor:'2.68',esWater:'20',esWaste:'500',esRecycled:'200',esInvestment:'100000',esSavings:'25000'};Object.entries(d).forEach(([id,val])=>document.getElementById(id).value=val);document.getElementById('esProject').value='';document.getElementById('esResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ sustainability profile ਬਣਾਓ।';}
+
+
+function waAnalyse(){
+ const ids=['waArea','waRequirement','waRain','waEfficiency','waAvailable','waWaterCost','waPumpCost','waInputCost','waYield','waPrice'];
+ const v=ids.map(id=>Number(document.getElementById(id).value));
+ const limits=[1e6,1e5,1e5,100,1e11,1e6,1e11,1e11,1e6,1e9],out=document.getElementById('waResult');
+ if(v.some((n,i)=>!Number.isFinite(n)||n<0||n>limits[i])||v[0]<=0||v[3]<=0){out.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾ ਵਿੱਚ ਭਰੋ। Area ਅਤੇ irrigation efficiency zero ਤੋਂ ਵੱਧ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';return;}
+ const [area,need,rain,eff,available,waterCost,pumpCost,inputCost,yieldPerAcre,price]=v;
+ const effective=Math.min(need,rain),netNeed=Math.max(0,need-effective),grossM3=netNeed/1000*area*10000/(eff/100),deficit=Math.max(0,grossM3-available),surplus=Math.max(0,available-grossM3);
+ const waterBill=grossM3*waterCost,allCost=area*inputCost+pumpCost+waterBill,revenue=area*yieldPerAcre*price,profit=revenue-allCost,waterPerAcre=grossM3/area;
+ const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+ out.innerHTML='<h3>'+esc(document.getElementById('waFarm').value.trim()||'Farm water plan')+' — '+esc(document.getElementById('waCrop').value.trim()||'Crop')+'</h3><p>Net irrigation requirement after effective rainfall: <strong>'+netNeed.toFixed(1)+' mm</strong></p><p>Estimated gross irrigation water required: <strong>'+grossM3.toFixed(1)+' m³/season</strong> ('+waterPerAcre.toFixed(1)+' m³/acre)</p><p>Water availability gap: <strong>'+deficit.toFixed(1)+' m³</strong> | Estimated surplus: <strong>'+surplus.toFixed(1)+' m³</strong></p><p>Estimated water cost: <strong>'+money(waterBill)+'</strong></p><p>Estimated crop revenue: <strong>'+money(revenue)+'</strong></p><p>Entered costs + estimated water cost: <strong>'+money(allCost)+'</strong></p><p>Indicative margin before unentered costs: <strong>'+money(profit)+'</strong></p><p class="sub">Water calculation uses 1 mm over 1 acre = 4.0469 m³ and divides net crop requirement by the entered application efficiency. Crop revenue and margin depend entirely on user-entered yield and price; land rent, labour, transport, taxes and other omitted costs are not included.</p>';
+}
+function waReset(){const d={waArea:'5',waRequirement:'450',waRain:'120',waEfficiency:'60',waAvailable:'5000',waWaterCost:'2',waPumpCost:'8000',waInputCost:'12000',waYield:'18',waPrice:'2200'};Object.entries(d).forEach(([id,val])=>document.getElementById(id).value=val);document.getElementById('waFarm').value='';document.getElementById('waCrop').value='';document.getElementById('waResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ ਪਾਣੀ ਅਤੇ ਫਸਲ ਦਾ ਅੰਦਾਜ਼ਾ ਲਵੋ।';}
 
 </script>
 </body></html>');

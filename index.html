@@ -2263,6 +2263,42 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <li><a href="https://www.npci.org.in/" target="_blank" rel="noopener noreferrer">NPCI — Digital payments</a></li>
 </ul>
 <p class="sub">Loan and deposit results use simplified rate assumptions and exclude taxes, fees, changing rates, prepayments and product-specific rules. The life-cover gap is a basic income-years + debt − savings − existing-cover illustration, not an insurance recommendation or underwriting decision. Premium affordability is only compared with annual income. Verify current deposit-insurance limits, rates, exclusions, waiting periods and policy terms directly with regulated institutions. Never enter bank account numbers, card details, PINs, passwords, OTPs, Aadhaar or policyholder personal data.</p></section>
+<section class="card" id="global-legal-services-law-justice-management-centre"><h2>⚖️ Global Legal Services, Law & Justice Management Centre</h2><p>Legal matter planning, case milestone tracking, document preparation checklist ਅਤੇ legal research resources. ਇਹ administrative organiser ਹੈ—ਵਕੀਲ ਦੀ ਸਲਾਹ, ਅਦਾਲਤੀ ਰਿਕਾਰਡ ਜਾਂ official case-status service ਦਾ ਬਦਲ ਨਹੀਂ। ਇੱਥੇ ਕਿਸੇ ਵਿਅਕਤੀ ਦਾ ਨਾਮ, ਪਤਾ, ਫੋਨ, Aadhaar, case number, confidential facts ਜਾਂ privileged documents ਨਾ ਪਾਓ।</p>
+<h3>1. Legal Matter & Case Timeline Tracker</h3><div class="grid">
+<label>Matter type<input id="lawMatterType" maxlength="120" placeholder="e.g. Employment / property / contract"></label>
+<label>Country / jurisdiction<input id="lawJurisdiction" maxlength="100" placeholder="e.g. India — Punjab"></label>
+<label>Forum / authority<input id="lawForum" maxlength="120" placeholder="e.g. Civil court / tribunal / department"></label>
+<label>Current stage<select id="lawStage"><option>Initial assessment</option><option>Notice / reply preparation</option><option>Filing / submission</option><option>Awaiting response</option><option>Hearing / review</option><option>Order / decision received</option><option>Appeal / further action</option><option>Closed</option></select></label>
+<label>Important next date<input id="lawNextDate" type="date"></label>
+<label>Self-entered limitation / deadline date<input id="lawDeadline" type="date"></label>
+<label>Milestones completed<input id="lawMilestonesDone" type="number" min="0" max="10000" value="0"></label>
+<label>Total planned milestones<input id="lawMilestonesTotal" type="number" min="1" max="10000" value="5"></label>
+<label>Estimated legal budget (₹)<input id="lawBudget" type="number" min="0" max="1000000000" value="0"></label>
+<label>Actual spend (₹)<input id="lawSpent" type="number" min="0" max="1000000000" value="0"></label>
+</div>
+<h3>2. Legal Document Preparation Checklist</h3><p>ਹੇਠਾਂ ਦਿੱਤੇ document counts ਭਰੋ; ਕੋਈ document upload ਜਾਂ personal details ਦੀ ਲੋੜ ਨਹੀਂ।</p><div class="grid">
+<label>Identity / authority documents checked<input id="lawIdentityDocs" type="number" min="0" max="1000" value="0"></label>
+<label>Relevant agreements / orders checked<input id="lawOrdersDocs" type="number" min="0" max="1000" value="0"></label>
+<label>Evidence items organised<input id="lawEvidence" type="number" min="0" max="10000" value="0"></label>
+<label>Dates / chronology entries prepared<input id="lawChronology" type="number" min="0" max="10000" value="0"></label>
+<label>Drafts reviewed by qualified adviser<input id="lawReviewed" type="checkbox"></label>
+<label>Official rules / latest amendments verified<input id="lawRulesVerified" type="checkbox"></label>
+</div>
+<h3>3. Legal Research & Official Resources</h3><div class="grid">
+<label>Research topic / statute<input id="lawResearchTopic" maxlength="180" placeholder="e.g. Applicable service rules"></label>
+<label>Source country<select id="lawSourceCountry"><option value="India">India</option><option value="United Kingdom">United Kingdom</option><option value="United States">United States</option><option value="Canada">Canada</option><option value="Australia">Australia</option><option value="Other">Other — verify local official sources</option></select></label>
+</div>
+<p><button type="button" onclick="lawAnalyse()">Generate legal matter report</button> <button type="button" onclick="lawReset()">Reset</button></p><div id="lawResult" class="result" role="status" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ legal matter report ਬਣਾਓ।</div>
+<h3>India — official legal resources</h3><ul>
+<li><a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer">India Code — Central Acts and legislation</a></li>
+<li><a href="https://ecourts.gov.in/" target="_blank" rel="noopener noreferrer">eCourts — court services</a></li>
+<li><a href="https://www.sci.gov.in/" target="_blank" rel="noopener noreferrer">Supreme Court of India</a></li>
+<li><a href="https://highcourtchd.gov.in/" target="_blank" rel="noopener noreferrer">Punjab & Haryana High Court</a></li>
+<li><a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer">NALSA — legal services and aid</a></li>
+<li><a href="https://legalaffairs.gov.in/" target="_blank" rel="noopener noreferrer">Department of Legal Affairs</a></li>
+<li><a href="https://egazette.gov.in/" target="_blank" rel="noopener noreferrer">e-Gazette of India</a></li>
+</ul>
+<p class="sub">ਕਾਨੂੰਨ jurisdiction, facts ਅਤੇ amendments ਅਨੁਸਾਰ ਬਦਲਦਾ ਹੈ। Deadline/limitation ਸਿਰਫ਼ ਤੁਹਾਡੇ ਵੱਲੋਂ ਭਰੀ ਮਿਤੀ ਦੀ ਯਾਦ ਦਿਵਾਉਂਦੀ ਹੈ—ਇਹ ਕਾਨੂੰਨੀ calculation ਜਾਂ filing advice ਨਹੀਂ। Official court status, orders, latest legislation ਅਤੇ local rules ਖੁਦ verify ਕਰੋ; urgent deadlines ਲਈ qualified lawyer/legal aid ਨਾਲ ਤੁਰੰਤ ਸੰਪਰਕ ਕਰੋ।</p></section>
 <script>
 
 
@@ -2804,6 +2840,19 @@ function bfAnalyse(){
  out.textContent=report.join('\n');out.style.display='block';
 }
 function bfReset(){[['bfLoan',0],['bfRate',0],['bfYears',1],['bfDeposit',0],['bfDepositRate',0],['bfDepositYears',1],['bfIncome',0],['bfExpenses',0],['bfSavings',0],['bfDebt',0],['bfCover',0],['bfPremium',0],['bfYearsCover',0]].forEach(([id,v])=>document.getElementById(id).value=v);document.getElementById('bfFrequency').value='4';const out=document.getElementById('bfResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ banking ਅਤੇ insurance estimates ਵੇਖੋ।';out.style.display='none';}
+
+function lawAnalyse(){
+ const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('lawResult');
+ const ids=['lawMilestonesDone','lawMilestonesTotal','lawBudget','lawSpent','lawIdentityDocs','lawOrdersDocs','lawEvidence','lawChronology'];
+ for(const id of ids){const e=$(id),v=Number(e.value);if(e.value===''||!Number.isFinite(v)||v<Number(e.min)||v>Number(e.max)){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}}
+ if(n('lawMilestonesDone')>n('lawMilestonesTotal')||n('lawSpent')>n('lawBudget')){out.textContent='Completed milestones ਕੁੱਲ milestones ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੇ ਅਤੇ actual spend budget ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋਣਾ ਚਾਹੀਦਾ।';out.style.display='block';return;}
+ const dateLine=(id,label)=>{const v=$(id).value;if(!v)return label+': Not entered';const d=new Date(v+'T00:00:00');const today=new Date();today.setHours(0,0,0,0);const days=Math.round((d-today)/86400000);return label+': '+v+(days<0?' — date has passed':days===0?' — today': ' — '+days+' days remaining');};
+ const pct=(a,b)=>b?(a/b*100).toFixed(1)+'%':'N/A';
+ const money=v=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(v);
+ const report=['LEGAL MATTER ORGANISER REPORT','Matter: '+($('lawMatterType').value.trim()||'Not entered'),'Jurisdiction: '+($('lawJurisdiction').value.trim()||'Not entered'),'Forum / authority: '+($('lawForum').value.trim()||'Not entered'),'Stage: '+$('lawStage').value,dateLine('lawNextDate','Next important date'),dateLine('lawDeadline','User-entered deadline — verify with lawyer'),'Milestone completion: '+n('lawMilestonesDone')+' / '+n('lawMilestonesTotal')+' ('+pct(n('lawMilestonesDone'),n('lawMilestonesTotal'))+')','Documents checked — identity/authority: '+n('lawIdentityDocs')+', agreements/orders: '+n('lawOrdersDocs'),'Evidence items organised: '+n('lawEvidence'),'Chronology entries: '+n('lawChronology'),'Draft reviewed by qualified adviser: '+($('lawReviewed').checked?'Yes':'No'),'Latest official rules verified: '+($('lawRulesVerified').checked?'Yes':'No'),'Budget used: '+money(n('lawSpent'))+' / '+money(n('lawBudget')),'Research topic: '+($('lawResearchTopic').value.trim()||'Not entered'),'Research country: '+$('lawSourceCountry').value,'Suggested next step: confirm jurisdiction and deadlines, organise dated evidence, check current official legislation and obtain qualified legal review.','This report is an organiser only, not legal advice, a limitation calculation or a court filing.'];
+ out.textContent=report.join('\n');out.style.display='block';
+}
+function lawReset(){['lawMatterType','lawJurisdiction','lawForum','lawNextDate','lawDeadline','lawResearchTopic'].forEach(id=>document.getElementById(id).value='');[['lawMilestonesDone',0],['lawMilestonesTotal',5],['lawBudget',0],['lawSpent',0],['lawIdentityDocs',0],['lawOrdersDocs',0],['lawEvidence',0],['lawChronology',0]].forEach(([id,v])=>document.getElementById(id).value=v);document.getElementById('lawStage').selectedIndex=0;document.getElementById('lawSourceCountry').value='India';document.getElementById('lawReviewed').checked=false;document.getElementById('lawRulesVerified').checked=false;const out=document.getElementById('lawResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ legal matter report ਬਣਾਓ।';out.style.display='none';}
 
 </script>
 </body></html>');

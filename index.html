@@ -735,6 +735,32 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <label for="entTeam">ਕਰਮਚਾਰੀਆਂ ਦੀ ਗਿਣਤੀ (ਅੰਦਾਜ਼ਨ)</label><input id="entTeam" type="number" min="0" max="10000000" placeholder="ਜਿਵੇਂ 250">
 <button class="btn" type="button" onclick="entBuildPlan()">Growth Plan ਬਣਾਓ</button><div id="entPlanOut" class="result" aria-live="polite"></div></div>
 <div class="tool"><h3>📊 Enterprise KPI Planner</h3><label for="entKpiName">KPI / ਮਾਪਦੰਡ</label><input id="entKpiName" maxlength="100" placeholder="ਜਿਵੇਂ Monthly Sales"><label for="entKpiTarget">ਟੀਚਾ</label><input id="entKpiTarget" type="number" placeholder="ਜਿਵੇਂ 100000"><label for="entKpiActual">ਮੌਜੂਦਾ ਨਤੀਜਾ</label><input id="entKpiActual" type="number" placeholder="ਜਿਵੇਂ 75000"><button class="btn" type="button" onclick="entCalcKpi()">Progress ਕੱਢੋ</button><div id="entKpiOut" class="result" aria-live="polite"></div></div>
+
+<div class="tool" id="company-financial-competitor">
+<h3>🏦 Financial Health & Competitor Comparison</h3>
+<p class="sub">ਦੋ ਕੰਪਨੀਆਂ ਦੇ ਇੱਕੋ ਜਿਹੇ ਸਮੇਂ ਦੇ ਅੰਕੜੇ ਭਰ ਕੇ ਵਿੱਤੀ ਸਿਹਤ ਅਤੇ ਮੁਕਾਬਲੇ ਦੀ ਤੁਲਨਾ ਕਰੋ।</p>
+<div class="grid">
+<div><h4>Company A</h4>
+<label for="fcNameA">ਕੰਪਨੀ ਦਾ ਨਾਮ</label><input id="fcNameA" maxlength="80" placeholder="Company A">
+<label for="fcRevenueA">ਸਾਲਾਨਾ ਆਮਦਨ (₹)</label><input id="fcRevenueA" type="number" min="0" max="100000000000" step="0.01">
+<label for="fcProfitA">ਨੈੱਟ ਨਫ਼ਾ / ਘਾਟਾ (₹)</label><input id="fcProfitA" type="number" min="-100000000000" max="100000000000" step="0.01">
+<label for="fcDebtA">ਕੁੱਲ ਕਰਜ਼ਾ (₹)</label><input id="fcDebtA" type="number" min="0" max="100000000000" step="0.01">
+<label for="fcCashA">ਨਕਦੀ ਅਤੇ cash equivalents (₹)</label><input id="fcCashA" type="number" min="0" max="100000000000" step="0.01">
+<label for="fcCurrentAssetsA">Current assets (₹)</label><input id="fcCurrentAssetsA" type="number" min="0" max="100000000000" step="0.01">
+<label for="fcCurrentLiabilitiesA">Current liabilities (₹)</label><input id="fcCurrentLiabilitiesA" type="number" min="0" max="100000000000" step="0.01"></div><div><h4>Company B</h4>
+<label for="fcNameB">ਕੰਪਨੀ ਦਾ ਨਾਮ</label><input id="fcNameB" maxlength="80" placeholder="Company B">
+<label for="fcRevenueB">ਸਾਲਾਨਾ ਆਮਦਨ (₹)</label><input id="fcRevenueB" type="number" min="0" max="100000000000" step="0.01">
+<label for="fcProfitB">ਨੈੱਟ ਨਫ਼ਾ / ਘਾਟਾ (₹)</label><input id="fcProfitB" type="number" min="-100000000000" max="100000000000" step="0.01">
+<label for="fcDebtB">ਕੁੱਲ ਕਰਜ਼ਾ (₹)</label><input id="fcDebtB" type="number" min="0" max="100000000000" step="0.01">
+<label for="fcCashB">ਨਕਦੀ ਅਤੇ cash equivalents (₹)</label><input id="fcCashB" type="number" min="0" max="100000000000" step="0.01">
+<label for="fcCurrentAssetsB">Current assets (₹)</label><input id="fcCurrentAssetsB" type="number" min="0" max="100000000000" step="0.01">
+<label for="fcCurrentLiabilitiesB">Current liabilities (₹)</label><input id="fcCurrentLiabilitiesB" type="number" min="0" max="100000000000" step="0.01"></div>
+</div>
+<div class="utility-actions" style="margin-top:12px"><button class="btn" type="button" onclick="companyFinancialCompare()">ਤੁਲਨਾ ਕਰੋ</button><button class="utility-btn" type="button" onclick="companyFinancialReset()">ਸਾਫ਼ ਕਰੋ</button></div>
+<div id="companyFinancialResult" class="result" role="status" aria-live="polite"></div>
+<p class="notice" style="margin-top:12px">ਇਹ ਸਿਰਫ਼ user-entered ਅੰਕੜਿਆਂ ਦੀ ratio comparison ਹੈ। Accounting standards, sector differences, audited statements, cash-flow quality, market valuation ਅਤੇ reporting periods ਦੀ ਜਾਂਚ ਬਿਨਾਂ ਕਿਸੇ ਕੰਪਨੀ ਨੂੰ ਚੰਗਾ ਨਿਵੇਸ਼ ਨਹੀਂ ਮੰਨਿਆ ਜਾ ਸਕਦਾ।</p>
+</div>
+
 <div class="tool" id="company-intelligence-analysis">
 <h3>📊 Company Performance, Risk & Growth Analysis</h3>
 <p class="sub">ਆਪਣੇ business ਦੇ ਪਿਛਲੇ ਅਤੇ ਮੌਜੂਦਾ ਅੰਕੜੇ ਭਰੋ। ਇਹ local calculation ਹੈ; ਕੋਈ company database ਜਾਂ live financial feed ਨਹੀਂ।</p>
@@ -2626,6 +2652,32 @@ function farmCalculate(){
 }
 function farmReset(){['farmCropName','farmArea','farmYield','farmPrice','farmInputCost','farmLabourCost','farmOtherCost'].forEach((id)=>{const el=document.getElementById(id);if(el)el.value=id==='farmArea'?'1':(['farmLabourCost','farmOtherCost'].includes(id)?'0':'');});document.getElementById('farmResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ ਹਿਸਾਬ ਕਰੋ।';}
 
+
+
+function fcMoney(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);}
+function fcEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function companyFinancialCompare(){
+ const out=document.getElementById('companyFinancialResult'),companies=[];
+ for(const x of ['A','B']){
+  const name=document.getElementById('fcName'+x).value.trim()||'Company '+x;
+  const ids=['Revenue','Profit','Debt','Cash','CurrentAssets','CurrentLiabilities'];
+  const v=ids.map(k=>Number(document.getElementById('fc'+k+x).value));
+  if(v.some(n=>!Number.isFinite(n)||Math.abs(n)>1e11)||v[0]<0||v[2]<0||v[3]<0||v[4]<0||v[5]<0){
+   out.textContent='ਦੋਵਾਂ ਕੰਪਨੀਆਂ ਲਈ ਸਹੀ ਅੰਕ ਭਰੋ। ਆਮਦਨ, ਕਰਜ਼ਾ, ਨਕਦੀ ਅਤੇ assets/liabilities ਨਕਾਰਾਤਮਕ ਨਹੀਂ ਹੋ ਸਕਦੇ।';return;
+  }
+  const [revenue,profit,debt,cash,assets,liabilities]=v;
+  companies.push({name,revenue,profit,debt,cash,assets,liabilities,margin:revenue>0?profit/revenue*100:null,netDebt:debt-cash,currentRatio:liabilities>0?assets/liabilities:null});
+ }
+ const rows=companies.map(c=>'<tr><th>'+fcEscape(c.name)+'</th><td>'+fcMoney(c.revenue)+'</td><td>'+fcMoney(c.profit)+'</td><td>'+(c.margin===null?'N/A':c.margin.toFixed(2)+'%')+'</td><td>'+fcMoney(c.netDebt)+'</td><td>'+(c.currentRatio===null?'N/A':c.currentRatio.toFixed(2)+'x')+'</td></tr>').join('');
+ const a=companies[0],b=companies[1];
+ const greater=(key)=>a[key]===b[key]?'ਦੋਵੇਂ ਬਰਾਬਰ':a[key]>b[key]?fcEscape(a.name):fcEscape(b.name);
+ const liquidityText=a.currentRatio===null||b.currentRatio===null?'Current ratio ਨਹੀਂ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਕਿਉਂਕਿ current liabilities 0 ਹਨ.':(a.currentRatio>b.currentRatio?fcEscape(a.name):a.currentRatio<b.currentRatio?fcEscape(b.name):'ਦੋਵੇਂ ਬਰਾਬਰ')+' ਦਾ current ratio ਵੱਧ ਹੈ।';
+ out.innerHTML='<h4>ਤੁਲਨਾਤਮਕ ਵਿੱਤੀ ਰਿਪੋਰਟ</h4><div style="overflow-x:auto"><table><thead><tr><th>ਕੰਪਨੀ</th><th>ਆਮਦਨ</th><th>ਨੈੱਟ ਨਫ਼ਾ</th><th>Profit margin</th><th>Net debt</th><th>Current ratio</th></tr></thead><tbody>'+rows+'</tbody></table></div><ul><li>ਵੱਧ ਆਮਦਨ: <strong>'+greater('revenue')+'</strong></li><li>ਵੱਧ ਨੈੱਟ ਨਫ਼ਾ: <strong>'+greater('profit')+'</strong></li><li>ਵੱਧ profit margin: <strong>'+greater('margin')+'</strong></li><li>ਘੱਟ net debt: <strong>'+(a.netDebt===b.netDebt?'ਦੋਵੇਂ ਬਰਾਬਰ':a.netDebt<b.netDebt?fcEscape(a.name):fcEscape(b.name))+'</strong></li></ul><p>'+liquidityText+'</p><p class="sub">Net debt = ਕੁੱਲ ਕਰਜ਼ਾ − ਨਕਦੀ। Current ratio = current assets ÷ current liabilities. ਇਹ ratios ਇਕੱਲੇ ਵਿੱਤੀ ਸਿਹਤ ਜਾਂ investment suitability ਸਾਬਤ ਨਹੀਂ ਕਰਦੇ।</p>';
+}
+function companyFinancialReset(){
+ ['A','B'].forEach(x=>{document.getElementById('fcName'+x).value='';['Revenue','Profit','Debt','Cash','CurrentAssets','CurrentLiabilities'].forEach(k=>document.getElementById('fc'+k+x).value='');});
+ document.getElementById('companyFinancialResult').textContent='ਦੋਵਾਂ ਕੰਪਨੀਆਂ ਦੇ ਅੰਕੜੇ ਭਰ ਕੇ ਤੁਲਨਾ ਕਰੋ।';
+}
 
 function companyIntelligenceMoney(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);}
 function companyIntelligenceAnalyse(){

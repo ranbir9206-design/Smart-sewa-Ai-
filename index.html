@@ -1474,6 +1474,29 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </section>
 
 
+
+<section id="farm-profit-planner" aria-labelledby="farmProfitTitle">
+<div class="section-head"><div><h2 id="farmProfitTitle">🌾 Farm & Crop Profit Planner</h2><p class="sub">ਫਸਲ ਦੀ ਸੰਭਾਵਿਤ ਆਮਦਨ, ਖਰਚਾ, ਨਫ਼ਾ/ਨੁਕਸਾਨ ਅਤੇ Break-even ਭਾਅ ਦਾ ਅੰਦਾਜ਼ਾ।</p></div></div>
+<div class="tool">
+<div class="notice"><strong>ਧਿਆਨ ਦਿਓ:</strong> ਇਹ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਦਿੱਤੇ ਅੰਕੜਿਆਂ ਉੱਤੇ ਆਧਾਰਿਤ ਯੋਜਨਾ ਕੈਲਕੁਲੇਟਰ ਹੈ। ਮੰਡੀ ਭਾਅ, ਮੌਸਮ, ਉਪਜ, ਨਮੀ, ਕਟੌਤੀ, ਟੈਕਸ ਜਾਂ ਅਸਲ ਖਰਚੇ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰਦਾ।</div>
+<div class="grid" style="margin-top:14px">
+<div class="card">
+<label for="farmCropName">ਫਸਲ ਦਾ ਨਾਮ</label><input id="farmCropName" maxlength="60" placeholder="ਜਿਵੇਂ ਕਣਕ, ਝੋਨਾ, ਮੱਕੀ">
+<label for="farmArea">ਕੁੱਲ ਰਕਬਾ (ਏਕੜ)</label><input id="farmArea" type="number" min="0.01" max="100000" step="0.01" value="1">
+<label for="farmYield">ਪ੍ਰਤੀ ਏਕੜ ਉਪਜ (ਕਿਲੋ)</label><input id="farmYield" type="number" min="0.01" max="1000000" step="0.01" placeholder="ਉਦਾਹਰਨ: 2000">
+<label for="farmPrice">ਵਿਕਰੀ ਭਾਅ (ਰੁਪਏ ਪ੍ਰਤੀ ਕੁਇੰਟਲ)</label><input id="farmPrice" type="number" min="0" max="10000000" step="0.01" placeholder="ਉਦਾਹਰਨ: 2500">
+</div>
+<div class="card">
+<label for="farmInputCost">ਪ੍ਰਤੀ ਏਕੜ ਖੇਤੀ ਖਰਚਾ (ਰੁਪਏ)</label><input id="farmInputCost" type="number" min="0" max="100000000" step="0.01" placeholder="ਬੀਜ, ਖਾਦ, ਦਵਾਈ, ਮਸ਼ੀਨਰੀ">
+<label for="farmLabourCost">ਕੁੱਲ ਮਜ਼ਦੂਰੀ/ਢੋਆਈ (ਰੁਪਏ)</label><input id="farmLabourCost" type="number" min="0" max="1000000000" step="0.01" value="0">
+<label for="farmOtherCost">ਹੋਰ ਕੁੱਲ ਖਰਚਾ (ਰੁਪਏ)</label><input id="farmOtherCost" type="number" min="0" max="1000000000" step="0.01" value="0">
+<div class="utility-actions" style="margin-top:14px"><button class="btn" type="button" onclick="farmCalculate()">ਹਿਸਾਬ ਕਰੋ</button><button class="utility-btn" type="button" onclick="farmReset()">ਸਾਫ਼ ਕਰੋ</button></div>
+</div>
+</div>
+<div id="farmResult" class="card" role="status" aria-live="polite" style="margin-top:14px">ਅੰਕੜੇ ਭਰ ਕੇ ਹਿਸਾਬ ਕਰੋ।</div>
+</div>
+</section>
+
 <section id="personal-ai-memory" aria-labelledby="pamTitle"><div class="section-head"><div><h2 id="pamTitle">🧠 Personal AI Memory — ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਕੇਂਦਰ</h2><p class="sub">ਆਪਣੀਆਂ ਚੁਣੀਆਂ ਹੋਈਆਂ ਪਸੰਦਾਂ ਅਤੇ ਕੰਮ ਦੇ ਨੋਟ ਇਸੇ ਡਿਵਾਈਸ ਉੱਤੇ ਸੰਭਾਲੋ।</p></div></div>
 <div class="tool"><div class="notice"><strong>Privacy:</strong> ਇਹ ਪਹਿਲਾ local-only prototype ਹੈ। ਜਾਣਕਾਰੀ ਇਸ browser ਦੇ localStorage ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ; ਕਿਸੇ server ਜਾਂ AI ਨੂੰ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ। Shared device ਉੱਤੇ ਗੁਪਤ, ਵਿੱਤੀ, ਮੈਡੀਕਲ ਜਾਂ ਪਛਾਣ-ਸੰਬੰਧੀ ਜਾਣਕਾਰੀ ਨਾ ਰੱਖੋ। Browser data ਮਿਟਣ ਨਾਲ ਇਹ ਰਿਕਾਰਡ ਵੀ ਮਿਟ ਸਕਦੇ ਹਨ।</div>
 <div class="row" style="margin-top:14px"><div class="field"><label for="pamCategory">ਕਿਸਮ</label><select id="pamCategory"><option value="preference">ਪਸੰਦ / Preference</option><option value="project">Project note</option><option value="work">Work preference</option><option value="learning">Learning goal</option><option value="other">ਹੋਰ</option></select></div><div class="field"><label for="pamText">ਨੋਟ (ਵੱਧ ਤੋਂ ਵੱਧ 500 ਅੱਖਰ)</label><input id="pamText" maxlength="500" placeholder="ਉਦਾਹਰਨ: ਜਵਾਬ ਪੰਜਾਬੀ ਵਿੱਚ ਪਸੰਦ ਹਨ"></div></div>
@@ -2448,5 +2471,19 @@ function pamDelete(id){const items=pamRead().filter(item=>item.id!==id);localSto
 function pamClearAll(){if(!window.confirm('ਕੀ ਤੁਸੀਂ ਇਸ browser ਵਿੱਚ SMART SEVA AI ਦੇ ਸਾਰੇ local memory notes ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?'))return;localStorage.removeItem(PAM_KEY);document.getElementById('pamStatus').textContent='ਸਾਰੇ local notes ਮਿਟਾ ਦਿੱਤੇ ਗਏ।';pamRender();}
 function pamExport(){const blob=new Blob([JSON.stringify(pamRead(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='smart-seva-personal-memory.json';a.click();URL.revokeObjectURL(url);document.getElementById('pamStatus').textContent='Local notes ਦੀ export ਫਾਈਲ ਤਿਆਰ ਹੈ।';}
 document.addEventListener('DOMContentLoaded',pamRender);
+
+function farmNumber(id){const el=document.getElementById(id);return el?Number(el.value):NaN;}
+function farmMoney(value){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(value);}
+function farmCalculate(){
+ const crop=document.getElementById('farmCropName').value.trim()||'ਚੁਣੀ ਫਸਲ';
+ const area=farmNumber('farmArea'),yieldKg=farmNumber('farmYield'),price=farmNumber('farmPrice'),perAcre=farmNumber('farmInputCost'),labour=farmNumber('farmLabourCost'),other=farmNumber('farmOtherCost');
+ const values=[area,yieldKg,price,perAcre,labour,other];
+ const limits=[100000,1000000,10000000,100000000,1000000000,1000000000];
+ if(values.some((v,i)=>!Number.isFinite(v)||v<0||v>limits[i])||area<=0||yieldKg<=0){document.getElementById('farmResult').textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਖਰਚੇ ਅਤੇ ਭਾਅ ਸਹੀ ਭਰੋ; ਰਕਬਾ ਅਤੇ ਉਪਜ ਸਿਫ਼ਰ ਤੋਂ ਵੱਧ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।';return;}
+ const quintals=area*yieldKg/100,revenue=quintals*price,cost=area*perAcre+labour+other,net=revenue-cost,breakEven=quintals?cost/quintals:0;
+ const status=net>=0?'ਅੰਦਾਜ਼ਿਤ ਨਫ਼ਾ':'ਅੰਦਾਜ਼ਿਤ ਨੁਕਸਾਨ';
+ document.getElementById('farmResult').innerHTML='<h3>'+crop+' — ਨਤੀਜਾ</h3><p>ਕੁੱਲ ਉਪਜ: <strong>'+quintals.toLocaleString('en-IN',{maximumFractionDigits:2})+' ਕੁਇੰਟਲ</strong></p><p>ਕੁੱਲ ਵਿਕਰੀ ਆਮਦਨ: <strong>'+farmMoney(revenue)+'</strong></p><p>ਕੁੱਲ ਅੰਦਾਜ਼ਿਤ ਖਰਚਾ: <strong>'+farmMoney(cost)+'</strong></p><p>'+status+': <strong>'+farmMoney(Math.abs(net))+'</strong></p><p>Break-even ਭਾਅ: <strong>'+farmMoney(breakEven)+' ਪ੍ਰਤੀ ਕੁਇੰਟਲ</strong></p>';
+}
+function farmReset(){['farmCropName','farmArea','farmYield','farmPrice','farmInputCost','farmLabourCost','farmOtherCost'].forEach((id)=>{const el=document.getElementById(id);if(el)el.value=id==='farmArea'?'1':(['farmLabourCost','farmOtherCost'].includes(id)?'0':'');});document.getElementById('farmResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ ਹਿਸਾਬ ਕਰੋ।';}
 </script>
 </body></html>

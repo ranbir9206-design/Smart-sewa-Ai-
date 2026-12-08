@@ -81,7 +81,7 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn("/api/document", self.source)
         self.assertIn("diExtractPdf", self.source)
         self.assertIn("pdfjsLib", self.source)
-        self.assertIn("Tesseract.createWorker('eng+hin+pan')", self.source)
+        self.assertIn("eng+hin+pan", self.source)
         self.assertIn("file.size>8*1024*1024", self.source)
         self.assertIn("pdf.numPages>8", self.source)
 

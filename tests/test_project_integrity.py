@@ -468,3 +468,16 @@ def test_global_government_services_public_administration_centre_has_service_sla
     assert "function govAnalyse()" in html
     assert "function govReset()" in html
     assert "https://pgportal.gov.in/" in html
+
+
+def test_global_banking_insurance_financial_services_centre_has_loan_deposit_and_cover_tools():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="global-banking-insurance-financial-services-centre"' in html
+    assert 'id="bfLoan"' in html
+    assert 'id="bfDeposit"' in html
+    assert 'id="bfIncome"' in html
+    assert 'id="bfPremium"' in html
+    assert "function bfAnalyse()" in html
+    assert "function bfReset()" in html
+    assert "https://www.rbi.org.in/" in html
+    assert "https://irdai.gov.in/" in html

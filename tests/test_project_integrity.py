@@ -444,3 +444,15 @@ def test_global_skill_development_training_certification_centre_has_assessment_b
     assert "function sdAnalyse()" in html
     assert "function sdReset()" in html
     assert "https://www.skillindiadigital.gov.in/" in html
+
+
+def test_global_jobs_recruitment_employment_centre_has_funnel_skill_fit_and_interview_tools():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="global-jobs-recruitment-employment-centre"' in html
+    assert 'id="jrApplicants"' in html
+    assert 'id="jrHires"' in html
+    assert 'id="jrSkills"' in html
+    assert 'id="jrTechnicalInterview"' in html
+    assert "function jrAnalyse()" in html
+    assert "function jrReset()" in html
+    assert "https://www.ncs.gov.in/" in html

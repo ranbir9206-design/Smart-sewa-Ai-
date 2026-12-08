@@ -246,3 +246,15 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Validates ranges, attended classes against classes held, completed credits against programme credits and scholarship aid against entered annual fees.
 - Official resources: UGC, Ministry of Education, AICTE, NAAC, NIRF and National Scholarship Portal. Verify current admission criteria, fee schedules, accreditation, scholarship conditions and academic regulations with the institution and relevant authority.
 - The shared contextual AI companion is automatically attached to this module when the frontend script runs. AI service requires the separately configured central `/api/chat` backend; it does not provide official admission decisions or placement guarantees.
+
+
+## Global School & Digital Learning Management Centre
+
+- Classroom capacity planning compares learner enrolment with available rooms and a user-defined planning capacity.
+- Attendance planner reports percentage and an illustrative number of consecutive attended school days needed to reach a user-entered target.
+- Fee planner estimates term and annual fees after entered scholarship/concession and payments.
+- Exam progress compares the current entered score with a previous percentage; homework tracker reports completion.
+- Validates numeric ranges, attended days against days held, completed homework against assigned tasks and marks against maximum marks.
+- The shared contextual AI companion is attached automatically by the common module-AI installer. Actual AI replies require the central `/api/chat` backend and server-side `OPENAI_API_KEY`.
+- Official resources: Ministry of Education, CBSE, NCERT, Samagra Shiksha and UNESCO. This tool is not an official student information system, report card, board result, fee demand notice or statutory class-size determination.
+- No live student database, parent portal, LMS, video classroom, school ERP, payment gateway or board result integration is connected. Avoid entering identifiable student data.

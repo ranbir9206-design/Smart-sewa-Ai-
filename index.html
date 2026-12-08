@@ -2012,6 +2012,31 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div><p><button type="button" onclick="waAnalyse()">Calculate water & crop plan</button> <button type="button" onclick="waReset()">Reset</button></p><div id="waResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ ਪਾਣੀ ਅਤੇ ਫਸਲ ਦਾ ਅੰਦਾਜ਼ਾ ਲਵੋ।</div>
 <h3>Official water, weather and agriculture resources</h3><ul><li><a href="https://cgwb.gov.in/" target="_blank" rel="noopener">Central Ground Water Board</a></li><li><a href="https://indiawris.gov.in/" target="_blank" rel="noopener">India-WRIS water resources</a></li><li><a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">India Meteorological Department</a></li><li><a href="https://agri.punjab.gov.in/" target="_blank" rel="noopener">Punjab Agriculture Department</a></li><li><a href="https://icar.org.in/" target="_blank" rel="noopener">ICAR</a></li></ul>
 <p class="sub">ਇਹ planning estimate ਹੈ, crop-specific agronomy advice, groundwater permission, soil/water quality test ਜਾਂ irrigation engineering design ਨਹੀਂ। Crop coefficient, soil type, growth stage ਅਤੇ local climate ਮੁਤਾਬਕ ਅਸਲ ਲੋੜ ਬਦਲਦੀ ਹੈ।</p></section>
+<section class="card" id="global-healthcare-hospital-management-centre"><h2>🏥 Global Healthcare & Hospital Management Centre</h2><p>Clinic ਅਤੇ hospital operations ਲਈ appointment capacity, bed occupancy, staffing ਅਤੇ medical-supply stock ਦੇ ਸਧਾਰਨ ਅੰਦਾਜ਼ੇ। ਮਰੀਜ਼ਾਂ ਦੇ ਨਾਂ ਜਾਂ ਨਿੱਜੀ medical records ਇੱਥੇ ਨਾ ਭਰੋ।</p>
+<h3>Appointment & Service Capacity</h3><div class="grid">
+<label>Facility name<input id="hcFacility" maxlength="100" placeholder="Clinic / Hospital"></label>
+<label>Available service rooms<input id="hcRooms" type="number" min="0" max="100000" value="5"></label>
+<label>Working hours per room/day<input id="hcHours" type="number" min="0" max="24" step="0.5" value="8"></label>
+<label>Average appointment duration (minutes)<input id="hcDuration" type="number" min="1" max="1440" value="20"></label>
+<label>Expected appointments/day<input id="hcAppointments" type="number" min="0" max="10000000" value="80"></label>
+</div>
+<h3>Bed Occupancy & Staffing</h3><div class="grid">
+<label>Total staffed beds<input id="hcBeds" type="number" min="0" max="1000000" value="100"></label>
+<label>Occupied beds<input id="hcOccupied" type="number" min="0" max="1000000" value="75"></label>
+<label>Available clinical staff per shift<input id="hcStaff" type="number" min="0" max="1000000" value="25"></label>
+<label>Patients under care per shift<input id="hcPatients" type="number" min="0" max="10000000" value="60"></label>
+<label>Planning target patients per staff<input id="hcTarget" type="number" min="0.01" max="100000" step="0.1" value="4"></label>
+</div>
+<h3>Medical Supply Inventory (non-patient-specific)</h3><div class="grid">
+<label>Supply item name<input id="hcItem" maxlength="80" placeholder="e.g. Examination gloves"></label>
+<label>Current stock (units)<input id="hcStock" type="number" min="0" max="1000000000" value="500"></label>
+<label>Average daily use (units)<input id="hcDailyUse" type="number" min="0" max="1000000000" step="0.1" value="40"></label>
+<label>Supplier lead time (days)<input id="hcLead" type="number" min="0" max="3650" value="7"></label>
+<label>Safety stock (days)<input id="hcSafety" type="number" min="0" max="3650" value="3"></label>
+<label>Unit purchase cost (₹)<input id="hcUnitCost" type="number" min="0" max="1000000000" step="0.01" value="2"></label>
+</div><p><button type="button" onclick="hcAnalyse()">Analyse facility operations</button> <button type="button" onclick="hcReset()">Reset</button></p><div id="hcResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ operational estimate ਬਣਾਓ।</div>
+<h3>Official healthcare resources</h3><ul><li><a href="https://www.mohfw.gov.in/" target="_blank" rel="noopener">Ministry of Health & Family Welfare, India</a></li><li><a href="https://www.nha.gov.in/" target="_blank" rel="noopener">National Health Authority</a></li><li><a href="https://www.nabh.co/" target="_blank" rel="noopener">NABH quality and accreditation</a></li><li><a href="https://www.who.int/" target="_blank" rel="noopener">World Health Organization</a></li><li><a href="https://cdsco.gov.in/" target="_blank" rel="noopener">Central Drugs Standard Control Organisation</a></li></ul>
+<p class="sub">ਇਹ ਸਿਰਫ਼ administrative planning tool ਹੈ। ਇਹ diagnosis, triage, treatment, prescription, clinical staffing standard, medicine safety, infection-control protocol ਜਾਂ emergency decision ਨਹੀਂ ਦਿੰਦਾ। ਸਥਾਨਕ ਕਾਨੂੰਨ, clinical governance ਅਤੇ qualified healthcare professionals ਦੀਆਂ ਹਦਾਇਤਾਂ ਲਾਜ਼ਮੀ ਹਨ।</p></section>
 <script>
 
 
@@ -2398,6 +2423,21 @@ function waAnalyse(){
  out.innerHTML='<h3>'+esc(document.getElementById('waFarm').value.trim()||'Farm water plan')+' — '+esc(document.getElementById('waCrop').value.trim()||'Crop')+'</h3><p>Net irrigation requirement after effective rainfall: <strong>'+netNeed.toFixed(1)+' mm</strong></p><p>Estimated gross irrigation water required: <strong>'+grossM3.toFixed(1)+' m³/season</strong> ('+waterPerAcre.toFixed(1)+' m³/acre)</p><p>Water availability gap: <strong>'+deficit.toFixed(1)+' m³</strong> | Estimated surplus: <strong>'+surplus.toFixed(1)+' m³</strong></p><p>Estimated water cost: <strong>'+money(waterBill)+'</strong></p><p>Estimated crop revenue: <strong>'+money(revenue)+'</strong></p><p>Entered costs + estimated water cost: <strong>'+money(allCost)+'</strong></p><p>Indicative margin before unentered costs: <strong>'+money(profit)+'</strong></p><p class="sub">Water calculation uses 1 mm over 1 acre = 4.0469 m³ and divides net crop requirement by the entered application efficiency. Crop revenue and margin depend entirely on user-entered yield and price; land rent, labour, transport, taxes and other omitted costs are not included.</p>';
 }
 function waReset(){const d={waArea:'5',waRequirement:'450',waRain:'120',waEfficiency:'60',waAvailable:'5000',waWaterCost:'2',waPumpCost:'8000',waInputCost:'12000',waYield:'18',waPrice:'2200'};Object.entries(d).forEach(([id,val])=>document.getElementById(id).value=val);document.getElementById('waFarm').value='';document.getElementById('waCrop').value='';document.getElementById('waResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ ਪਾਣੀ ਅਤੇ ਫਸਲ ਦਾ ਅੰਦਾਜ਼ਾ ਲਵੋ।';}
+
+
+function hcAnalyse(){
+ const ids=['hcRooms','hcHours','hcDuration','hcAppointments','hcBeds','hcOccupied','hcStaff','hcPatients','hcTarget','hcStock','hcDailyUse','hcLead','hcSafety','hcUnitCost'];
+ const v=ids.map(id=>Number(document.getElementById(id).value));
+ const limits=[100000,24,1440,1e7,1e6,1e6,1e6,1e7,1e5,1e9,1e9,3650,3650,1e9],out=document.getElementById('hcResult');
+ if(v.some((n,i)=>!Number.isFinite(n)||n<0||n>limits[i])||v[2]<=0||v[8]<=0){out.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾ ਵਿੱਚ ਭਰੋ। Appointment duration ਅਤੇ staff planning target zero ਤੋਂ ਵੱਧ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';return;}
+ const [rooms,hours,duration,appointments,beds,occupied,staff,patients,target,stock,dailyUse,lead,safety,unitCost]=v;
+ if(occupied>beds){out.textContent='Occupied beds ਕੁੱਲ staffed beds ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੇ।';return;}
+ const capacity=rooms*hours*60/duration,occupancy=beds>0?occupied/beds*100:null,requiredStaff=Math.ceil(patients/target),staffGap=Math.max(0,requiredStaff-staff),daysStock=dailyUse>0?stock/dailyUse:null,reorderPoint=dailyUse*(lead+safety),orderQty=Math.max(0,reorderPoint-stock),orderCost=orderQty*unitCost;
+ const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const name=esc(document.getElementById('hcFacility').value.trim()||'Facility'),item=esc(document.getElementById('hcItem').value.trim()||'Supply item'),money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+ out.innerHTML='<h3>'+name+' — Operations estimate</h3><p>Estimated appointment capacity: <strong>'+capacity.toFixed(1)+' appointments/day</strong>; expected demand: <strong>'+appointments+'</strong>; indicative capacity balance: <strong>'+(capacity-appointments).toFixed(1)+'</strong></p><p>Staffed bed occupancy: <strong>'+(occupancy===null?'Not applicable':occupancy.toFixed(1)+'%')+'</strong> ('+occupied+' / '+beds+')</p><p>Staff planning estimate: <strong>'+requiredStaff+'</strong> staff at the entered planning ratio; additional staff gap: <strong>'+staffGap+'</strong></p><h4>'+item+' inventory</h4><p>Estimated stock cover: <strong>'+(daysStock===null?'Not available':daysStock.toFixed(1)+' days')+'</strong></p><p>Illustrative reorder point: <strong>'+reorderPoint.toFixed(1)+' units</strong>; suggested replenishment to this point: <strong>'+orderQty.toFixed(1)+' units</strong></p><p>Estimated replenishment cost: <strong>'+money(orderCost)+'</strong></p><p class="sub">Capacity assumes all entered rooms are available for the full schedule. Staff ratio is a user-defined planning assumption, not a safe staffing standard. Inventory calculations do not consider expiry, batch/lot tracking, cold chain, substitutes, regulatory controls or supplier reliability.</p>';
+}
+function hcReset(){const d={hcRooms:'5',hcHours:'8',hcDuration:'20',hcAppointments:'80',hcBeds:'100',hcOccupied:'75',hcStaff:'25',hcPatients:'60',hcTarget:'4',hcStock:'500',hcDailyUse:'40',hcLead:'7',hcSafety:'3',hcUnitCost:'2'};Object.entries(d).forEach(([id,val])=>document.getElementById(id).value=val);['hcFacility','hcItem'].forEach(id=>document.getElementById(id).value='');document.getElementById('hcResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ operational estimate ਬਣਾਓ।';}
 
 </script>
 </body></html>');

@@ -164,6 +164,16 @@ class ProjectIntegrityTests(unittest.TestCase):
         for required in ["not implemented or live", "row level security", "auth.uid()", "ai_use_allowed", "two-user integration test", "service-role credentials", "not describe local-only memory as cloud-synced"]:
             self.assertIn(required.lower(), content.lower())
 
+    def test_unique_html_ids_and_keyboard_skip_link(self):
+        all_ids = re.findall(r'\\bid=["\\\']([^"\\\']+)["\\\']', self.source)
+        duplicates = sorted({item for item in all_ids if all_ids.count(item) > 1})
+        self.assertFalse(duplicates, f"Duplicate HTML IDs: {duplicates}")
+        self.assertIn('class="skip-link" href="#main-content"', self.source)
+        self.assertIn('<main id="main-content"', self.source)
+        self.assertIn('id="careerSkill"', self.source)
+        self.assertIn('id="examCategory"', self.source)
+        self.assertIn('id="interviewCategory"', self.source)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

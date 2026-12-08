@@ -333,3 +333,15 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Manual estimates only: no live mandi prices, weather, soil, animal-health, sensor, veterinary or food-supply integrations.
 - Results exclude many taxes, finance, depreciation, spoilage and seasonal factors. Seek qualified agronomy/veterinary advice and verify FSSAI licensing, hygiene, labelling and local requirements before operating a food business.
 - The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.
+
+
+## Global Real Estate, Construction, Infrastructure & Property Management Centre
+
+- Construction budget estimate using area, entered per-square-foot rate, land/site cost, professional costs and contingency.
+- Basic entered-quantity material cost estimator for cement, steel, bricks/blocks and other materials.
+- Rental property annual gross/net rent and indicative gross/net yield calculator with vacancy allowance.
+- Property maintenance planning, budget and actual-spend tracker.
+- Official navigation to BIS, MoHUA, RERA resources, PMAY Urban, CPWD and NAREDCO.
+- Manual estimates only: no live material prices, property listings, GIS/land registry, contractor, project management or valuation integration.
+- Not a structural design, bill of quantities, safety certificate, property valuation, title check, legal/tax opinion or approval. Consult qualified professionals and verify local building codes, permits, ownership and RERA obligations.
+- The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.

@@ -33,7 +33,7 @@ Send JSON to `/api/research` using a POST request. Supported language values are
 
 ## Current limitations
 
-- The route uses search-result excerpts. It does not yet fetch and parse full original pages or PDFs.
+- The route uses search-result excerpts. It does not yet fetch and parse full original pages or PDFs. Request bodies are now size-checked after reading, dates are calendar-validated, and same-origin requests are accepted while other origins must be explicitly allowlisted.
 - The answer cites retrieved sources using IDs such as `[S1]`; automated claim-to-citation validation is not yet implemented.
 - Search results may include weak or outdated sources. Users must open and verify the original documents.
 - Rate limiting, persistent audit storage, monitoring, and a human-review queue still need to be added before public production use.
@@ -45,7 +45,7 @@ Send JSON to `/api/research` using a POST request. Supported language values are
 2. Add the secrets above through the hosting dashboard.
 3. Set `ALLOWED_ORIGINS` to the exact deployed website origin.
 4. Test with non-sensitive public questions only.
-5. Confirm the no-key case returns `503 not_configured` and provider failures do not produce fabricated citations.
+5. Confirm the no-key case returns `503 not_configured`, same-origin requests work, unapproved cross-origin requests are rejected, and provider failures do not produce fabricated citations.
 6. Confirm API keys never appear in browser source, network responses, or repository files.
 7. Add rate limiting and usage caps before allowing public access.
 8. Run citation-quality and security tests before describing the feature as production-ready.

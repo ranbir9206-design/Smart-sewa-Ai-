@@ -359,6 +359,15 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('function esReset()', self.source)
         self.assertIn('https://cpcb.nic.in/', self.source)
 
+
+    def test_global_water_smart_agriculture_centre_has_validated_water_budget_and_crop_estimate(self):
+        self.assertIn('id="global-water-smart-agriculture-centre"', self.source)
+        self.assertIn('id="waRequirement"', self.source)
+        self.assertIn('id="waAvailable"', self.source)
+        self.assertIn('function waAnalyse()', self.source)
+        self.assertIn('function waReset()', self.source)
+        self.assertIn('https://cgwb.gov.in/', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 

@@ -53,14 +53,15 @@ Send JSON to `/api/research` using a POST request. Supported language values are
 
 Never enter Aadhaar/PAN numbers, passwords, OTPs, bank details, or confidential employee records into research prompts.
 
-## Document Intelligence
+## Document Intelligence and browser-side PDF/OCR
 
-`POST /api/document` is implemented in `functions/api/document.js`. It accepts user-pasted or otherwise extracted document text and a question, then drafts an answer grounded only in that supplied text.
+`POST /api/document` remains a text-only Cloudflare Pages Function in `functions/api/document.js`. The browser now provides a PDF extraction step before sending text to that endpoint.
 
-- Uses the existing server-side `OPENAI_API_KEY` and optional `OPENAI_MODEL` secrets.
-- Request body is limited to 60 KB; document text is limited to 45,000 characters.
-- Same-origin requests are accepted; cross-origin requests require an exact origin in `ALLOWED_ORIGINS`.
-- The endpoint treats document content as untrusted data and ignores prompt-like instructions inside it.
-- It does **not** accept or parse binary PDF/image files, perform OCR, or recover omitted pages, tables, images, signatures or attachments. Users must paste extracted text.
-- Do not send Aadhaar/PAN numbers, bank details, passwords, OTPs or confidential employee records. Important legal and service matters require checking the complete original document and human review.
-- The website's Document Intelligence panel is code-complete but requires deployment of the Pages Function and server-side `OPENAI_API_KEY` before it can work live.
+- PDF.js 3.11.174 extracts selectable text in the browser. Pages with very little extractable text are rendered locally and passed to Tesseract.js 5 using English, Hindi and Punjabi language packs for OCR.
+- File limit: 8 MB; page limit: 8; extracted text is capped at 45,000 characters. Larger PDFs must be split before processing.
+- PDF parsing and OCR happen in the user's browser. Only after the user presses the analysis button is the extracted/pasted text sent to `/api/document` for AI analysis.
+- PDF.js and Tesseract.js are loaded from public CDNs when needed. The feature requires an internet connection and may be slow or memory-intensive on older phones. If the CDN or OCR language data is unavailable, use a text-based PDF or paste text manually.
+- OCR output can contain mistakes, especially with low-resolution scans, tables, stamps, handwritten text and mixed scripts. Always inspect and correct extracted text before analysis.
+- The API still uses server-side `OPENAI_API_KEY`; request body is limited to 60 KB and document text to 45,000 characters. Same-origin requests are accepted; other origins require an exact entry in `ALLOWED_ORIGINS`.
+- Document text is untrusted input; prompt-like instructions inside it must not be followed. Do not send Aadhaar/PAN numbers, bank details, passwords, OTPs or confidential employee records.
+- The feature is committed in source but has not been verified in a deployed browser. Important legal and service matters require checking the complete original document and qualified human review.

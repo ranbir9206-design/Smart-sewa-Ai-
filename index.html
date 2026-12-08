@@ -1953,6 +1953,20 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+<section class="card" id="global-manufacturing-industrial-automation"><h2>🏭 Global Manufacturing & Industrial Automation Centre</h2><p>Factory capacity, production cost, machine effectiveness ਅਤੇ quality yield ਦੀ ਯੋਜਨਾ ਬਣਾਓ। ਸਾਰੇ ਅੰਕ user-entered ਹਨ।</p>
+<div class="grid">
+<label>ਉਤਪਾਦ / Product<input id="gmProduct" maxlength="100" placeholder="ਉਦਾਹਰਨ: Metal parts"></label>
+<label>Planned production (units)<input id="gmPlanned" type="number" min="0" max="100000000" value="1000"></label>
+<label>Available machine hours<input id="gmAvailableHours" type="number" min="0" max="1000000" value="160"></label>
+<label>Cycle time per unit (minutes)<input id="gmCycle" type="number" min="0" max="100000" step="0.01" value="5"></label>
+<label>Machine downtime (hours)<input id="gmDowntime" type="number" min="0" max="1000000" value="8"></label>
+<label>Actual units produced<input id="gmActual" type="number" min="0" max="100000000" value="900"></label>
+<label>Good quality units<input id="gmGood" type="number" min="0" max="100000000" value="870"></label>
+<label>Material cost (₹)<input id="gmMaterial" type="number" min="0" max="100000000000" value="50000"></label>
+<label>Labour cost (₹)<input id="gmLabour" type="number" min="0" max="100000000000" value="20000"></label>
+<label>Energy & overhead (₹)<input id="gmOverhead" type="number" min="0" max="100000000000" value="10000"></label>
+</div><p><button type="button" onclick="gmAnalyse()">Analyze factory plan</button> <button type="button" onclick="gmReset()">Reset</button></p><div id="gmResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ factory analysis ਕਰੋ।</div>
+<h3>Industrial & manufacturing resources</h3><ul><li><a href="https://www.bis.gov.in/" target="_blank" rel="noopener">Bureau of Indian Standards</a></li><li><a href="https://www.dpiit.gov.in/" target="_blank" rel="noopener">DPIIT</a></li><li><a href="https://www.unido.org/" target="_blank" rel="noopener">UNIDO</a></li><li><a href="https://www.iso.org/standards.html" target="_blank" rel="noopener">ISO standards</a></li></ul><p class="sub">ਇਹ planning estimate ਹੈ, certified engineering/quality audit ਨਹੀਂ। Machine safety, electrical compliance, labour rules ਅਤੇ product standards ਮਾਹਿਰਾਂ ਤੋਂ verify ਕਰੋ।</p></section>
 <script>
 
 
@@ -2281,6 +2295,19 @@ function smartIndustrySearch(){
  if(!q){alert('ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਪਣਾ ਖੋਜ ਸਵਾਲ ਲਿਖੋ।');return;}
  window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');
 }
+
+function gmAnalyse(){
+ const ids=['gmPlanned','gmAvailableHours','gmCycle','gmDowntime','gmActual','gmGood','gmMaterial','gmLabour','gmOverhead'];
+ const v=ids.map(id=>Number(document.getElementById(id).value)),out=document.getElementById('gmResult');
+ if(v.some(n=>!Number.isFinite(n)||n<0)||v.some((n,i)=>n>(i<2?1e8:i<5?1e6:1e11))){out.textContent='ਸਾਰੇ ਅੰਕ 0 ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਅਤੇ ਮਨਜ਼ੂਰ ਸੀਮਾ ਅੰਦਰ ਭਰੋ।';return;}
+ const [planned,available,cycle,downtime,actual,good,material,labour,overhead]=v;
+ if(!planned||!available||!cycle||downtime>available||good>actual||actual>1e8){out.textContent='Planned units, machine hours ਅਤੇ cycle time positive ਹੋਣ; downtime available hours ਤੋਂ ਵੱਧ ਨਾ ਹੋਵੇ ਅਤੇ good units ≤ actual units ਹੋਣ।';return;}
+ const netHours=available-downtime,requiredHours=planned*cycle/60,capacity=netHours*60/cycle,util=requiredHours/netHours*100,quality=actual?good/actual*100:0,attainment=planned?actual/planned*100:0,total=material+labour+overhead,costPerGood=good?total/good:null,oee=Math.min(100,actual/Math.max(1,capacity)*100)*quality/100;
+ const safe=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ out.innerHTML='<h3>Factory planning results — '+safe(document.getElementById('gmProduct').value.trim()||'Product')+'</h3><p>Net machine hours: <strong>'+netHours.toFixed(2)+'</strong></p><p>Estimated capacity: <strong>'+Math.floor(capacity).toLocaleString('en-IN')+' units</strong></p><p>Planned machine-hour load: <strong>'+util.toFixed(1)+'%</strong></p><p>Production target attainment: <strong>'+attainment.toFixed(1)+'%</strong></p><p>Quality yield: <strong>'+quality.toFixed(1)+'%</strong></p><p>Indicative capacity × quality index: <strong>'+oee.toFixed(1)+'%</strong></p><p>Total entered production cost: <strong>₹'+total.toLocaleString('en-IN',{maximumFractionDigits:2})+'</strong></p><p>Cost per good unit: <strong>'+(costPerGood===null?'N/A':'₹'+costPerGood.toFixed(2))+'</strong></p><p class="sub">Index is a simplified planning indicator, not standard audited OEE. Capacity assumes constant cycle time and no setup/changeover losses beyond entered downtime.</p>';
+}
+function gmReset(){const defaults={gmPlanned:'1000',gmAvailableHours:'160',gmCycle:'5',gmDowntime:'8',gmActual:'900',gmGood:'870',gmMaterial:'50000',gmLabour:'20000',gmOverhead:'10000'};Object.entries(defaults).forEach(([id,val])=>document.getElementById(id).value=val);document.getElementById('gmProduct').value='';document.getElementById('gmResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ factory analysis ਕਰੋ।';}
+
 </script>
 </body></html>');
  w.document.close();status.textContent='Print window ਖੁੱਲ੍ਹ ਗਈ। ਉੱਥੇ Save as PDF ਚੁਣੋ।';

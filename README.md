@@ -185,3 +185,12 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Export readiness checklist covers business registration, exporter requirements, HS classification, destination standards, sanctions/end-use screening, buyer verification, contract, Incoterms, documents, customs and shipment.
 - Trade-market comparison uses self-entered demand, access, and regulatory-risk ratings; it does not fetch live trade statistics.
 - Links to DGFT, ICEGATE, Indian Trade Portal, WTO, UN Comtrade, ITA, and WCO. Actual tariff, HS code, origin, licensing, tax, sanctions, and customs requirements must be verified with current official authorities before any shipment.
+
+
+## Global Supply Chain, Logistics & Warehouse Centre
+
+- Inventory planner estimates reorder point, days of stock cover, and replenishment quantity from manual demand, lead-time, stock, and safety-stock inputs.
+- Logistics estimator totals freight, fuel surcharge, handling, insurance, customs/clearance, and other charges, including cost per unit.
+- Supplier scorecard summarizes user-entered ratings for quality, delivery, price, service, and compliance.
+- Manual shipment tracker formats a user-entered reference, carrier, status, ETA, and notes. It does not connect to live carrier tracking, GPS, ERP, WMS, or supplier verification.
+- Includes official customs, trade facilitation, and product identification resources. All estimates and self-assessments require independent verification.

@@ -421,3 +421,15 @@ def test_global_school_digital_learning_centre_has_capacity_attendance_fees_and_
     assert 'function schAnalyse()' in html
     assert 'function schReset()' in html
     assert 'https://ncert.nic.in/' in html
+
+
+def test_global_online_learning_library_research_centre_has_validated_trackers_and_resources():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="global-online-learning-library-research-centre"' in html
+    assert 'id="olDone"' in html
+    assert 'id="olRead"' in html
+    assert 'id="olSources"' in html
+    assert "function olAnalyse()" in html
+    assert "function olReset()" in html
+    assert "https://ndl.iitkgp.ac.in/" in html
+    assert "https://doaj.org/" in html

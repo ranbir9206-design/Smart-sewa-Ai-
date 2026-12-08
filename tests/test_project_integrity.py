@@ -300,6 +300,16 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('https://stat.unido.org/', self.source)
         self.assertIn('https://comtradeplus.un.org/', self.source)
 
+
+    def test_global_company_opportunity_finder_has_profile_validation_scorecard_and_official_sources(self):
+        self.assertIn('id="global-company-opportunity-finder"', self.source)
+        self.assertIn('id="gcoName"', self.source)
+        self.assertIn('id="gcoStartupCost"', self.source)
+        self.assertIn('function globalCompanyAssess()', self.source)
+        self.assertIn('function globalCompanyReset()', self.source)
+        self.assertIn('https://www.mca.gov.in/', self.source)
+        self.assertIn('https://www.sec.gov/edgar/search/', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 

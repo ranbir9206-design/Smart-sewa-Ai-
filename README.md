@@ -177,3 +177,11 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Investor-readiness self-assessment covers customer traction, product, team, financial records, and legal/IP/governance preparation.
 - Partnership due-diligence checklist covers identity, ownership, financial claims, references, litigation/sanctions, IP/data rights, and contract/exit terms.
 - Links to official startup, finance, securities, IP, and entrepreneurship resources. No investor matching, funding guarantee, partner verification, or live investment database is provided; all scores are self-assessments and require independent evidence.
+
+
+## Global Export–Import & International Trade Centre
+
+- Export landed-cost calculator estimates goods value, packaging, freight, insurance, simplified duty/tax, other charges, per-unit cost, and a target-margin selling price using user-entered figures.
+- Export readiness checklist covers business registration, exporter requirements, HS classification, destination standards, sanctions/end-use screening, buyer verification, contract, Incoterms, documents, customs and shipment.
+- Trade-market comparison uses self-entered demand, access, and regulatory-risk ratings; it does not fetch live trade statistics.
+- Links to DGFT, ICEGATE, Indian Trade Portal, WTO, UN Comtrade, ITA, and WCO. Actual tariff, HS code, origin, licensing, tax, sanctions, and customs requirements must be verified with current official authorities before any shipment.

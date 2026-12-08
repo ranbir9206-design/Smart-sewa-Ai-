@@ -10,6 +10,19 @@ const TRUSTED_DOMAIN_SUFFIXES = [
   "nseindia.com", "bseindia.com", "epfindia.gov.in", "esic.gov.in",
   "indiacode.nic.in", "legislative.gov.in", "sci.gov.in"
 ];
+const HR_DOMAIN_SUFFIXES = [
+  "dopt.gov.in", "persmin.gov.in", "labour.gov.in", "epfindia.gov.in",
+  "esic.gov.in", "indiacode.nic.in", "egazette.gov.in", "punjab.gov.in",
+  "bbmb.gov.in", "doe.gov.in", "finmin.gov.in", "pib.gov.in", "cag.gov.in"
+];
+function matchesDomain(rawUrl, domains) {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== "https:") return false;
+    const host = parsed.hostname.toLowerCase();
+    return domains.some(domain => host === domain || host.endsWith("." + domain));
+  } catch { return false; }
+}
 const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
@@ -88,6 +101,7 @@ export async function onRequestPost({ request, env }) {
     const language = ["pa", "hi", "en"].includes(body.language) ? body.language : "en";
     const jurisdiction = cleanText(body.jurisdiction, 80);
     const asOfDate = cleanText(body.as_of_date, 10);
+    const domainScope = body.domain_scope === "trusted_hr" ? "trusted_hr" : "general";
     const requestedSources = Number.parseInt(body.max_sources, 10);
     const maxSources = Number.isFinite(requestedSources) ? Math.min(6, Math.max(1, requestedSources)) : 5;
 
@@ -96,6 +110,7 @@ export async function onRequestPost({ request, env }) {
 
     const languageName = language === "pa" ? "Punjabi" : language === "hi" ? "Hindi" : "English";
     const searchQuery = [question, jurisdiction, asOfDate ? "applicable on " + asOfDate : ""].filter(Boolean).join(" ");
+    const domainFilter = domainScope === "trusted_hr" ? HR_DOMAIN_SUFFIXES : null;
     const searchResponse = await fetch("https://api.tavily.com/search", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -117,7 +132,7 @@ export async function onRequestPost({ request, env }) {
       url: typeof item.url === "string" && /^https:\/\//i.test(item.url) ? item.url : "",
       content: cleanText(item.content, 2200),
       score: typeof item.score === "number" ? item.score : null
-    })).filter(item => item.url && item.content);
+    })).filter(item => item.url && item.content && (!domainFilter || matchesDomain(item.url, domainFilter)));
 
     candidates.sort((a, b) => {
       const officialDifference = Number(isOfficialCandidate(b.url)) - Number(isOfficialCandidate(a.url));
@@ -127,7 +142,8 @@ export async function onRequestPost({ request, env }) {
     const evidence = candidates.slice(0, maxSources).map((item, index) => ({
       id: "S" + (index + 1),
       ...item,
-      official_candidate: isOfficialCandidate(item.url)
+      official_candidate: isOfficialCandidate(item.url),
+      source_scope: domainScope === "trusted_hr" ? "trusted_hr_allowlist" : (isOfficialCandidate(item.url) ? "official_domain_candidate" : "other")
     }));
 
     if (!evidence.length) {
@@ -193,10 +209,11 @@ export async function onRequestPost({ request, env }) {
       as_of_date: asOfDate || null,
       claims: [],
       evidence: evidence.map(({ id, title, url, score, official_candidate }) => ({
-        id, title, url, score, official_candidate
+        id, title, url, score, official_candidate, source_scope
       })),
       official_sources_count: evidence.filter(item => item.official_candidate).length,
       limitations: [
+        ...(domainScope === "trusted_hr" ? ["HR mode filters results to a configured domain allowlist; this does not prove the page is current or applicable to the employee."] : []),
         "Search excerpts are not a substitute for opening and checking the original source.",
         "Automated citation-to-claim verification is not yet implemented.",
         "Official-domain labels are heuristic candidates only, not verification of page content or current legal status.",

@@ -507,3 +507,16 @@ def test_global_agriculture_dairy_livestock_food_processing_centre_has_crop_dair
     assert "function agReset()" in html
     assert "https://www.fssai.gov.in/" in html
     assert "https://www.nddb.coop/" in html
+
+
+def test_global_real_estate_construction_infrastructure_property_centre_has_budget_material_rental_and_maintenance_tools():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="global-real-estate-construction-infrastructure-property-management-centre"' in html
+    assert 'id="reArea"' in html
+    assert 'id="reCementBags"' in html
+    assert 'id="reRent"' in html
+    assert 'id="reMaintenanceBudget"' in html
+    assert "function reAnalyse()" in html
+    assert "function reReset()" in html
+    assert "https://bis.gov.in/" in html
+    assert "https://rera.gov.in/" in html

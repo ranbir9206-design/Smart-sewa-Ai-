@@ -258,3 +258,13 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - The shared contextual AI companion is attached automatically by the common module-AI installer. Actual AI replies require the central `/api/chat` backend and server-side `OPENAI_API_KEY`.
 - Official resources: Ministry of Education, CBSE, NCERT, Samagra Shiksha and UNESCO. This tool is not an official student information system, report card, board result, fee demand notice or statutory class-size determination.
 - No live student database, parent portal, LMS, video classroom, school ERP, payment gateway or board result integration is connected. Avoid entering identifiable student data.
+
+
+## Global Online Learning, E-Library & Research Centre
+
+- Online learning planner tracks course duration, planned weekly study hours, lesson completion and progress percentage.
+- E-library tracker records reading progress by pages or learning units.
+- Research planner records a topic, current stage and source-collection target, with reminders to verify authorship, dates, credibility and citations.
+- Links to SWAYAM, e-PG Pathshala, National Digital Library of India, DOAB, DOAJ, Google Scholar and UNESCO open educational resources.
+- Calculations use only values entered in the browser. No LMS, library account, paid journal database, plagiarism checker, course certificate, journal peer-review or research originality verification is connected. Check provider fees, licences, copyright and source credibility independently.
+- The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.

@@ -15,7 +15,8 @@ India-first multilingual digital support platform for employees, families, stude
 - Fun, quizzes and future-technology learning
 - Searchable service cards, quick-access dashboard and dark mode
 - Date and duration calculator
-- PWA manifest and conservative offline service-worker support for eligible HTTPS hosting (API routes are excluded from cache)\n- Global Innovation Lab with a local idea-to-blueprint workflow
+- PWA manifest and conservative offline service-worker support for eligible HTTPS hosting (API routes are excluded from cache)
+- Global Innovation Lab with a local idea-to-blueprint workflow
 - SMART Future Research Hub with local idea capture and TXT export
 - SMART MIND research roadmap for responsible brain–computer interface exploration
 - SMART SPACE research roadmap for future lunar and Martian settlement
@@ -94,3 +95,8 @@ The HR research interface is available in the website source under `#trusted-hr-
 - Automated integrity checks now reject duplicate HTML element IDs and verify keyboard skip navigation to the main content.
 - Career skill selection, exam-test category and interview category use distinct element IDs to avoid reading the wrong form control.
 - The service worker uses a versioned cache, excludes API routes and cross-origin requests, and only caches known static assets. Offline behaviour still requires testing in supported browsers on the deployed HTTPS site.
+
+
+## Language preference
+
+The interface offers Punjabi, Hindi and English selection. The chosen language is saved locally in the current browser. Punjabi and English strings are available for the main translated interface; where a Hindi translation is not yet supplied, the interface falls back to Punjabi rather than silently switching that text to English. Language coverage remains a continuing improvement task.

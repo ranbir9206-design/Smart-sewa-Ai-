@@ -83,6 +83,7 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <a class="quick-link" href="#video-learning-centre"><span>🎬</span> Video Learning</a>
 <a class="quick-link" href="#live-news-centre"><span>📰</span> Live News & Current Affairs</a>
 <a class="quick-link" href="#global-innovation-lab"><span>🚀</span> Global Innovation Lab</a>
+<a class="quick-link" href="#employee-service-navigator"><span>🧭</span> Employee Service Navigator</a>
 </div></div></section>
 <section id="services"><div class="section-head"><div><h2 data-en="Explore our services" data-pa="ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ">ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ</h2><p class="sub" data-en="Useful guidance for employees, families and everyone." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।</p></div></div>
 <div class="grid" id="cards"><article class="card"><div class="icon">🎯</div><h3 data-en="Exam Preparation & Success Planner" data-pa="ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ">ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ</h3><p data-en="Build a study timetable, revision plan and practice routine for competitive, government, school and university exams." data-pa="ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।">ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।</p></article>
@@ -1082,6 +1083,51 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+
+<section id="employee-service-navigator" style="margin-top:24px" aria-labelledby="employeeNavigatorTitle">
+<div class="tool">
+<h2 id="employeeNavigatorTitle">🧭 SMART SEVA AI – Employee Service Navigator</h2>
+<p class="sub">ਆਪਣੇ ਸਰਵਿਸ ਮਾਮਲੇ ਨੂੰ ਸਹੀ ਤਰੀਕੇ ਨਾਲ ਸਮਝੋ, ਲੋੜੀਂਦੇ ਰਿਕਾਰਡ ਇਕੱਠੇ ਕਰੋ ਅਤੇ ਅਧਿਕਾਰਤ ਨਿਯਮ ਲੱਭਣ ਲਈ ਇੱਕ ਸਾਫ਼ ਕੇਸ-ਬ੍ਰੀਫ ਤਿਆਰ ਕਰੋ।</p>
+<div class="grid">
+<div class="card">
+<h3>1️⃣ ਆਪਣੇ ਮਾਮਲੇ ਦੀ ਜਾਣਕਾਰੀ</h3>
+<label for="esnCategory">ਕਰਮਚਾਰੀ ਦੀ ਕਿਸਮ</label>
+<select id="esnCategory"><option>ਕੇਂਦਰੀ ਸਰਕਾਰ</option><option>ਰਾਜ ਸਰਕਾਰ</option><option>PSU / ਬੋਰਡ / ਕਾਰਪੋਰੇਸ਼ਨ</option><option>ਪ੍ਰਾਈਵੇਟ ਸੈਕਟਰ</option><option>ਹੋਰ / ਪਤਾ ਨਹੀਂ</option></select>
+<label for="esnState">ਰਾਜ / ਖੇਤਰ</label>
+<select id="esnState"><option>Punjab</option><option>Haryana</option><option>Himachal Pradesh</option><option>Chandigarh</option><option>Delhi</option><option>Other / International</option></select>
+<label for="esnDepartment">ਵਿਭਾਗ / ਸੰਸਥਾ (ਵਿਕਲਪਿਕ)</label>
+<input id="esnDepartment" maxlength="100" placeholder="ਜਿਵੇਂ: BBMB, ਸਿੱਖਿਆ ਵਿਭਾਗ">
+<label for="esnTopic">ਮਾਮਲੇ ਦੀ ਸ਼੍ਰੇਣੀ</label>
+<select id="esnTopic"><option>ਤਨਖਾਹ / Pay Fixation / Increment</option><option>ਛੁੱਟੀ / Leave</option><option>ਪੈਨਸ਼ਨ / Retirement / Gratuity</option><option>ਤਰੱਕੀ / MACP / Promotion</option><option>PF / NPS / GPF</option><option>ਸਰਵਿਸ ਬੁੱਕ / ਰਿਕਾਰਡ</option><option>ਭਰਤੀ / Seniority</option><option>ਤਬਾਦਲਾ / Transfer</option><option>ਸ਼ਿਕਾਇਤ / Representation</option><option>ਹੋਰ</option></select>
+<label for="esnQuestion">ਤੁਹਾਡਾ ਸਵਾਲ ਜਾਂ ਸਮੱਸਿਆ (ਸੰਵੇਦਨਸ਼ੀਲ ਨੰਬਰ ਨਾ ਲਿਖੋ)</label>
+<textarea id="esnQuestion" rows="4" maxlength="1200" placeholder="ਮਾਮਲਾ, ਸੰਬੰਧਿਤ ਤਾਰੀਖਾਂ ਅਤੇ ਹੁਣ ਤੱਕ ਕੀ ਕਾਰਵਾਈ ਹੋਈ—ਸਧਾਰਨ ਸ਼ਬਦਾਂ ਵਿੱਚ ਲਿਖੋ।"></textarea>
+<button class="btn" type="button" onclick="buildEmployeeCaseBrief()">🧾 ਮੇਰਾ Case Brief ਬਣਾਓ</button>
+</div>
+<div class="card">
+<h3>2️⃣ ਤਿਆਰ ਕੀਤਾ Case Brief</h3>
+<div id="esnOutput" class="sub" aria-live="polite" style="white-space:pre-wrap">ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਭਰਨ ਤੋਂ ਬਾਅਦ ਇੱਥੇ ਕੇਸ-ਬ੍ਰੀਫ ਆਵੇਗਾ।</div>
+<div class="utility-actions" style="margin-top:12px">
+<button class="utility-btn" type="button" onclick="copyEmployeeCaseBrief()">📋 ਕਾਪੀ ਕਰੋ</button>
+<button class="utility-btn" type="button" onclick="downloadEmployeeCaseBrief()">⬇️ TXT ਡਾਊਨਲੋਡ</button>
+</div>
+<button class="btn" type="button" onclick="searchEmployeeOfficialRules()">🔎 ਅਧਿਕਾਰਤ ਨਿਯਮ ਲੱਭੋ</button>
+<p class="sub">ਖੋਜ ਨਵੇਂ ਟੈਬ ਵਿੱਚ ਖੁੱਲ੍ਹੇਗੀ। ਜਾਰੀ ਕਰਨ ਵਾਲੀ ਅਥਾਰਟੀ, ਲਾਗੂ ਤਾਰੀਖ ਅਤੇ ਤੁਹਾਡੀ ਸੰਸਥਾ ਦੀ applicability ਜ਼ਰੂਰ ਜਾਂਚੋ।</p>
+</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>✅ ਰਿਕਾਰਡ ਚੈੱਕਲਿਸਟ</h3>
+<ul>
+<li>ਨਿਯੁਕਤੀ ਪੱਤਰ ਅਤੇ ਲਾਗੂ Service Rules / Regulations।</li>
+<li>ਸੰਬੰਧਿਤ Office Order, Circular ਜਾਂ Finance/Personnel Department notification।</li>
+<li>ਤਾਜ਼ਾ Salary Slip ਜਾਂ ਲੋੜ ਅਨੁਸਾਰ Service Book ਦਾ ਸੰਬੰਧਿਤ ਅੰਸ਼।</li>
+<li>ਪਿਛਲੀਆਂ ਅਰਜ਼ੀਆਂ, ਜਵਾਬ ਅਤੇ ਪ੍ਰਾਪਤੀ/ਡਾਇਰੀ ਨੰਬਰ।</li>
+<li>ਮਾਮਲੇ ਨਾਲ ਜੁੜੀਆਂ ਸਹੀ ਤਾਰੀਖਾਂ ਅਤੇ ਆਪਣੀ ਮੰਗ ਦਾ ਸਪਸ਼ਟ ਵੇਰਵਾ।</li>
+</ul>
+</div>
+<p class="sub">ਸੁਰੱਖਿਆ ਅਤੇ ਸਹੀਪਣ: ਇੱਥੇ Aadhaar, PAN, ਬੈਂਕ ਖਾਤਾ, ਪਾਸਵਰਡ, OTP ਜਾਂ ਪੂਰੇ ਕਰਮਚਾਰੀ ਨੰਬਰ ਨਾ ਲਿਖੋ। ਇਹ ਪਹਿਲਾ prototype ਹੈ—ਇਹ ਤੁਹਾਡੇ ਨਿਯਮ ਆਪਣੇ ਆਪ ਨਹੀਂ ਪੜ੍ਹਦਾ, ਕਾਨੂੰਨੀ/HR ਫੈਸਲਾ ਨਹੀਂ ਦਿੰਦਾ ਅਤੇ ਕਿਸੇ ਵਿਭਾਗ ਨਾਲ ਜੁੜਿਆ ਨਹੀਂ। ਨਿਯਮਾਂ ਦੀ ਪੁਸ਼ਟੀ ਅਧਿਕਾਰਤ ਦਸਤਾਵੇਜ਼ ਅਤੇ ਲੋੜ ਪੈਣ 'ਤੇ HR/ਕਾਨੂੰਨੀ ਮਾਹਿਰ ਤੋਂ ਕਰੋ।</p>
+</div>
+</section>
+
 </main><footer><strong>SMART SEVA AI</strong><br><small data-en="A digital seva initiative for employees, families and communities." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।</small><br><small>© 2026 SMART SEVA AI</small></footer>
 <script>
 
@@ -1590,6 +1636,41 @@ function voiceCopyText(){
 
 
 
+
+
+function employeeCaseBriefText(){
+ const get=id=>document.getElementById(id).value.trim();
+ const question=get('esnQuestion');
+ if(!question)return '';
+ return 'SMART SEVA AI — EMPLOYEE SERVICE CASE BRIEF\\n\\nਕਰਮਚਾਰੀ ਸ਼੍ਰੇਣੀ: '+get('esnCategory')+'\\nਰਾਜ/ਖੇਤਰ: '+get('esnState')+'\\nਵਿਭਾਗ/ਸੰਸਥਾ: '+(get('esnDepartment')||'ਨਹੀਂ ਦਿੱਤਾ')+'\\nਮਾਮਲੇ ਦੀ ਸ਼੍ਰੇਣੀ: '+get('esnTopic')+'\\n\\nਸਮੱਸਿਆ/ਸਵਾਲ:\\n'+question+'\\n\\nਜਾਂਚਣ ਲਈ ਅਗਲੇ ਕਦਮ:\\n1. ਲਾਗੂ Service Rules/Regulations ਦੀ ਕਾਪੀ ਲਵੋ।\\n2. ਸੰਬੰਧਿਤ ਸਰਕਾਰੀ ਹੁਕਮ/ਸਰਕੂਲਰ ਅਤੇ ਉਸ ਦੀ ਮਿਤੀ ਜਾਂਚੋ।\\n3. ਪਿਛਲੇ ਦਫ਼ਤਰੀ ਰਿਕਾਰਡ ਅਤੇ ਅਰਜ਼ੀਆਂ ਨਾਲ ਤੱਥ ਮਿਲਾਓ।\\n4. HR/Establishment ਸ਼ਾਖਾ ਤੋਂ ਲਿਖਤੀ ਸਪਸ਼ਟੀਕਰਨ ਲਵੋ।\\n5. ਲੋੜ ਹੋਣ 'ਤੇ ਯੋਗ ਮਾਹਿਰ ਤੋਂ ਸਲਾਹ ਲਵੋ।\\n\\nਨੋਟ: ਇਹ ਤੱਥ ਇਕੱਠੇ ਕਰਨ ਲਈ ਤਿਆਰ ਕੀਤਾ ਸੰਖੇਪ ਹੈ, ਅੰਤਿਮ ਕਾਨੂੰਨੀ ਜਾਂ ਸੇਵਾ-ਨਿਯਮ ਸਲਾਹ ਨਹੀਂ।';
+}
+function buildEmployeeCaseBrief(){
+ const brief=employeeCaseBriefText();
+ const out=document.getElementById('esnOutput');
+ if(!brief){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਸਵਾਲ ਜਾਂ ਸਮੱਸਿਆ ਲਿਖੋ।';return;}
+ out.textContent=brief;
+ window.smartEmployeeCaseBrief=brief;
+}
+function copyEmployeeCaseBrief(){
+ const brief=window.smartEmployeeCaseBrief||employeeCaseBriefText();
+ if(!brief){document.getElementById('esnOutput').textContent='ਪਹਿਲਾਂ ਸਵਾਲ ਲਿਖ ਕੇ Case Brief ਬਣਾਓ।';return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(brief).then(()=>alert('Case Brief ਕਾਪੀ ਹੋ ਗਿਆ।')).catch(()=>alert('ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕੀ।'));
+ else alert('ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਕਾਪੀ ਸਹੂਲਤ ਉਪਲਬਧ ਨਹੀਂ।');
+}
+function downloadEmployeeCaseBrief(){
+ const brief=window.smartEmployeeCaseBrief||employeeCaseBriefText();
+ if(!brief){document.getElementById('esnOutput').textContent='ਪਹਿਲਾਂ ਸਵਾਲ ਲਿਖ ਕੇ Case Brief ਬਣਾਓ।';return;}
+ const blob=new Blob([brief],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='smart-seva-employee-case-brief.txt';a.click();URL.revokeObjectURL(a.href);
+}
+function searchEmployeeOfficialRules(){
+ const dept=document.getElementById('esnDepartment').value.trim();
+ const topic=document.getElementById('esnTopic').value;
+ const state=document.getElementById('esnState').value;
+ const category=document.getElementById('esnCategory').value;
+ const q=[category,state,dept,topic,'official service rules notification'].filter(Boolean).join(' ');
+ window.open('https://www.google.com/search?q='+encodeURIComponent(q+' site:gov.in OR site:nic.in'),'_blank','noopener,noreferrer');
+}
 
 function buildInnovationBrief(){
  const audience=document.getElementById('innovationAudience').value;

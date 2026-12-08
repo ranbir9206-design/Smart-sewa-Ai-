@@ -1,3 +1,8 @@
+## Smart Revision & Mock Test Tools
+
+- Adds a spaced-revision date suggester (initial study, +1, +7 and +30 days) and a mock-test score/accuracy calculator with configurable positive and negative marking.
+- Runs locally in the browser; revision dates are suggestions, not reminders, and no exam authority or syllabus data is connected.
+
 ## Music & Film Revenue Mix Planner
 
 - Adds a local-only project budget and revenue waterfall estimate for streaming, tickets/box office/live events, licensing/OTT/broadcast, sponsorship and other receipts.

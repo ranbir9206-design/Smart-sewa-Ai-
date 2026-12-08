@@ -310,6 +310,16 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('https://www.mca.gov.in/', self.source)
         self.assertIn('https://www.sec.gov/edgar/search/', self.source)
 
+
+    def test_global_startup_investment_partnership_centre_has_planner_readiness_and_due_diligence(self):
+        self.assertIn('id="global-startup-investment-partnership"', self.source)
+        self.assertIn('id="gsiName"', self.source)
+        self.assertIn('id="gsiChecks"', self.source)
+        self.assertIn('function gsiBuildLaunchPlan()', self.source)
+        self.assertIn('function gsiScoreReadiness()', self.source)
+        self.assertIn('function gsiPartnerReview()', self.source)
+        self.assertIn('https://www.startupindia.gov.in/', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 

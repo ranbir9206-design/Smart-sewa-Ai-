@@ -236,3 +236,13 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - The panels do not independently connect to live sensors, hospital systems, market feeds or external databases. AI answers depend on a configured backend and should not be treated as verified records or professional determinations.
 - Deployment requirement: host the project with Cloudflare Pages Functions and configure `OPENAI_API_KEY` as a server-side secret. GitHub Pages alone cannot run `/api/chat`; never place API keys in browser code or commit them.
 - “Keep updating with AI” is an ongoing product direction, not an automatic background update guarantee. New modules can use the same shared AI companion; ongoing improvements require reviewed code changes, tests and successful deployment.
+
+
+## Global University & Higher Education Management Centre
+
+- Admission screening compares user-entered qualifying marks and minimum marks, and checks a manually selected prerequisite status. It is not an admission decision or a complete eligibility assessment.
+- Fee and scholarship planner estimates annual net fees and a simple multi-year total assuming entered amounts remain unchanged.
+- Attendance calculator reports attendance percentage and an illustrative number of additional attended classes needed to reach the entered target. Credit progress and self-rated placement skill areas are also shown.
+- Validates ranges, attended classes against classes held, completed credits against programme credits and scholarship aid against entered annual fees.
+- Official resources: UGC, Ministry of Education, AICTE, NAAC, NIRF and National Scholarship Portal. Verify current admission criteria, fee schedules, accreditation, scholarship conditions and academic regulations with the institution and relevant authority.
+- The shared contextual AI companion is automatically attached to this module when the frontend script runs. AI service requires the separately configured central `/api/chat` backend; it does not provide official admission decisions or placement guarantees.

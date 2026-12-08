@@ -120,7 +120,8 @@ export async function onRequestPost({ request, env }) {
         search_depth: "advanced",
         max_results: Math.min(12, maxSources * 2),
         include_answer: false,
-        include_raw_content: false
+        include_raw_content: false,
+        ...(domainFilter ? { include_domains: domainFilter } : {})
       })
     });
     if (!searchResponse.ok) return json({ status: "provider_error", error: "Search provider request failed. No research answer was generated." }, 502, origin);

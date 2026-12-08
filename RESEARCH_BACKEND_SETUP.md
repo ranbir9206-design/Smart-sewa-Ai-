@@ -65,3 +65,14 @@ Never enter Aadhaar/PAN numbers, passwords, OTPs, bank details, or confidential 
 - The API still uses server-side `OPENAI_API_KEY`; request body is limited to 60 KB and document text to 45,000 characters. Same-origin requests are accepted; other origins require an exact entry in `ALLOWED_ORIGINS`.
 - Document text is untrusted input; prompt-like instructions inside it must not be followed. Do not send Aadhaar/PAN numbers, bank details, passwords, OTPs or confidential employee records.
 - The feature is committed in source but has not been verified in a deployed browser. Important legal and service matters require checking the complete original document and qualified human review.
+
+## Rule & Circular Comparison Engine
+
+`POST /api/compare` is a Cloudflare Pages Function that compares two user-supplied text excerpts.
+
+- Frontend section: `#rule-circular-comparison`; backend: `functions/api/compare.js`.
+- Each excerpt is limited to 22,000 characters; request body is limited to 52 KB with an actual byte-length check.
+- Same-origin requests are accepted; cross-origin requests require an exact origin in `ALLOWED_ORIGINS`.
+- Both excerpts are explicitly treated as untrusted data. The model is instructed to distinguish explicit wording from interpretation and to check for supersession/repeal/commencement language rather than assuming a later date automatically overrides an earlier order.
+- The engine does not independently verify document authenticity, legal currency, full annexures, or whether an order has been formally superseded. Only pasted text is compared.
+- Requires the same server-side `OPENAI_API_KEY` secret as Document Intelligence. It has not yet been verified in a deployed browser or with real policy examples. Human review remains necessary before relying on legal or employment conclusions.

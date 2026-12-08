@@ -289,3 +289,14 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Manual planning only: no live job listings, ATS, candidate database, background checks, payroll, government recruitment integration or legal eligibility determination.
 - Do not enter candidate names, contact details, identity numbers, CVs or sensitive personal data. Ratings are not automated hiring decisions; use consistent job-related criteria, human review, and applicable privacy and equal-opportunity requirements.
 - The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.
+
+
+## Global Government Services & Public Administration Centre
+
+- Aggregate department/service request dashboard: received, resolved, pending and overdue counts, with resolution and overdue rates.
+- SLA target versus average resolution time, plus a workflow-stage reconciliation check for new, verification, approval and completed cases.
+- Staff allocation count and approved-budget versus actual-expenditure tracker.
+- Official navigation links to India.gov.in, CPGRAMS, National Government Services Portal, Punjab Government, RTI Online and DARPG.
+- Manual aggregate planning only: does not file grievances, connect to government case systems, decide statutory deadlines, approve budgets or determine service eligibility.
+- Never enter citizen names, addresses, phone numbers, Aadhaar, case documents or other personal/sensitive information. Verify actual deadlines and procedures with the relevant department.
+- The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.

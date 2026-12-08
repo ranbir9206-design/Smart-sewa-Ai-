@@ -157,6 +157,13 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn("slice(0,30)", self.source)
         self.assertIn("ਕਿਸੇ server ਜਾਂ AI ਨੂੰ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ", self.source)
 
+    def test_cloud_memory_blueprint_documents_security_gates(self):
+        from pathlib import Path
+        blueprint = Path(__file__).resolve().parents[1] / "SECURE_ACCOUNT_CLOUD_SYNC_BLUEPRINT.md"
+        content = blueprint.read_text(encoding="utf-8")
+        for required in ["not implemented or live", "row level security", "auth.uid()", "ai_use_allowed", "two-user integration test", "service-role credentials", "not describe local-only memory as cloud-synced"]:
+            self.assertIn(required.lower(), content.lower())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

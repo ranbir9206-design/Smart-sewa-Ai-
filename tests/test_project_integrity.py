@@ -46,6 +46,13 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('id="mfRevenueMixResult" class="result" role="status" aria-live="polite"', self.source)
         self.assertIn('breakEven=retention>0?totalCost/retention:null', self.source)
         self.assertIn('Streaming / digital revenue', self.source)
+    def test_career_skill_gap_analysis_has_validated_self_assessment(self):
+        self.assertIn('id="career-skill-gap-analysis"', self.source)
+        self.assertIn('function analyseCareerSkillGaps()', self.source)
+        self.assertIn('id="gapTarget"', self.source)
+        self.assertIn("Number.isInteger(x)&&x>=0&&x<=5", self.source)
+        self.assertIn("30 ਦਿਨਾਂ ਦਾ ਐਕਸ਼ਨ ਪਲਾਨ", self.source)
+
     def test_ai_personal_tutor_has_validated_inputs_and_chat_backend(self):
         self.assertIn('id="ai-personal-tutor"', self.source)
         self.assertIn('function askPersonalTutor()', self.source)

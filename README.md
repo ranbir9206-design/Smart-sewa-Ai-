@@ -1,3 +1,9 @@
+## Career Skill Gap Analysis
+
+- Adds a local self-assessment for digital, communication, role-specific, problem-solving, and teamwork skills.
+- Validates each score from 0–5, ranks the largest self-reported gaps, and suggests a 30-day practice sequence.
+- This is a self-assessment aid, not a validated hiring test or job guarantee.
+
 ## AI Personal Tutor
 
 - Adds a student-facing tutor form with study level, subject, teaching style (simple examples, step-by-step, guided quiz or exam notes) and a bounded question field.

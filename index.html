@@ -1556,7 +1556,23 @@ function copyLetter(){const t=document.getElementById('letterOutput');if(!t.valu
 function calculate(){const income=Number(document.getElementById('income').value),p=Number(document.getElementById('percent').value),box=document.getElementById('result');if(!Number.isFinite(income)||income<=0||!Number.isFinite(p)||p<0||p>100){box.style.display='block';box.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਆਮਦਨ ਅਤੇ 0 ਤੋਂ 100 ਤੱਕ ਪ੍ਰਤੀਸ਼ਤ ਭਰੋ।';return}const amount=income*p/100;box.style.display='block';box.textContent='ਮਹੀਨਾਵਾਰ ਬੱਚਤ: ₹'+amount.toLocaleString('en-IN',{maximumFractionDigits:2})+' | ਸਾਲਾਨਾ ਬੱਚਤ: ₹'+(amount*12).toLocaleString('en-IN',{maximumFractionDigits:2})}
 function filterCards(){const q=document.getElementById('search').value.trim().toLowerCase();let shown=0;document.querySelectorAll('#cards .card').forEach(c=>{const match=!q||c.innerText.toLowerCase().includes(q);c.style.display=match?'':'none';if(match)shown++});let msg=document.getElementById('searchFeedback');if(!msg){msg=document.createElement('p');msg.id='searchFeedback';msg.className='sub';msg.setAttribute('aria-live','polite');document.querySelector('.searchbox').after(msg)}msg.textContent=q?(shown+' service card(s) found. Quick access links are also available below.'):'All services are shown.'}
 document.getElementById('search').addEventListener('input',filterCards);
-document.getElementById('lang').addEventListener('change',e=>{const lang=e.target.value;document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]||el.dataset.en||el.dataset.pa);document.getElementById('search').placeholder=lang==='en'?'Search a service':lang==='hi'?'सेवा खोजें':'ਸੇਵਾ ਲੱਭੋ';});
+function applySmartLanguage(lang){
+ const supported=['pa','en','hi'];const chosen=supported.includes(lang)?lang:'pa';
+ document.documentElement.lang=chosen;
+ document.querySelectorAll('[data-en]').forEach(el=>{
+  const text=el.dataset[chosen]||(chosen==='hi'?el.dataset.pa:el.dataset.en)||el.dataset.pa||el.dataset.en;
+  if(text)el.textContent=text;
+ });
+ const search=document.getElementById('search');
+ if(search)search.placeholder=chosen==='en'?'Search a service':chosen==='hi'?'सेवा खोजें':'ਸੇਵਾ ਲੱਭੋ';
+ const selector=document.getElementById('lang');if(selector)selector.value=chosen;
+ try{localStorage.setItem('smartSevaLanguage',chosen)}catch(e){}
+}
+document.getElementById('lang').addEventListener('change',e=>applySmartLanguage(e.target.value));
+(function initSmartLanguage(){
+ let saved='pa';try{saved=localStorage.getItem('smartSevaLanguage')||'pa'}catch(e){}
+ applySmartLanguage(saved);
+})();
 
 function leaveCalc(){const o=Number(document.getElementById('leaveOpening').value)||0,c=Number(document.getElementById('leaveCredited').value)||0,u=Number(document.getElementById('leaveUsed').value)||0,box=document.getElementById('leaveResult');if([o,c,u].some(v=>v<0)||u>o+c){box.style.display='block';box.textContent='ਕਿਰਪਾ ਕਰਕੇ ਰਕਮਾਂ ਦੀ ਜਾਂਚ ਕਰੋ। ਵਰਤੀ ਛੁੱਟੀ ਸ਼ੁਰੂਆਤੀ ਅਤੇ ਨਵੀਂ ਜਮ੍ਹਾਂ ਛੁੱਟੀ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੀ।';return}box.style.display='block';box.textContent='ਅੰਦਾਜ਼ਨ ਬਕਾਇਆ ਛੁੱਟੀ: '+(o+c-u)+' ਦਿਨ। ਅਧਿਕਾਰਤ ਬਕਾਇਆ ਦਫ਼ਤਰੀ ਰਿਕਾਰਡ ਤੋਂ ਤਸਦੀਕ ਕਰੋ।'}
 function incrementCalc(){const b=Number(document.getElementById('currentBasic').value),r=Number(document.getElementById('incrementRate').value),box=document.getElementById('incrementResult');if(!Number.isFinite(b)||b<=0||!Number.isFinite(r)||r<0||r>100){box.style.display='block';box.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਬੇਸਿਕ ਪੇਅ ਅਤੇ 0 ਤੋਂ 100 ਤੱਕ ਦਰ ਭਰੋ।';return}const inc=b*r/100;box.style.display='block';box.textContent='ਵਾਧੇ ਦੀ ਅੰਦਾਜ਼ਨ ਰਕਮ: ₹'+inc.toLocaleString('en-IN',{maximumFractionDigits:2})+' | ਗਣਿਤ ਅਨੁਸਾਰ ਨਵਾਂ ਬੇਸਿਕ: ₹'+(b+inc).toLocaleString('en-IN',{maximumFractionDigits:2})+'. ਅਸਲ ਫਿਕਸੇਸ਼ਨ ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਵੱਖਰੀ ਹੋ ਸਕਦੀ ਹੈ।'}

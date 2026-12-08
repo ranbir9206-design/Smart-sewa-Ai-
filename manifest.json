@@ -1,0 +1,15 @@
+{
+  "name": "SMART SEVA AI",
+  "short_name": "SMART SEVA",
+  "description": "Digital guidance for employees, families and the public.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#102b52",
+  "lang": "pa",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ]
+}

@@ -186,6 +186,13 @@ class ProjectIntegrityTests(unittest.TestCase):
         for required in ["not implemented or live", "row level security", "auth.uid()", "ai_use_allowed", "two-user integration test", "service-role credentials", "not describe local-only memory as cloud-synced"]:
             self.assertIn(required.lower(), content.lower())
 
+    def test_business_cashflow_forecast_has_validated_inputs_and_12_months(self):
+        self.assertIn('id="business-cashflow-planner"', self.source)
+        self.assertIn('function businessCashflowCalculate()', self.source)
+        self.assertIn('function businessCashflowReset()', self.source)
+        self.assertIn('for(let month=1;month<=12;month++)', self.source)
+        self.assertIn('firstNegative', self.source)
+        self.assertIn('id="bizCashflowResult" class="result" role="status" aria-live="polite"', self.source)
     def test_local_profile_export_import_is_validated_and_documented(self):
         self.assertIn('id="userImportFile" type="file" accept="application/json,.json"', self.source)
         self.assertIn('function userExportData()', self.source)

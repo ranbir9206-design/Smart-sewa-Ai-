@@ -74,6 +74,7 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <a class="quick-link" href="#fun-gaming-tech"><span>🎮</span> Fun & Technology</a>
 <a class="quick-link" href="#personal-assistant-centre"><span>🧭</span> Personal Assistant</a>
 <a class="quick-link" href="#knowledge-research-centre"><span>📚</span> Knowledge & Research</a>
+<a class="quick-link" href="#cyber-safety-centre"><span>🛡️</span> Cyber Safety</a>
 </div></div></section>
 <section id="services"><div class="section-head"><div><h2 data-en="Explore our services" data-pa="ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ">ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ</h2><p class="sub" data-en="Useful guidance for employees, families and everyone." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।</p></div></div>
 <div class="grid" id="cards"><article class="card"><div class="icon">🎯</div><h3 data-en="Exam Preparation & Success Planner" data-pa="ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ">ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ</h3><p data-en="Build a study timetable, revision plan and practice routine for competitive, government, school and university exams." data-pa="ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।">ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।</p></article>
@@ -680,6 +681,54 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+
+<section id="cyber-safety-centre" style="margin-top:24px" aria-labelledby="cyberSafetyTitle">
+<div class="tool">
+<h2 id="cyberSafetyTitle">🛡️ Smart Cyber Safety & Digital Protection Centre</h2>
+<p class="sub">ਆਨਲਾਈਨ ਧੋਖਾਧੜੀ, ਨਕਲੀ ਲਿੰਕਾਂ, ਖਾਤਾ ਸੁਰੱਖਿਆ ਅਤੇ ਡਿਜੀਟਲ ਪ੍ਰਾਈਵੇਸੀ ਬਾਰੇ ਸੁਰੱਖਿਅਤ ਰਹਿਣ ਲਈ ਮਦਦ।</p>
+<div class="grid">
+<div class="card">
+<h3>🚨 Suspicious Message Safety Check</h3>
+<label for="cyberMessage">ਸ਼ੱਕੀ SMS / WhatsApp / Email ਦਾ ਟੈਕਸਟ (ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਹਟਾ ਕੇ)</label>
+<textarea id="cyberMessage" rows="5" maxlength="1200" placeholder="OTP, PIN, ਪਾਸਵਰਡ ਜਾਂ ਬੈਂਕ ਵੇਰਵੇ ਨਾ ਲਿਖੋ।"></textarea>
+<button class="btn" type="button" onclick="cyberCheckMessage()">ਸੁਰੱਖਿਆ ਜਾਂਚ ਕਰੋ</button>
+<div id="cyberMessageResult" class="sub" aria-live="polite" style="margin-top:12px">ਟੈਕਸਟ ਵਿੱਚ ਆਮ ਖਤਰੇ ਦੇ ਸੰਕੇਤ ਜਾਂਚੇ ਜਾਣਗੇ। ਇਹ ਗਾਰੰਟੀਸ਼ੁਦਾ ਸਕੈਮ ਡਿਟੈਕਟਰ ਨਹੀਂ ਹੈ।</div>
+</div>
+<div class="card">
+<h3>🔐 Digital Safety Checklist</h3>
+<div id="cyberChecklist">
+<label><input type="checkbox"> ਹਰ ਖਾਤੇ ਲਈ ਵੱਖਰਾ, ਮਜ਼ਬੂਤ ਪਾਸਵਰਡ ਵਰਤਦਾ/ਵਰਤਦੀ ਹਾਂ।</label><br>
+<label><input type="checkbox"> ਜਿੱਥੇ ਉਪਲਬਧ ਹੋਵੇ, ਦੋ-ਪੜਾਅ ਸੁਰੱਖਿਆ (MFA) ਚਾਲੂ ਹੈ।</label><br>
+<label><input type="checkbox"> OTP, UPI PIN, CVV ਜਾਂ ਪਾਸਵਰਡ ਕਿਸੇ ਨਾਲ ਸਾਂਝੇ ਨਹੀਂ ਕਰਦਾ/ਕਰਦੀ।</label><br>
+<label><input type="checkbox"> ਲਿੰਕ ਖੋਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ ਵੈੱਬਸਾਈਟ ਦਾ ਅਸਲ ਡੋਮੇਨ ਜਾਂਚਦਾ/ਜਾਂਚਦੀ ਹਾਂ।</label><br>
+<label><input type="checkbox"> ਫੋਨ ਅਤੇ ਐਪਸ ਨੂੰ ਅੱਪਡੇਟ ਰੱਖਦਾ/ਰੱਖਦੀ ਹਾਂ।</label><br>
+<label><input type="checkbox"> ਮਹੱਤਵਪੂਰਨ ਡਾਟਾ ਦਾ ਸੁਰੱਖਿਅਤ ਬੈਕਅੱਪ ਰੱਖਦਾ/ਰੱਖਦੀ ਹਾਂ।</label>
+</div>
+<p id="cyberChecklistProgress" class="sub" aria-live="polite">0 / 6 ਪੂਰੇ</p>
+</div>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card">
+<h3>📞 ਭਾਰਤ ਵਿੱਚ ਸਾਈਬਰ ਧੋਖਾਧੜੀ ਦੀ ਰਿਪੋਰਟ</h3>
+<p>ਜੇ ਪੈਸੇ ਦੀ ਆਨਲਾਈਨ ਧੋਖਾਧੜੀ ਹੋ ਗਈ ਹੈ, ਤਾਂ ਤੁਰੰਤ ਆਪਣੇ ਬੈਂਕ / ਭੁਗਤਾਨ ਸੇਵਾ ਨਾਲ ਸੰਪਰਕ ਕਰੋ ਅਤੇ ਭਾਰਤ ਦੇ ਸਾਈਬਰ ਕ੍ਰਾਈਮ ਹੈਲਪਲਾਈਨ ਨੰਬਰ <strong>1930</strong> ਉੱਤੇ ਕਾਲ ਕਰੋ। ਸਰਕਾਰੀ ਪੋਰਟਲ ਰਾਹੀਂ ਵੀ ਰਿਪੋਰਟ ਕਰੋ।</p>
+<a class="quick-link" href="https://cybercrime.gov.in/" target="_blank" rel="noopener">🇮🇳 National Cyber Crime Reporting Portal</a>
+<a class="quick-link" href="https://www.rbi.org.in/" target="_blank" rel="noopener">🏦 RBI Official Website</a>
+</div>
+<div class="card">
+<h3>🧯 ਜੇ ਸ਼ੱਕੀ ਲਿੰਕ ਜਾਂ ਐਪ ਮਿਲੇ</h3>
+<ul>
+<li>ਲਿੰਕ ਨਾ ਖੋਲ੍ਹੋ ਅਤੇ ਫਾਈਲ ਨਾ ਡਾਊਨਲੋਡ ਕਰੋ।</li>
+<li>ਅਣਜਾਣ ਵਿਅਕਤੀ ਨੂੰ ਸਕ੍ਰੀਨ ਸ਼ੇਅਰ ਜਾਂ ਰਿਮੋਟ ਐਕਸੈੱਸ ਨਾ ਦਿਓ।</li>
+<li>OTP, UPI PIN, CVV ਜਾਂ ਪਾਸਵਰਡ ਕਦੇ ਨਾ ਦਿਓ।</li>
+<li>ਜੇ ਖਾਤਾ ਖਤਰੇ ਵਿੱਚ ਲੱਗੇ ਤਾਂ ਸਾਫ਼ ਡਿਵਾਈਸ ਤੋਂ ਪਾਸਵਰਡ ਬਦਲੋ ਅਤੇ ਬੈਂਕ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।</li>
+<li>ਸਬੂਤ ਵਜੋਂ ਸੁਨੇਹੇ, ਨੰਬਰ, ਲੈਣ-ਦੇਣ ID ਅਤੇ ਸਮਾਂ ਸੰਭਾਲੋ; ਪਰ ਉਹਨਾਂ ਨੂੰ ਜਨਤਕ ਨਾ ਕਰੋ।</li>
+</ul>
+</div>
+</div>
+<p class="sub">ਗੋਪਨੀਯਤਾ: ਇਸ ਟੂਲ ਵਿੱਚ ਕੋਈ ਸੁਨੇਹਾ ਸਰਵਰ ਨੂੰ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ। ਇੱਥੇ ਕੋਈ OTP, PIN, ਪਾਸਵਰਡ, ਪੂਰਾ ਕਾਰਡ ਨੰਬਰ ਜਾਂ ਬੈਂਕ ਲਾਗਇਨ ਵੇਰਵਾ ਨਾ ਪਾਓ। ਇਹ ਸਿਰਫ਼ ਬੁਨਿਆਦੀ ਸਿੱਖਿਆਤਮਕ ਜਾਂਚ ਹੈ, ਫੋਰੈਂਸਿਕ ਜਾਂ ਕਾਨੂੰਨੀ ਨਤੀਜਾ ਨਹੀਂ।</p>
+</div>
+</section>
+
 </main><footer><strong>SMART SEVA AI</strong><br><small data-en="A digital seva initiative for employees, families and communities." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।</small><br><small>© 2026 SMART SEVA AI</small></footer>
 <script>
 
@@ -917,6 +966,31 @@ function krBuildSearch(){
 function krCopySearch(){const q=window.smartSevaResearchQuery||'';if(!q)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(q).then(()=>alert('ਖੋਜ ਵਾਕ ਕਾਪੀ ਹੋ ਗਿਆ।')).catch(()=>alert(q));}else alert(q);}
 function krEscape(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
+
+function cyberCheckMessage(){
+ const raw=document.getElementById('cyberMessage').value.trim(),out=document.getElementById('cyberMessageResult');
+ if(!raw){out.textContent='ਪਹਿਲਾਂ ਸ਼ੱਕੀ ਸੁਨੇਹੇ ਦਾ ਟੈਕਸਟ ਲਿਖੋ।';return;}
+ const patterns=[
+  ['OTP / PIN / password ਮੰਗਣਾ',/(otp|one.?time password|upi pin|cvv|password|ਪਿਨ|ਓਟੀਪੀ)/i],
+  ['ਤੁਰੰਤ ਕਾਰਵਾਈ ਜਾਂ ਧਮਕੀ',/(urgent|immediately|account.{0,20}(block|suspend)|ਅੱਜ ਹੀ|ਤੁਰੰਤ|ਬੰਦ ਕਰ)/i],
+  ['ਇਨਾਮ / ਲਾਟਰੀ / ਮੁਫ਼ਤ ਪੈਸੇ',/(lottery|winner|prize|cashback|free money|ਇਨਾਮ|ਲਾਟਰੀ|ਇਨਾਮੀ)/i],
+  ['ਸ਼ੱਕੀ ਲਿੰਕ ਜਾਂ ਛੋਟਾ URL',/(https?:\/\/|bit\.ly|tinyurl|t\.co|\.xyz\b)/i],
+  ['KYC ਜਾਂ ਬੈਂਕ ਵੇਰਵੇ ਅੱਪਡੇਟ ਕਰਨ ਦਾ ਦਬਾਅ',/(kyc|bank details|verify.{0,20}(account|bank)|ਕੇਵਾਈਸੀ|ਬੈਂਕ ਵੇਰਵੇ)/i],
+  ['ਅਣਜਾਣ ਕਾਲ / ਰਿਮੋਟ ਐਕਸੈੱਸ ਦੀ ਮੰਗ',/(screen.?share|remote access|anydesk|teamviewer|ਸਕ੍ਰੀਨ ਸ਼ੇਅਰ)/i]
+ ];
+ const hits=patterns.filter(p=>p[1].test(raw)).map(p=>p[0]);
+ out.innerHTML=hits.length
+ ? '<strong>⚠️ ਸਾਵਧਾਨ ਰਹੋ — ਇਹ ਸੰਕੇਤ ਮਿਲੇ:</strong><ul>'+hits.map(x=>'<li>'+cyberEscape(x)+'</li>').join('')+'</ul><p>ਲਿੰਕ ਨਾ ਖੋਲ੍ਹੋ, ਕੋਈ ਕੋਡ ਜਾਂ ਪੈਸਾ ਨਾ ਭੇਜੋ। ਸੁਨੇਹੇ ਦੀ ਪੁਸ਼ਟੀ ਸੰਸਥਾ ਦੇ ਅਧਿਕਾਰਤ ਨੰਬਰ / ਐਪ ਰਾਹੀਂ ਖੁਦ ਕਰੋ।</p>'
+ : '<strong>ਕੋਈ ਆਮ ਖਤਰੇ ਦਾ ਸੰਕੇਤ ਨਹੀਂ ਮਿਲਿਆ।</strong><p>ਇਸ ਦਾ ਮਤਲਬ ਸੁਨੇਹਾ ਸੁਰੱਖਿਅਤ ਹੋਣ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ। ਭੇਜਣ ਵਾਲੇ ਅਤੇ ਅਸਲ ਡੋਮੇਨ ਦੀ ਵੱਖਰੇ ਤੌਰ ’ਤੇ ਪੁਸ਼ਟੀ ਕਰੋ।</p>';
+}
+function cyberEscape(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function cyberUpdateProgress(){
+ const boxes=document.querySelectorAll('#cyberChecklist input[type="checkbox"]'),done=[...boxes].filter(x=>x.checked).length;
+ const el=document.getElementById('cyberChecklistProgress');if(el)el.textContent=done+' / '+boxes.length+' ਪੂਰੇ';
+}
+
+document.querySelectorAll("#cyberChecklist input").forEach(x=>x.addEventListener("change",cyberUpdateProgress));
+cyberUpdateProgress();
 spaLoad();
 nextQuiz();resetGuess();showTechTopic();renderExamProgress();nextExamQuestion();initSmartUtilities();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>

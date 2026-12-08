@@ -456,3 +456,15 @@ def test_global_jobs_recruitment_employment_centre_has_funnel_skill_fit_and_inte
     assert "function jrAnalyse()" in html
     assert "function jrReset()" in html
     assert "https://www.ncs.gov.in/" in html
+
+
+def test_global_government_services_public_administration_centre_has_service_sla_workflow_and_budget():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="global-government-services-public-administration-centre"' in html
+    assert 'id="govReceived"' in html
+    assert 'id="govOverdue"' in html
+    assert 'id="govSla"' in html
+    assert 'id="govBudget"' in html
+    assert "function govAnalyse()" in html
+    assert "function govReset()" in html
+    assert "https://pgportal.gov.in/" in html

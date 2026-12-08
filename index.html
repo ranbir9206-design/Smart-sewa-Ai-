@@ -2199,6 +2199,39 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <li><a href="https://www.ilo.org/topics/employment" target="_blank" rel="noopener noreferrer">ILO Employment resources</a></li>
 </ul>
 <p class="sub">ਇਹ planning tool ਹੈ, live job board, ATS, background verification, payroll, legal eligibility checker ਜਾਂ government recruitment portal ਨਹੀਂ। Vacancy, salary, employment terms, equal-opportunity rules ਅਤੇ labour-law compliance employer/official source ਤੋਂ verify ਕਰੋ। Ratings ਨੂੰ ਇਕੱਲੇ hiring decision ਲਈ ਨਾ ਵਰਤੋ ਅਤੇ protected/sensitive personal traits ਦੇ ਆਧਾਰ ਉੱਤੇ scoring ਨਾ ਕਰੋ।</p></section>
+<section class="card" id="global-government-services-public-administration-centre"><h2>🏛️ Global Government Services & Public Administration Centre</h2><p>Government department service delivery, citizen request tracking, workflow monitoring, service-level targets (SLA) ਅਤੇ public-service budget planning. ਸਿਰਫ਼ ਕੁੱਲ ਅੰਕੜੇ ਵਰਤੋ—ਨਾਗਰਿਕਾਂ ਦੇ ਨਾਮ, ਪਤੇ, ਫੋਨ, Aadhaar, ਦਸਤਾਵੇਜ਼ ਜਾਂ ਹੋਰ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਨਾ ਭਰੋ।</p>
+<h3>1. Department & Service Delivery Dashboard</h3><div class="grid">
+<label>Department / public body<input id="govDepartment" maxlength="140" placeholder="Department name"></label>
+<label>Public service<input id="govService" maxlength="140" placeholder="e.g. Certificate service"></label>
+<label>Reporting period<input id="govPeriod" maxlength="60" placeholder="e.g. Monthly"></label>
+<label>Requests received<input id="govReceived" type="number" min="0" max="100000000" value="100"></label>
+<label>Requests resolved<input id="govResolved" type="number" min="0" max="100000000" value="75"></label>
+<label>Pending requests<input id="govPending" type="number" min="0" max="100000000" value="25"></label>
+<label>Overdue requests<input id="govOverdue" type="number" min="0" max="100000000" value="5"></label>
+<label>Target resolution time (days)<input id="govSla" type="number" min="1" max="3650" value="15"></label>
+<label>Average resolution time (days)<input id="govAverageDays" type="number" min="0" max="36500" value="12"></label>
+</div>
+<h3>2. Department Workflow Monitoring</h3><div class="grid">
+<label>New / received cases<input id="govNew" type="number" min="0" max="100000000" value="20"></label>
+<label>Under verification<input id="govVerification" type="number" min="0" max="100000000" value="30"></label>
+<label>Awaiting approval<input id="govApproval" type="number" min="0" max="100000000" value="25"></label>
+<label>Completed cases<input id="govCompleted" type="number" min="0" max="100000000" value="75"></label>
+<label>Staff assigned<input id="govStaff" type="number" min="0" max="1000000" value="10"></label>
+</div>
+<h3>3. Public Service Budget Tracker</h3><div class="grid">
+<label>Approved budget (₹)<input id="govBudget" type="number" min="0" max="100000000000000" value="1000000"></label>
+<label>Actual expenditure (₹)<input id="govSpent" type="number" min="0" max="100000000000000" value="650000"></label>
+</div>
+<p><button type="button" onclick="govAnalyse()">Generate service delivery report</button> <button type="button" onclick="govReset()">Reset</button></p><div id="govResult" class="result" role="status" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ ਵਿਭਾਗੀ ਰਿਪੋਰਟ ਬਣਾਓ।</div>
+<h3>Official public-service resources</h3><ul>
+<li><a href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer">National Portal of India</a></li>
+<li><a href="https://pgportal.gov.in/" target="_blank" rel="noopener noreferrer">CPGRAMS — public grievance portal</a></li>
+<li><a href="https://services.india.gov.in/" target="_blank" rel="noopener noreferrer">National Government Services Portal</a></li>
+<li><a href="https://punjab.gov.in/" target="_blank" rel="noopener noreferrer">Government of Punjab</a></li>
+<li><a href="https://rtionline.gov.in/" target="_blank" rel="noopener noreferrer">RTI Online</a></li>
+<li><a href="https://darpg.gov.in/" target="_blank" rel="noopener noreferrer">Department of Administrative Reforms & Public Grievances</a></li>
+</ul>
+<p class="sub">ਇਹ internal planning ਅਤੇ aggregate monitoring tool ਹੈ; ਕੋਈ official government portal, grievance filing, case-management system, statutory SLA ruling, audit ਜਾਂ budget sanction ਨਹੀਂ। ਅਸਲ service deadlines, eligibility ਅਤੇ procedures ਸੰਬੰਧਤ ਸਰਕਾਰੀ notification/ਵਿਭਾਗ ਤੋਂ verify ਕਰੋ।</p></section>
 <script>
 
 
@@ -2707,6 +2740,20 @@ function jrAnalyse(){
  out.textContent=report.join('\n');out.style.display='block';
 }
 function jrReset(){['jrRole','jrDepartment'].forEach(id=>document.getElementById(id).value='');[['jrVacancies',5],['jrApplicants',0],['jrShortlisted',0],['jrInterviews',0],['jrOffers',0],['jrHires',0],['jrBudget',0],['jrSpend',0],['jrSkills',0],['jrExperience',0],['jrCommunication',0],['jrProblem',0],['jrAssessment',0],['jrTechnicalInterview',0],['jrInterviewCommunication',0],['jrInterviewProblem',0],['jrReadiness',0]].forEach(([id,v])=>document.getElementById(id).value=v);const out=document.getElementById('jrResult');out.textContent='ਆਪਣੇ ਅੰਕੜੇ ਭਰ ਕੇ recruitment report ਬਣਾਓ।';out.style.display='none';}
+
+function govAnalyse(){
+ const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('govResult');
+ const ids=['govReceived','govResolved','govPending','govOverdue','govSla','govAverageDays','govNew','govVerification','govApproval','govCompleted','govStaff','govBudget','govSpent'];
+ for(const id of ids){const e=$(id),v=Number(e.value);if(e.value===''||!Number.isFinite(v)||v<Number(e.min)||v>Number(e.max)){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}}
+ const received=n('govReceived'),resolved=n('govResolved'),pending=n('govPending'),overdue=n('govOverdue'),sla=n('govSla'),avg=n('govAverageDays'),budget=n('govBudget'),spent=n('govSpent');
+ const stages=n('govNew')+n('govVerification')+n('govApproval')+n('govCompleted');
+ if(resolved>received||pending>received||overdue>pending||resolved+pending!==received||spent>budget||stages!==received){out.textContent='ਅੰਕੜੇ ਆਪਸ ਵਿੱਚ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ: resolved + pending = received, overdue ≤ pending, workflow stages ਦਾ ਜੋੜ = received ਅਤੇ expenditure ≤ budget ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।';out.style.display='block';return;}
+ const pct=(a,b)=>b?(a/b*100).toFixed(1)+'%':'N/A';
+ const money=v=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(v);
+ const report=['Government Service Delivery Report','Department: '+($('govDepartment').value.trim()||'Not entered'),'Service: '+($('govService').value.trim()||'Not entered'),'Period: '+($('govPeriod').value.trim()||'Not entered'),'Requests received: '+received,'Resolved: '+resolved+' ('+pct(resolved,received)+')','Pending: '+pending,'Overdue: '+overdue+' ('+pct(overdue,pending)+' of pending)','Resolution target: '+sla+' days','Average resolution time: '+avg+' days — '+(avg<=sla?'within entered target':'above entered target'),'Workflow: New '+n('govNew')+', verification '+n('govVerification')+', approval '+n('govApproval')+', completed '+n('govCompleted'),'Staff assigned: '+n('govStaff'),'Budget used: '+money(spent)+' / '+money(budget)+' ('+pct(spent,budget)+')','Unspent budget: '+money(budget-spent),'Suggested review: prioritise overdue cases, identify workflow bottlenecks and verify that published service timelines are being followed.','This is an aggregate planning estimate, not an official service-level or compliance determination.'];
+ out.textContent=report.join('\n');out.style.display='block';
+}
+function govReset(){['govDepartment','govService','govPeriod'].forEach(id=>document.getElementById(id).value='');[['govReceived',0],['govResolved',0],['govPending',0],['govOverdue',0],['govSla',15],['govAverageDays',0],['govNew',0],['govVerification',0],['govApproval',0],['govCompleted',0],['govStaff',0],['govBudget',0],['govSpent',0]].forEach(([id,v])=>document.getElementById(id).value=v);const out=document.getElementById('govResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ ਵਿਭਾਗੀ ਰਿਪੋਰਟ ਬਣਾਓ।';out.style.display='none';}
 
 </script>
 </body></html>');

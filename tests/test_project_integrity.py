@@ -54,6 +54,18 @@ class ProjectIntegrityTests(unittest.TestCase):
     def test_research_and_chat_routes_exist(self):
         self.assertTrue((ROOT / "functions" / "api" / "research.js").exists())
         self.assertTrue((ROOT / "functions" / "api" / "chat.js").exists())
+        self.assertTrue((ROOT / "SMART_CENTRAL_AI_BRAIN.md").exists())
+
+    def test_backend_request_safety_guards_exist(self):
+        brain = (ROOT / "functions" / "api" / "chat.js").read_text(encoding="utf-8")
+        research = (ROOT / "functions" / "api" / "research.js").read_text(encoding="utf-8")
+        self.assertIn("MAX_BODY_BYTES", brain)
+        self.assertIn("arrayBuffer()", brain)
+        self.assertIn("validHistory", brain)
+        self.assertIn("MAX_BODY_BYTES", research)
+        self.assertIn("arrayBuffer()", research)
+        self.assertIn("validDate", research)
+        self.assertIn("allowedOrigin", research)
 
     def test_no_common_secret_assignment_in_frontend(self):
         patterns = [

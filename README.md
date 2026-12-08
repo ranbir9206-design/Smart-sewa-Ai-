@@ -77,6 +77,10 @@ Open `index.html` in a browser for a basic static preview. Features requiring se
 
 See [Secure Account & Cloud Sync Blueprint](SECURE_ACCOUNT_CLOUD_SYNC_BLUEPRINT.md) for the proposed managed-auth architecture, PostgreSQL ownership policies, API contract, privacy requirements and launch verification gates. This is a design document, not a live account system.
 
+## Browser and release verification
+
+Use [Release Smoke-Test Checklist](RELEASE_SMOKE_TEST_CHECKLIST.md) to verify mobile/desktop navigation, calculators, local memory, PWA/offline behaviour and configured backend endpoints. These are manual checks and are not marked complete until actually tested.
+
 ## Consolidated release documentation
 
 See [SMART SEVA AI Consolidated Release](SMART_SEVA_AI_CONSOLIDATED_RELEASE.md) for the current module inventory, research request contract, server-side configuration requirements, limitations and release verification rules.

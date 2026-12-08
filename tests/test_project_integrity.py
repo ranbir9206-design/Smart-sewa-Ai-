@@ -144,6 +144,13 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn("chosen==='hi'?el.dataset.pa:el.dataset.en", source)
         self.assertIn("सेवा खोजें", source)
 
+    def test_mobile_accessibility_and_responsive_navigation(self):
+        self.assertIn("nav>div:last-child{display:flex", self.source)
+        self.assertIn("@media(max-width:600px)", self.source)
+        self.assertIn("min-height:44px", self.source)
+        self.assertIn("@media(prefers-reduced-motion:reduce)", self.source)
+        self.assertIn("scroll-behavior:auto!important", self.source)
+
     def test_no_common_secret_assignment_in_frontend(self):
         patterns = [
             r"(?i)sk-[A-Za-z0-9_-]{20,}",

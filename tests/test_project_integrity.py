@@ -350,6 +350,15 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('function gmReset()', self.source)
         self.assertIn('https://www.unido.org/', self.source)
 
+
+    def test_global_environment_centre_validates_emissions_water_waste_and_payback(self):
+        self.assertIn('id="global-environment-sustainability-centre"', self.source)
+        self.assertIn('id="esElectricity"', self.source)
+        self.assertIn('id="esRecycled"', self.source)
+        self.assertIn('function esAnalyse()', self.source)
+        self.assertIn('function esReset()', self.source)
+        self.assertIn('https://cpcb.nic.in/', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 

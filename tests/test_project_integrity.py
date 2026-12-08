@@ -86,7 +86,7 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn("universal-hr-intelligence", self.source)
         self.assertIn("trusted-hr-knowledge-engine", self.source)
         self.assertIn("function thkeSearch()", self.source)
-        self.assertIn("site:"+ "dopt.gov.in", self.source)
+        self.assertIn("site:'+domain", self.source)
         self.assertIn("egazette.gov.in", self.source)
         self.assertIn("URL ਦਾ ਅਸਲ domain", self.source)
         self.assertIn("live circular feed", self.source)

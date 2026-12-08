@@ -392,6 +392,19 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <select id="thkeTopic"><option>Leave rules / ਛੁੱਟੀ ਨਿਯਮ</option><option>Pay fixation / ਤਨਖਾਹ ਫਿਕਸੇਸ਼ਨ</option><option>Increment / ਤਰੱਕੀ</option><option>Pension / Gratuity</option><option>Service rules / ਸਰਵਿਸ ਨਿਯਮ</option><option>Disciplinary rules / ਅਨੁਸ਼ਾਸਨੀ ਨਿਯਮ</option><option>Recruitment / ਭਰਤੀ</option><option>Allowances / ਭੱਤੇ</option><option>Latest circular / ਨਵਾਂ ਸਰਕੂਲਰ</option></select>
 <label for="thkeQuery">ਖਾਸ ਸਵਾਲ ਜਾਂ ਨਿਯਮ ਨੰਬਰ</label><input id="thkeQuery" maxlength="300" placeholder="ਜਿਵੇਂ paternity leave, Rule 8, circular number">
 <button class="btn" type="button" onclick="thkeSearch()">ਚੁਣੇ ਸਰੋਤ ਵਿੱਚ ਖੋਜੋ</button>
+<div class="card" style="margin-top:14px">
+<h3>🤖 AI HR Policy Expert — ਸਰੋਤ-ਅਧਾਰਿਤ ਜਵਾਬ</h3>
+<label for="thkeEmployer">ਤੁਹਾਡੀ ਸੰਸਥਾ / Employer</label><input id="thkeEmployer" maxlength="160" placeholder="ਜਿਵੇਂ BBMB, Punjab Govt, Private Company">
+<label for="thkeCadre">ਕੈਡਰ / ਕਰਮਚਾਰੀ ਦੀ ਕਿਸਮ</label><input id="thkeCadre" maxlength="120" placeholder="ਜਿਵੇਂ regular employee, driver, foreman">
+<label for="thkeJurisdiction">ਰਾਜ / ਅਧਿਕਾਰ ਖੇਤਰ</label><input id="thkeJurisdiction" maxlength="100" placeholder="ਜਿਵੇਂ Punjab, Central Government">
+<label for="thkeAsOf">ਕਿਹੜੀ ਮਿਤੀ ਅਨੁਸਾਰ ਨਿਯਮ ਚਾਹੀਦਾ ਹੈ? (YYYY-MM-DD)</label><input id="thkeAsOf" type="date">
+<label for="thkeQuestion">ਆਪਣਾ ਪੂਰਾ HR ਸਵਾਲ ਲਿਖੋ</label><textarea id="thkeQuestion" rows="4" maxlength="1800" placeholder="ਤੱਥ, ਸੇਵਾ ਸਥਿਤੀ ਅਤੇ ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ। Aadhaar, bank details ਜਾਂ ਹੋਰ ਨਿੱਜੀ ਨੰਬਰ ਨਾ ਪਾਓ।"></textarea>
+<button class="btn" type="button" onclick="thkeAskAI()">Trusted HR AI ਤੋਂ ਜਵਾਬ ਲਵੋ</button>
+<p class="sub">ਇਹ ਸਹੂਲਤ /api/research ਅਤੇ server-side TAVILY_API_KEY + OPENAI_API_KEY ਨਾਲ ਹੀ ਚੱਲੇਗੀ। ਸਿਰਫ਼ allowlisted HR ਸਰੋਤਾਂ ਦੇ ਮਿਲੇ excerpts ਵਰਤੇ ਜਾਣਗੇ।</p>
+<div id="thkeAIStatus" class="sub" aria-live="polite"></div>
+<pre id="thkeAIAnswer" style="display:none;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8fc;padding:14px;border-radius:10px"></pre>
+<div id="thkeAISources" style="display:none"></div>
+</div>
 <p id="thkeStatus" class="sub" aria-live="polite"></p>
 </div>
 <div class="card">
@@ -2231,6 +2244,29 @@ async function diExtractPdf(){
 async 
 
 document.addEventListener('DOMContentLoaded',function(){const sel=document.getElementById('thkeSource');if(sel)sel.addEventListener('change',function(){document.getElementById('thkeCustomWrap').style.display=this.value==='custom'?'block':'none';});});
+async function thkeAskAI(){
+ const status=document.getElementById('thkeAIStatus'), answer=document.getElementById('thkeAIAnswer'), sources=document.getElementById('thkeAISources');
+ const question=document.getElementById('thkeQuestion').value.trim();
+ const employer=document.getElementById('thkeEmployer').value.trim();
+ const cadre=document.getElementById('thkeCadre').value.trim();
+ const jurisdiction=document.getElementById('thkeJurisdiction').value.trim();
+ const asOf=document.getElementById('thkeAsOf').value;
+ const language=(document.documentElement.lang||'pa').toLowerCase().startsWith('pa')?'pa':'en';
+ answer.style.display='none';sources.style.display='none';sources.textContent='';
+ if(question.length<10){status.textContent='ਘੱਟੋ-ਘੱਟ 10 ਅੱਖਰਾਂ ਦਾ ਸਵਾਲ ਲਿਖੋ।';return;}
+ const context=[employer?'Employer: '+employer:'',cadre?'Cadre: '+cadre:'',question].filter(Boolean).join('\n');
+ status.textContent='ਅਧਿਕਾਰਤ HR ਸਰੋਤਾਂ ਵਿੱਚ ਖੋਜ ਜਾਰੀ ਹੈ…';
+ try{
+  const response=await fetch('/api/research',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:context,jurisdiction,as_of_date:asOf,language,domain_scope:'trusted_hr',max_sources:6})});
+  const data=await response.json().catch(()=>({}));
+  if(data.status!=='answered'){status.textContent=data.error||'ਕਾਫ਼ੀ ਭਰੋਸੇਯੋਗ ਸਰੋਤ ਨਹੀਂ ਮਿਲੇ। ਮੂਲ ਸਰਕੂਲਰ ਜਾਂ HR ਦਫ਼ਤਰ ਤੋਂ ਪੁਸ਼ਟੀ ਕਰੋ।';return;}
+  answer.textContent=data.answer+'\n\nਚੇਤਾਵਨੀ: ਇਹ ਸਰੋਤ excerpts ਉੱਤੇ ਆਧਾਰਿਤ ਸਹਾਇਤਾ ਹੈ, ਅੰਤਿਮ ਕਾਨੂੰਨੀ/HR ਫੈਸਲਾ ਨਹੀਂ।';answer.style.display='block';
+  const list=document.createElement('ul');
+  (data.evidence||[]).forEach(item=>{const li=document.createElement('li'),a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='['+item.id+'] '+(item.title||item.url);li.appendChild(a);list.appendChild(li);});
+  sources.appendChild(list);sources.style.display='block';
+  status.textContent='ਜਵਾਬ ਤਿਆਰ। '+(data.official_sources_count||0)+' official-domain candidate ਸਰੋਤ ਮਿਲੇ। ਲਾਗੂਪਣ, amendments ਅਤੇ employer-specific rules verify ਕਰੋ।';
+ }catch(e){status.textContent='Research backend ਉਪਲਬਧ ਨਹੀਂ। Deployment ਅਤੇ server-side API secrets ਜਾਂਚੋ।';}
+}
 function thkeSearch(){
  const select=document.getElementById('thkeSource');
  let domain=select.value==='custom'?document.getElementById('thkeCustomDomain').value.trim():select.value;

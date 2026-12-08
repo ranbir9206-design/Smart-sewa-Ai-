@@ -1885,6 +1885,74 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+
+<section id="global-supply-chain-logistics-centre" style="margin-top:24px">
+<h2>🚚 Global Supply Chain, Logistics & Warehouse Centre</h2>
+<p class="sub">Inventory planning, reorder alerts, shipment cost estimates, supplier evaluation and manual shipment tracking. Figures and statuses are entered by the user; this is not connected to live carriers or warehouse systems.</p>
+<div class="grid">
+<div class="tool">
+<h3>📦 Inventory & Reorder Planner</h3>
+<label for="scItem">Product / SKU</label><input id="scItem" maxlength="120">
+<label for="scStock">Current stock (units)</label><input id="scStock" type="number" min="0" max="1000000000" step="any">
+<label for="scDaily">Average daily demand (units)</label><input id="scDaily" type="number" min="0" max="1000000000" step="any">
+<label for="scLead">Supplier lead time (days)</label><input id="scLead" type="number" min="0" max="3650" step="any">
+<label for="scBuffer">Safety stock (units)</label><input id="scBuffer" type="number" min="0" max="1000000000" step="any">
+<label for="scOrder">Order quantity (units)</label><input id="scOrder" type="number" min="0" max="1000000000" step="any">
+<button class="btn" type="button" onclick="scInventoryPlan()">Calculate Reorder Plan</button>
+<div id="scInventoryOut" class="result" role="status" aria-live="polite"></div>
+</div>
+<div class="tool">
+<h3>🚢 Shipment & Logistics Cost Estimator</h3>
+<label for="scRoute">Origin → Destination</label><input id="scRoute" maxlength="160">
+<label for="scMode">Transport mode</label><select id="scMode"><option>Road</option><option>Rail</option><option>Air</option><option>Sea</option><option>Multimodal</option></select>
+<label for="scFreight">Freight cost</label><input id="scFreight" type="number" min="0" max="100000000000" step="any">
+<label for="scFuel">Fuel / surcharge</label><input id="scFuel" type="number" min="0" max="100000000000" step="any">
+<label for="scHandling">Handling / warehousing</label><input id="scHandling" type="number" min="0" max="100000000000" step="any">
+<label for="scInsurance">Insurance</label><input id="scInsurance" type="number" min="0" max="100000000000" step="any">
+<label for="scCustoms">Customs / clearance</label><input id="scCustoms" type="number" min="0" max="100000000000" step="any">
+<label for="scOther">Other charges</label><input id="scOther" type="number" min="0" max="100000000000" step="any">
+<label for="scUnits">Shipment units</label><input id="scUnits" type="number" min="0.0001" max="1000000000" step="any">
+<button class="btn" type="button" onclick="scLogisticsCost()">Estimate Logistics Cost</button>
+<div id="scLogisticsOut" class="result" role="status" aria-live="polite"></div>
+</div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="tool">
+<h3>🏭 Supplier Performance Scorecard</h3>
+<label for="scSupplier">Supplier name</label><input id="scSupplier" maxlength="120">
+<label for="scQuality">Product quality (1–5)</label><select id="scQuality"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+<label for="scDelivery">On-time delivery (1–5)</label><select id="scDelivery"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+<label for="scPrice">Price competitiveness (1–5)</label><select id="scPrice"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+<label for="scService">Communication / service (1–5)</label><select id="scService"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+<label for="scCompliance">Compliance / documentation (1–5)</label><select id="scCompliance"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+<button class="btn" type="button" onclick="scSupplierScore()">Calculate Supplier Score</button>
+<div id="scSupplierOut" class="result" role="status" aria-live="polite"></div>
+</div>
+<div class="tool">
+<h3>📍 Manual Shipment Tracker</h3>
+<label for="scTracking">Shipment / reference ID</label><input id="scTracking" maxlength="100">
+<label for="scCarrier">Carrier / logistics provider</label><input id="scCarrier" maxlength="120">
+<label for="scStatus">Current shipment status</label><select id="scStatus"><option>Order confirmed</option><option>Ready for dispatch</option><option>Picked up</option><option>In transit</option><option>At customs / inspection</option><option>Out for delivery</option><option>Delivered</option><option>Delayed / exception</option></select>
+<label for="scEta">Expected delivery date</label><input id="scEta" type="date">
+<label for="scNotes">Latest update / notes</label><textarea id="scNotes" maxlength="800" rows="3"></textarea>
+<button class="btn" type="button" onclick="scShipmentUpdate()">Create Tracking Summary</button>
+<div id="scTrackingOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Manual record only. Check the carrier's official tracking page for verified live status.</p>
+</div>
+</div>
+<div class="tool" style="margin-top:14px">
+<h3>🔗 Supply Chain & Logistics Resources</h3>
+<ul>
+<li><a href="https://www.icegate.gov.in/" target="_blank" rel="noopener noreferrer">ICEGATE</a> — Indian customs services.</li>
+<li><a href="https://www.dgft.gov.in/" target="_blank" rel="noopener noreferrer">DGFT</a> — export/import policy and exporter guidance.</li>
+<li><a href="https://www.unece.org/trade" target="_blank" rel="noopener noreferrer">UNECE Trade</a> — trade facilitation standards.</li>
+<li><a href="https://www.wcoomd.org/" target="_blank" rel="noopener noreferrer">World Customs Organization</a> — customs and classification resources.</li>
+<li><a href="https://www.gs1.org/" target="_blank" rel="noopener noreferrer">GS1</a> — product identification and barcode standards.</li>
+</ul>
+<p class="sub">No live GPS, carrier API, ERP/WMS, supplier verification, or automatic inventory synchronization is connected.</p>
+</div>
+</section>
+
 <script>
 
 
@@ -2874,6 +2942,34 @@ function fcEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 
 
 
+
+
+function scEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function scNum(id,max=1e9){const n=Number(document.getElementById(id).value);return Number.isFinite(n)&&n>=0&&n<=max?n:null;}
+function scInventoryPlan(){
+ const get=id=>document.getElementById(id),name=get('scItem').value.trim(),stock=scNum('scStock'),daily=scNum('scDaily'),lead=scNum('scLead',3650),buffer=scNum('scBuffer'),order=scNum('scOrder'),out=get('scInventoryOut');
+ if(!name||name.length>120||[stock,daily,lead,buffer,order].some(v=>v===null)){out.textContent='Product name ਅਤੇ ਸਾਰੇ non-negative ਅੰਕ ਸਹੀ ਭਰੋ।';return;}
+ const reorder=daily*lead+buffer,days=daily>0?stock/daily:null,need=Math.max(0,reorder-stock),suggested=Math.max(0,Math.ceil(need));
+ out.innerHTML='<h4>'+scEsc(name)+' — Inventory Plan</h4><p>Reorder point: <strong>'+reorder.toLocaleString()+' units</strong><br>Current stock: '+stock.toLocaleString()+' units<br>'+(days===null?'Days of cover: demand is zero in the entered data.':'Estimated stock cover: '+days.toFixed(1)+' days')+'</p><p>'+(stock<=reorder?'⚠️ Reorder threshold reached.':'Stock is above the calculated reorder point.')+'</p><p>Suggested minimum replenishment: <strong>'+suggested.toLocaleString()+' units</strong><br>Planned order quantity entered: '+order.toLocaleString()+' units</p><p class="sub">Assumes steady daily demand and stated lead time; adjust for seasonality, minimum order quantities and supply variability.</p>';
+}
+function scLogisticsCost(){
+ const get=id=>document.getElementById(id),route=get('scRoute').value.trim(),ids=['scFreight','scFuel','scHandling','scInsurance','scCustoms','scOther'],vals=ids.map(id=>scNum(id,1e11)),units=scNum('scUnits'),out=get('scLogisticsOut');
+ if(!route||route.length>160||vals.some(v=>v===null)||units===null||units<=0){out.textContent='Route, shipment units ਅਤੇ ਸਾਰੇ ਖਰਚੇ ਸਹੀ ਭਰੋ।';return;}
+ const total=vals.reduce((s,v)=>s+v,0),per=total/units;
+ if(!Number.isFinite(total)||!Number.isFinite(per)){out.textContent='Entered values exceed supported calculation range.';return;}
+ out.innerHTML='<h4>Logistics Cost Estimate</h4><p>'+scEsc(route)+' · '+scEsc(get('scMode').value)+'</p><p><strong>Total cost: '+total.toLocaleString(undefined,{maximumFractionDigits:2})+'</strong><br>Cost per unit: '+per.toLocaleString(undefined,{maximumFractionDigits:2})+'</p><p class="sub">Currency is the same as the entered cost figures; no currency conversion or tariff validation is performed.</p>';
+}
+function scSupplierScore(){
+ const get=id=>document.getElementById(id),name=get('scSupplier').value.trim(),ids=['scQuality','scDelivery','scPrice','scService','scCompliance'],vals=ids.map(id=>Number(get(id).value)),out=get('scSupplierOut');
+ if(!name||name.length>120||!vals.every(v=>Number.isInteger(v)&&v>=1&&v<=5)){out.textContent='Supplier name ਅਤੇ ਸਾਰੇ score 1–5 ਵਿਚਕਾਰ ਭਰੋ।';return;}
+ const score=Math.round(vals.reduce((s,v)=>s+v,0)/25*100),weak=ids.filter((id,i)=>vals[i]<=2).map(id=>({scQuality:'Quality',scDelivery:'Delivery',scPrice:'Price',scService:'Service',scCompliance:'Compliance'}[id]));
+ out.innerHTML='<h4>'+scEsc(name)+' — '+score+'/100</h4><p>'+(score>=80?'Strong self-assessed performance':score>=60?'Moderate performance; monitor gaps':'Improvement / risk review recommended')+'</p>'+(weak.length?'<p>Review: '+weak.map(scEsc).join(', ')+'</p>':'<p>No low-rated category entered.</p>')+'<p class="sub">Self-reported rating only; request evidence, audits and references before supplier approval.</p>';
+}
+function scShipmentUpdate(){
+ const get=id=>document.getElementById(id),ref=get('scTracking').value.trim(),carrier=get('scCarrier').value.trim(),notes=get('scNotes').value.trim(),eta=get('scEta').value,status=get('scStatus').value,out=get('scTrackingOut');
+ if(!ref||ref.length>100||!carrier||carrier.length>120||notes.length>800){out.textContent='Shipment ID ਅਤੇ carrier ਭਰੋ; notes ਦੀ length ਵੀ ਜਾਂਚੋ।';return;}
+ out.innerHTML='<h4>Shipment '+scEsc(ref)+'</h4><p>Carrier: '+scEsc(carrier)+'<br>Status: <strong>'+scEsc(status)+'</strong><br>Expected delivery: '+(eta?scEsc(eta):'Not entered')+'</p><p>Update: '+(notes?scEsc(notes):'No additional notes')+'</p><p class="sub">This summary reflects manually entered information, not a verified carrier event.</p>';
+}
 
 function eitEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function eitVal(id,max=1e11){const n=Number(document.getElementById(id).value);return Number.isFinite(n)&&n>=0&&n<=max?n:null;}

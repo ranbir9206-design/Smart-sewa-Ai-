@@ -278,3 +278,14 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Official resources include Skill India Digital Hub, NSDC, National Career Service, SWAYAM, NTA and ILO skills resources.
 - Self-assessment and budget estimates only; no certificate accreditation verification, exam booking, licence validation, provider connection, job placement or certificate-registry integration.
 - The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.
+
+
+## Global Jobs, Recruitment & Employment Management Centre
+
+- Vacancy planning and an aggregate recruitment funnel for applications, shortlists, interviews, offers and hires, with conversion rates and vacancy-fill progress.
+- Recruitment budget versus actual spend, remaining budget and indicative cost per hire.
+- Job-related candidate skill-fit self-assessment and a structured interview scorecard using user-entered 0–5 ratings.
+- Links to India's National Career Service, EPFO, ESIC, Ministry of Labour & Employment and ILO employment resources.
+- Manual planning only: no live job listings, ATS, candidate database, background checks, payroll, government recruitment integration or legal eligibility determination.
+- Do not enter candidate names, contact details, identity numbers, CVs or sensitive personal data. Ratings are not automated hiring decisions; use consistent job-related criteria, human review, and applicable privacy and equal-opportunity requirements.
+- The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.

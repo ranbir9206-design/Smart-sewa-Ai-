@@ -357,3 +357,15 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Manual estimates only: no live GPS, traffic, fuel/toll prices, vehicle registry, charging-network, airline schedule, flight tracking or fleet-maintenance integration.
 - Aviation calculations are not flight planning, airworthiness, crew duty, dispatch or operational safety advice. Follow applicable laws and qualified professional guidance.
 - The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.
+
+
+## Global Tourism, Travel, Hotels & Hospitality Management Centre
+
+- Trip budget estimator for travellers, duration, daily food/activity spend, transport, accommodation and contingency.
+- Hotel room-night occupancy, room revenue, other revenue and indicative operating surplus/deficit calculator.
+- Tour package revenue, fixed/variable cost, marketing cost and indicative profit/loss planner.
+- Hospitality service staffing estimate using a user-defined guests-per-staff planning assumption.
+- Official navigation to India Tourism, Incredible India, MEA, IATA, UN Tourism and NCHM.
+- Manual estimates only: no live hotel/flight inventory, booking, fares, weather, visa status, border rules or destination-safety integration.
+- Verify current entry requirements, travel advisories, insurance, accessibility, cancellation terms and local regulations with official sources/providers. Staffing assumptions are not legal or safety standards.
+- The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.

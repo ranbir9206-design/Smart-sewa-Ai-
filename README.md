@@ -73,6 +73,10 @@ Open `index.html` in a browser for a basic static preview. Features requiring se
 5. Expand country-by-country only after local laws, official sources and translations can be maintained reliably.
 
 
+## Secure accounts and cloud memory roadmap
+
+See [Secure Account & Cloud Sync Blueprint](SECURE_ACCOUNT_CLOUD_SYNC_BLUEPRINT.md) for the proposed managed-auth architecture, PostgreSQL ownership policies, API contract, privacy requirements and launch verification gates. This is a design document, not a live account system.
+
 ## Consolidated release documentation
 
 See [SMART SEVA AI Consolidated Release](SMART_SEVA_AI_CONSOLIDATED_RELEASE.md) for the current module inventory, research request contract, server-side configuration requirements, limitations and release verification rules.

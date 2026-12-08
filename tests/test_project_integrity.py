@@ -391,3 +391,12 @@ def test_company_intelligence_analysis_has_performance_risk_and_growth():
     assert 'id="ciTargetRevenue"' in html
     assert "function companyIntelligenceAnalyse()" in html
     assert "function companyIntelligenceReset()" in html
+
+
+def test_shared_contextual_ai_companion_is_attached_to_modules_and_uses_central_api():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    api = (ROOT / "functions/api/chat.js").read_text(encoding="utf-8")
+    assert "function smartModuleAIInstall()" in html
+    assert "fetch('/api/chat'" in html
+    assert "healthcare" in api
+    assert "environment_sustainability" in api

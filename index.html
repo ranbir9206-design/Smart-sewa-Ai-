@@ -1752,6 +1752,67 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+
+<section id="global-startup-investment-partnership" style="margin-top:24px">
+<h2>🚀 Global Startup, Investment & Partnership Centre</h2>
+<p class="sub">Startup launch planning, investor readiness, partnership screening ਅਤੇ international expansion ਦੀ ਸ਼ੁਰੂਆਤੀ ਜਾਂਚ ਇੱਕ ਥਾਂ ਕਰੋ। ਇਹ planning tool ਹੈ, investment offer ਜਾਂ matchmaking service ਨਹੀਂ।</p>
+<div class="grid">
+<div class="tool">
+<h3>💡 Startup Launch Planner</h3>
+<label for="gsiName">Startup / Project ਦਾ ਨਾਮ</label><input id="gsiName" maxlength="120" placeholder="Project name">
+<label for="gsiCountry">ਮੁੱਖ ਦੇਸ਼ / ਬਾਜ਼ਾਰ</label><input id="gsiCountry" maxlength="80" placeholder="India">
+<label for="gsiSector">ਉਦਯੋਗ</label><select id="gsiSector"><option>Technology / SaaS</option><option>AI & Data</option><option>Agriculture & Food</option><option>Manufacturing</option><option>Healthcare</option><option>Finance / FinTech</option><option>Education</option><option>Energy / Climate</option><option>Media & Entertainment</option><option>Retail / E-commerce</option><option>Other</option></select>
+<label for="gsiProblem">ਕਿਹੜੀ ਸਮੱਸਿਆ ਹੱਲ ਕਰਦਾ ਹੈ?</label><textarea id="gsiProblem" maxlength="1200" rows="3"></textarea>
+<label for="gsiCustomer">ਮੁੱਖ ਗਾਹਕ ਕੌਣ ਹਨ?</label><input id="gsiCustomer" maxlength="240">
+<label for="gsiStage">ਮੌਜੂਦਾ ਪੜਾਅ</label><select id="gsiStage"><option>Idea</option><option>Prototype / MVP</option><option>Early customers</option><option>Revenue generating</option><option>Scaling</option></select>
+<label for="gsiBudget">ਅੰਦਾਜ਼ਿਤ ਸ਼ੁਰੂਆਤੀ ਬਜਟ (USD)</label><input id="gsiBudget" type="number" min="0" max="100000000000" step="0.01">
+<label for="gsiRunway">ਉਪਲਬਧ runway (ਮਹੀਨੇ)</label><input id="gsiRunway" type="number" min="0" max="600" step="1">
+<button class="btn" type="button" onclick="gsiBuildLaunchPlan()">Launch Readiness ਬਣਾਓ</button>
+<div id="gsiLaunchOut" class="result" role="status" aria-live="polite"></div>
+</div>
+<div class="tool">
+<h3>🤝 Investor & Partner Readiness</h3>
+<label for="gsiTraction">Customer traction / demand evidence (1–5)</label><select id="gsiTraction"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+<label for="gsiProduct">Product readiness (1–5)</label><select id="gsiProduct"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+<label for="gsiTeam">Team capability (1–5)</label><select id="gsiTeam"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+<label for="gsiFinance">Financial records & forecast (1–5)</label><select id="gsiFinance"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+<label for="gsiGovernance">Legal, IP & governance readiness (1–5)</label><select id="gsiGovernance"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+<label for="gsiAsk">Funding requirement (USD)</label><input id="gsiAsk" type="number" min="0" max="100000000000" step="0.01">
+<label for="gsiUse">Funding ਦੀ ਵਰਤੋਂ</label><textarea id="gsiUse" maxlength="700" rows="2" placeholder="Product, hiring, marketing, equipment..."></textarea>
+<button class="btn" type="button" onclick="gsiScoreReadiness()">Readiness Score ਬਣਾਓ</button>
+<div id="gsiReadinessOut" class="result" role="status" aria-live="polite"></div>
+</div>
+</div>
+<div class="tool" style="margin-top:14px">
+<h3>🧭 Partnership Due-Diligence Checklist</h3>
+<label for="gsiPartner">Potential partner / investor ਦਾ ਨਾਮ</label><input id="gsiPartner" maxlength="120">
+<label for="gsiPartnerType">ਸਾਂਝੇਦਾਰੀ ਦੀ ਕਿਸਮ</label><select id="gsiPartnerType"><option>Strategic business partner</option><option>Technology / distribution partner</option><option>Supplier / manufacturer</option><option>Investor / fund</option><option>Joint venture</option><option>Research / university partner</option></select>
+<div id="gsiChecks" class="checklist">
+<label><input type="checkbox" value="identity"> Company identity and registration independently verified</label>
+<label><input type="checkbox" value="ownership"> Beneficial ownership and directors checked</label>
+<label><input type="checkbox" value="financials"> Audited financials / funding claims reviewed</label>
+<label><input type="checkbox" value="references"> Customer and partner references checked</label>
+<label><input type="checkbox" value="legal"> Litigation, sanctions and regulatory checks completed</label>
+<label><input type="checkbox" value="ip"> IP ownership, licenses and data rights clarified</label>
+<label><input type="checkbox" value="contract"> Written contract, milestones and exit terms reviewed</label>
+</div>
+<button class="btn" type="button" onclick="gsiPartnerReview()">Due-Diligence Status</button>
+<div id="gsiPartnerOut" class="result" role="status" aria-live="polite"></div>
+</div>
+<div class="tool" style="margin-top:14px">
+<h3>🌍 Official Startup & Investor Resources</h3>
+<ul>
+<li><a href="https://www.startupindia.gov.in/" target="_blank" rel="noopener noreferrer">Startup India</a> — Indian startup ecosystem and schemes.</li>
+<li><a href="https://www.sidbi.in/" target="_blank" rel="noopener noreferrer">SIDBI</a> — MSME and startup finance information.</li>
+<li><a href="https://www.nseindia.com/" target="_blank" rel="noopener noreferrer">NSE India</a> — listed market disclosures and investor information.</li>
+<li><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener noreferrer">SEC EDGAR</a> — US public company filings.</li>
+<li><a href="https://www.wipo.int/" target="_blank" rel="noopener noreferrer">WIPO</a> — intellectual property and international protection.</li>
+<li><a href="https://www.worldbank.org/en/programs/entrepreneurship" target="_blank" rel="noopener noreferrer">World Bank Entrepreneurship</a> — entrepreneurship research and resources.</li>
+</ul>
+<p class="sub">ਇਹ tool ਕਿਸੇ investor/partner ਦੀ ਪਛਾਣ ਜਾਂ ਭਰੋਸੇਯੋਗਤਾ ਆਪਣੇ ਆਪ verify ਨਹੀਂ ਕਰਦਾ, ਨਾ ਹੀ funding ਦਿਵਾਉਂਦਾ ਹੈ। ਕਿਸੇ ਵੀ fee, advance payment, guaranteed-return claim ਜਾਂ share transfer ਤੋਂ ਪਹਿਲਾਂ independent legal/financial due diligence ਕਰੋ।</p>
+</div>
+</section>
+
 <script>
 
 
@@ -2739,6 +2800,31 @@ function farmReset(){['farmCropName','farmArea','farmYield','farmPrice','farmInp
 function fcMoney(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);}
 function fcEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
+
+
+function gsiEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function gsiNum(id,max=1e11){const v=Number(document.getElementById(id).value);return Number.isFinite(v)&&v>=0&&v<=max?v:null;}
+function gsiBuildLaunchPlan(){
+ const get=id=>document.getElementById(id),name=get('gsiName').value.trim(),country=get('gsiCountry').value.trim(),problem=get('gsiProblem').value.trim(),customer=get('gsiCustomer').value.trim(),budget=gsiNum('gsiBudget'),runway=gsiNum('gsiRunway',600),out=get('gsiLaunchOut');
+ if(!name||name.length>120||!country||country.length>80||!problem||problem.length>1200||!customer||customer.length>240||budget===null||runway===null||!Number.isInteger(runway)){out.textContent='Startup ਦਾ ਨਾਮ, ਦੇਸ਼, ਸਮੱਸਿਆ, ਗਾਹਕ ਅਤੇ ਸਹੀ budget/runway ਭਰੋ।';return;}
+ const stage=get('gsiStage').value,sector=get('gsiSector').value;
+ const tasks=['ਗਾਹਕਾਂ ਨਾਲ ਘੱਟੋ-ਘੱਟ 15 discovery interviews ਅਤੇ ਸਮੱਸਿਆ ਦੀ ਪੁਸ਼ਟੀ','Competitor mapping ਅਤੇ market-size assumptions ਨੂੰ official sources ਨਾਲ validate ਕਰੋ','ਇੱਕ measurable MVP ਬਣਾਓ ਅਤੇ pilot users ਤੋਂ feedback ਲਵੋ','12–18 ਮਹੀਨਿਆਂ ਦਾ cash-flow ਅਤੇ unit-economics model ਤਿਆਰ ਕਰੋ','Company registration, tax, IP ownership, privacy ਅਤੇ sector licences ਦੀ ਜਾਂਚ ਕਰੋ','Pitch deck, product demo, cap table ਅਤੇ funding-use breakdown ਤਿਆਰ ਕਰੋ'];
+ const priorities=stage==='Idea'?tasks.slice(0,3).concat(tasks.slice(4,5)):stage==='Prototype / MVP'?tasks.slice(1,5):tasks.slice(2);
+ const warning=runway<6?'Runway 6 ਮਹੀਨਿਆਂ ਤੋਂ ਘੱਟ ਹੈ: ਖਰਚੇ ਅਤੇ cash plan ਨੂੰ ਤੁਰੰਤ review ਕਰੋ.':runway<12?'12 ਮਹੀਨਿਆਂ ਤੋਂ ਘੱਟ runway ਹੈ: funding ਅਤੇ revenue milestones plan ਕਰੋ.':'Runway ਦੀ ਨਿਯਮਤ monthly monitoring ਜਾਰੀ ਰੱਖੋ.';
+ get('gsiLaunchOut').innerHTML='<h4>'+gsiEsc(name)+' — Launch Plan</h4><p>'+gsiEsc(country)+' · '+gsiEsc(sector)+' · '+gsiEsc(stage)+'</p><p>Budget: $'+budget.toLocaleString('en-US')+' | Runway: '+runway+' ਮਹੀਨੇ</p><p><strong>'+warning+'</strong></p><ol>'+priorities.map(x=>'<li>'+gsiEsc(x)+'</li>').join('')+'</ol><p><strong>Problem:</strong> '+gsiEsc(problem)+'<br><strong>Target customer:</strong> '+gsiEsc(customer)+'</p>';
+}
+function gsiScoreReadiness(){
+ const get=id=>document.getElementById(id),ids=['gsiTraction','gsiProduct','gsiTeam','gsiFinance','gsiGovernance'],ratings=ids.map(id=>Number(get(id).value)),ask=gsiNum('gsiAsk'),use=get('gsiUse').value.trim(),out=get('gsiReadinessOut');
+ if(!ratings.every(v=>Number.isInteger(v)&&v>=1&&v<=5)||ask===null||use.length>700){out.textContent='ਸਾਰੇ readiness score 1–5 ਵਿਚਕਾਰ ਭਰੋ ਅਤੇ funding amount ਸਹੀ ਦਿਓ।';return;}
+ const score=Math.round(ratings.reduce((s,v)=>s+v,0)/25*100),label=score>=80?'Strong preparation indicators':score>=60?'Develop key gaps before outreach':'Early stage — strengthen fundamentals first';
+ const gaps=ids.filter((id,i)=>ratings[i]<=2).map(id=>({gsiTraction:'Customer validation',gsiProduct:'Product readiness',gsiTeam:'Team capability',gsiFinance:'Financial records',gsiGovernance:'Legal/IP/governance'}[id]));
+ out.innerHTML='<h4>Investor Readiness: '+score+'/100</h4><p><strong>'+label+'</strong></p><p>Funding requirement: $'+ask.toLocaleString('en-US')+'</p><p>Planned use: '+(use?gsiEsc(use):'ਹਾਲੇ ਦਰਜ ਨਹੀਂ')+'</p>'+(gaps.length?'<p>ਸੁਧਾਰ ਦੀ ਪਹਿਲ: '+gaps.map(gsiEsc).join(', ')+'</p>':'<p>ਕੋਈ 1–2 rating gap ਦਰਜ ਨਹੀਂ। Evidence ਨਾਲ ਹਰ rating validate ਕਰੋ।</p>')+'<p class="sub">Self-assessment only; score does not predict fundraising success or company value.</p>';
+}
+function gsiPartnerReview(){
+ const name=document.getElementById('gsiPartner').value.trim(),out=document.getElementById('gsiPartnerOut'),checks=[...document.querySelectorAll('#gsiChecks input[type="checkbox"]')],done=checks.filter(c=>c.checked).length;
+ if(!name||name.length>120){out.textContent='ਪਹਿਲਾਂ partner/investor ਦਾ ਨਾਮ ਭਰੋ।';return;}
+ out.innerHTML='<h4>'+gsiEsc(name)+' — Due Diligence</h4><p>Checklist progress: <strong>'+done+'/'+checks.length+'</strong></p><p>'+(done===checks.length?'ਸਾਰੇ checklist points marked complete ਹਨ; evidence ਅਤੇ independent professional review ਫਿਰ ਵੀ ਲਾਜ਼ਮੀ ਹਨ.':'ਬਾਕੀ '+(checks.length-done)+' checks ਪੂਰੇ ਹੋਣ ਤੱਕ agreement ਜਾਂ payment ਲਈ ਜਲਦਬਾਜ਼ੀ ਨਾ ਕਰੋ.')+'</p><p class="sub">Checkbox tick ਕਰਨਾ verification ਦਾ ਸਬੂਤ ਨਹੀਂ; supporting documents ਅਤੇ independent checks ਸੰਭਾਲੋ।</p>';
+}
 
 function gcoEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function globalCompanyAssess(){

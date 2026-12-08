@@ -161,3 +161,11 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Compares two user-entered country/industry market profiles using market size, expected growth, competition, regulatory complexity, infrastructure readiness, and market/trade access.
 - Produces a transparent heuristic opportunity score and flags when the selected industries differ. It does not fetch live company or country statistics and is not a validated forecast.
 - Includes official research links for World Bank Open Data, UNIDO industrial statistics, UN Comtrade, WTO trade statistics, and IMF data. Users must verify current data, tariffs, tax, licensing, sanctions, currency, and local legal requirements independently.
+
+
+## Global Company Database & Business Opportunity Finder
+
+- Adds a structured company research profile for country, sector, official source URL, revenue, net profit/loss, debt, employee count, and research notes.
+- Adds a five-factor opportunity scorecard covering customer demand, market growth, competitive opportunity, regulatory ease, and execution readiness, plus a startup capital-gap estimate.
+- Links to official company research portals including India's MCA, BSE/NSE, US SEC EDGAR, UK Companies House, and Canada's SEDAR+.
+- All profile values and ratings are user-entered. This is not a live global company database, automated registry lookup, audited analysis, credit rating, valuation, or investment recommendation. Verify filings and source dates independently.

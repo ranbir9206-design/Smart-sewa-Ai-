@@ -75,6 +75,7 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <a class="quick-link" href="#personal-assistant-centre"><span>🧭</span> Personal Assistant</a>
 <a class="quick-link" href="#knowledge-research-centre"><span>📚</span> Knowledge & Research</a>
 <a class="quick-link" href="#cyber-safety-centre"><span>🛡️</span> Cyber Safety</a>
+<a class="quick-link" href="#reminder-centre"><span>⏰</span> Reminders</a>
 </div></div></section>
 <section id="services"><div class="section-head"><div><h2 data-en="Explore our services" data-pa="ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ">ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ</h2><p class="sub" data-en="Useful guidance for employees, families and everyone." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।</p></div></div>
 <div class="grid" id="cards"><article class="card"><div class="icon">🎯</div><h3 data-en="Exam Preparation & Success Planner" data-pa="ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ">ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ</h3><p data-en="Build a study timetable, revision plan and practice routine for competitive, government, school and university exams." data-pa="ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।">ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।</p></article>
@@ -764,6 +765,35 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+
+<section id="reminder-centre" style="margin-top:24px" aria-labelledby="reminderTitle">
+<div class="tool">
+<h2 id="reminderTitle">⏰ Smart Notification & Reminder Centre</h2>
+<p class="sub">ਮਹੱਤਵਪੂਰਨ ਕੰਮਾਂ, ਬਿੱਲਾਂ, ਅਰਜ਼ੀਆਂ ਅਤੇ ਮਿਤੀਆਂ ਲਈ ਆਪਣੇ ਰਿਮਾਈਂਡਰ ਬਣਾਓ।</p>
+<div class="grid">
+<div class="card">
+<h3>➕ ਨਵਾਂ ਰਿਮਾਈਂਡਰ</h3>
+<label for="remTitle">ਰਿਮਾਈਂਡਰ ਦਾ ਨਾਮ</label><input id="remTitle" maxlength="140" placeholder="ਉਦਾਹਰਨ: ਬਿਜਲੀ ਦਾ ਬਿੱਲ ਜਮ੍ਹਾਂ ਕਰਨਾ">
+<label for="remDate">ਮਿਤੀ</label><input id="remDate" type="date">
+<label for="remTime">ਸਮਾਂ</label><input id="remTime" type="time">
+<label for="remType">ਕਿਸਮ</label><select id="remType"><option>ਨਿੱਜੀ ਕੰਮ</option><option>ਦਫ਼ਤਰੀ ਕੰਮ</option><option>ਅਰਜ਼ੀ Follow-up</option><option>ਬਿੱਲ / ਭੁਗਤਾਨ</option><option>ਪਰਿਵਾਰਕ ਮਿਤੀ</option><option>ਹੋਰ</option></select>
+<button class="btn" type="button" onclick="remAdd()">ਰਿਮਾਈਂਡਰ ਸੰਭਾਲੋ</button>
+</div>
+<div class="card">
+<h3>🔔 Notification ਸੈਟਿੰਗ</h3>
+<p class="sub">ਬ੍ਰਾਊਜ਼ਰ ਨੋਟੀਫਿਕੇਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ। ਨੋਟੀਫਿਕੇਸ਼ਨ ਸਿਰਫ਼ ਇਸ ਵੈੱਬਸਾਈਟ ਦੇ ਖੁੱਲ੍ਹੇ ਹੋਣ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਦੇ ਚੱਲਣ ਵੇਲੇ ਚੈੱਕ ਹੋਣਗੇ।</p>
+<button class="btn" type="button" onclick="remEnableNotifications()">🔔 Notification Permission</button>
+<p id="remPermission" class="sub" aria-live="polite">Notification permission ਹਾਲੇ ਜਾਂਚੀ ਨਹੀਂ।</p>
+</div>
+</div>
+<div class="card" style="margin-top:16px">
+<div class="dashboard-bar"><h3>📋 ਮੇਰੇ ਰਿਮਾਈਂਡਰ</h3><div class="utility-actions"><button class="utility-btn" type="button" onclick="remExport()">⬇️ CSV Export</button><button class="utility-btn" type="button" onclick="remClear()">ਸਾਰੇ ਹਟਾਓ</button></div></div>
+<div id="remList" aria-live="polite" class="sub">ਹਾਲੇ ਕੋਈ ਰਿਮਾਈਂਡਰ ਨਹੀਂ।</div>
+</div>
+<p class="sub">ਗੋਪਨੀਯਤਾ: ਰਿਮਾਈਂਡਰ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਦੇ local storage ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ। ਇਹ SMS, email ਜਾਂ server-side push notification ਨਹੀਂ ਭੇਜਦਾ। ਬ੍ਰਾਊਜ਼ਰ ਡਾਟਾ ਮਿਟਾਉਣ ਨਾਲ ਰਿਮਾਈਂਡਰ ਵੀ ਮਿਟ ਸਕਦੇ ਹਨ।</p>
+</div>
+</section>
+
 </main><footer><strong>SMART SEVA AI</strong><br><small data-en="A digital seva initiative for employees, families and communities." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਸਮਾਜ ਲਈ ਇੱਕ ਡਿਜੀਟਲ ਸੇਵਾ ਉਪਰਾਲਾ।</small><br><small>© 2026 SMART SEVA AI</small></footer>
 <script>
 
@@ -1058,6 +1088,66 @@ function studioClear(){
  document.getElementById('studioDocTitle').value='';document.getElementById('studioDocText').value='';document.getElementById('studioStatus').textContent='ਐਡੀਟਰ ਸਾਫ਼ ਕਰ ਦਿੱਤਾ ਗਿਆ।';
 }
 
+
+const REM_KEY='smartSevaRemindersV1';
+let remItems=[];
+function remLoad(){
+ try{remItems=JSON.parse(localStorage.getItem(REM_KEY)||'[]');if(!Array.isArray(remItems))remItems=[];}catch(e){remItems=[];}
+ remRender();remPermissionStatus();remCheckDue();
+}
+function remSave(){try{localStorage.setItem(REM_KEY,JSON.stringify(remItems));}catch(e){alert('ਰਿਮਾਈਂਡਰ ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਸੰਭਾਲੇ ਨਹੀਂ ਜਾ ਸਕੇ।');}}
+function remAdd(){
+ const title=document.getElementById('remTitle').value.trim(),date=document.getElementById('remDate').value,time=document.getElementById('remTime').value,type=document.getElementById('remType').value;
+ if(!title||!date||!time){alert('ਨਾਮ, ਮਿਤੀ ਅਤੇ ਸਮਾਂ ਭਰੋ।');return;}
+ const when=new Date(date+'T'+time);
+ if(Number.isNaN(when.getTime())){alert('ਮਿਤੀ ਜਾਂ ਸਮਾਂ ਸਹੀ ਨਹੀਂ।');return;}
+ remItems.push({id:Date.now()+Math.random(),title,date,time,type,done:false,notified:false});
+ remSave();document.getElementById('remTitle').value='';remRender();remCheckDue();
+}
+function remRender(){
+ const box=document.getElementById('remList');if(!box)return;
+ if(!remItems.length){box.textContent='ਹਾਲੇ ਕੋਈ ਰਿਮਾਈਂਡਰ ਨਹੀਂ।';return;}
+ const sorted=[...remItems].sort((a,b)=>(a.done-b.done)||(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time));
+ box.innerHTML=sorted.map(x=>'<div class="dashboard-bar" style="border-bottom:1px solid var(--border);padding:10px 0;gap:12px"><div style="flex:1"><strong style="'+(x.done?'text-decoration:line-through;opacity:.65':'')+'">'+remEscape(x.title)+'</strong><div class="sub">'+remEscape(x.date)+' · '+remEscape(x.time)+' · '+remEscape(x.type)+' · '+(x.done?'ਪੂਰਾ':(new Date(x.date+'T'+x.time)<new Date()?'ਮਿਆਦ ਲੰਘ ਗਈ':'ਬਾਕੀ'))+'</div></div><div class="utility-actions"><button class="utility-btn" type="button" onclick="remToggle('+x.id+')">'+(x.done?'ਮੁੜ ਖੋਲ੍ਹੋ':'ਪੂਰਾ')+'</button><button class="utility-btn" type="button" onclick="remDelete('+x.id+')">ਹਟਾਓ</button></div></div>').join('');
+}
+function remToggle(id){remItems=remItems.map(x=>x.id===id?{...x,done:!x.done}:x);remSave();remRender();}
+function remDelete(id){remItems=remItems.filter(x=>x.id!==id);remSave();remRender();}
+function remClear(){if(!remItems.length)return;if(!confirm('ਕੀ ਤੁਸੀਂ ਸਾਰੇ ਰਿਮਾਈਂਡਰ ਹਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?'))return;remItems=[];remSave();remRender();}
+function remEscape(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function remPermissionStatus(){
+ const el=document.getElementById('remPermission');if(!el)return;
+ if(!('Notification' in window)){el.textContent='ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ web notifications ਉਪਲਬਧ ਨਹੀਂ।';return;}
+ el.textContent='Notification permission: '+Notification.permission;
+}
+async function remEnableNotifications(){
+ const el=document.getElementById('remPermission');
+ if(!('Notification' in window)){el.textContent='ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ notifications ਉਪਲਬਧ ਨਹੀਂ।';return;}
+ try{await Notification.requestPermission();remPermissionStatus();}catch(e){el.textContent='Notification permission ਨਹੀਂ ਮਿਲੀ। ਬ੍ਰਾਊਜ਼ਰ ਸੈਟਿੰਗ ਜਾਂਚੋ।'}
+}
+function remCheckDue(){
+ if(!Array.isArray(remItems))return;
+ const now=Date.now();let changed=false;
+ remItems.forEach(x=>{
+  const due=new Date(x.date+'T'+x.time).getTime();
+  if(!x.done&&!x.notified&&Number.isFinite(due)&&due<=now){
+   x.notified=true;changed=true;
+   if('Notification' in window&&Notification.permission==='granted'){
+    try{new Notification('SMART SEVA AI Reminder',{body:x.title+' — '+x.date+' '+x.time});}catch(e){}
+   }
+  }
+ });
+ if(changed)remSave();
+ remRender();
+}
+function remExport(){
+ if(!remItems.length){alert('Export ਕਰਨ ਲਈ ਕੋਈ ਰਿਮਾਈਂਡਰ ਨਹੀਂ।');return;}
+ const rows=[['ਨਾਮ','ਮਿਤੀ','ਸਮਾਂ','ਕਿਸਮ','ਸਥਿਤੀ'],...remItems.map(x=>[x.title,x.date,x.time,x.type,x.done?'ਪੂਰਾ':'ਬਾਕੀ'])];
+ const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='smart-seva-reminders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+remLoad();
+setInterval(remCheckDue,30000);
 spaLoad();
 nextQuiz();resetGuess();showTechTopic();renderExamProgress();nextExamQuestion();initSmartUtilities();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>

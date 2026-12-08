@@ -1130,6 +1130,23 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <div id="sfIdeaList" class="sub" aria-live="polite"></div>
 <p class="sub">Privacy: ਵਿਚਾਰ ਇਸ browser ਦੀ local storage ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ; ਇਹ ਆਪਣੇ ਆਪ GitHub ਜਾਂ ਕਿਸੇ server 'ਤੇ upload ਨਹੀਂ ਹੁੰਦੇ। Shared device 'ਤੇ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਂ ਗੁਪਤ ਜਾਣਕਾਰੀ ਨਾ ਲਿਖੋ।</p>
 </div>
+
+<div class="card" id="smart-live-research" style="margin-top:16px">
+<h3>🌐 SMART LIVE RESEARCH ASSISTANT</h3>
+<p class="sub">ਇੱਕ ਸਵਾਲ ਦਰਜ ਕਰੋ। ਸੈੱਟਅੱਪ ਪੂਰਾ ਹੋਣ 'ਤੇ ਇਹ Research API ਰਾਹੀਂ ਵੈੱਬ ਸਰੋਤਾਂ ਦੇ ਆਧਾਰ 'ਤੇ ਜਵਾਬ ਅਤੇ ਸਰੋਤਾਂ ਦੀ ਸੂਚੀ ਦੇਵੇਗਾ।</p>
+<label for="slrQuestion">ਤੁਹਾਡਾ ਖੋਜ ਸਵਾਲ</label>
+<textarea id="slrQuestion" rows="3" maxlength="2000" placeholder="ਉਦਾਹਰਨ: ਭਾਰਤ ਵਿੱਚ ਕਰਮਚਾਰੀਆਂ ਲਈ ਮਾਤਾ-ਪਿਤਾ ਛੁੱਟੀ ਦੇ ਮੌਜੂਦਾ ਨਿਯਮ ਕੀ ਹਨ?"></textarea>
+<div class="grid">
+<div><label for="slrLanguage">ਜਵਾਬ ਦੀ ਭਾਸ਼ਾ</label><select id="slrLanguage"><option value="pa">ਪੰਜਾਬੀ</option><option value="hi">ਹਿੰਦੀ</option><option value="en">English</option></select></div>
+<div><label for="slrJurisdiction">ਦੇਸ਼ / ਰਾਜ / ਵਿਭਾਗ</label><input id="slrJurisdiction" maxlength="80" placeholder="ਜਿਵੇਂ: India, Punjab, BBMB"></div>
+<div><label for="slrDate">ਜਿਸ ਤਾਰੀਖ ਲਈ ਜਾਣਕਾਰੀ ਚਾਹੀਦੀ ਹੈ</label><input id="slrDate" type="date" value="2026-12-08"></div>
+</div>
+<button class="btn" id="slrRun" type="button" onclick="slrRunResearch()">🔎 Research ਸ਼ੁਰੂ ਕਰੋ</button>
+<p id="slrStatus" class="sub" role="status" aria-live="polite">ਹਾਲਤ: Backend deployment ਅਤੇ server-side API keys ਲਾਜ਼ਮੀ ਹਨ।</p>
+<div id="slrAnswer" class="card" style="display:none;white-space:pre-wrap;margin-top:12px" aria-live="polite"></div>
+<div id="slrSources" class="sub" style="margin-top:12px"></div>
+<p class="sub">ਨੋਟ: ਇਹ ਖੋਜ ਸਹਾਇਕ ਹੈ, ਅੰਤਿਮ ਕਾਨੂੰਨੀ/HR/ਮੈਡੀਕਲ/ਵਿੱਤੀ ਸਲਾਹ ਨਹੀਂ। ਮੂਲ ਸਰੋਤ ਖੋਲ੍ਹ ਕੇ ਜਾਂਚੋ। Aadhaar, PAN, OTP, ਪਾਸਵਰਡ, ਬੈਂਕ ਵੇਰਵੇ ਜਾਂ ਗੁਪਤ ਕਰਮਚਾਰੀ ਰਿਕਾਰਡ ਨਾ ਪਾਓ।</p>
+</div>
 </div>
 </section>
 
@@ -1830,5 +1847,48 @@ function sfExportIdeas(){
 \nuserLoadDashboard();\nsfRenderIdeas();
 spaLoad();
 nextQuiz();resetGuess();showTechTopic();renderExamProgress();nextExamQuestion();initSmartUtilities();
+</script><script>
+async function slrRunResearch(){
+ const question=document.getElementById('slrQuestion').value.trim();
+ const status=document.getElementById('slrStatus');
+ const answerBox=document.getElementById('slrAnswer');
+ const sourcesBox=document.getElementById('slrSources');
+ const button=document.getElementById('slrRun');
+ answerBox.style.display='none';answerBox.textContent='';sourcesBox.replaceChildren();
+ if(question.length<10){status.textContent='ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ 10 ਅੱਖਰਾਂ ਦਾ ਖੋਜ ਸਵਾਲ ਲਿਖੋ।';return;}
+ button.disabled=true;status.textContent='ਖੋਜ ਜਾਰੀ ਹੈ… ਕਿਰਪਾ ਕਰਕੇ ਉਡੀਕ ਕਰੋ।';
+ try{
+  const response=await fetch('/api/research',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,language:document.getElementById('slrLanguage').value,jurisdiction:document.getElementById('slrJurisdiction').value.trim(),as_of_date:document.getElementById('slrDate').value,max_sources:5})});
+  let data={};try{data=await response.json();}catch(e){}
+  if(!response.ok){
+   status.textContent=data.error||('Research service ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ (HTTP '+response.status+').');
+   return;
+  }
+  if(data.status==='not_configured'){
+   status.textContent='Backend ਤਿਆਰ ਹੈ ਪਰ API keys configure ਨਹੀਂ ਹੋਈਆਂ। Setup guide ਵਿੱਚ ਦਿੱਤੇ server-side secrets ਲੋੜੀਂਦੇ ਹਨ।';
+   return;
+  }
+  if(data.status==='insufficient_evidence'){
+   status.textContent='ਕਾਫ਼ੀ ਸਬੂਤ ਨਹੀਂ ਮਿਲੇ। ਸਵਾਲ ਹੋਰ ਸਪਸ਼ਟ ਕਰੋ ਜਾਂ ਅਧਿਕਾਰਤ ਦਸਤਾਵੇਜ਼ ਦੇ ਆਧਾਰ 'ਤੇ ਜਾਂਚ ਕਰੋ।';
+  }else if(data.status==='answered'){
+   status.textContent='ਖੋਜ ਜਵਾਬ ਤਿਆਰ ਹੈ। ਹਰ citation ਨੂੰ ਹੇਠਾਂ ਦਿੱਤੇ ਸਰੋਤ ਨਾਲ ਮਿਲਾ ਕੇ ਜਾਂਚੋ।';
+  }else{
+   status.textContent=data.error||'ਖੋਜ ਪੂਰੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';return;
+  }
+  answerBox.textContent=data.answer||'ਕੋਈ ਜਵਾਬ ਉਪਲਬਧ ਨਹੀਂ।';answerBox.style.display='block';
+  const heading=document.createElement('strong');heading.textContent='ਹਵਾਲੇ / Sources';sourcesBox.appendChild(heading);
+  (Array.isArray(data.evidence)?data.evidence:[]).forEach(item=>{
+   const row=document.createElement('p');const label=document.createElement('span');
+   label.textContent='['+(item.id||'S?')+'] '+(item.title||'Source');row.appendChild(label);
+   if(typeof item.url==='string'&&/^https:\/\//i.test(item.url)){
+    const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=' — ਮੂਲ ਸਰੋਤ ਖੋਲ੍ਹੋ';row.appendChild(link);
+   }
+   sourcesBox.appendChild(row);
+  });
+  if(data.review_required){const note=document.createElement('p');note.textContent='ਮਨੁੱਖੀ ਸਮੀਖਿਆ ਲਾਜ਼ਮੀ: ਮੂਲ ਸਰੋਤ ਅਤੇ ਲਾਗੂ ਨਿਯਮ ਖੁਦ verify ਕਰੋ।';sourcesBox.appendChild(note);}
+ }catch(error){
+  status.textContent='Network ਜਾਂ deployment ਸਮੱਸਿਆ। ਜਾਂਚੋ ਕਿ ਸਾਈਟ HTTPS ਉੱਤੇ deploy ਹੈ ਅਤੇ /api/research route ਉਪਲਬਧ ਹੈ।';
+ }finally{button.disabled=false;}
+}
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>

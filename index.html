@@ -741,6 +741,40 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <div class="notice">ਇਹ planning prototype ਹੈ; ERP, payroll, accounting ਜਾਂ corporate databases ਨਾਲ live integration ਨਹੀਂ। Large enterprise deployment ਤੋਂ ਪਹਿਲਾਂ role-based access, audit logs, encryption, backup ਅਤੇ independent security testing ਲੋੜੀਂਦੇ ਹਨ।</div>
 </section>
 
+<section id="share-market-centre" style="margin-top:24px">
+<h2>📈 SMART SEVA AI – Share Market Intelligence Centre</h2>
+<p class="sub">ਸ਼ੇਅਰ ਮਾਰਕੀਟ ਸਿੱਖਣ, ਕੰਪਨੀ ਦੀ ਜਾਂਚ ਅਤੇ ਆਪਣੇ portfolio ਦਾ ਹਿਸਾਬ ਰੱਖਣ ਲਈ ਸਹਾਇਕ।</p>
+<div class="notice">ਇਹ ਸਿੱਖਿਆ ਅਤੇ ਗਣਨਾ ਲਈ ਟੂਲ ਹੈ, ਖਰੀਦੋ/ਵੇਚੋ ਦੀ ਸਲਾਹ ਨਹੀਂ। ਇੱਥੇ ਭਾਅ ਤੁਸੀਂ ਖੁਦ ਭਰਦੇ ਹੋ; ਕੋਈ live market feed ਜਾਂ broker connection ਨਹੀਂ। ਨਿਵੇਸ਼ ਵਿੱਚ ਪੂੰਜੀ ਦਾ ਨੁਕਸਾਨ ਹੋ ਸਕਦਾ ਹੈ।</div>
+<div class="grid" style="margin-top:12px">
+<div class="tool">
+<h3>🧮 Portfolio Profit / Loss Calculator</h3>
+<label for="smCompany">ਕੰਪਨੀ / ਸ਼ੇਅਰ ਦਾ ਨਾਮ</label><input id="smCompany" maxlength="100" placeholder="ਜਿਵੇਂ Company name / NSE symbol">
+<label for="smQty">ਸ਼ੇਅਰਾਂ ਦੀ ਗਿਣਤੀ</label><input id="smQty" type="number" min="0.000001" max="1000000000" step="any">
+<label for="smBuy">ਖਰੀਦ ਕੀਮਤ ਪ੍ਰਤੀ ਸ਼ੇਅਰ (₹)</label><input id="smBuy" type="number" min="0" max="1000000000" step="any">
+<label for="smCurrent">ਮੌਜੂਦਾ ਭਾਅ ਪ੍ਰਤੀ ਸ਼ੇਅਰ (₹) — ਖੁਦ ਭਰੋ</label><input id="smCurrent" type="number" min="0" max="1000000000" step="any">
+<label for="smCharges">ਕੁੱਲ ਖਰੀਦ/ਵਿਕਰੀ ਖਰਚੇ (₹)</label><input id="smCharges" type="number" min="0" max="1000000000" step="any" value="0">
+<button class="btn" type="button" onclick="smCalculatePortfolio()">P/L ਕੱਢੋ</button><button class="utility-btn" type="button" onclick="smResetPortfolio()">ਸਾਫ਼ ਕਰੋ</button>
+<div id="smPortfolioResult" class="result" role="status" aria-live="polite"></div>
+</div>
+<div class="tool">
+<h3>🔎 Company Research Checklist</h3>
+<p>ਕਿਸੇ ਕੰਪਨੀ ਨੂੰ ਸਮਝਣ ਲਈ ਇਹ ਮੁੱਖ ਗੱਲਾਂ ਜਾਂਚੋ:</p>
+<label><input type="checkbox"> ਕੰਪਨੀ ਦਾ ਕਾਰੋਬਾਰੀ ਮਾਡਲ ਅਤੇ ਮੁਕਾਬਲੇਬਾਜ਼</label><br>
+<label><input type="checkbox"> ਪਿਛਲੇ ਸਾਲਾਂ ਦੀ ਵਿਕਰੀ ਅਤੇ ਮੁਨਾਫ਼ੇ ਦਾ ਰੁਝਾਨ</label><br>
+<label><input type="checkbox"> ਕਰਜ਼ਾ, ਵਿਆਜ ਖਰਚਾ ਅਤੇ cash flow</label><br>
+<label><input type="checkbox"> Promoter holding ਅਤੇ pledge ਦੀ ਜਾਂਚ</label><br>
+<label><input type="checkbox"> Auditor remarks ਅਤੇ corporate governance</label><br>
+<label><input type="checkbox"> Valuation ਨੂੰ peers ਨਾਲ ਤੁਲਨਾ</label><br>
+<label><input type="checkbox"> Risk factors ਅਤੇ ਅਧਿਕਾਰਤ filings ਪੜ੍ਹੋ</label>
+<p class="sub">ਸਰੋਤ ਵਜੋਂ ਕੰਪਨੀ ਦੀਆਂ annual reports, exchange filings ਅਤੇ SEBI ਦੇ ਅਧਿਕਾਰਤ ਦਸਤਾਵੇਜ਼ ਵੇਖੋ।</p>
+</div>
+<div class="tool">
+<h3>📚 Market Learning Path</h3>
+<ol><li>ਸ਼ੇਅਰ, index, IPO ਅਤੇ demat ਦੀ ਬੁਨਿਆਦ</li><li>Revenue, profit, EPS ਅਤੇ balance sheet</li><li>P/E, P/B, ROE ਅਤੇ debt ratios</li><li>Risk, diversification ਅਤੇ asset allocation</li><li>Fraud, tips ਅਤੇ guaranteed-return claims ਤੋਂ ਸਾਵਧਾਨੀ</li></ol>
+</div>
+</div>
+</section>
+
 <section id="music-film-industry-centre" style="margin-top:24px">
 <h2>🎬 SMART MUSIC & FILM INDUSTRY CENTRE</h2>
 <p class="sub">ਗਾਇਕਾਂ, musicians, composers, lyricists, studios, production houses, filmmakers, actors, creators ਅਤੇ distributors ਲਈ project planning tools।</p>
@@ -2509,5 +2543,14 @@ function businessCashflowCalculate(){
  out.innerHTML='<h4>12 ਮਹੀਨਿਆਂ ਦਾ ਅੰਦਾਜ਼ਾ</h4><p>ਕੁੱਲ ਵਸੂਲੀ: <strong>'+businessCashMoney(sumSales)+'</strong></p><p>ਕੁੱਲ ਖਰਚੇ ਅਤੇ EMI: <strong>'+businessCashMoney(sumCosts)+'</strong></p><p>ਆਖਰੀ ਬੈਲੈਂਸ: <strong>'+businessCashMoney(balance)+'</strong></p>'+(firstNegative?'<p class="notice">ਚੇਤਾਵਨੀ: ਮਹੀਨਾ '+firstNegative+' ਵਿੱਚ ਨਕਦੀ ਬੈਲੈਂਸ ਨਕਾਰਾਤਮਕ ਹੋ ਸਕਦਾ ਹੈ।</p>':'<p>ਇਸ ਮਾਡਲ ਵਿੱਚ ਬੈਲੈਂਸ ਨਕਾਰਾਤਮਕ ਨਹੀਂ ਹੋਇਆ।</p>')+'<div style="overflow-x:auto"><table><thead><tr><th>ਮਿਆਦ</th><th>ਵਸੂਲੀ</th><th>ਖਰਚੇ + EMI</th><th>ਫਰਕ</th><th>ਬਾਕੀ ਨਕਦੀ</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
 }
 function businessCashflowReset(){['bizCashOpening','bizCashSales','bizCashExpenses','bizCashEmi','bizCashSalesGrowth','bizCashCostGrowth'].forEach(id=>{const e=document.getElementById(id);e.value=({bizCashOpening:'0',bizCashEmi:'0',bizCashSalesGrowth:'0',bizCashCostGrowth:'0'}[id]??'');});document.getElementById('bizCashflowResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ ਅੰਦਾਜ਼ਾ ਬਣਾਓ।';}
+
+function smMoney(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);}
+function smCalculatePortfolio(){
+ const name=document.getElementById('smCompany').value.trim(),qty=Number(document.getElementById('smQty').value),buy=Number(document.getElementById('smBuy').value),current=Number(document.getElementById('smCurrent').value),charges=Number(document.getElementById('smCharges').value),out=document.getElementById('smPortfolioResult');
+ if(!Number.isFinite(qty)||!Number.isFinite(buy)||!Number.isFinite(current)||!Number.isFinite(charges)||qty<=0||buy<0||current<0||charges<0||qty>1e9||buy>1e9||current>1e9||charges>1e9){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਗਿਣਤੀ, ਖਰੀਦ ਭਾਅ, ਮੌਜੂਦਾ ਭਾਅ ਅਤੇ ਖਰਚੇ ਭਰੋ।';return;}
+ const cost=qty*buy,market=qty*current,pl=market-cost-charges,ret=cost?pl/cost*100:0;
+ out.innerHTML='<h4>'+(name||'Portfolio')+' — ਨਤੀਜਾ</h4><p>ਕੁੱਲ ਖਰੀਦ ਲਾਗਤ: <strong>'+smMoney(cost)+'</strong></p><p>ਮੌਜੂਦਾ ਕੀਮਤ: <strong>'+smMoney(market)+'</strong></p><p>ਖਰਚਿਆਂ ਤੋਂ ਬਾਅਦ ਅੰਦਾਜ਼ਿਤ P/L: <strong>'+smMoney(pl)+'</strong></p><p>ਅੰਦਾਜ਼ਿਤ ਰਿਟਰਨ: <strong>'+ret.toFixed(2)+'%</strong></p><p class="sub">ਟੈਕਸ ਅਤੇ ਕੁਝ brokerage/charges ਸ਼ਾਮਲ ਨਾ ਹੋਣ ਤਾਂ ਅਸਲ ਨਤੀਜਾ ਵੱਖ ਹੋ ਸਕਦਾ ਹੈ।</p>';
+}
+function smResetPortfolio(){['smCompany','smQty','smBuy','smCurrent'].forEach(id=>document.getElementById(id).value='');document.getElementById('smCharges').value='0';document.getElementById('smPortfolioResult').textContent='ਆਪਣੇ ਅੰਕੜੇ ਭਰ ਕੇ P/L ਕੱਢੋ।';}
 </script>
 </body></html>

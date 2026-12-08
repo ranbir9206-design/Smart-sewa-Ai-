@@ -82,6 +82,7 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <a class="quick-link" href="#voice-assistant-centre"><span>🎙️</span> Voice Assistant</a>
 <a class="quick-link" href="#video-learning-centre"><span>🎬</span> Video Learning</a>
 <a class="quick-link" href="#live-news-centre"><span>📰</span> Live News & Current Affairs</a>
+<a class="quick-link" href="#enterprise-industry-centre"><span>🏢</span> Business, Industries & Share Market</a>
 <a class="quick-link" href="#global-innovation-lab"><span>🚀</span> Global Innovation Lab</a>
 <a class="quick-link" href="#smart-future-research-hub"><span>🔭</span> Future Research Hub</a>
 <a class="quick-link" href="#employee-service-navigator"><span>🧭</span> Employee Service Navigator</a>
@@ -1512,7 +1513,16 @@ function studioPrint(){
  const w=window.open('','_blank');
  if(!w){status.textContent='Popup ਰੋਕਿਆ ਗਿਆ। ਇਸ ਸਾਈਟ ਲਈ popup ਦੀ ਇਜਾਜ਼ਤ ਦੇ ਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';return;}
  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.title)+'</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 24px;line-height:1.65;color:#111}h1{font-size:22px;text-align:center;margin-bottom:28px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}@media print{body{margin:20mm auto;padding:0}}</style></head><body><h1>'+esc(d.title)+'</h1><pre>'+esc(d.body)+'</pre><script>window.onload=()=>window.print()<\/script></body></html>');
+ w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.title)+'</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 24px;line-height:1.65;color:#111}h1{font-size:22px;text-align:center;margin-bottom:28px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}@media print{body{margin:20mm auto;padding:0}}</style></head><body><h1>'+esc(d.title)+'</h1><pre>'+esc(d.body)+'</pre><script>window.onload=()=>window.print()<\/script>
+<script>
+function smartIndustrySearch(){
+ const field=document.getElementById('industryResearchQuestion');
+ const q=(field&&field.value||'').trim();
+ if(!q){alert('ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਪਣਾ ਖੋਜ ਸਵਾਲ ਲਿਖੋ।');return;}
+ window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');
+}
+</script>
+</body></html>');
  w.document.close();status.textContent='Print window ਖੁੱਲ੍ਹ ਗਈ। ਉੱਥੇ Save as PDF ਚੁਣੋ।';
 }
 function studioClear(){

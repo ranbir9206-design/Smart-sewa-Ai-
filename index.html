@@ -1067,6 +1067,24 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <button class="utility-btn" type="button" onclick="saveInnovationBrief()">💾 Draft ਸੰਭਾਲੋ</button>
 <div id="innovationBrief" class="sub" aria-live="polite" style="white-space:pre-wrap;margin-top:12px"></div>
 <p id="innovationStatus" class="sub" aria-live="polite"></p>
+<div class="card" id="smart-research-brief" style="margin-top:14px">
+<h3>🔬 SMART Research Brief Builder</h3>
+<p class="sub">ਇੱਕ ਵਿਚਾਰ ਦੀ ਜਾਂਚ ਲਈ ਸਵਾਲ, ਮੌਜੂਦਾ ਸਬੂਤ ਅਤੇ ਅਗਲੇ ਟੈਸਟ ਇਕੱਠੇ ਕਰੋ। ਇਹ ਫਾਰਮ ਤੁਹਾਡੇ ਦਿੱਤੇ ਸਰੋਤਾਂ ਨੂੰ ਦਰਜ ਕਰਦਾ ਹੈ; ਇਹ ਆਪਣੇ ਆਪ ਇੰਟਰਨੈੱਟ ਖੋਜ ਜਾਂ ਸਰੋਤਾਂ ਦੀ ਸੱਚਾਈ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰਦਾ।</p>
+<label for="srQuestion">ਮੁੱਖ ਖੋਜ ਸਵਾਲ</label>
+<textarea id="srQuestion" rows="2" maxlength="500" placeholder="ਕੀ ਜਾਣਨਾ ਜਾਂ ਸਾਬਤ ਕਰਨਾ ਹੈ?"></textarea>
+<label for="srSourceTitle">ਸਰੋਤ ਦਾ ਸਿਰਲੇਖ (ਵਿਕਲਪਿਕ)</label>
+<input id="srSourceTitle" maxlength="180" placeholder="ਰਿਪੋਰਟ / ਅਧਿਐਨ / ਸਰਕਾਰੀ ਦਸਤਾਵੇਜ਼">
+<label for="srSourceUrl">ਸਰੋਤ URL (ਵਿਕਲਪਿਕ)</label>
+<input id="srSourceUrl" type="url" maxlength="500" placeholder="https://...">
+<label for="srEvidence">ਸਰੋਤ ਵਿੱਚੋਂ ਸੰਬੰਧਿਤ ਸਬੂਤ ਜਾਂ ਨੋਟ (ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ)</label>
+<textarea id="srEvidence" rows="3" maxlength="1200" placeholder="ਇਹ ਸਰੋਤ ਕੀ ਦੱਸਦਾ ਹੈ? ਸਫ਼ਾ/ਤਾਰੀਖ ਵੀ ਲਿਖੋ।"></textarea>
+<label for="srUnknowns">ਹਾਲੇ ਕੀ ਅਣਜਾਣ ਹੈ?</label>
+<textarea id="srUnknowns" rows="2" maxlength="600" placeholder="ਕਿਹੜੀ ਗੱਲ ਲਈ ਹੋਰ ਸਬੂਤ ਚਾਹੀਦਾ ਹੈ?"></textarea>
+<button class="btn" type="button" onclick="srBuildBrief()">📄 Research Brief ਤਿਆਰ ਕਰੋ</button>
+<button class="utility-btn" type="button" onclick="srDownloadBrief()">⬇️ Brief ਡਾਊਨਲੋਡ ਕਰੋ</button>
+<div id="srOutput" class="sub" aria-live="polite" style="white-space:pre-wrap;margin-top:12px"></div>
+<p class="sub">ਸੁਰੱਖਿਆ ਨਿਯਮ: ਨਿੱਜੀ ਪਛਾਣ ਨੰਬਰ, ਪਾਸਵਰਡ, OTP, ਬੈਂਕ ਵੇਰਵੇ ਜਾਂ ਗੁਪਤ ਦਸਤਾਵੇਜ਼ ਇੱਥੇ ਨਾ ਪਾਓ। ਮਹੱਤਵਪੂਰਨ ਫੈਸਲੇ ਤੋਂ ਪਹਿਲਾਂ ਮੂਲ ਸਰੋਤ ਖੁਦ ਖੋਲ੍ਹ ਕੇ ਜਾਂਚੋ।</p>
+</div>
 </div>
 </div>
 <div class="card" style="margin-top:16px">
@@ -1719,7 +1737,28 @@ function saveInnovationBrief(){
  catch(e){document.getElementById('innovationStatus').textContent='Draft ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।';}
 }
 
-function openSmartNewsSearch(overrideQuery){
+
+function srBuildBrief(){
+ const q=document.getElementById('srQuestion').value.trim();
+ const title=document.getElementById('srSourceTitle').value.trim();
+ const url=document.getElementById('srSourceUrl').value.trim();
+ const evidence=document.getElementById('srEvidence').value.trim();
+ const unknowns=document.getElementById('srUnknowns').value.trim();
+ const out=document.getElementById('srOutput');
+ if(!q){out.textContent='ਪਹਿਲਾਂ ਮੁੱਖ ਖੋਜ ਸਵਾਲ ਲਿਖੋ।';return;}
+ if(url){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw new Error();}catch(e){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ http/https ਸਰੋਤ URL ਦਿਓ।';return;}}
+ const report='SMART SEVA AI — RESEARCH BRIEF\\n\\nਖੋਜ ਸਵਾਲ:\\n'+q+'\\n\\nਦਰਜ ਕੀਤਾ ਸਰੋਤ:\\n'+(title||'ਕੋਈ ਸਿਰਲੇਖ ਨਹੀਂ ਦਿੱਤਾ')+'\\n'+(url||'ਕੋਈ URL ਨਹੀਂ ਦਿੱਤਾ')+'\\n\\nਸਰੋਤ ਤੋਂ ਦਰਜ ਨੋਟ (ਹਾਲੇ ਸੁਤੰਤਰ ਤੌਰ ਤੇ verify ਨਹੀਂ):\\n'+(evidence||'ਹਾਲੇ ਕੋਈ ਸਬੂਤ ਦਰਜ ਨਹੀਂ')+'\\n\\nਅਣਜਾਣ / ਹੋਰ ਜਾਂਚ ਦੀ ਲੋੜ:\\n'+(unknowns||'ਹੋਰ ਜਾਂਚ ਦੇ ਸਵਾਲ ਦਰਜ ਕਰੋ')+'\\n\\nਅਗਲੇ ਕਦਮ:\\n1. ਮੂਲ ਸਰੋਤ ਖੋਲ੍ਹ ਕੇ ਲੇਖਕ/ਜਾਰੀ ਕਰਨ ਵਾਲੀ ਸੰਸਥਾ ਅਤੇ ਤਾਰੀਖ ਜਾਂਚੋ।\\n2. ਦਾਅਵੇ ਨੂੰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਹੋਰ ਭਰੋਸੇਯੋਗ, ਸੁਤੰਤਰ ਸਰੋਤ ਨਾਲ ਮਿਲਾਓ।\\n3. ਤੱਥ, ਅਨੁਮਾਨ ਅਤੇ ਅਣਜਾਣ ਗੱਲਾਂ ਵੱਖ ਰੱਖੋ।\\n4. ਛੋਟਾ, ਸੁਰੱਖਿਅਤ prototype ਅਤੇ ਮਾਪਣਯੋਗ test ਤੈਅ ਕਰੋ।\\n\\nਸਥਿਤੀ: ਇਹ user-entered notes ਦਾ draft ਹੈ, AI-verified research ਜਾਂ expert opinion ਨਹੀਂ।';
+ window.smartResearchBrief=report;out.textContent=report;
+}
+function srDownloadBrief(){
+ const report=window.smartResearchBrief;
+ const out=document.getElementById('srOutput');
+ if(!report){out.textContent='ਪਹਿਲਾਂ Research Brief ਤਿਆਰ ਕਰੋ।';return;}
+ const blob=new Blob([report],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download='smart-seva-research-brief.txt';a.click();URL.revokeObjectURL(url);
+}
+\nfunction openSmartNewsSearch(overrideQuery){
  const category=document.getElementById('newsCategory');
  const extra=document.getElementById('newsExtra');
  const status=document.getElementById('newsSearchStatus');

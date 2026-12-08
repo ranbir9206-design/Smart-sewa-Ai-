@@ -186,6 +186,13 @@ class ProjectIntegrityTests(unittest.TestCase):
         for required in ["not implemented or live", "row level security", "auth.uid()", "ai_use_allowed", "two-user integration test", "service-role credentials", "not describe local-only memory as cloud-synced"]:
             self.assertIn(required.lower(), content.lower())
 
+    def test_local_profile_export_import_is_validated_and_documented(self):
+        self.assertIn('id="userImportFile" type="file" accept="application/json,.json"', self.source)
+        self.assertIn('function userExportData()', self.source)
+        self.assertIn('function userImportData(event)', self.source)
+        self.assertIn("data.format!=='smart-seva-local-profile'", self.source)
+        self.assertIn('file.size>50000', self.source)
+        self.assertIn('localStorage.setItem(USER_FAV_KEY,JSON.stringify([...new Set(data.favourites)]))', self.source)
     def test_service_search_has_accessible_clear_control(self):
         self.assertIn('<div class="searchbox" role="search">', self.source)
         self.assertIn('id="search" type="search" aria-label=', self.source)

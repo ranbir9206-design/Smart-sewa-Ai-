@@ -15,7 +15,7 @@ India-first multilingual digital support platform for employees, families, stude
 - Fun, quizzes and future-technology learning
 - Searchable service cards, quick-access dashboard and dark mode
 - Date and duration calculator
-- PWA manifest and service-worker support for eligible HTTPS hosting\n- Global Innovation Lab with a local idea-to-blueprint workflow
+- PWA manifest and conservative offline service-worker support for eligible HTTPS hosting (API routes are excluded from cache)\n- Global Innovation Lab with a local idea-to-blueprint workflow
 - SMART Future Research Hub with local idea capture and TXT export
 - SMART MIND research roadmap for responsible brain–computer interface exploration
 - SMART SPACE research roadmap for future lunar and Martian settlement
@@ -84,3 +84,9 @@ See [SMART SEVA AI Consolidated Release](SMART_SEVA_AI_CONSOLIDATED_RELEASE.md) 
 ## Trusted HR Knowledge Engine
 
 The HR research interface is available in the website source under `#trusted-hr-knowledge-engine`. It sends employer/cadre context, jurisdiction, optional as-of date and the user's question to `/api/research`. In `trusted_hr` mode, the backend applies both provider-side domain filtering and independent HTTPS hostname allowlist validation. Results include source links and an explicit human-review warning. It does not replace checking the complete original order, amendments, service regulations or employer-specific adoption.
+
+## Recent quality and offline-cache safeguards
+
+- Automated integrity checks now reject duplicate HTML element IDs and verify keyboard skip navigation to the main content.
+- Career skill selection, exam-test category and interview category use distinct element IDs to avoid reading the wrong form control.
+- The service worker uses a versioned cache, excludes API routes and cross-origin requests, and only caches known static assets. Offline behaviour still requires testing in supported browsers on the deployed HTTPS site.

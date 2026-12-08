@@ -1,41 +1,55 @@
 # SMART SEVA AI
 
-India-first multilingual digital support platform for employees, families, organisations and the public. Initial languages: Punjabi, Hindi and English.
+India-first multilingual digital support platform for employees, families, students, organisations and the public. Initial interface languages: Punjabi, Hindi and English, with a long-term goal of responsible country-by-country expansion.
 
-## Current features
-- Responsive service landing page
-- Service search and language switch
-- Monthly savings calculator
-- Salary estimate calculator
-- Official letter draft generator
-- AI chat interface (frontend)
-- Secure AI chat endpoint for Cloudflare Pages Functions
+## Current website modules
+
+- Government and private employee guidance
+- Salary, savings, leave, increment, DA/HRA, pay-estimate and retirement calculators
+- Official letter and employee document draft generators
+- HR knowledge centre and basic HR policy drafting
+- Public-service and grievance preparation guidance
+- Career, education and exam preparation planners
+- Family budgeting and savings tools
+- General legal-information preparation checklists
+- Fun, quizzes and future-technology learning
+- Searchable service cards, quick-access dashboard and dark mode
+- Date and duration calculator
+- PWA manifest and service-worker support for eligible HTTPS hosting
 
 ## AI connection and deployment
 
-The AI chat endpoint is in `functions/api/chat.js` and uses the OpenAI API. It is designed for **Cloudflare Pages** deployment.
+The AI chat interface expects a server endpoint at `/api/chat`. The endpoint is located at `functions/api/chat.js` and is designed for Cloudflare Pages Functions.
 
-1. Connect this GitHub repository to a Cloudflare Pages project.
-2. Use the repository root as the build output directory. No build command is required for this static HTML project.
-3. In Cloudflare Pages project settings, add an encrypted environment variable named `OPENAI_API_KEY` containing your own API key.
-4. Optional: add `OPENAI_MODEL` with a model available to your API account. The default is `gpt-4.1-mini`.
-5. Redeploy the Pages project and test the AI chat on the deployed domain.
+Live AI responses require:
+1. Deploying the project with a compatible serverless backend.
+2. Configuring an encrypted `OPENAI_API_KEY` environment secret in the hosting provider.
+3. Checking API availability, model access, usage limits and billing.
 
-Never put the API key in `index.html`, GitHub files, or a public message. API usage may incur charges according to the provider's pricing. The chat will show a configuration error until the backend is deployed and the secret is set.
+Never put secret API keys in browser-side HTML or commit them to this repository. The presence of the frontend and endpoint source code does not mean that live AI is already connected.
 
-## Important limitations
-- The AI chat code is committed, but it is **not live-connected until Cloudflare Pages is deployed and the API secret is configured**.
-- The salary calculator and letter generator run in the browser and are estimates/templates, not official determinations.
-- No user accounts, saved chat history, department integrations, or live government-data integrations are implemented yet.
-- Do not enter passwords, OTPs, bank details, or confidential employee records.
-- Verify employment, legal, tax, pension and investment guidance with current official sources or qualified professionals.
+## Deployment and PWA status
 
-## Planned roadmap
-1. Deploy and test the AI chat endpoint.
-2. Add leave and retirement estimate tools with clearly stated assumptions.
-3. Add trusted official-source references for employment and public-service answers.
-4. Build secure user accounts and organisation-specific workflows only after privacy and security review.
-5. Expand country by country with local laws and languages.
+This repository contains website source code. A public deployment/live URL is not confirmed by the repository alone.
 
-## Repository
-https://github.com/ranbir9206-design/Smart-sewa-Ai-
+PWA installation and offline behaviour depend on HTTPS hosting, correct server configuration and browser support. Test these features on the deployed website before announcing them as available.
+
+## Responsible-use notes
+
+- Calculator outputs are estimates, not official payroll, pension, tax or service-book decisions.
+- Employment rules vary by employer, department, state and country. Verify current official rules.
+- Legal content is general information, not legal advice.
+- Exam practice content is for learning and does not replace official notifications or syllabi.
+- Do not enter passwords, bank credentials, identity numbers or other sensitive personal information into an unverified deployment.
+
+## Local preview
+
+Open `index.html` in a browser for a basic static preview. Features requiring server endpoints or service-worker/PWA support need an appropriate local or HTTPS web server.
+
+## Roadmap
+
+1. Test every calculator and document generator across mobile and desktop browsers.
+2. Improve Punjabi, Hindi and English coverage and accessibility.
+3. Add verified, source-linked knowledge for selected Indian employee and citizen services.
+4. Deploy the static site and backend securely when hosting and API credentials are available.
+5. Expand country-by-country only after local laws, official sources and translations can be maintained reliably.

@@ -146,6 +146,17 @@ class ProjectIntegrityTests(unittest.TestCase):
             self.assertIsNone(re.search(pattern, self.source),
                               f"Possible hard-coded secret matched: {pattern}")
 
+    def test_personal_memory_is_local_and_consent_gated(self):
+        self.assertIn('id="personal-ai-memory"', self.source)
+        self.assertIn("function pamSave()", self.source)
+        self.assertIn("function pamDelete(id)", self.source)
+        self.assertIn("function pamClearAll()", self.source)
+        self.assertIn("function pamExport()", self.source)
+        self.assertIn("localStorage.setItem(PAM_KEY", self.source)
+        self.assertIn("if(!document.getElementById('pamConsent').checked)", self.source)
+        self.assertIn("slice(0,30)", self.source)
+        self.assertIn("ਕਿਸੇ server ਜਾਂ AI ਨੂੰ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ", self.source)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -35,7 +35,8 @@ Send JSON to `/api/research` using a POST request. Supported language values are
 
 - The route uses search-result excerpts. It does not yet fetch and parse full original pages or PDFs. Request bodies are now size-checked after reading, dates are calendar-validated, and same-origin requests are accepted while other origins must be explicitly allowlisted.
 - The answer cites retrieved sources using IDs such as `[S1]`; automated claim-to-citation validation is not yet implemented.
-- Search results may include weak or outdated sources. Users must open and verify the original documents.
+- Search results are ranked to prefer a maintained list of official-domain candidates (for example, selected Indian government, regulator and exchange domains). This is a domain-suffix heuristic, not a guarantee that a particular page is official, current or relevant. Users must open and verify original documents.
+- The API response exposes `official_candidate` per source and `official_sources_count` so the interface can distinguish likely official-domain sources from other results.
 - Rate limiting, persistent audit storage, monitoring, and a human-review queue still need to be added before public production use.
 - The current frontend Research Brief Builder is still a manual notes tool; it has not yet been connected to this API.
 

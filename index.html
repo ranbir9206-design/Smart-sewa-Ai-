@@ -38,7 +38,7 @@ button,.btn,.utility-btn,.lang{min-height:44px}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
-:focus-visible{outline:3px solid #f2b544;outline-offset:3px}
+:focus-visible{outline:3px solid #f2b544;outline-offset:3px}\n[hidden]{display:none!important}\n.search-clear{background:#eef3f8;color:#17304f;border:1px solid #cbd7e5;border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer}\nbody.dark-mode .search-clear{background:#263a55;color:#e7edf6;border-color:#52647d}
 .quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-top:14px}
 .quick-link{display:flex;align-items:center;gap:10px;padding:13px;background:#fff;border:1px solid #dce5ef;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700;transition:transform .15s,box-shadow .15s}
 .quick-link:hover{transform:translateY(-2px);box-shadow:0 7px 18px #17385c18}
@@ -65,7 +65,7 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <div class="hero"><div class="eyebrow" data-en="ONE PLATFORM • MANY POSSIBILITIES" data-pa="ਇੱਕ ਪਲੇਟਫਾਰਮ • ਬੇਅੰਤ ਸੰਭਾਵਨਾਵਾਂ">ਇੱਕ ਪਲੇਟਫਾਰਮ • ਬੇਅੰਤ ਸੰਭਾਵਨਾਵਾਂ</div><h1 data-en="Your Digital Seva Partner" data-pa="ਤੁਹਾਡਾ ਡਿਜੀਟਲ ਸੇਵਾ ਸਾਥੀ">ਤੁਹਾਡਾ ਡਿਜੀਟਲ ਸੇਵਾ ਸਾਥੀ</h1><p data-en="Employee services, government and private-sector guidance, money management, career planning and everyday life support — together in one simple platform." data-pa="ਕਰਮਚਾਰੀ ਸੇਵਾਵਾਂ, ਸਰਕਾਰੀ ਅਤੇ ਪ੍ਰਾਈਵੇਟ ਨਿਯਮਾਂ ਦੀ ਜਾਣਕਾਰੀ, ਪੈਸੇ ਦਾ ਪ੍ਰਬੰਧ, ਕਰੀਅਰ ਯੋਜਨਾ ਅਤੇ ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਲਈ ਮਦਦ — ਸਭ ਕੁਝ ਇੱਕ ਆਸਾਨ ਪਲੇਟਫਾਰਮ ਵਿੱਚ।">ਕਰਮਚਾਰੀ ਸੇਵਾਵਾਂ, ਸਰਕਾਰੀ ਅਤੇ ਪ੍ਰਾਈਵੇਟ ਨਿਯਮਾਂ ਦੀ ਜਾਣਕਾਰੀ, ਪੈਸੇ ਦਾ ਪ੍ਰਬੰਧ, ਕਰੀਅਰ ਯੋਜਨਾ ਅਤੇ ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਲਈ ਮਦਦ — ਸਭ ਕੁਝ ਇੱਕ ਆਸਾਨ ਪਲੇਟਫਾਰਮ ਵਿੱਚ।</p><a class="btn" href="#services" data-en="Explore services ↓" data-pa="ਸੇਵਾਵਾਂ ਵੇਖੋ ↓">ਸੇਵਾਵਾਂ ਵੇਖੋ ↓</a></div>
 </header>
 <main id="main-content" tabindex="-1">
-<div class="searchbox"><input id="search" placeholder="ਸੇਵਾ ਲੱਭੋ / Search a service"><button class="btn" style="margin:0" onclick="filterCards()">Search</button></div>
+<div class="searchbox" role="search"><input id="search" type="search" aria-label="ਸੇਵਾ ਲੱਭੋ / Search services" placeholder="ਸੇਵਾ ਲੱਭੋ / Search a service" autocomplete="off"><button class="btn" type="button" style="margin:0" onclick="filterCards()">Search</button><button class="search-clear" type="button" onclick="clearServiceSearch()" aria-label="Clear service search">Clear</button></div>
 
 <section id="smart-dashboard" aria-labelledby="dashboardTitle" style="margin-top:22px">
 <div class="tool">
@@ -1589,8 +1589,10 @@ function filterCards(){
   ? (cardsShown+linksShown===0?'ਕੋਈ ਮਿਲਦੀ ਸੇਵਾ ਨਹੀਂ ਮਿਲੀ। ਹੋਰ ਸ਼ਬਦ ਅਜ਼ਮਾਓ।':cardsShown+' service card(s) and '+linksShown+' quick link(s) found.')
   : 'All services and quick links are shown.';
 }
+function clearServiceSearch(){
+ const input=document.getElementById('search');input.value='';filterCards();input.focus();
+}
 
-document.getElementById('search').addEventListener('input',filterCards);\ndocument.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();filterCards();}});
 function applySmartLanguage(lang){
  const supported=['pa','en','hi'];const chosen=supported.includes(lang)?lang:'pa';
  document.documentElement.lang=chosen;

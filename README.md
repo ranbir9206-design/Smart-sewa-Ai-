@@ -1,3 +1,9 @@
+## Music & Film Revenue Mix Planner
+
+- Adds a local-only project budget and revenue waterfall estimate for streaming, tickets/box office/live events, licensing/OTT/broadcast, sponsorship and other receipts.
+- Estimates contingency, distributor/platform share, royalty/talent pool, net receipts, project profit/loss, ROI and break-even gross revenue.
+- Uses a simplified assumed waterfall; actual contracts, taxes, advances, minimum guarantees and rights splits can materially change results. No streaming, ticketing, label or distributor account is connected.
+
 ## Share Market Intelligence Centre
 
 - Adds a manual-input portfolio profit/loss calculator with quantity, buy price, user-entered current price and charges.

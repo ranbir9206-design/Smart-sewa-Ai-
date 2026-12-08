@@ -2421,6 +2421,49 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <li><a href="https://www.icao.int/" target="_blank" rel="noopener noreferrer">International Civil Aviation Organization</a></li>
 </ul>
 <p class="sub">Estimates use manually entered values. No live GPS, traffic, fuel prices, toll rates, vehicle registration, charging-network, airline schedule, flight tracking or maintenance-system integration is connected. Aviation figures are commercial capacity estimates only—not flight planning, airworthiness, crew duty, dispatch or operational safety guidance. Follow applicable transport laws and certified professional advice.</p></section>
+<section class="card" id="global-tourism-travel-hotels-hospitality-management-centre"><h2>🌍 Global Tourism, Travel, Hotels & Hospitality Management Centre</h2><p>Trip budget, hotel occupancy, tour package profitability ਅਤੇ hospitality planning ਲਈ manual tools. Live flight/hotel availability, booking, visa decision ਜਾਂ travel-safety feed ਨਾਲ ਕੋਈ connection ਨਹੀਂ।</p>
+<h3>1. Travel Budget & Trip Planner</h3><div class="grid">
+<label>Trip / destination name<input id="thTrip" maxlength="120" placeholder="e.g. Himachal family trip"></label>
+<label>Number of travellers<input id="thPeople" type="number" min="1" max="100000" value="2"></label>
+<label>Trip duration (days)<input id="thDays" type="number" min="1" max="3650" value="5"></label>
+<label>Daily food & activity cost per person (₹)<input id="thDaily" type="number" min="0" max="10000000" value="1500"></label>
+<label>Transport total (₹)<input id="thTransport" type="number" min="0" max="100000000000" value="10000"></label>
+<label>Accommodation total (₹)<input id="thStay" type="number" min="0" max="100000000000" value="12000"></label>
+<label>Other / contingency budget (₹)<input id="thOther" type="number" min="0" max="100000000000" value="5000"></label>
+</div>
+<h3>2. Hotel & Accommodation Performance</h3><div class="grid">
+<label>Hotel / property name<input id="thHotel" maxlength="120" placeholder="e.g. City hotel"></label>
+<label>Available rooms<input id="thRooms" type="number" min="0" max="1000000" value="50"></label>
+<label>Occupied room-nights<input id="thOccupied" type="number" min="0" max="100000000" value="900"></label>
+<label>Average daily room rate (₹)<input id="thAdr" type="number" min="0" max="100000000" step="0.01" value="2500"></label>
+<label>Reporting period (days)<input id="thPeriod" type="number" min="1" max="3660" value="30"></label>
+<label>Other hotel revenue (₹)<input id="thHotelOther" type="number" min="0" max="100000000000" value="50000"></label>
+<label>Operating costs for period (₹)<input id="thHotelCost" type="number" min="0" max="100000000000" value="1200000"></label>
+</div>
+<h3>3. Tour Package Profitability</h3><div class="grid">
+<label>Package / tour name<input id="thPackage" maxlength="120" placeholder="e.g. Heritage weekend"></label>
+<label>Guests booked<input id="thGuests" type="number" min="0" max="10000000" value="20"></label>
+<label>Package price per guest (₹)<input id="thPrice" type="number" min="0" max="100000000" value="12000"></label>
+<label>Fixed package cost (₹)<input id="thFixed" type="number" min="0" max="100000000000" value="50000"></label>
+<label>Variable cost per guest (₹)<input id="thVariable" type="number" min="0" max="100000000" value="7000"></label>
+<label>Marketing / commission cost (₹)<input id="thMarketing" type="number" min="0" max="100000000000" value="15000"></label>
+</div>
+<h3>4. Hospitality Service & Staffing Planner</h3><div class="grid">
+<label>Expected guests / customers per day<input id="thDemand" type="number" min="0" max="10000000" value="120"></label>
+<label>Service capacity per staff member / day<input id="thCapacity" type="number" min="0.01" max="1000000" step="0.1" value="15"></label>
+<label>Current staff count<input id="thStaff" type="number" min="0" max="1000000" value="8"></label>
+<label>Staff cost per person per day (₹)<input id="thStaffCost" type="number" min="0" max="10000000" value="900"></label>
+</div>
+<p><button type="button" onclick="thAnalyse()">Generate tourism & hospitality report</button> <button type="button" onclick="thReset()">Reset</button></p><div id="thResult" class="result" role="status" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ travel ਅਤੇ hospitality report ਬਣਾਓ।</div>
+<h3>Official tourism & hospitality resources</h3><ul>
+<li><a href="https://tourism.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Tourism, India</a></li>
+<li><a href="https://www.incredibleindia.gov.in/" target="_blank" rel="noopener noreferrer">Incredible India</a></li>
+<li><a href="https://www.mea.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of External Affairs – travel advisories & consular information</a></li>
+<li><a href="https://www.iata.org/" target="_blank" rel="noopener noreferrer">International Air Transport Association</a></li>
+<li><a href="https://www.unwto.org/" target="_blank" rel="noopener noreferrer">UN Tourism</a></li>
+<li><a href="https://www.nchm.gov.in/" target="_blank" rel="noopener noreferrer">National Council for Hotel Management</a></li>
+</ul>
+<p class="sub">All calculations use user-entered assumptions. No live hotel/flight inventory, booking, ticket prices, weather, visa status, border rules or destination safety feeds are connected. Verify current entry requirements, travel advisories, insurance, accessibility, cancellation terms and local regulations with official sources and providers before booking. Staffing ratios are planning assumptions, not legal or safety standards.</p></section>
 <script>
 
 
@@ -3021,6 +3064,23 @@ function tmAnalyse(){
  out.textContent=report.join('\n');out.style.display='block';
 }
 function tmReset(){[['tmFleet',''],['tmVehicles',0],['tmDistance',0],['tmEfficiency',1],['tmFuelPrice',0],['tmToll',0],['tmDriverCost',0],['tmEvCount',0],['tmBattery',0],['tmChargeEnergy',0],['tmChargerPower',1],['tmTariff',0],['tmChargeEfficiency',1],['tmOdometer',0],['tmServiceInterval',1],['tmLastService',0],['tmServiceCost',0],['tmAircraft',''],['tmSeats',0],['tmPassengers',0],['tmFlights',0],['tmFlightHours',0],['tmFlightCost',0]].forEach(([id,v])=>document.getElementById(id).value=v);const out=document.getElementById('tmResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ transport ਅਤੇ mobility report ਬਣਾਓ।';out.style.display='none';}
+
+function thAnalyse(){
+ const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('thResult');
+ const ids=['thPeople','thDays','thDaily','thTransport','thStay','thOther','thRooms','thOccupied','thAdr','thPeriod','thHotelOther','thHotelCost','thGuests','thPrice','thFixed','thVariable','thMarketing','thDemand','thCapacity','thStaff','thStaffCost'];
+ for(const id of ids){const e=$(id),v=Number(e.value);if(e.value===''||!Number.isFinite(v)||v<Number(e.min)||v>Number(e.max)){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}}
+ if(n('thPeople')<1||n('thDays')<1||n('thPeriod')<1||n('thCapacity')<=0){out.textContent='Travellers, trip days, reporting days ਅਤੇ staff capacity zero ਤੋਂ ਵੱਧ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';out.style.display='block';return;}
+ const available=n('thRooms')*n('thPeriod');
+ if(n('thOccupied')>available){out.textContent='Occupied room-nights available room-nights ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੇ।';out.style.display='block';return;}
+ const money=v=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(v);
+ const daily=n('thPeople')*n('thDays')*n('thDaily'),trip=daily+n('thTransport')+n('thStay')+n('thOther'),per=trip/n('thPeople');
+ const occupancy=available?n('thOccupied')/available*100:0,roomRevenue=n('thOccupied')*n('thAdr'),hotelRevenue=roomRevenue+n('thHotelOther'),hotelProfit=hotelRevenue-n('thHotelCost');
+ const packageRevenue=n('thGuests')*n('thPrice'),packageCost=n('thFixed')+n('thGuests')*n('thVariable')+n('thMarketing'),packageProfit=packageRevenue-packageCost;
+ const needed=Math.ceil(n('thDemand')/n('thCapacity')),staffGap=Math.max(0,needed-n('thStaff')),staffDaily=n('thStaff')*n('thStaffCost');
+ const report=['TRAVEL BUDGET','Trip / destination: '+($('thTrip').value.trim()||'Not entered'),'Travellers: '+n('thPeople')+' | Duration: '+n('thDays')+' days','Food & activity estimate: '+money(daily),'Total estimated trip budget: '+money(trip),'Estimated budget per traveller: '+money(per),'HOTEL PERFORMANCE','Hotel: '+($('thHotel').value.trim()||'Not entered'),'Available room-nights: '+available.toLocaleString('en-IN'),'Room occupancy: '+occupancy.toFixed(1)+'%','Estimated room revenue: '+money(roomRevenue),'Total entered hotel revenue: '+money(hotelRevenue),'Indicative operating surplus / deficit: '+money(hotelProfit),'TOUR PACKAGE','Package: '+($('thPackage').value.trim()||'Not entered'),'Package revenue: '+money(packageRevenue),'Entered package costs: '+money(packageCost),'Indicative package profit / loss: '+money(packageProfit),'HOSPITALITY STAFFING','Indicative staff requirement: '+needed,'Current staff: '+n('thStaff')+' | Indicative gap: '+staffGap,'Estimated current daily staff cost: '+money(staffDaily),'Note: these are separate scenarios and should not be combined unless they share the same accounting period.'];
+ out.textContent=report.join('\n');out.style.display='block';
+}
+function thReset(){[['thTrip',''],['thPeople',1],['thDays',1],['thDaily',0],['thTransport',0],['thStay',0],['thOther',0],['thHotel',''],['thRooms',0],['thOccupied',0],['thAdr',0],['thPeriod',1],['thHotelOther',0],['thHotelCost',0],['thPackage',''],['thGuests',0],['thPrice',0],['thFixed',0],['thVariable',0],['thMarketing',0],['thDemand',0],['thCapacity',1],['thStaff',0],['thStaffCost',0]].forEach(([id,v])=>document.getElementById(id).value=v);const out=document.getElementById('thResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ travel ਅਤੇ hospitality report ਬਣਾਓ।';out.style.display='none';}
 
 </script>
 </body></html>');

@@ -341,6 +341,15 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('function scShipmentUpdate()', self.source)
         self.assertIn('https://www.gs1.org/', self.source)
 
+
+    def test_global_manufacturing_centre_has_validated_capacity_quality_and_cost_analysis(self):
+        self.assertIn('id="global-manufacturing-industrial-automation"', self.source)
+        self.assertIn('id="gmPlanned"', self.source)
+        self.assertIn('id="gmGood"', self.source)
+        self.assertIn('function gmAnalyse()', self.source)
+        self.assertIn('function gmReset()', self.source)
+        self.assertIn('https://www.unido.org/', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 

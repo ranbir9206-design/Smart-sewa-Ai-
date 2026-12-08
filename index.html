@@ -707,6 +707,19 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 <p class="sub">ਰਜਿਸਟ੍ਰੇਸ਼ਨ, GST, FSSAI, ਸਥਾਨਕ ਲਾਇਸੈਂਸ, ਟੈਕਸ ਅਤੇ ਹੋਰ ਲੋੜਾਂ ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ, ਟਰਨਓਵਰ ਅਤੇ ਰਾਜ ਅਨੁਸਾਰ ਬਦਲਦੀਆਂ ਹਨ। ਪੈਸਾ ਲਗਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਅਧਿਕਾਰਤ ਸਰੋਤ ਜਾਂ ਯੋਗ ਮਾਹਿਰ ਤੋਂ ਪੁਸ਼ਟੀ ਕਰੋ।</p>
 </div>
+
+<div class="tool" id="business-cashflow-planner" style="margin-top:14px">
+<h3>📊 12 ਮਹੀਨਿਆਂ ਦਾ Business Cash Flow Planner</h3><p class="sub">ਮਹੀਨਾਵਾਰ ਵਿਕਰੀ, ਖਰਚੇ ਅਤੇ EMI ਦੇ ਅਧਾਰ ’ਤੇ ਨਕਦੀ ਦਾ ਅੰਦਾਜ਼ਾ।</p>
+<div class="notice">ਇਹ ਸਧਾਰਨ ਅਨੁਮਾਨ ਹੈ, ਲੇਖਾ-ਜੋਖਾ ਜਾਂ ਟੈਕਸ ਰਿਟਰਨ ਨਹੀਂ। ਅਸਲ ਵਸੂਲੀ, GST, ਟੈਕਸ ਅਤੇ ਹੋਰ ਹਾਲਾਤ ਨਤੀਜੇ ਬਦਲ ਸਕਦੇ ਹਨ।</div>
+<div class="grid" style="margin-top:12px"><div>
+<label for="bizCashOpening">ਸ਼ੁਰੂਆਤੀ ਨਕਦੀ / ਬੈਂਕ ਬੈਲੈਂਸ (₹)</label><input id="bizCashOpening" type="number" min="0" max="100000000000" step="0.01" value="0">
+<label for="bizCashSales">ਪਹਿਲੇ ਮਹੀਨੇ ਦੀ ਵਿਕਰੀ ਵਸੂਲੀ (₹)</label><input id="bizCashSales" type="number" min="0" max="100000000000" step="0.01">
+<label for="bizCashExpenses">ਪਹਿਲੇ ਮਹੀਨੇ ਦੇ ਚੱਲਦੇ ਖਰਚੇ (₹)</label><input id="bizCashExpenses" type="number" min="0" max="100000000000" step="0.01"></div><div>
+<label for="bizCashEmi">ਮਹੀਨਾਵਾਰ Loan EMI (₹)</label><input id="bizCashEmi" type="number" min="0" max="100000000000" step="0.01" value="0">
+<label for="bizCashSalesGrowth">ਮਹੀਨਾਵਾਰ ਵਿਕਰੀ ਵਾਧਾ (%)</label><input id="bizCashSalesGrowth" type="number" min="-100" max="100" step="0.1" value="0">
+<label for="bizCashCostGrowth">ਮਹੀਨਾਵਾਰ ਖਰਚਾ ਵਾਧਾ (%)</label><input id="bizCashCostGrowth" type="number" min="-100" max="100" step="0.1" value="0"></div></div>
+<div class="utility-actions" style="margin-top:12px"><button class="btn" type="button" onclick="businessCashflowCalculate()">12 ਮਹੀਨਿਆਂ ਦਾ ਅੰਦਾਜ਼ਾ ਬਣਾਓ</button><button class="utility-btn" type="button" onclick="businessCashflowReset()">ਸਾਫ਼ ਕਰੋ</button></div>
+<div id="bizCashflowResult" class="result" role="status" aria-live="polite"></div></div>
 </section>
 
 
@@ -2485,5 +2498,16 @@ function farmCalculate(){
  document.getElementById('farmResult').innerHTML='<h3>'+crop+' — ਨਤੀਜਾ</h3><p>ਕੁੱਲ ਉਪਜ: <strong>'+quintals.toLocaleString('en-IN',{maximumFractionDigits:2})+' ਕੁਇੰਟਲ</strong></p><p>ਕੁੱਲ ਵਿਕਰੀ ਆਮਦਨ: <strong>'+farmMoney(revenue)+'</strong></p><p>ਕੁੱਲ ਅੰਦਾਜ਼ਿਤ ਖਰਚਾ: <strong>'+farmMoney(cost)+'</strong></p><p>'+status+': <strong>'+farmMoney(Math.abs(net))+'</strong></p><p>Break-even ਭਾਅ: <strong>'+farmMoney(breakEven)+' ਪ੍ਰਤੀ ਕੁਇੰਟਲ</strong></p>';
 }
 function farmReset(){['farmCropName','farmArea','farmYield','farmPrice','farmInputCost','farmLabourCost','farmOtherCost'].forEach((id)=>{const el=document.getElementById(id);if(el)el.value=id==='farmArea'?'1':(['farmLabourCost','farmOtherCost'].includes(id)?'0':'');});document.getElementById('farmResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ ਹਿਸਾਬ ਕਰੋ।';}
+
+function businessCashMoney(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);}
+function businessCashflowCalculate(){
+ const ids=['bizCashOpening','bizCashSales','bizCashExpenses','bizCashEmi','bizCashSalesGrowth','bizCashCostGrowth'],v=ids.map(id=>Number(document.getElementById(id).value)),out=document.getElementById('bizCashflowResult');
+ const max=[1e11,1e11,1e11,1e11,100,100];
+ if(v.some((n,j)=>!Number.isFinite(n)||Math.abs(n)>max[j]||(j<4&&n<0))||v[4]<-100||v[5]<-100){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਅੰਕ ਭਰੋ। ਰਕਮਾਂ ਨਕਾਰਾਤਮਕ ਨਹੀਂ ਹੋ ਸਕਦੀਆਂ ਅਤੇ ਵਾਧਾ -100% ਤੋਂ 100% ਵਿਚਕਾਰ ਹੋਵੇ।';return;}
+ let balance=v[0],sales=v[1],cost=v[2],sumSales=0,sumCosts=0,firstNegative=0;const rows=[];
+ for(let month=1;month<=12;month++){const spend=cost+v[3],net=sales-spend;balance+=net;sumSales+=sales;sumCosts+=spend;if(balance<0&&!firstNegative)firstNegative=month;rows.push('<tr><td>ਮਹੀਨਾ '+month+'</td><td>'+businessCashMoney(sales)+'</td><td>'+businessCashMoney(spend)+'</td><td>'+businessCashMoney(net)+'</td><td>'+businessCashMoney(balance)+'</td></tr>');sales*=1+v[4]/100;cost*=1+v[5]/100;}
+ out.innerHTML='<h4>12 ਮਹੀਨਿਆਂ ਦਾ ਅੰਦਾਜ਼ਾ</h4><p>ਕੁੱਲ ਵਸੂਲੀ: <strong>'+businessCashMoney(sumSales)+'</strong></p><p>ਕੁੱਲ ਖਰਚੇ ਅਤੇ EMI: <strong>'+businessCashMoney(sumCosts)+'</strong></p><p>ਆਖਰੀ ਬੈਲੈਂਸ: <strong>'+businessCashMoney(balance)+'</strong></p>'+(firstNegative?'<p class="notice">ਚੇਤਾਵਨੀ: ਮਹੀਨਾ '+firstNegative+' ਵਿੱਚ ਨਕਦੀ ਬੈਲੈਂਸ ਨਕਾਰਾਤਮਕ ਹੋ ਸਕਦਾ ਹੈ।</p>':'<p>ਇਸ ਮਾਡਲ ਵਿੱਚ ਬੈਲੈਂਸ ਨਕਾਰਾਤਮਕ ਨਹੀਂ ਹੋਇਆ।</p>')+'<div style="overflow-x:auto"><table><thead><tr><th>ਮਿਆਦ</th><th>ਵਸੂਲੀ</th><th>ਖਰਚੇ + EMI</th><th>ਫਰਕ</th><th>ਬਾਕੀ ਨਕਦੀ</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+}
+function businessCashflowReset(){['bizCashOpening','bizCashSales','bizCashExpenses','bizCashEmi','bizCashSalesGrowth','bizCashCostGrowth'].forEach(id=>{const e=document.getElementById(id);e.value=({bizCashOpening:'0',bizCashEmi:'0',bizCashSalesGrowth:'0',bizCashCostGrowth:'0'}[id]??'');});document.getElementById('bizCashflowResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ ਅੰਦਾਜ਼ਾ ਬਣਾਓ।';}
 </script>
 </body></html>

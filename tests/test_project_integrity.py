@@ -481,3 +481,16 @@ def test_global_banking_insurance_financial_services_centre_has_loan_deposit_and
     assert "function bfReset()" in html
     assert "https://www.rbi.org.in/" in html
     assert "https://irdai.gov.in/" in html
+
+
+def test_global_legal_services_law_justice_centre_has_case_timeline_documents_and_resources():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="global-legal-services-law-justice-management-centre"' in html
+    assert 'id="lawJurisdiction"' in html
+    assert 'id="lawNextDate"' in html
+    assert 'id="lawEvidence"' in html
+    assert 'id="lawRulesVerified"' in html
+    assert "function lawAnalyse()" in html
+    assert "function lawReset()" in html
+    assert "https://www.indiacode.nic.in/" in html
+    assert "https://ecourts.gov.in/" in html

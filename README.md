@@ -311,3 +311,14 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Estimates only: excludes many product-specific charges, taxes, changing rates, exclusions, underwriting and policy conditions; does not provide regulated financial advice or select products.
 - Never enter account/card numbers, PINs, passwords, OTPs, Aadhaar or policyholder personal data. Verify rates, deposit protection and policy wording with regulated institutions.
 - The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.
+
+
+## Global Legal Services, Law & Justice Management Centre
+
+- Jurisdiction and forum-aware legal matter organiser with stage, important-date and user-entered deadline reminders.
+- Milestone completion, document preparation checklist, evidence/chronology counts and adviser/rule verification flags.
+- Manual legal budget versus actual spend tracking.
+- Official India legal research links: India Code, eCourts, Supreme Court of India, Punjab & Haryana High Court, NALSA, Department of Legal Affairs and e-Gazette.
+- Organiser only: no legal advice, automated limitation calculation, court filing, live case-status integration or lawyer-client document storage.
+- Do not enter names, addresses, phone numbers, case numbers, Aadhaar, confidential facts or privileged documents. Verify current law and deadlines with official sources and a qualified lawyer/legal-aid service.
+- The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.

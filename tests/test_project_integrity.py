@@ -39,6 +39,13 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('id="smPortfolioResult" class="result" role="status" aria-live="polite"', self.source)
         self.assertIn('Company Research Checklist', self.source)
         self.assertIn('ਕੋਈ live market feed ਜਾਂ broker connection ਨਹੀਂ', self.source)
+    def test_music_film_revenue_mix_planner_calculates_recoupment_and_break_even(self):
+        self.assertIn('id="mf-revenue-mix-planner"', self.source)
+        self.assertIn('function mfCalculateRevenueMix()', self.source)
+        self.assertIn('function mfResetRevenueMix()', self.source)
+        self.assertIn('id="mfRevenueMixResult" class="result" role="status" aria-live="polite"', self.source)
+        self.assertIn('const breakEven=retention>0?totalCost/retention:null', self.source)
+        self.assertIn('Streaming / digital revenue', self.source)
     def test_html_is_present_and_nonempty(self):
         self.assertTrue(HTML.exists())
         self.assertGreater(len(self.source), 10000)

@@ -330,6 +330,17 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('function eitCompareMarkets()', self.source)
         self.assertIn('https://www.dgft.gov.in/', self.source)
 
+
+    def test_global_supply_chain_logistics_centre_has_inventory_cost_supplier_and_tracking(self):
+        self.assertIn('id="global-supply-chain-logistics-centre"', self.source)
+        self.assertIn('id="scItem"', self.source)
+        self.assertIn('id="scTracking"', self.source)
+        self.assertIn('function scInventoryPlan()', self.source)
+        self.assertIn('function scLogisticsCost()', self.source)
+        self.assertIn('function scSupplierScore()', self.source)
+        self.assertIn('function scShipmentUpdate()', self.source)
+        self.assertIn('https://www.gs1.org/', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 

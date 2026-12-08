@@ -209,7 +209,7 @@ export async function onRequestPost({ request, env }) {
       jurisdiction: jurisdiction || null,
       as_of_date: asOfDate || null,
       claims: [],
-      evidence: evidence.map(({ id, title, url, score, official_candidate }) => ({
+      evidence: evidence.map(({ id, title, url, score, official_candidate, source_scope }) => ({
         id, title, url, score, official_candidate, source_scope
       })),
       official_sources_count: evidence.filter(item => item.official_candidate).length,

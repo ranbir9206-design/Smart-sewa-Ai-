@@ -332,6 +332,32 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+<section id="document-intelligence" style="margin-top:24px" aria-labelledby="documentIntelligenceTitle">
+<div class="tool">
+<h2 id="documentIntelligenceTitle">🧠 SMART SEVA AI — Document Intelligence</h2>
+<p class="sub">ਸਰਕਾਰੀ ਸਰਕੂਲਰ, ਨੋਟੀਫਿਕੇਸ਼ਨ, ਦਫ਼ਤਰੀ ਹੁਕਮ ਜਾਂ PDF ਵਿੱਚੋਂ ਕਾਪੀ ਕੀਤਾ ਟੈਕਸਟ ਪੇਸਟ ਕਰੋ ਅਤੇ ਉਸ ਬਾਰੇ ਸਵਾਲ ਪੁੱਛੋ।</p>
+<div class="grid">
+<div class="card">
+<label for="diDocName">ਦਸਤਾਵੇਜ਼ ਦਾ ਨਾਮ (ਵਿਕਲਪਿਕ)</label>
+<input id="diDocName" maxlength="160" placeholder="ਜਿਵੇਂ BBMB Office Order No. ...">
+<label for="diText">ਦਸਤਾਵੇਜ਼ ਦਾ ਟੈਕਸਟ</label>
+<textarea id="diText" rows="12" maxlength="45000" placeholder="PDF/ਸਰਕੂਲਰ ਵਿੱਚੋਂ ਲੋੜੀਂਦਾ ਟੈਕਸਟ ਕਾਪੀ ਕਰਕੇ ਇੱਥੇ ਪੇਸਟ ਕਰੋ।"></textarea>
+<p class="sub">ਵੱਧ ਤੋਂ ਵੱਧ 45,000 ਅੱਖਰ। ਇਹ ਟੂਲ ਇਸ ਵੇਲੇ PDF ਫਾਈਲ ਆਪਣੇ ਆਪ ਨਹੀਂ ਪੜ੍ਹਦਾ; PDF ਵਿੱਚੋਂ ਟੈਕਸਟ ਕਾਪੀ ਕਰਨਾ ਪਵੇਗਾ।</p>
+</div>
+<div class="card">
+<label for="diQuestion">ਤੁਸੀਂ ਕੀ ਜਾਣਨਾ ਚਾਹੁੰਦੇ ਹੋ?</label>
+<textarea id="diQuestion" rows="5" maxlength="2000" placeholder="ਇਸ ਸਰਕੂਲਰ ਅਨੁਸਾਰ ਕਰਮਚਾਰੀ ਨੂੰ ਕਿਹੜਾ ਲਾਭ ਮਿਲੇਗਾ?"></textarea>
+<label for="diLanguage">ਜਵਾਬ ਦੀ ਭਾਸ਼ਾ</label>
+<select id="diLanguage"><option value="pa">ਪੰਜਾਬੀ</option><option value="hi">ਹਿੰਦੀ</option><option value="en">English</option></select>
+<button class="btn" id="diRun" type="button" onclick="diAnalyseDocument()">ਦਸਤਾਵੇਜ਼ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ</button>
+<p id="diStatus" class="sub" aria-live="polite"></p>
+<div id="diAnswer" class="result" style="white-space:pre-wrap;display:none" aria-live="polite"></div>
+</div>
+</div>
+<p class="sub">ਗੋਪਨੀਯਤਾ ਅਤੇ ਸੁਰੱਖਿਆ: ਵਿਸ਼ਲੇਸ਼ਣ ਲਈ ਪੇਸਟ ਕੀਤਾ ਟੈਕਸਟ AI ਸੇਵਾ ਨੂੰ ਭੇਜਿਆ ਜਾਵੇਗਾ। Aadhaar, PAN, ਬੈਂਕ ਖਾਤੇ, OTP, ਪਾਸਵਰਡ ਜਾਂ ਗੁਪਤ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਨਾ ਭੇਜੋ। ਕਾਨੂੰਨੀ/ਸੇਵਾ ਮਾਮਲਿਆਂ ਵਿੱਚ ਅਸਲ ਪੂਰਾ ਦਸਤਾਵੇਜ਼ ਅਤੇ ਲਾਗੂ ਨਿਯਮ ਮਨੁੱਖੀ ਮਾਹਿਰ ਤੋਂ verify ਕਰਵਾਓ।</p>
+</div>
+</section>
+
 <section id="record-centre"><h2>🗂️ Personal Document & Record Centre</h2>
 <p class="sub">ਆਪਣੇ ਮਹੱਤਵਪੂਰਨ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਸੂਚੀ, ਜਾਰੀ ਹੋਣ ਦੀ ਤਾਰੀਖ ਅਤੇ ਮਿਆਦ ਖਤਮ ਹੋਣ ਦੀ ਤਾਰੀਖ ਦਾ ਰਿਕਾਰਡ ਰੱਖੋ।</p>
 <div class="tool"><div class="row">
@@ -1983,6 +2009,30 @@ async function slrRunResearch(){
  }catch(error){
   status.textContent='Network ਜਾਂ deployment ਸਮੱਸਿਆ। ਜਾਂਚੋ ਕਿ ਸਾਈਟ HTTPS ਉੱਤੇ deploy ਹੈ ਅਤੇ /api/research route ਉਪਲਬਧ ਹੈ।';
  }finally{button.disabled=false;}
+}
+
+async function diAnalyseDocument(){
+ const name=document.getElementById('diDocName').value.trim();
+ const documentText=document.getElementById('diText').value.trim();
+ const question=document.getElementById('diQuestion').value.trim();
+ const language=document.getElementById('diLanguage').value;
+ const status=document.getElementById('diStatus');
+ const answerBox=document.getElementById('diAnswer');
+ const button=document.getElementById('diRun');
+ answerBox.style.display='none';answerBox.textContent='';
+ if(documentText.length<80){status.textContent='ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ 80 ਅੱਖਰਾਂ ਦਾ ਦਸਤਾਵੇਜ਼ੀ ਟੈਕਸਟ ਪੇਸਟ ਕਰੋ।';return;}
+ if(question.length<5){status.textContent='ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ।';return;}
+ button.disabled=true;status.textContent='ਦਸਤਾਵੇਜ਼ ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ…';
+ try{
+  const response=await fetch('/api/document',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({document_name:name,document_text:documentText,question,language})});
+  let data={};try{data=await response.json();}catch(e){}
+  if(data.status==='not_configured'){status.textContent='Document Intelligence backend ਲਈ server-side OPENAI_API_KEY configure ਕਰਨੀ ਬਾਕੀ ਹੈ।';return;}
+  if(!response.ok||data.status!=='answered'){status.textContent=data.error||('ਵਿਸ਼ਲੇਸ਼ਣ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ (HTTP '+response.status+').');return;}
+  answerBox.textContent=data.answer+'\n\n---\nਜਾਂਚੋ: ਪੂਰਾ ਮੂਲ ਦਸਤਾਵੇਜ਼, ਛੱਡੇ ਹੋਏ ਪੰਨੇ/ਟੇਬਲ ਅਤੇ ਲਾਗੂ ਨਿਯਮ verify ਕਰੋ।';
+  answerBox.style.display='block';
+  status.textContent='ਵਿਸ਼ਲੇਸ਼ਣ ਤਿਆਰ ਹੈ ('+(data.characters_received||0)+' ਅੱਖਰਾਂ ਦੇ ਆਧਾਰ ’ਤੇ)।';
+ }catch(e){status.textContent='Network ਜਾਂ deployment ਸਮੱਸਿਆ। /api/document route ਦੀ ਉਪਲਬਧਤਾ ਜਾਂਚੋ।';}
+ finally{button.disabled=false;}
 }
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>

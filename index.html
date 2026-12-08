@@ -904,6 +904,31 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <button class="btn" onclick="buildExamPlan()">ਮੇਰਾ Study Plan ਬਣਾਓ</button>
 <div class="result" id="examPlanResult" aria-live="polite"></div>
 </div>
+
+<div class="tool" id="smart-revision-mock-centre">
+<h3>🧠 Smart Revision Scheduler & Mock Test Score Tracker</h3>
+<p class="sub">Spaced revision ਲਈ ਅਗਲੀਆਂ ਦੁਹਰਾਈਆਂ ਦੀ ਤਾਰੀਖ ਅਤੇ mock test ਦੀ ਕਾਰਗੁਜ਼ਾਰੀ ਦਾ ਹਿਸਾਬ।</p>
+<div class="grid">
+<div>
+<h4>Revision Scheduler</h4>
+<label for="revisionSubject">ਵਿਸ਼ਾ / Topic</label><input id="revisionSubject" maxlength="120" placeholder="ਜਿਵੇਂ Indian Polity – Fundamental Rights">
+<label for="revisionDate">ਪਹਿਲੀ ਪੜ੍ਹਾਈ ਦੀ ਮਿਤੀ</label><input id="revisionDate" type="date">
+<button class="btn" type="button" onclick="makeRevisionSchedule()">Revision dates ਬਣਾਓ</button>
+<div id="revisionScheduleResult" class="result" role="status" aria-live="polite"></div>
+</div>
+<div>
+<h4>Mock Test Performance</h4>
+<label for="mockTotal">ਕੁੱਲ ਪ੍ਰਸ਼ਨ</label><input id="mockTotal" type="number" min="1" max="100000" step="1">
+<label for="mockAttempted">Attempt ਕੀਤੇ ਪ੍ਰਸ਼ਨ</label><input id="mockAttempted" type="number" min="0" max="100000" step="1">
+<label for="mockCorrect">ਸਹੀ ਜਵਾਬ</label><input id="mockCorrect" type="number" min="0" max="100000" step="1">
+<label for="mockWrong">ਗਲਤ ਜਵਾਬ</label><input id="mockWrong" type="number" min="0" max="100000" step="1">
+<label for="mockPositive">ਹਰ ਸਹੀ ਜਵਾਬ ਦੇ ਅੰਕ</label><input id="mockPositive" type="number" min="0" max="1000" step="0.25" value="1">
+<label for="mockNegative">ਹਰ ਗਲਤ ਜਵਾਬ ਦੀ ਕਟੌਤੀ</label><input id="mockNegative" type="number" min="0" max="1000" step="0.25" value="0">
+<button class="btn" type="button" onclick="calculateMockScore()">Score ਅਤੇ Accuracy ਕੱਢੋ</button>
+<div id="mockScoreResult" class="result" role="status" aria-live="polite"></div>
+</div>
+</div>
+</div>
 <div class="tool">
 <h3>2. ਪੜ੍ਹਾਈ ਦੇ ਸਮਾਰਟ ਤਰੀਕੇ</h3>
 <div class="grid">
@@ -2588,5 +2613,20 @@ function mfCalculateRevenueMix(){
  out.innerHTML='<h4>Project financial estimate</h4><p>ਕੁੱਲ gross revenue: <strong>'+mfRevenueMoney(gross)+'</strong></p><p>ਅੰਦਾਜ਼ਿਤ ਕੁੱਲ ਲਾਗਤ (contingency ਸਮੇਤ): <strong>'+mfRevenueMoney(totalCost)+'</strong></p><p>Distributor / platform share: <strong>'+mfRevenueMoney(dist)+'</strong></p><p>Royalty / talent pool: <strong>'+mfRevenueMoney(royalty)+'</strong></p><p>Producer / project net receipts: <strong>'+mfRevenueMoney(net)+'</strong></p><p>ਅੰਦਾਜ਼ਿਤ '+(profit>=0?'ਨਫ਼ਾ':'ਨੁਕਸਾਨ')+': <strong>'+mfRevenueMoney(Math.abs(profit))+'</strong></p><p>ਅੰਦਾਜ਼ਿਤ ROI: <strong>'+roi.toFixed(2)+'%</strong></p><p>Break-even gross revenue: <strong>'+(breakEven===null?'ਇਸ share structure ਨਾਲ ਸੰਭਵ ਨਹੀਂ':mfRevenueMoney(breakEven))+'</strong></p>';
 }
 function mfResetRevenueMix(){const ids=['mfProdCost','mfMarketingCost','mfOtherCost','mfContingency','mfDistributorCut','mfRoyaltyCut','mfStreamRevenue','mfTicketRevenue','mfLicenseRevenue','mfSponsorRevenue','mfOtherRevenue'];ids.forEach((id,j)=>document.getElementById(id).value=({mfContingency:'5',mfDistributorCut:'30'}[id]??'0'));document.getElementById('mfRevenueMixResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ ਹਿਸਾਬ ਕਰੋ।';}
+
+function makeRevisionSchedule(){
+ const subject=document.getElementById('revisionSubject').value.trim(),raw=document.getElementById('revisionDate').value,out=document.getElementById('revisionScheduleResult');
+ if(!subject||!raw){out.textContent='ਵਿਸ਼ਾ ਅਤੇ ਪਹਿਲੀ ਪੜ੍ਹਾਈ ਦੀ ਮਿਤੀ ਦੋਵੇਂ ਭਰੋ।';return;}
+ const base=new Date(raw+'T12:00:00');if(Number.isNaN(base.getTime())){out.textContent='ਸਹੀ ਮਿਤੀ ਚੁਣੋ।';return;}
+ const fmt=d=>d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+ const dates=[0,1,7,30].map(days=>{const d=new Date(base);d.setDate(d.getDate()+days);return d;});
+ out.innerHTML='<h4>'+subject.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</h4><ol>'+dates.map((d,i)=>'<li>'+['ਪਹਿਲੀ ਪੜ੍ਹਾਈ','1 ਦਿਨ ਬਾਅਦ','7 ਦਿਨ ਬਾਅਦ','30 ਦਿਨ ਬਾਅਦ'][i]+': <strong>'+fmt(d)+'</strong></li>').join('')+'</ol><p class="sub">ਇਹ ਸੁਝਾਈਆਂ ਮਿਤੀਆਂ ਹਨ; ਆਪਣੀ ਤਿਆਰੀ ਅਨੁਸਾਰ ਬਦਲ ਸਕਦੇ ਹੋ।</p>';
+}
+function calculateMockScore(){
+ const total=Number(document.getElementById('mockTotal').value),attempt=Number(document.getElementById('mockAttempted').value),correct=Number(document.getElementById('mockCorrect').value),wrong=Number(document.getElementById('mockWrong').value),positive=Number(document.getElementById('mockPositive').value),negative=Number(document.getElementById('mockNegative').value),out=document.getElementById('mockScoreResult');
+ if(![total,attempt,correct,wrong,positive,negative].every(Number.isFinite)||!Number.isInteger(total)||!Number.isInteger(attempt)||!Number.isInteger(correct)||!Number.isInteger(wrong)||total<1||total>100000||attempt<0||attempt>total||correct<0||wrong<0||correct+wrong!==attempt||positive<0||negative<0||positive>1000||negative>1000){out.textContent='ਅੰਕ ਸਹੀ ਭਰੋ: ਸਹੀ + ਗਲਤ = Attempt ਕੀਤੇ ਪ੍ਰਸ਼ਨ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';return;}
+ const score=correct*positive-wrong*negative,accuracy=attempt?correct/attempt*100:0,attemptRate=attempt/total*100;
+ out.innerHTML='<h4>Mock Test ਨਤੀਜਾ</h4><p>ਕੁੱਲ ਅੰਕ: <strong>'+score.toFixed(2)+'</strong></p><p>Accuracy: <strong>'+accuracy.toFixed(2)+'%</strong></p><p>Attempt Rate: <strong>'+attemptRate.toFixed(2)+'%</strong></p><p>ਛੱਡੇ ਪ੍ਰਸ਼ਨ: <strong>'+(total-attempt)+'</strong></p>';
+}
 </script>
 </body></html>

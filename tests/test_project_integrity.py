@@ -66,6 +66,9 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn("arrayBuffer()", research)
         self.assertIn("validDate", research)
         self.assertIn("allowedOrigin", research)
+        self.assertIn("isOfficialCandidate", research)
+        self.assertIn("official_sources_count", research)
+        self.assertIn("TRUSTED_DOMAIN_SUFFIXES", research)
 
     def test_no_common_secret_assignment_in_frontend(self):
         patterns = [

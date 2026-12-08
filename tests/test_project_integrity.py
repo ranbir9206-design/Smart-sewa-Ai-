@@ -18,7 +18,10 @@ class AnchorParser(HTMLParser):
         if attrs.get("id"):
             self.ids.add(attrs["id"])
         if tag == "a" and attrs.get("href", "").startswith("#"):
-            self.links.append(attrs["href"][1:])
+            target = attrs["href"][1:]
+            # Ignore dynamically assembled fragments such as "#"+id+""; they are not static anchors.
+            if target and not any(token in target for token in ("+", "'", "\"")):
+                self.links.append(target)
 
 
 class ProjectIntegrityTests(unittest.TestCase):

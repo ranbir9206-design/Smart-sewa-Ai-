@@ -19,6 +19,23 @@ section{margin-top:42px}.section-head{display:flex;justify-content:space-between
 .notice{background:#fff8e8;border-left:4px solid var(--gold);padding:14px 16px;border-radius:8px;color:#614718}
 footer{background:#0d203b;color:#d7e2f0;padding:28px 20px;text-align:center}footer small{color:#aebdd0}
 @media(max-width:600px){nav a{margin-left:0;margin-right:10px}.hero{margin-top:38px}.searchbox{flex-direction:column}}
+
+:focus-visible{outline:3px solid #f2b544;outline-offset:3px}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-top:14px}
+.quick-link{display:flex;align-items:center;gap:10px;padding:13px;background:#fff;border:1px solid #dce5ef;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700;transition:transform .15s,box-shadow .15s}
+.quick-link:hover{transform:translateY(-2px);box-shadow:0 7px 18px #17385c18}
+.dashboard-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.utility-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.utility-btn{border:1px solid #ffffff80;background:#ffffff18;color:#fff;border-radius:9px;padding:8px 11px;font:inherit;cursor:pointer}
+#connectionStatus{font-size:.85rem;color:#dcecff}
+body.dark-mode{--bg:#101827;--ink:#e7edf6;--muted:#b1bfd1;background:var(--bg);color:var(--ink)}
+body.dark-mode .searchbox,body.dark-mode .card,body.dark-mode .tool,body.dark-mode .quick-link{background:#1b2a40;border-color:#34465f;color:var(--ink)}
+body.dark-mode .searchbox input,body.dark-mode .field input,body.dark-mode .field select{background:#111d2e;color:var(--ink);border-color:#52647d}
+body.dark-mode .result{background:#203b58;color:#f1f6fc}
+body.dark-mode .notice{background:#3c321f;color:#ffe7b2;border-color:#f2b544}
+body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
+@media(max-width:600px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-link{font-size:.9rem;padding:11px}}
+
 </style>
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
@@ -29,6 +46,24 @@ footer{background:#0d203b;color:#d7e2f0;padding:28px 20px;text-align:center}foot
 </header>
 <main>
 <div class="searchbox"><input id="search" placeholder="ਸੇਵਾ ਲੱਭੋ / Search a service"><button class="btn" style="margin:0" onclick="filterCards()">Search</button></div>
+
+<section id="smart-dashboard" aria-labelledby="dashboardTitle" style="margin-top:22px">
+<div class="tool">
+<div class="dashboard-bar"><div><h2 id="dashboardTitle">⚡ Smart Quick Access | ਤੁਰੰਤ ਸੇਵਾਵਾਂ</h2><p class="sub">ਆਪਣੀ ਲੋੜ ਵਾਲਾ ਸੈਕਸ਼ਨ ਸਿੱਧਾ ਖੋਲ੍ਹੋ।</p></div><div class="utility-actions"><span id="connectionStatus" role="status">● ਕਨੈਕਸ਼ਨ ਜਾਂਚ ਰਿਹਾ ਹੈ</span><button class="utility-btn" id="themeToggle" type="button" aria-pressed="false" onclick="toggleTheme()">🌙 Dark Mode</button></div></div>
+<div class="quick-grid">
+<a class="quick-link" href="#exam-preparation"><span>🎯</span> Exam Preparation</a>
+<a class="quick-link" href="#employee-tools"><span>🧑‍💼</span> Employee Tools</a>
+<a class="quick-link" href="#leave-tools"><span>📅</span> Leave & Pay</a>
+<a class="quick-link" href="#retirement-tool"><span>🏁</span> Retirement</a>
+<a class="quick-link" href="#family-finance"><span>💰</span> Family Finance</a>
+<a class="quick-link" href="#education-career"><span>🎓</span> Education</a>
+<a class="quick-link" href="#career-guidance"><span>🚀</span> Jobs & Career</a>
+<a class="quick-link" href="#public-services"><span>🏛️</span> Public Services</a>
+<a class="quick-link" href="#company-hr-management"><span>🏢</span> Company & HR</a>
+<a class="quick-link" href="#law-advisory"><span>⚖️</span> Law Guidance</a>
+<a class="quick-link" href="#ai-assistant"><span>🤖</span> AI Assistant</a>
+<a class="quick-link" href="#fun-gaming-tech"><span>🎮</span> Fun & Technology</a>
+</div></div></section>
 <section id="services"><div class="section-head"><div><h2 data-en="Explore our services" data-pa="ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ">ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ</h2><p class="sub" data-en="Useful guidance for employees, families and everyone." data-pa="ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।">ਕਰਮਚਾਰੀਆਂ, ਪਰਿਵਾਰਾਂ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਲਾਭਦਾਇਕ ਜਾਣਕਾਰੀ।</p></div></div>
 <div class="grid" id="cards"><article class="card"><div class="icon">🎯</div><h3 data-en="Exam Preparation & Success Planner" data-pa="ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ">ਇਮਤਿਹਾਨ ਤਿਆਰੀ ਅਤੇ ਸਫਲਤਾ ਯੋਜਨਾ</h3><p data-en="Build a study timetable, revision plan and practice routine for competitive, government, school and university exams." data-pa="ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।">ਮੁਕਾਬਲੇ ਦੇ ਇਮਤਿਹਾਨਾਂ, ਸਰਕਾਰੀ ਭਰਤੀ, ਸਕੂਲ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਲਈ ਪੜ੍ਹਾਈ, ਦੁਹਰਾਈ ਅਤੇ ਅਭਿਆਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।</p></article>
 <article class="card"><div class="icon">🧑‍💼</div><h3 data-en="Employee & HR Services" data-pa="ਕਰਮਚਾਰੀ ਅਤੇ HR ਸੇਵਾਵਾਂ">ਕਰਮਚਾਰੀ ਅਤੇ HR ਸੇਵਾਵਾਂ</h3><p data-en="Leave, service rules, salary, pension and workplace guidance." data-pa="ਛੁੱਟੀਆਂ, ਸਰਵਿਸ ਨਿਯਮ, ਤਨਖਾਹ, ਪੈਨਸ਼ਨ ਅਤੇ ਦਫ਼ਤਰੀ ਜਾਣਕਾਰੀ।">ਛੁੱਟੀਆਂ, ਸਰਵਿਸ ਨਿਯਮ, ਤਨਖਾਹ, ਪੈਨਸ਼ਨ ਅਤੇ ਦਫ਼ਤਰੀ ਜਾਣਕਾਰੀ।</p></article>
@@ -415,11 +450,15 @@ function nextExamQuestion(){
  const box=document.getElementById('examQuizChoices');box.replaceChildren();
  q.a.forEach((v,i)=>{const b=document.createElement('button');b.className='btn';b.style.margin='4px';b.textContent=v;b.onclick=()=>{if(examQAnswered)return;examQAnswered=true;if(i===q.c){examQScore++;document.getElementById('examQuizScore').textContent=examQScore}document.getElementById('examQuizFeedback').textContent=(i===q.c?'ਸਹੀ ਜਵਾਬ! ✅ ':'ਸਹੀ ਜਵਾਬ: '+q.a[q.c]+'. ')+q.e;box.querySelectorAll('button').forEach(x=>x.disabled=true)};box.appendChild(b)});
 }
+
+function toggleTheme(){const dark=document.body.classList.toggle('dark-mode');try{localStorage.setItem('smartSevaTheme',dark?'dark':'light')}catch(e){}const b=document.getElementById('themeToggle');b.setAttribute('aria-pressed',String(dark));b.textContent=dark?'☀️ Light Mode':'🌙 Dark Mode'}
+function initSmartUtilities(){let dark=false;try{dark=localStorage.getItem('smartSevaTheme')==='dark'}catch(e){}if(dark){document.body.classList.add('dark-mode');const b=document.getElementById('themeToggle');if(b){b.setAttribute('aria-pressed','true');b.textContent='☀️ Light Mode'}}const status=document.getElementById('connectionStatus');const update=()=>{status.textContent=navigator.onLine?'● Online':'● Offline — saved page may still work';status.style.color=navigator.onLine?'#b9f6ca':'#ffe0a6'};update();window.addEventListener('online',update);window.addEventListener('offline',update)}
+
 function salaryCalc(){const b=Number(document.getElementById('basic').value)||0,a=Number(document.getElementById('allow').value)||0,d=Number(document.getElementById('deduct').value)||0,box=document.getElementById('salaryResult');if(b<0||a<0||d<0||b+a<d){box.style.display='block';box.textContent='ਕਿਰਪਾ ਕਰਕੇ ਰਕਮਾਂ ਦੀ ਜਾਂਚ ਕਰੋ। ਕੁੱਲ ਕਟੌਤੀਆਂ ਕੁੱਲ ਕਮਾਈ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋਣੀਆਂ ਚਾਹੀਦੀਆਂ।';return}const gross=b+a,net=gross-d;box.style.display='block';box.textContent='ਕੁੱਲ ਕਮਾਈ: ₹'+gross.toLocaleString('en-IN')+' | ਅੰਦਾਜ਼ਨ ਨੈੱਟ ਤਨਖਾਹ: ₹'+net.toLocaleString('en-IN')+'. ਇਹ ਸਿਰਫ਼ ਦਿੱਤੀਆਂ ਰਕਮਾਂ ਅਨੁਸਾਰ ਅੰਦਾਜ਼ਾ ਹੈ।'}
 function makeLetter(){const to=document.getElementById('letterTo').value.trim(),subject=document.getElementById('letterSubject').value.trim(),reason=document.getElementById('letterReason').value.trim(),name=document.getElementById('letterName').value.trim();if(!to||!subject||!reason||!name){alert('ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਖਾਨੇ ਭਰੋ।');return}const lang=document.getElementById('lang').value;const out=lang==='en'?('To,\\n'+to+'\\n\\nSubject: '+subject+'\\n\\nRespected Sir/Madam,\\n\\n'+reason+'\\n\\nKindly consider my request and take necessary action.\\n\\nYours faithfully,\\n'+name):('ਸੇਵਾ ਵਿਖੇ,\\n'+to+'\\n\\nਵਿਸ਼ਾ: '+subject+'\\n\\nਸਤਿਕਾਰਯੋਗ ਜੀ,\\n\\n'+reason+'\\n\\nਕਿਰਪਾ ਕਰਕੇ ਮੇਰੀ ਬੇਨਤੀ ਤੇ ਵਿਚਾਰ ਕਰਕੇ ਲੋੜੀਂਦੀ ਕਾਰਵਾਈ ਕਰਨ ਦੀ ਕਿਰਪਾਲਤਾ ਕੀਤੀ ਜਾਵੇ।\\n\\nਧੰਨਵਾਦ ਸਹਿਤ,\\n'+name);document.getElementById('letterOutput').value=out}
 function copyLetter(){const t=document.getElementById('letterOutput');if(!t.value){alert('ਪਹਿਲਾਂ ਡਰਾਫਟ ਤਿਆਰ ਕਰੋ।');return}t.select();if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t.value).then(()=>alert('ਡਰਾਫਟ ਕਾਪੀ ਹੋ ਗਿਆ।')).catch(()=>document.execCommand('copy'))}else{document.execCommand('copy');alert('ਡਰਾਫਟ ਕਾਪੀ ਹੋ ਗਿਆ।')}}
 function calculate(){const income=Number(document.getElementById('income').value),p=Number(document.getElementById('percent').value),box=document.getElementById('result');if(!Number.isFinite(income)||income<=0||!Number.isFinite(p)||p<0||p>100){box.style.display='block';box.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਆਮਦਨ ਅਤੇ 0 ਤੋਂ 100 ਤੱਕ ਪ੍ਰਤੀਸ਼ਤ ਭਰੋ।';return}const amount=income*p/100;box.style.display='block';box.textContent='ਮਹੀਨਾਵਾਰ ਬੱਚਤ: ₹'+amount.toLocaleString('en-IN',{maximumFractionDigits:2})+' | ਸਾਲਾਨਾ ਬੱਚਤ: ₹'+(amount*12).toLocaleString('en-IN',{maximumFractionDigits:2})}
-function filterCards(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#cards .card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'':'none')}
+function filterCards(){const q=document.getElementById('search').value.trim().toLowerCase();let shown=0;document.querySelectorAll('#cards .card').forEach(c=>{const match=!q||c.innerText.toLowerCase().includes(q);c.style.display=match?'':'none';if(match)shown++});let msg=document.getElementById('searchFeedback');if(!msg){msg=document.createElement('p');msg.id='searchFeedback';msg.className='sub';msg.setAttribute('aria-live','polite');document.querySelector('.searchbox').after(msg)}msg.textContent=q?(shown+' service card(s) found. Quick access links are also available below.'):'All services are shown.'}
 document.getElementById('search').addEventListener('input',filterCards);
 document.getElementById('lang').addEventListener('change',e=>{const lang=e.target.value;document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);document.getElementById('search').placeholder=lang==='en'?'Search a service':'ਸੇਵਾ ਲੱਭੋ';});
 
@@ -476,6 +515,6 @@ function resetGuess(){secretNumber=Math.floor(Math.random()*20)+1;guessTries=0;d
 function checkGuess(){if(!secretNumber)resetGuess();const v=Number(document.getElementById('guessNumber').value),out=document.getElementById('guessFeedback');if(!Number.isInteger(v)||v<1||v>20){out.textContent='1 ਤੋਂ 20 ਵਿਚਕਾਰ ਪੂਰਾ ਨੰਬਰ ਲਿਖੋ।';return}guessTries++;if(v===secretNumber){out.textContent='ਵਾਹ! ਸਹੀ ਜਵਾਬ। '+guessTries+' ਕੋਸ਼ਿਸ਼ਾਂ ਵਿੱਚ ਜਿੱਤ ਗਏ!';secretNumber=0}else if(guessTries>=5){out.textContent='ਮੌਕੇ ਖਤਮ। ਸਹੀ ਨੰਬਰ '+secretNumber+' ਸੀ। ਨਵੀਂ ਗੇਮ ਸ਼ੁਰੂ ਕਰੋ।';secretNumber=0}else out.textContent=(v<secretNumber?'ਹੋਰ ਵੱਡਾ ਨੰਬਰ ਅਜ਼ਮਾਓ। ':'ਹੋਰ ਛੋਟਾ ਨੰਬਰ ਅਜ਼ਮਾਓ। ')+'ਬਾਕੀ ਮੌਕੇ: '+(5-guessTries)}
 const techInfo={ai:'AI ਕੰਪਿਊਟਰਾਂ ਨੂੰ ਭਾਸ਼ਾ ਸਮਝਣ, ਤਸਵੀਰਾਂ ਪਛਾਣਣ ਅਤੇ ਕੰਮਾਂ ਵਿੱਚ ਮਦਦ ਕਰਨ ਯੋਗ ਬਣਾਉਂਦੀ ਹੈ। ਜ਼ਿੰਮੇਵਾਰ ਵਰਤੋਂ, ਗੋਪਨੀਯਤਾ ਅਤੇ ਤਸਦੀਕ ਜ਼ਰੂਰੀ ਹਨ।',robotics:'Robotics ਵਿੱਚ ਸੈਂਸਰ, ਮੋਟਰ ਅਤੇ ਸਾਫਟਵੇਅਰ ਨਾਲ ਮਸ਼ੀਨਾਂ ਬਣਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਇਹ ਉਦਯੋਗ, ਖੇਤੀਬਾੜੀ, ਸਿਹਤ ਅਤੇ ਖੋਜ ਵਿੱਚ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।',quantum:'Quantum Computing ਕੁਝ ਖਾਸ ਸਮੱਸਿਆਵਾਂ ਲਈ quantum physics ਦੇ ਸਿਧਾਂਤ ਵਰਤਦੀ ਹੈ। ਇਹ ਹਾਲੇ ਵਿਕਾਸ ਅਧੀਨ ਖੇਤਰ ਹੈ ਅਤੇ ਆਮ ਕੰਪਿਊਟਰਾਂ ਦਾ ਸਿੱਧਾ ਬਦਲ ਨਹੀਂ।',arvr:'AR ਅਸਲੀ ਦੁਨੀਆ ਉੱਤੇ ਡਿਜੀਟਲ ਚੀਜ਼ਾਂ ਜੋੜਦੀ ਹੈ; VR ਇੱਕ ਵਰਚੁਅਲ ਮਾਹੌਲ ਬਣਾਉਂਦੀ ਹੈ। ਸਿੱਖਿਆ, ਟ੍ਰੇਨਿੰਗ ਅਤੇ ਡਿਜ਼ਾਈਨ ਵਿੱਚ ਵਰਤੋਂ ਵਧ ਰਹੀ ਹੈ।',biotech:'Biotechnology ਜੀਵ ਵਿਗਿਆਨ ਨੂੰ ਦਵਾਈਆਂ, ਖੇਤੀਬਾੜੀ ਅਤੇ ਉਦਯੋਗ ਵਿੱਚ ਲਾਗੂ ਕਰਦੀ ਹੈ। ਇਸ ਖੇਤਰ ਵਿੱਚ ਨੈਤਿਕਤਾ ਅਤੇ ਸੁਰੱਖਿਆ ਦੀ ਜਾਂਚ ਮਹੱਤਵਪੂਰਨ ਹੈ।',clean:'Clean Energy ਵਿੱਚ ਸੂਰਜੀ, ਹਵਾ ਅਤੇ ਹੋਰ ਘੱਟ-ਕਾਰਬਨ ਸਰੋਤ ਸ਼ਾਮਲ ਹਨ। ਬਿਹਤਰ batteries ਊਰਜਾ ਸੰਭਾਲਣ ਅਤੇ ਇਲੈਕਟ੍ਰਿਕ ਆਵਾਜਾਈ ਵਿੱਚ ਮਦਦ ਕਰਦੀਆਂ ਹਨ।',cyber:'Cybersecurity ਡਾਟਾ, ਡਿਵਾਈਸ ਅਤੇ ਨੈੱਟਵਰਕ ਦੀ ਰੱਖਿਆ ਕਰਦੀ ਹੈ। MFA, software updates, backups ਅਤੇ phishing ਤੋਂ ਸਾਵਧਾਨੀ ਬੁਨਿਆਦੀ ਕਦਮ ਹਨ।'};
 function showTechTopic(){document.getElementById('techDescription').textContent=techInfo[document.getElementById('techTopic').value]}
-nextQuiz();resetGuess();showTechTopic();renderExamProgress();nextExamQuestion();
+nextQuiz();resetGuess();showTechTopic();renderExamProgress();nextExamQuestion();initSmartUtilities();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>

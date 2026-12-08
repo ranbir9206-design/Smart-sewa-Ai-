@@ -1981,6 +1981,20 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <label>Battery round-trip efficiency (%)<input id="geEfficiency" type="number" min="1" max="100" step="0.1" value="90"></label>
 </div><p><button type="button" onclick="geAnalyse()">Calculate energy plan</button> <button type="button" onclick="geReset()">Reset</button></p><div id="geResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ energy estimate ਕਰੋ।</div>
 <h3>Official energy resources</h3><ul><li><a href="https://mnre.gov.in/" target="_blank" rel="noopener">Ministry of New and Renewable Energy (India)</a></li><li><a href="https://cea.nic.in/" target="_blank" rel="noopener">Central Electricity Authority</a></li><li><a href="https://powermin.gov.in/" target="_blank" rel="noopener">Ministry of Power</a></li><li><a href="https://www.iea.org/" target="_blank" rel="noopener">International Energy Agency</a></li><li><a href="https://www.irena.org/" target="_blank" rel="noopener">International Renewable Energy Agency</a></li></ul><p class="sub">ਇਹ indicative planning estimate ਹੈ, guaranteed generation, approved tariff, grid interconnection approval ਜਾਂ investment return ਨਹੀਂ। Site-specific solar/wind resource, weather, degradation, taxes, O&amp;M, subsidies, net-metering rules ਅਤੇ safety approvals ਵੱਖਰੇ verify ਕਰੋ।</p></section>
+<section class="card" id="global-environment-sustainability-centre"><h2>🌱 Global Environment, Climate Change & Sustainability Centre</h2><p>Carbon footprint, waste, water conservation ਅਤੇ green project planning ਲਈ ਮੁੱਢਲੇ ਅੰਦਾਜ਼ੇ। ਸਾਰੇ ਅੰਕ user-entered ਹਨ।</p>
+<div class="grid">
+<label>Organisation / Project<input id="esProject" maxlength="100" placeholder="ਉਦਾਹਰਨ: Factory sustainability plan"></label>
+<label>Electricity use (kWh/month)<input id="esElectricity" type="number" min="0" max="100000000000" value="1200"></label>
+<label>Grid emission factor (kg CO₂e/kWh)<input id="esGridFactor" type="number" min="0" max="100" step="0.001" value="0.7"></label>
+<label>Fuel use (litres/month)<input id="esFuel" type="number" min="0" max="100000000000" value="100"></label>
+<label>Fuel emission factor (kg CO₂e/litre)<input id="esFuelFactor" type="number" min="0" max="100" step="0.001" value="2.68"></label>
+<label>Water use (kL/month)<input id="esWater" type="number" min="0" max="100000000000" step="0.1" value="20"></label>
+<label>Waste generated (kg/month)<input id="esWaste" type="number" min="0" max="100000000000" value="500"></label>
+<label>Waste diverted/recycled (kg/month)<input id="esRecycled" type="number" min="0" max="100000000000" value="200"></label>
+<label>Green project investment (₹)<input id="esInvestment" type="number" min="0" max="100000000000" value="100000"></label>
+<label>Estimated annual savings (₹)<input id="esSavings" type="number" min="0" max="100000000000" value="25000"></label>
+</div><p><button type="button" onclick="esAnalyse()">Calculate sustainability profile</button> <button type="button" onclick="esReset()">Reset</button></p><div id="esResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ sustainability profile ਬਣਾਓ।</div>
+<h3>Official environment & climate resources</h3><ul><li><a href="https://moef.gov.in/" target="_blank" rel="noopener">Ministry of Environment, Forest and Climate Change</a></li><li><a href="https://cpcb.nic.in/" target="_blank" rel="noopener">Central Pollution Control Board</a></li><li><a href="https://www.ipcc.ch/" target="_blank" rel="noopener">IPCC climate science</a></li><li><a href="https://www.unep.org/" target="_blank" rel="noopener">UN Environment Programme</a></li><li><a href="https://ghgprotocol.org/" target="_blank" rel="noopener">GHG Protocol</a></li></ul><p class="sub">ਇਹ screening estimate ਹੈ, verified greenhouse-gas inventory, regulatory filing, pollution test ਜਾਂ carbon credit calculation ਨਹੀਂ। Emission factors ਅਤੇ organisational boundaries ਨੂੰ ਮੌਜੂਦਾ official/recognised methodology ਨਾਲ verify ਕਰੋ।</p></section>
 <script>
 
 
@@ -2337,6 +2351,21 @@ function geAnalyse(){
  out.innerHTML='<h3>'+esc(document.getElementById('geSite').value.trim()||'Energy project')+' — '+esc(document.getElementById('geSource').value)+'</h3><p>Estimated daily generation: <strong>'+daily.toFixed(2)+' kWh</strong></p><p>Estimated monthly generation (30-day basis): <strong>'+monthly.toFixed(2)+' kWh</strong></p><p>Estimated annual generation: <strong>'+annual.toFixed(2)+' kWh</strong></p><p>Daily demand covered by generation: <strong>'+offset.toFixed(1)+'%</strong></p><p>Indicative daily grid shortfall before storage/export: <strong>'+grid.toFixed(2)+' kWh</strong></p><p>Potential annual bill offset at entered tariff: <strong>'+money(annualSaving)+'</strong></p><p>Battery usable output estimate: <strong>'+storageOut.toFixed(2)+' kWh</strong> (about '+backup.toFixed(1)+' hours at entered daily-average demand)</p><p>Simple payback estimate: <strong>'+(payback===null?'Not available':payback.toFixed(1)+' years')+'</strong></p><p class="sub">Simple payback ignores financing, maintenance, degradation, seasonal variability, export compensation, tariff changes, taxes and replacement costs. Battery autonomy estimate assumes constant average load and is not a backup guarantee.</p>';
 }
 function geReset(){const d={geCapacity:'10',geHours:'5',geFactor:'80',geDemand:'35',geTariff:'8',geCost:'600000',geBattery:'10',geEfficiency:'90'};Object.entries(d).forEach(([id,val])=>document.getElementById(id).value=val);document.getElementById('geSite').value='';document.getElementById('geSource').value='Solar PV';document.getElementById('geResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ energy estimate ਕਰੋ।';}
+
+
+function esAnalyse(){
+ const ids=['esElectricity','esGridFactor','esFuel','esFuelFactor','esWater','esWaste','esRecycled','esInvestment','esSavings'];
+ const v=ids.map(id=>Number(document.getElementById(id).value)),out=document.getElementById('esResult');
+ const limits=[1e11,100,1e11,100,1e11,1e11,1e11,1e11,1e11];
+ if(v.some((n,i)=>!Number.isFinite(n)||n<0||n>limits[i])){out.textContent='ਸਾਰੇ ਅੰਕ 0 ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਅਤੇ ਮਨਜ਼ੂਰ ਸੀਮਾ ਅੰਦਰ ਭਰੋ।';return;}
+ const [electricity,gridFactor,fuel,fuelFactor,water,waste,recycled,investment,savings]=v;
+ if(recycled>waste){out.textContent='Recycled/diverted waste ਕੁੱਲ waste ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ।';return;}
+ const electricityEm=electricity*gridFactor,fuelEm=fuel*fuelFactor,monthly=electricityEm+fuelEm,annual=monthly*12,diversion=waste>0?recycled/waste*100:0,netWaste=waste-recycled,payback=savings>0?investment/savings:null;
+ const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+ out.innerHTML='<h3>'+esc(document.getElementById('esProject').value.trim()||'Sustainability profile')+'</h3><p>Estimated electricity emissions: <strong>'+electricityEm.toFixed(2)+' kg CO₂e/month</strong></p><p>Estimated fuel emissions: <strong>'+fuelEm.toFixed(2)+' kg CO₂e/month</strong></p><p>Combined estimated emissions: <strong>'+monthly.toFixed(2)+' kg CO₂e/month</strong> | <strong>'+(annual/1000).toFixed(3)+' tonnes CO₂e/year</strong></p><p>Water use entered: <strong>'+water.toFixed(2)+' kL/month</strong></p><p>Waste diversion rate: <strong>'+diversion.toFixed(1)+'%</strong> | Remaining waste: <strong>'+netWaste.toFixed(2)+' kg/month</strong></p><p>Annual savings entered: <strong>'+money(savings)+'</strong></p><p>Simple investment payback: <strong>'+(payback===null?'Not available':payback.toFixed(1)+' years')+'</strong></p><p class="sub">Only the entered electricity and fuel sources are counted. Water and waste are tracked separately and are not added to CO₂e. No scope 3, refrigerants, land-use, supply-chain or lifecycle emissions are included.</p>';
+}
+function esReset(){const d={esElectricity:'1200',esGridFactor:'0.7',esFuel:'100',esFuelFactor:'2.68',esWater:'20',esWaste:'500',esRecycled:'200',esInvestment:'100000',esSavings:'25000'};Object.entries(d).forEach(([id,val])=>document.getElementById(id).value=val);document.getElementById('esProject').value='';document.getElementById('esResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ sustainability profile ਬਣਾਓ।';}
 
 </script>
 </body></html>');

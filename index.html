@@ -242,6 +242,28 @@ footer{background:#0d203b;color:#d7e2f0;padding:28px 20px;text-align:center}foot
 </div></div>
 <div class="notice">ਇਹ ਸਹਾਇਕ ਖਾਕੇ ਅਤੇ ਅੰਦਾਜ਼ੇ ਹਨ। ਤਨਖਾਹ, ਛੁੱਟੀ, ਕੰਮ ਦੇ ਘੰਟੇ, PF/ESI, gratuity ਅਤੇ ਹੋਰ HR ਨਿਯਮ ਲਾਗੂ ਕਾਨੂੰਨਾਂ, ਰਾਜ, ਉਦਯੋਗ ਅਤੇ ਸੰਸਥਾ ਦੀ ਨੀਤੀ ਅਨੁਸਾਰ ਤਸਦੀਕ ਕਰੋ।</div>
 </section>
+\n
+<section id="attendance-register">
+<h2 data-en="Attendance Register" data-pa="ਹਾਜ਼ਰੀ ਰਜਿਸਟਰ">ਹਾਜ਼ਰੀ ਰਜਿਸਟਰ</h2>
+<p class="sub" data-en="Record daily attendance and review monthly totals. Records stay in this browser on this device." data-pa="ਰੋਜ਼ਾਨਾ ਹਾਜ਼ਰੀ ਦਰਜ ਕਰੋ ਅਤੇ ਮਹੀਨਾਵਾਰ ਹਿਸਾਬ ਵੇਖੋ। ਰਿਕਾਰਡ ਇਸੇ ਡਿਵਾਈਸ ਦੇ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।">ਰੋਜ਼ਾਨਾ ਹਾਜ਼ਰੀ ਦਰਜ ਕਰੋ ਅਤੇ ਮਹੀਨਾਵਾਰ ਹਿਸਾਬ ਵੇਖੋ। ਰਿਕਾਰਡ ਇਸੇ ਡਿਵਾਈਸ ਦੇ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।</p>
+<div class="card">
+<div class="grid">
+<div><label for="attEmployee">ਕਰਮਚਾਰੀ ਦਾ ਨਾਮ / ਕੋਡ</label><input id="attEmployee" maxlength="80" placeholder="ਨਾਮ ਜਾਂ ਕਰਮਚਾਰੀ ਕੋਡ" style="width:100%;padding:10px;margin:8px 0"></div>
+<div><label for="attDate">ਮਿਤੀ</label><input id="attDate" type="date" style="width:100%;padding:10px;margin:8px 0"></div>
+<div><label for="attStatus">ਹਾਜ਼ਰੀ ਸਥਿਤੀ</label><select id="attStatus" style="width:100%;padding:10px;margin:8px 0"><option value="Present">ਹਾਜ਼ਰ (Present)</option><option value="Absent">ਗੈਰਹਾਜ਼ਰ (Absent)</option><option value="Leave">ਛੁੱਟੀ (Leave)</option><option value="Half Day">ਅੱਧਾ ਦਿਨ (Half Day)</option><option value="Holiday">ਛੁੱਟੀ ਵਾਲਾ ਦਿਨ (Holiday)</option></select></div>
+</div>
+<label for="attNote">ਨੋਟ (ਵਿਕਲਪਿਕ)</label><input id="attNote" maxlength="160" placeholder="ਛੋਟਾ ਨੋਟ" style="width:100%;padding:10px;margin:8px 0">
+<button class="btn" onclick="saveAttendance()">ਹਾਜ਼ਰੀ ਦਰਜ ਕਰੋ</button>
+</div>
+<div class="card" style="margin-top:14px">
+<label for="attMonth">ਮਹੀਨਾ ਚੁਣੋ</label><input id="attMonth" type="month" style="padding:10px;margin:8px">
+<div id="attSummary" class="notice" aria-live="polite">ਮਹੀਨਾਵਾਰ ਹਿਸਾਬ ਇੱਥੇ ਆਵੇਗਾ।</div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:12px"><thead><tr><th>ਮਿਤੀ</th><th>ਕਰਮਚਾਰੀ</th><th>ਸਥਿਤੀ</th><th>ਨੋਟ</th><th>ਕਾਰਵਾਈ</th></tr></thead><tbody id="attRows"></tbody></table></div>
+<button class="btn" style="margin-top:12px" onclick="exportAttendance()">CSV ਡਾਊਨਲੋਡ ਕਰੋ</button>
+<button class="btn" style="background:#b91c1c;margin-top:12px" onclick="clearAttendance()">ਸਾਰਾ ਰਿਕਾਰਡ ਮਿਟਾਓ</button>
+</div>
+<p class="sub" style="font-size:.85rem">ਗੋਪਨੀਯਤਾ: ਰਿਕਾਰਡ ਸਿਰਫ਼ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਦੇ local storage ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ; ਹੋਰ ਡਿਵਾਈਸ ਨਾਲ ਆਪਣੇ ਆਪ ਸਾਂਝਾ ਨਹੀਂ ਹੁੰਦਾ। ਸਾਂਝੇ/ਦਫ਼ਤਰੀ ਡਿਵਾਈਸ ’ਤੇ ਗੁਪਤ ਜਾਂ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਨਾ ਰੱਖੋ। ਨਿਯਮਤ backup ਲਈ CSV ਡਾਊਨਲੋਡ ਕਰੋ।</p>
+</section>
 \n<section id="ai-assistant"><h2 data-en="Ask SMART SEVA AI" data-pa="SMART SEVA AI ਨੂੰ ਸਵਾਲ ਪੁੱਛੋ">SMART SEVA AI ਨੂੰ ਸਵਾਲ ਪੁੱਛੋ</h2>
 <p class="sub" data-en="Ask in Punjabi, Hindi or English about employee services, careers, money, education and everyday life." data-pa="ਕਰਮਚਾਰੀ ਸੇਵਾਵਾਂ, ਕਰੀਅਰ, ਪੈਸੇ, ਪੜ੍ਹਾਈ ਅਤੇ ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਬਾਰੇ ਪੰਜਾਬੀ, ਹਿੰਦੀ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਪੁੱਛੋ।">ਕਰਮਚਾਰੀ ਸੇਵਾਵਾਂ, ਕਰੀਅਰ, ਪੈਸੇ, ਪੜ੍ਹਾਈ ਅਤੇ ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਬਾਰੇ ਪੰਜਾਬੀ, ਹਿੰਦੀ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਪੁੱਛੋ।</p>
 <div class="tool"><div id="aiMessages" role="log" aria-live="polite" style="min-height:100px;max-height:360px;overflow:auto;padding:12px;background:#f4f7fb;border-radius:10px;white-space:pre-wrap">ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ SMART SEVA AI ਹਾਂ। ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ।</div>
@@ -297,5 +319,14 @@ document.getElementById('aiQuestion')?.addEventListener('keydown',e=>{if(e.key==
 function makeHrPolicy(){const org=document.getElementById('hrOrgName').value.trim()||'ਸੰਸਥਾ ਦਾ ਨਾਮ';const type=document.getElementById('hrPolicyType').value;const policies={attendance:'Attendance & Working Hours Policy\\n\\n1. ਕੰਮ ਦੇ ਦਿਨ ਅਤੇ ਸਮਾਂ ਸੰਸਥਾ ਵੱਲੋਂ ਲਿਖਤੀ ਤੌਰ ਤੇ ਸੂਚਿਤ ਕੀਤਾ ਜਾਵੇਗਾ।\\n2. ਕਰਮਚਾਰੀ ਸਮੇਂ ਸਿਰ ਹਾਜ਼ਰੀ ਦਰਜ ਕਰਨਗੇ।\\n3. ਦੇਰੀ, ਗੈਰਹਾਜ਼ਰੀ ਅਤੇ overtime ਦੀ ਮਨਜ਼ੂਰੀ ਨਿਰਧਾਰਤ ਪ੍ਰਕਿਰਿਆ ਅਨੁਸਾਰ ਹੋਵੇਗੀ।',leave:'Leave Policy\\n\\n1. ਛੁੱਟੀਆਂ ਦੀ ਯੋਗਤਾ ਲਾਗੂ ਕਾਨੂੰਨ ਅਤੇ ਸੰਸਥਾ ਦੇ ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਹੋਵੇਗੀ।\\n2. ਕਰਮਚਾਰੀ ਸੰਭਵ ਹੋਣ ਤੇ ਪਹਿਲਾਂ ਅਰਜ਼ੀ ਦੇਣਗੇ।\\n3. ਐਮਰਜੈਂਸੀ ਛੁੱਟੀ ਬਾਰੇ ਜਲਦੀ ਸੂਚਨਾ ਦਿੱਤੀ ਜਾਵੇਗੀ।',conduct:'Workplace Conduct Policy\\n\\n1. ਸਾਰੇ ਕਰਮਚਾਰੀ ਸਨਮਾਨਜਨਕ ਅਤੇ ਪੇਸ਼ੇਵਰ ਵਿਹਾਰ ਰੱਖਣਗੇ।\\n2. ਭੇਦਭਾਵ, ਤੰਗ-ਪਰੇਸ਼ਾਨੀ ਅਤੇ ਬਦਲੇ ਦੀ ਕਾਰਵਾਈ ਮਨਜ਼ੂਰ ਨਹੀਂ।\\n3. ਸ਼ਿਕਾਇਤਾਂ ਨਿਰਧਾਰਤ ਅੰਦਰੂਨੀ ਪ੍ਰਕਿਰਿਆ ਰਾਹੀਂ ਦਰਜ ਕੀਤੀਆਂ ਜਾਣ।',onboarding:'Joining & Onboarding Policy\\n\\n1. ਨਿਯੁਕਤੀ ਅਤੇ joining ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾਵੇਗੀ।\\n2. ਕਰਮਚਾਰੀ ਨੂੰ ਕੰਮ, reporting manager ਅਤੇ ਸੁਰੱਖਿਆ ਨਿਯਮ ਸਮਝਾਏ ਜਾਣਗੇ।\\n3. ਲੋੜੀਂਦੀ training ਅਤੇ system access ਦਿੱਤੀ ਜਾਵੇਗੀ।'};document.getElementById('hrPolicyOutput').value=org+'\\n'+policies[type]+'\\n\\nਇਹ ਮੁੱਢਲਾ ਖਾਕਾ ਹੈ; ਲਾਗੂ ਕਾਨੂੰਨ ਅਤੇ ਸੰਸਥਾ ਦੀ ਮਨਜ਼ੂਰੀ ਅਨੁਸਾਰ ਸੋਧੋ।'}
 function copyHrPolicy(){const box=document.getElementById('hrPolicyOutput');if(!box.value){alert('ਪਹਿਲਾਂ ਖਾਕਾ ਬਣਾਓ।');return}box.select();if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(box.value).then(()=>alert('ਖਾਕਾ ਕਾਪੀ ਹੋ ਗਿਆ।')).catch(()=>document.execCommand('copy'))}else{document.execCommand('copy');alert('ਖਾਕਾ ਕਾਪੀ ਹੋ ਗਿਆ।')}}
 function calcHrSalary(){const b=Math.max(0,Number(document.getElementById('hrBasic').value)||0),a=Math.max(0,Number(document.getElementById('hrAllow').value)||0),d=Math.max(0,Number(document.getElementById('hrDeduct').value)||0);const gross=b+a,net=gross-d;document.getElementById('hrSalaryOutput').textContent='ਕੁੱਲ ਤਨਖਾਹ: ₹'+gross.toLocaleString('en-IN')+' | ਅੰਦਾਜ਼ਨ ਹੱਥ ਵਿੱਚ: ₹'+net.toLocaleString('en-IN')+(net<0?' (ਕਟੌਤੀਆਂ ਦੀ ਜਾਂਚ ਕਰੋ)':'');}
+\n
+const ATT_KEY='smartSevaAttendanceV1';
+function getAttendance(){try{return JSON.parse(localStorage.getItem(ATT_KEY)||'[]')}catch(e){return []}}
+function saveAttendance(){const employee=document.getElementById('attEmployee').value.trim(),date=document.getElementById('attDate').value,status=document.getElementById('attStatus').value,note=document.getElementById('attNote').value.trim();if(!employee||!date){alert('ਕਰਮਚਾਰੀ ਦਾ ਨਾਮ/ਕੋਡ ਅਤੇ ਮਿਤੀ ਭਰੋ।');return}const rows=getAttendance();if(rows.some(x=>x.employee===employee&&x.date===date)){alert('ਇਸ ਕਰਮਚਾਰੀ ਦੀ ਇਸ ਮਿਤੀ ਦੀ ਐਂਟਰੀ ਪਹਿਲਾਂ ਮੌਜੂਦ ਹੈ।');return}rows.push({id:Date.now().toString(),employee,date,status,note});localStorage.setItem(ATT_KEY,JSON.stringify(rows));document.getElementById('attNote').value='';renderAttendance()}
+function renderAttendance(){const month=document.getElementById('attMonth').value||new Date().toISOString().slice(0,7);const rows=getAttendance().filter(x=>x.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date)||a.employee.localeCompare(b.employee));const counts={Present:0,Absent:0,Leave:0,'Half Day':0,Holiday:0};rows.forEach(x=>counts[x.status]=(counts[x.status]||0)+1);document.getElementById('attSummary').textContent='ਕੁੱਲ ਐਂਟਰੀਆਂ: '+rows.length+' | ਹਾਜ਼ਰ: '+counts.Present+' | ਗੈਰਹਾਜ਼ਰ: '+counts.Absent+' | ਛੁੱਟੀ: '+counts.Leave+' | ਅੱਧਾ ਦਿਨ: '+counts['Half Day']+' | Holiday: '+counts.Holiday;const body=document.getElementById('attRows');body.replaceChildren();rows.forEach(x=>{const tr=document.createElement('tr');[x.date,x.employee,x.status,x.note].forEach(v=>{const td=document.createElement('td');td.textContent=v||'—';td.style.padding='8px';td.style.borderBottom='1px solid #e2e8f0';tr.appendChild(td)});const td=document.createElement('td'),btn=document.createElement('button');btn.textContent='ਮਿਟਾਓ';btn.className='btn';btn.style.margin='4px';btn.onclick=()=>deleteAttendance(x.id);td.appendChild(btn);tr.appendChild(td);body.appendChild(tr)})}
+function deleteAttendance(id){if(!confirm('ਕੀ ਇਹ ਐਂਟਰੀ ਮਿਟਾਉਣੀ ਹੈ?'))return;localStorage.setItem(ATT_KEY,JSON.stringify(getAttendance().filter(x=>x.id!==id)));renderAttendance()}
+function clearAttendance(){if(!confirm('ਕੀ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸਾਰਾ ਹਾਜ਼ਰੀ ਰਿਕਾਰਡ ਮਿਟਾਉਣਾ ਹੈ?'))return;localStorage.removeItem(ATT_KEY);renderAttendance()}
+function exportAttendance(){const rows=getAttendance();if(!rows.length){alert('ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ।');return}const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[['Date','Employee','Status','Note'],...rows.map(x=>[x.date,x.employee,x.status,x.note])].map(row=>row.map(esc).join(',')).join('\\r\\n');const blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='smart-seva-attendance.csv';a.click();URL.revokeObjectURL(url)}
+document.getElementById('attDate').value=new Date().toISOString().slice(0,10);document.getElementById('attMonth').value=new Date().toISOString().slice(0,7);document.getElementById('attMonth').addEventListener('change',renderAttendance);renderAttendance();
 \n</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>

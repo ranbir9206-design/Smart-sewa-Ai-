@@ -285,6 +285,41 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <textarea id="docOutput" rows="12" readonly style="width:100%;margin-top:12px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit" placeholder="ਤਿਆਰ ਦਸਤਾਵੇਜ਼ ਇੱਥੇ ਆਵੇਗਾ..."></textarea>
 <p class="sub" style="font-size:.85rem;margin-top:10px">ਜਮ੍ਹਾਂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਤਾਰੀਖਾਂ, ਨਿਯਮ, ਨਿੱਜੀ ਵੇਰਵੇ ਅਤੇ ਦਫ਼ਤਰੀ ਫਾਰਮੈਟ ਦੀ ਜਾਂਚ ਕਰੋ। ਇਹ ਡਰਾਫਟ ਹੈ, ਅਧਿਕਾਰਤ ਸਰਟੀਫਿਕੇਟ ਜਾਂ ਮਨਜ਼ੂਰੀ ਨਹੀਂ।</p></div></section>
 
+<section id="document-pdf-studio" style="margin-top:24px" aria-labelledby="pdfStudioTitle">
+<div class="tool">
+<h2 id="pdfStudioTitle">📄 Smart Document & PDF Studio</h2>
+<p class="sub">ਆਪਣਾ ਟੈਕਸਟ ਤਿਆਰ ਕਰੋ, ਸੋਧੋ, ਕਾਪੀ ਕਰੋ ਜਾਂ Print ਰਾਹੀਂ PDF ਵਜੋਂ ਸੰਭਾਲੋ।</p>
+<div class="grid">
+<div class="card">
+<h3>✍️ Document Editor</h3>
+<label for="studioDocTitle">ਦਸਤਾਵੇਜ਼ ਦਾ ਸਿਰਲੇਖ</label>
+<input id="studioDocTitle" maxlength="140" placeholder="ਉਦਾਹਰਨ: ਛੁੱਟੀ ਦੀ ਅਰਜ਼ੀ">
+<label for="studioDocText">ਦਸਤਾਵੇਜ਼ ਦਾ ਟੈਕਸਟ</label>
+<textarea id="studioDocText" rows="12" maxlength="20000" placeholder="ਇੱਥੇ ਆਪਣਾ ਦਸਤਾਵੇਜ਼ ਲਿਖੋ ਜਾਂ ਉੱਪਰਲੇ Employee Document Generator ਤੋਂ ਡਰਾਫਟ ਕਾਪੀ ਕਰਕੇ ਪੇਸਟ ਕਰੋ।"></textarea>
+<div class="utility-actions" style="margin-top:10px;flex-wrap:wrap">
+<button class="utility-btn" type="button" onclick="studioCopy()">📋 Copy</button>
+<button class="utility-btn" type="button" onclick="studioDownload()">⬇️ Download TXT</button>
+<button class="utility-btn" type="button" onclick="studioPrint()">🖨️ Print / Save PDF</button>
+<button class="utility-btn" type="button" onclick="studioClear()">Clear</button>
+</div>
+<p id="studioStatus" class="sub" aria-live="polite"></p>
+</div>
+<div class="card">
+<h3>📌 PDF ਬਣਾਉਣ ਦਾ ਤਰੀਕਾ</h3>
+<ol>
+<li>ਦਸਤਾਵੇਜ਼ ਦਾ ਸਿਰਲੇਖ ਅਤੇ ਟੈਕਸਟ ਲਿਖੋ।</li>
+<li>Print / Save PDF ਬਟਨ ਦਬਾਓ।</li>
+<li>ਖੁੱਲ੍ਹੀ Print window ਵਿੱਚ Printer / Destination ਵਜੋਂ “Save as PDF” ਚੁਣੋ।</li>
+<li>ਫਾਈਲ ਦਾ ਨਾਮ ਚੁਣ ਕੇ ਆਪਣੇ ਡਿਵਾਈਸ ਵਿੱਚ ਸੰਭਾਲੋ।</li>
+</ol>
+<p><strong>iPhone:</strong> Print preview ਖੁੱਲ੍ਹਣ ’ਤੇ Share ਮੀਨੂ ਰਾਹੀਂ PDF ਨੂੰ Files ਵਿੱਚ Save ਕਰੋ, ਜੇ Save as PDF ਵਿਕਲਪ ਸਿੱਧਾ ਨਾ ਦਿੱਸੇ।</p>
+<p class="sub">ਇਹ ਟੂਲ PDF ਫਾਈਲ ਆਪਣੇ ਆਪ ਸਰਵਰ ਉੱਤੇ ਅੱਪਲੋਡ ਨਹੀਂ ਕਰਦਾ। Print-to-PDF ਦੀ ਉਪਲਬਧਤਾ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਅਤੇ ਡਿਵਾਈਸ ਉੱਤੇ ਨਿਰਭਰ ਕਰਦੀ ਹੈ।</p>
+</div>
+</div>
+<p class="sub">ਗੋਪਨੀਯਤਾ: ਦਸਤਾਵੇਜ਼ ਦਾ ਟੈਕਸਟ ਇਸ ਪੰਨੇ ਵਿੱਚ ਹੀ ਰਹਿੰਦਾ ਹੈ; ਇਸ ਸਟੂਡੀਓ ਵੱਲੋਂ ਕੋਈ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ। ਫਿਰ ਵੀ ਜਨਤਕ ਡਿਵਾਈਸ ਉੱਤੇ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਨਾ ਲਿਖੋ।</p>
+</div>
+</section>
+
 <section id="record-centre"><h2>🗂️ Personal Document & Record Centre</h2>
 <p class="sub">ਆਪਣੇ ਮਹੱਤਵਪੂਰਨ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਸੂਚੀ, ਜਾਰੀ ਹੋਣ ਦੀ ਤਾਰੀਖ ਅਤੇ ਮਿਆਦ ਖਤਮ ਹੋਣ ਦੀ ਤਾਰੀਖ ਦਾ ਰਿਕਾਰਡ ਰੱਖੋ।</p>
 <div class="tool"><div class="row">
@@ -991,6 +1026,38 @@ function cyberUpdateProgress(){
 
 document.querySelectorAll("#cyberChecklist input").forEach(x=>x.addEventListener("change",cyberUpdateProgress));
 cyberUpdateProgress();
+
+function studioGetText(){
+ const title=document.getElementById('studioDocTitle').value.trim()||'Document';
+ const body=document.getElementById('studioDocText').value.trim();
+ return {title,body};
+}
+function studioCopy(){
+ const d=studioGetText(),value=(d.title+'\n\n'+d.body).trim(),status=document.getElementById('studioStatus');
+ if(!d.body){status.textContent='ਪਹਿਲਾਂ ਦਸਤਾਵੇਜ਼ ਦਾ ਟੈਕਸਟ ਲਿਖੋ।';return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>status.textContent='ਦਸਤਾਵੇਜ਼ ਕਾਪੀ ਹੋ ਗਿਆ।').catch(()=>status.textContent='ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕਿਆ; ਟੈਕਸਟ ਚੁਣ ਕੇ ਕਾਪੀ ਕਰੋ।');}
+ else{status.textContent='ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ Clipboard ਦੀ ਸਹੂਲਤ ਉਪਲਬਧ ਨਹੀਂ।';}
+}
+function studioDownload(){
+ const d=studioGetText(),status=document.getElementById('studioStatus');
+ if(!d.body){status.textContent='ਪਹਿਲਾਂ ਦਸਤਾਵੇਜ਼ ਦਾ ਟੈਕਸਟ ਲਿਖੋ।';return;}
+ const blob=new Blob(['\uFEFF'+d.title+'\n\n'+d.body],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=(d.title.replace(/[^a-z0-9-_ ]/gi,'').trim()||'document')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='TXT ਫਾਈਲ ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ਹੋ ਗਈ।';
+}
+function studioPrint(){
+ const d=studioGetText(),status=document.getElementById('studioStatus');
+ if(!d.body){status.textContent='ਪਹਿਲਾਂ ਦਸਤਾਵੇਜ਼ ਦਾ ਟੈਕਸਟ ਲਿਖੋ।';return;}
+ const w=window.open('','_blank');
+ if(!w){status.textContent='Popup ਰੋਕਿਆ ਗਿਆ। ਇਸ ਸਾਈਟ ਲਈ popup ਦੀ ਇਜਾਜ਼ਤ ਦੇ ਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';return;}
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.title)+'</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 24px;line-height:1.65;color:#111}h1{font-size:22px;text-align:center;margin-bottom:28px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}@media print{body{margin:20mm auto;padding:0}}</style></head><body><h1>'+esc(d.title)+'</h1><pre>'+esc(d.body)+'</pre><script>window.onload=()=>window.print()<\/script></body></html>');
+ w.document.close();status.textContent='Print window ਖੁੱਲ੍ਹ ਗਈ। ਉੱਥੇ Save as PDF ਚੁਣੋ।';
+}
+function studioClear(){
+ if(!confirm('ਕੀ ਤੁਸੀਂ ਐਡੀਟਰ ਦਾ ਸਾਰਾ ਟੈਕਸਟ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?'))return;
+ document.getElementById('studioDocTitle').value='';document.getElementById('studioDocText').value='';document.getElementById('studioStatus').textContent='ਐਡੀਟਰ ਸਾਫ਼ ਕਰ ਦਿੱਤਾ ਗਿਆ।';
+}
+
 spaLoad();
 nextQuiz();resetGuess();showTechTopic();renderExamProgress();nextExamQuestion();initSmartUtilities();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>

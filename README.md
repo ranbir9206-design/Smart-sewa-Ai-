@@ -218,3 +218,12 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Validates numeric ranges and positive farm area/efficiency. Uses 1 mm over 1 acre = approximately 4.0469 m³.
 - Official resources: Central Ground Water Board, India-WRIS, IMD, Punjab Agriculture Department and ICAR. Verify crop-specific coefficients, local weather, soil conditions, water quality and groundwater rules with competent authorities.
 - No live weather, rainfall, soil moisture, groundwater level, mandi prices, satellite data, irrigation controller or farm sensor integration is connected.
+
+
+## Global Healthcare & Hospital Management Centre
+
+- Estimate daily appointment capacity from rooms, operating hours and appointment duration; compare against expected daily demand.
+- Calculate staffed-bed occupancy and a user-defined staffing planning estimate; calculate stock cover, a simple reorder point and estimated replenishment cost for non-patient-specific supplies.
+- Validates numeric ranges and prevents occupied beds exceeding staffed beds. Escapes user-entered facility and supply names in rendered output.
+- This is an administrative planning aid only, not diagnosis, triage, treatment, prescribing, clinical staffing guidance, medicine safety advice or emergency decision support. Never enter patient names or identifiable health records.
+- Official resource links include MoHFW, National Health Authority, NABH, WHO and CDSCO. No patient record system, hospital information system, e-prescription, pharmacy database, live bed feed, appointment booking or clinical device integration is connected.

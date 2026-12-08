@@ -97,6 +97,11 @@ The HR research interface is available in the website source under `#trusted-hr-
 - The service worker uses a versioned cache, excludes API routes and cross-origin requests, and only caches known static assets. Offline behaviour still requires testing in supported browsers on the deployed HTTPS site.
 
 
+## Farm & Crop Profit Planner
+
+- The local-only planner estimates crop gross revenue, user-entered costs, net gain/loss and break-even selling price from acreage, yield and price inputs.
+- It does not fetch live mandi prices, predict yield, or verify government MSP/procurement rules. Validate assumptions with current local records before making decisions.
+
 ## Language preference
 
 The interface offers Punjabi, Hindi and English selection. The chosen language is saved locally in the current browser. Punjabi and English strings are available for the main translated interface; where a Hindi translation is not yet supplied, the interface falls back to Punjabi rather than silently switching that text to English. Language coverage remains a continuing improvement task.

@@ -1572,8 +1572,25 @@ function salaryCalc(){const b=Number(document.getElementById('basic').value)||0,
 function makeLetter(){const to=document.getElementById('letterTo').value.trim(),subject=document.getElementById('letterSubject').value.trim(),reason=document.getElementById('letterReason').value.trim(),name=document.getElementById('letterName').value.trim();if(!to||!subject||!reason||!name){alert('ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਖਾਨੇ ਭਰੋ।');return}const lang=document.getElementById('lang').value;const out=lang==='en'?('To,\\n'+to+'\\n\\nSubject: '+subject+'\\n\\nRespected Sir/Madam,\\n\\n'+reason+'\\n\\nKindly consider my request and take necessary action.\\n\\nYours faithfully,\\n'+name):('ਸੇਵਾ ਵਿਖੇ,\\n'+to+'\\n\\nਵਿਸ਼ਾ: '+subject+'\\n\\nਸਤਿਕਾਰਯੋਗ ਜੀ,\\n\\n'+reason+'\\n\\nਕਿਰਪਾ ਕਰਕੇ ਮੇਰੀ ਬੇਨਤੀ ਤੇ ਵਿਚਾਰ ਕਰਕੇ ਲੋੜੀਂਦੀ ਕਾਰਵਾਈ ਕਰਨ ਦੀ ਕਿਰਪਾਲਤਾ ਕੀਤੀ ਜਾਵੇ।\\n\\nਧੰਨਵਾਦ ਸਹਿਤ,\\n'+name);document.getElementById('letterOutput').value=out}
 function copyLetter(){const t=document.getElementById('letterOutput');if(!t.value){alert('ਪਹਿਲਾਂ ਡਰਾਫਟ ਤਿਆਰ ਕਰੋ।');return}t.select();if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t.value).then(()=>alert('ਡਰਾਫਟ ਕਾਪੀ ਹੋ ਗਿਆ।')).catch(()=>document.execCommand('copy'))}else{document.execCommand('copy');alert('ਡਰਾਫਟ ਕਾਪੀ ਹੋ ਗਿਆ।')}}
 function calculate(){const income=Number(document.getElementById('income').value),p=Number(document.getElementById('percent').value),box=document.getElementById('result');if(!Number.isFinite(income)||income<=0||!Number.isFinite(p)||p<0||p>100){box.style.display='block';box.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਆਮਦਨ ਅਤੇ 0 ਤੋਂ 100 ਤੱਕ ਪ੍ਰਤੀਸ਼ਤ ਭਰੋ।';return}const amount=income*p/100;box.style.display='block';box.textContent='ਮਹੀਨਾਵਾਰ ਬੱਚਤ: ₹'+amount.toLocaleString('en-IN',{maximumFractionDigits:2})+' | ਸਾਲਾਨਾ ਬੱਚਤ: ₹'+(amount*12).toLocaleString('en-IN',{maximumFractionDigits:2})}
-function filterCards(){const q=document.getElementById('search').value.trim().toLowerCase();let shown=0;document.querySelectorAll('#cards .card').forEach(c=>{const match=!q||c.innerText.toLowerCase().includes(q);c.style.display=match?'':'none';if(match)shown++});let msg=document.getElementById('searchFeedback');if(!msg){msg=document.createElement('p');msg.id='searchFeedback';msg.className='sub';msg.setAttribute('aria-live','polite');document.querySelector('.searchbox').after(msg)}msg.textContent=q?(shown+' service card(s) found. Quick access links are also available below.'):'All services are shown.'}
-document.getElementById('search').addEventListener('input',filterCards);
+function filterCards(){
+ const q=document.getElementById('search').value.trim().toLocaleLowerCase();
+ let cardsShown=0,linksShown=0;
+ document.querySelectorAll('#cards .card').forEach(card=>{
+  const match=!q||card.innerText.toLocaleLowerCase().includes(q);
+  card.hidden=!match;if(match)cardsShown++;
+ });
+ document.querySelectorAll('.quick-grid .quick-link').forEach(link=>{
+  const match=!q||link.innerText.toLocaleLowerCase().includes(q);
+  link.hidden=!match;if(match)linksShown++;
+ });
+ let msg=document.getElementById('searchFeedback');
+ if(!msg){msg=document.createElement('p');msg.id='searchFeedback';msg.className='sub';msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');document.querySelector('.searchbox').after(msg);}
+ msg.textContent=q
+  ? (cardsShown+linksShown===0?'ਕੋਈ ਮਿਲਦੀ ਸੇਵਾ ਨਹੀਂ ਮਿਲੀ। ਹੋਰ ਸ਼ਬਦ ਅਜ਼ਮਾਓ।':cardsShown+' service card(s) and '+linksShown+' quick link(s) found.')
+  : 'All services and quick links are shown.';
+}
+
+document.getElementById('search').addEventListener('input',filterCards);\ndocument.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();filterCards();}});
 function applySmartLanguage(lang){
  const supported=['pa','en','hi'];const chosen=supported.includes(lang)?lang:'pa';
  document.documentElement.lang=chosen;

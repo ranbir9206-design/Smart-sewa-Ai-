@@ -320,6 +320,16 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('function gsiPartnerReview()', self.source)
         self.assertIn('https://www.startupindia.gov.in/', self.source)
 
+
+    def test_global_export_import_trade_centre_has_costing_checklist_and_market_comparison(self):
+        self.assertIn('id="global-export-import-trade-centre"', self.source)
+        self.assertIn('id="eitProduct"', self.source)
+        self.assertIn('id="eitDocs"', self.source)
+        self.assertIn('function eitCalculateCost()', self.source)
+        self.assertIn('function eitCheckReadiness()', self.source)
+        self.assertIn('function eitCompareMarkets()', self.source)
+        self.assertIn('https://www.dgft.gov.in/', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 

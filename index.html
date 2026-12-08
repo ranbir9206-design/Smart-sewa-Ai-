@@ -65,6 +65,7 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <a class="quick-link" href="#travel-planner"><span>🧳</span> Travel Planner</a>
 <a class="quick-link" href="#record-centre"><span>🗂️</span> Document Records</a>
 <a class="quick-link" href="#application-tracker"><span>📮</span> Application Tracker</a>
+<a class="quick-link" href="#health-wellness"><span>❤️</span> Health & Wellness</a>
 <a class="quick-link" href="#date-calculator"><span>🗓️</span> Date Calculator</a>
 <a class="quick-link" href="#fun-gaming-tech"><span>🎮</span> Fun & Technology</a>
 </div></div></section>
@@ -293,6 +294,31 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <div style="overflow-x:auto;margin-top:12px"><table style="width:100%;border-collapse:collapse"><thead><tr><th>ਕਿਸਮ</th><th>ਦਸਤਾਵੇਜ਼</th><th>ਜਾਰੀ ਤਾਰੀਖ</th><th>ਮਿਆਦ</th><th>ਨੋਟ</th><th>ਹਾਲਤ</th></tr></thead><tbody id="documentRecordRows"><tr><td colspan="6">ਹਾਲੇ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ ਜੋੜਿਆ।</td></tr></tbody></table></div>
 <p class="sub" style="margin-top:12px">🔐 ਗੋਪਨੀਯਤਾ: ਇਹ ਸੂਚੀ ਸਿਰਫ਼ ਇਸ ਖੁੱਲ੍ਹੇ ਪੰਨੇ ਦੀ ਮੈਮੋਰੀ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ; ਆਪਣੇ ਆਪ ਸਰਵਰ ਜਾਂ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਨਹੀਂ ਹੁੰਦੀ। ਪੰਨਾ ਬੰਦ/ਰੀਫ੍ਰੈਸ਼ ਕਰਨ ’ਤੇ ਸੂਚੀ ਮਿਟ ਸਕਦੀ ਹੈ। ਅਸਲ ਦਸਤਾਵੇਜ਼, Aadhaar/PAN ਨੰਬਰ, ਬੈਂਕ ਵੇਰਵੇ, OTP ਜਾਂ ਪਾਸਵਰਡ ਇੱਥੇ ਨਾ ਭਰੋ। CSV ਫਾਈਲ ਆਪਣੇ ਸੁਰੱਖਿਅਤ ਡਿਵਾਈਸ ’ਤੇ ਰੱਖੋ।</p>
 </div></section>
+
+<section id="health-wellness"><h2>❤️ Smart Health & Family Wellness Centre</h2>
+<p class="sub">ਪਰਿਵਾਰ ਦੀ ਰੋਜ਼ਾਨਾ ਤੰਦਰੁਸਤੀ, ਸਿਹਤਮੰਦ ਆਦਤਾਂ ਅਤੇ ਡਾਕਟਰ ਨਾਲ ਮੁਲਾਕਾਤ ਦੀ ਤਿਆਰੀ ਲਈ ਸਧਾਰਨ ਸਾਧਨ।</p>
+<div class="grid">
+<div class="tool"><h3>🌿 Daily Wellness Planner</h3><p>ਅੱਜ ਲਈ ਆਪਣਾ ਨਿੱਜੀ ਟੀਚਾ ਚੁਣੋ:</p>
+<div class="field"><label for="wellnessWater">ਪਾਣੀ ਦੇ ਗਲਾਸ (ਆਪਣਾ ਟੀਚਾ)</label><input id="wellnessWater" type="number" min="0" max="30" value="8"></div>
+<div class="field"><label for="wellnessSleep">ਨੀਂਦ ਦੇ ਘੰਟੇ (ਟੀਚਾ)</label><input id="wellnessSleep" type="number" min="0" max="24" step="0.5" value="8"></div>
+<div class="field"><label for="wellnessMove">ਚੱਲਣਾ / ਕਸਰਤ (ਮਿੰਟ)</label><input id="wellnessMove" type="number" min="0" max="1440" value="30"></div>
+<div class="field"><label for="wellnessMind">ਮਨ ਦੀ ਸੰਭਾਲ ਲਈ ਅੱਜ ਕੀ ਕਰੋਗੇ?</label><select id="wellnessMind"><option>10 ਮਿੰਟ ਸ਼ਾਂਤ ਸਮਾਂ</option><option>ਪਰਿਵਾਰ ਨਾਲ ਸਮਾਂ</option><option>ਸਾਹ ਲੈਣ ਦੀ ਸਧਾਰਨ ਕਸਰਤ</option><option>ਕਿਤਾਬ ਪੜ੍ਹਨਾ</option><option>ਆਪਣੀ ਪਸੰਦ ਦੀ ਗਤੀਵਿਧੀ</option></select></div>
+<button class="btn" type="button" onclick="makeWellnessPlan()">ਅੱਜ ਦਾ Wellness Plan ਬਣਾਓ</button><div class="result" id="wellnessPlanResult" aria-live="polite"></div></div>
+<div class="tool"><h3>🩺 Doctor Visit Preparation</h3><p>ਮੁਲਾਕਾਤ ਤੋਂ ਪਹਿਲਾਂ ਇਹ ਚੀਜ਼ਾਂ ਤਿਆਰ ਰੱਖੋ:</p>
+<div id="doctorChecklist">
+<label><input type="checkbox"> ਮੁਲਾਕਾਤ ਦਾ ਸਮਾਂ ਅਤੇ ਡਾਕਟਰ/ਕਲੀਨਿਕ ਦੀ ਜਾਣਕਾਰੀ</label><br>
+<label><input type="checkbox"> ਪੁਰਾਣੀਆਂ ਰਿਪੋਰਟਾਂ ਅਤੇ ਟੈਸਟ (ਜੇ ਡਾਕਟਰ ਨੇ ਕਿਹਾ ਹੋਵੇ)</label><br>
+<label><input type="checkbox"> ਮੌਜੂਦਾ ਦਵਾਈਆਂ ਦੇ ਪੈਕ/ਸੂਚੀ, ਜਿਵੇਂ ਡਾਕਟਰ ਨੂੰ ਦਿਖਾਉਣ ਲਈ</label><br>
+<label><input type="checkbox"> ਲੱਛਣ ਕਦੋਂ ਸ਼ੁਰੂ ਹੋਏ ਅਤੇ ਕੀ ਬਦਲਾਅ ਆਇਆ—ਨੋਟ</label><br>
+<label><input type="checkbox"> ਡਾਕਟਰ ਨੂੰ ਪੁੱਛਣ ਵਾਲੇ ਸਵਾਲ</label><br>
+<label><input type="checkbox"> ਫਾਲੋ-ਅੱਪ ਅਤੇ ਲਿਖਤੀ ਹਦਾਇਤਾਂ ਸਮਝਣੀਆਂ</label></div>
+<div class="field" style="margin-top:12px"><label for="doctorQuestions">ਡਾਕਟਰ ਨੂੰ ਪੁੱਛਣ ਵਾਲੇ ਸਵਾਲ (ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਹੀ ਲਿਖੋ)</label><textarea id="doctorQuestions" rows="3" maxlength="800" placeholder="ਆਪਣੇ ਸਵਾਲ ਲਿਖੋ..."></textarea></div>
+<button class="btn" type="button" onclick="copyDoctorQuestions()">ਸਵਾਲ ਕਾਪੀ ਕਰੋ</button><div class="result" id="doctorPrepFeedback" aria-live="polite"></div></div>
+</div>
+<div class="tool" style="margin-top:16px"><h3>👨‍👩‍👧 Family Wellness Routine</h3><p>ਪਰਿਵਾਰ ਨਾਲ ਸਿਹਤਮੰਦ ਰੁਟੀਨ ਬਣਾਉਣ ਲਈ ਸਧਾਰਨ ਵਿਚਾਰ:</p>
+<ul><li>ਰੋਜ਼ਾਨਾ ਉਮਰ ਅਤੇ ਸਿਹਤ ਅਨੁਸਾਰ ਸਰੀਰਕ ਸਰਗਰਮੀ ਰੱਖੋ।</li><li>ਸੰਤੁਲਿਤ ਖੁਰਾਕ ਅਤੇ ਨਿਯਮਤ ਨੀਂਦ ਦੀ ਆਦਤ ਬਣਾਓ।</li><li>ਬੱਚਿਆਂ ਅਤੇ ਬਜ਼ੁਰਗਾਂ ਲਈ ਉਨ੍ਹਾਂ ਦੀਆਂ ਲੋੜਾਂ ਅਨੁਸਾਰ ਰੁਟੀਨ ਬਣਾਓ।</li><li>ਨਿਯਮਤ ਜਾਂਚ ਅਤੇ ਟੀਕਾਕਰਨ ਬਾਰੇ ਯੋਗ ਸਿਹਤ ਪੇਸ਼ੇਵਰ ਨਾਲ ਸਲਾਹ ਕਰੋ।</li><li>ਦਵਾਈ ਦੀ ਖੁਰਾਕ ਜਾਂ ਇਲਾਜ ਵਿੱਚ ਆਪਣੇ ਆਪ ਤਬਦੀਲੀ ਨਾ ਕਰੋ।</li></ul>
+<p class="sub">ਇਹ ਸਾਧਨ ਸਿਰਫ਼ ਆਮ ਤੰਦਰੁਸਤੀ ਅਤੇ ਮੁਲਾਕਾਤ ਦੀ ਤਿਆਰੀ ਲਈ ਹੈ; ਇਹ ਡਾਕਟਰੀ ਜਾਂਚ, ਨਿਦਾਨ ਜਾਂ ਇਲਾਜ ਦਾ ਬਦਲ ਨਹੀਂ। ਐਮਰਜੈਂਸੀ ਜਾਂ ਗੰਭੀਰ ਲੱਛਣ ਹੋਣ ’ਤੇ ਤੁਰੰਤ ਸਥਾਨਕ ਐਮਰਜੈਂਸੀ ਸੇਵਾ/ਡਾਕਟਰ ਨਾਲ ਸੰਪਰਕ ਕਰੋ। ਨਿੱਜੀ ਸਿਹਤ ਜਾਣਕਾਰੀ, ਰਿਪੋਰਟ ਨੰਬਰ, ਆਧਾਰ, ਬੈਂਕ ਵੇਰਵੇ ਜਾਂ ਦਵਾਈਆਂ ਦੀ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਇੱਥੇ ਸੰਭਾਲਣ ਤੋਂ ਬਚੋ। ਇਹ ਪੰਨਾ ਕੋਈ ਸਿਹਤ ਰਿਕਾਰਡ ਸੇਵ ਨਹੀਂ ਕਰਦਾ।</p></div>
+</section>
 
 <section id="application-tracker"><h2>📮 Government Services & Application Tracker</h2>
 <p class="sub">ਸਰਕਾਰੀ ਦਫ਼ਤਰਾਂ ਵਿੱਚ ਦਿੱਤੀਆਂ ਅਰਜ਼ੀਆਂ ਦੀ ਆਪਣੀ ਨਿੱਜੀ ਸੂਚੀ ਅਤੇ ਮੌਜੂਦਾ ਹਾਲਤ ਸੰਭਾਲੋ।</p>
@@ -592,6 +618,8 @@ function renderDocumentRecords(){const body=document.getElementById('documentRec
 function exportDocumentRecords(){const box=document.getElementById('recordFeedback');if(!smartDocumentRecords.length){box.style.display='block';box.textContent='ਪਹਿਲਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਰਿਕਾਰਡ ਜੋੜੋ।';return}const rows=[['Type','Document','Issue date','Expiry date','Note'],...smartDocumentRecords.map(r=>[r.type,r.name,r.issued,r.expiry,r.note])];const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='smart-seva-document-records.csv';a.click();URL.revokeObjectURL(url);box.style.display='block';box.textContent='CSV ਫਾਈਲ ਡਾਊਨਲੋਡ ਲਈ ਤਿਆਰ ਹੈ।'}
 function clearDocumentRecords(){if(!smartDocumentRecords.length)return;if(!confirm('ਕੀ ਤੁਸੀਂ ਪੂਰੀ ਰਿਕਾਰਡ ਸੂਚੀ ਸਾਫ਼ ਕਰਨੀ ਚਾਹੁੰਦੇ ਹੋ?'))return;smartDocumentRecords=[];renderDocumentRecords();const box=document.getElementById('recordFeedback');box.style.display='block';box.textContent='ਰਿਕਾਰਡ ਸੂਚੀ ਸਾਫ਼ ਕਰ ਦਿੱਤੀ ਗਈ ਹੈ।'}
 let smartApplicationRecords=[];
+function makeWellnessPlan(){const water=Number(document.getElementById('wellnessWater').value),sleep=Number(document.getElementById('wellnessSleep').value),move=Number(document.getElementById('wellnessMove').value),mind=document.getElementById('wellnessMind').value,box=document.getElementById('wellnessPlanResult');box.style.display='block';if(!Number.isFinite(water)||water<0||water>30||!Number.isFinite(sleep)||sleep<0||sleep>24||!Number.isFinite(move)||move<0||move>1440){box.textContent='ਕਿਰਪਾ ਕਰਕੇ ਵਾਜਬ ਅੰਕ ਭਰੋ।';return}box.textContent='ਅੱਜ ਦੇ ਨਿੱਜੀ ਟੀਚੇ:\\n• ਪਾਣੀ: '+water+' ਗਲਾਸ (ਆਪਣੀ ਲੋੜ ਅਤੇ ਡਾਕਟਰੀ ਸਲਾਹ ਅਨੁਸਾਰ)\\n• ਨੀਂਦ: '+sleep+' ਘੰਟੇ (ਉਮਰ ਅਨੁਸਾਰ ਲੋੜ ਵੱਖਰੀ ਹੋ ਸਕਦੀ ਹੈ)\\n• ਚੱਲਣਾ/ਕਸਰਤ: '+move+' ਮਿੰਟ (ਆਪਣੀ ਸਮਰੱਥਾ ਅਨੁਸਾਰ)\\n• ਮਨ ਦੀ ਸੰਭਾਲ: '+mind+'\\n\\nਇਹ ਸਿਰਫ਼ ਯੋਜਨਾ ਹੈ, ਡਾਕਟਰੀ ਟੀਚਾ ਜਾਂ ਵਿਅਕਤੀਗਤ ਸਿਹਤ ਸਲਾਹ ਨਹੀਂ।'} 
+function copyDoctorQuestions(){const value=document.getElementById('doctorQuestions').value.trim(),box=document.getElementById('doctorPrepFeedback');box.style.display='block';if(!value){box.textContent='ਪਹਿਲਾਂ ਆਪਣੇ ਸਵਾਲ ਲਿਖੋ।';return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>box.textContent='ਸਵਾਲ ਕਾਪੀ ਹੋ ਗਏ।').catch(()=>box.textContent='ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕੇ; ਸਵਾਲ ਹੱਥੋਂ ਚੁਣ ਕੇ ਕਾਪੀ ਕਰੋ।')}else{box.textContent='ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਕਾਪੀ ਸਹੂਲਤ ਉਪਲਬਧ ਨਹੀਂ; ਸਵਾਲ ਹੱਥੋਂ ਕਾਪੀ ਕਰੋ।'}}
 function addApplicationRecord(){const service=document.getElementById('appService').value,office=document.getElementById('appOffice').value.trim(),date=document.getElementById('appDate').value,ref=document.getElementById('appRef').value.trim(),status=document.getElementById('appStatus').value,followup=document.getElementById('appFollowup').value,note=document.getElementById('appNote').value.trim(),box=document.getElementById('applicationFeedback');box.style.display='block';if(!office||!date){box.textContent='ਕਿਰਪਾ ਕਰਕੇ ਦਫ਼ਤਰ ਅਤੇ ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਕਰਨ ਦੀ ਤਾਰੀਖ ਭਰੋ।';return}if(followup&&followup<date){box.textContent='ਫਾਲੋ-ਅੱਪ ਤਾਰੀਖ ਅਰਜ਼ੀ ਦੀ ਤਾਰੀਖ ਤੋਂ ਪਹਿਲਾਂ ਨਹੀਂ ਹੋ ਸਕਦੀ।';return}smartApplicationRecords.push({service,office,date,ref,status,followup,note});document.getElementById('appOffice').value='';document.getElementById('appDate').value='';document.getElementById('appRef').value='';document.getElementById('appFollowup').value='';document.getElementById('appNote').value='';renderApplicationRecords();box.textContent='ਅਰਜ਼ੀ ਰਿਕਾਰਡ ਸੂਚੀ ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ।'}
 function renderApplicationRecords(){const body=document.getElementById('applicationRecordRows');body.replaceChildren();if(!smartApplicationRecords.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='ਹਾਲੇ ਕੋਈ ਅਰਜ਼ੀ ਰਿਕਾਰਡ ਨਹੀਂ।';tr.append(td);body.append(tr);return}smartApplicationRecords.forEach(r=>{const tr=document.createElement('tr');[r.service,r.office,r.date,r.ref||'—',r.status,r.followup||'—',r.note||'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;td.style.padding='8px';td.style.borderBottom='1px solid #cbd5e1';tr.append(td)});body.append(tr)})}
 function exportApplicationRecords(){const box=document.getElementById('applicationFeedback');if(!smartApplicationRecords.length){box.style.display='block';box.textContent='ਪਹਿਲਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਰਜ਼ੀ ਰਿਕਾਰਡ ਜੋੜੋ।';return}const rows=[['Service','Office','Submitted date','Personal reference note','Status','Follow-up date','Note'],...smartApplicationRecords.map(r=>[r.service,r.office,r.date,r.ref,r.status,r.followup,r.note])];const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='smart-seva-application-tracker.csv';a.click();URL.revokeObjectURL(url);box.style.display='block';box.textContent='CSV ਫਾਈਲ ਡਾਊਨਲੋਡ ਲਈ ਤਿਆਰ ਹੈ।'}

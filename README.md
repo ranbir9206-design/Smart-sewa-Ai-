@@ -1,3 +1,9 @@
+## Share Market Intelligence Centre
+
+- Adds a manual-input portfolio profit/loss calculator with quantity, buy price, user-entered current price and charges.
+- Includes a company due-diligence checklist and market-learning path.
+- No live prices, broker integration, trading, or personalized buy/sell recommendations are provided. Taxes and omitted fees can change actual returns.
+
 ## Business Cash Flow Planner
 
 - A local-only 12-month forecast estimates cash receipts, operating expenses, loan instalments and closing cash balance using user-entered monthly growth assumptions.

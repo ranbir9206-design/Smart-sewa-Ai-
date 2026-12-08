@@ -34,6 +34,8 @@ SMART MIND and SMART SPACE are research roadmaps, not implemented brain–comput
 
 ## AI connection and deployment
 
+A non-sensitive backend status endpoint is available at `/api/status` when deployed with Cloudflare Pages Functions. It reports required-secret presence without returning secret values and does not test provider connectivity.
+
 The AI chat interface expects a server endpoint at `/api/chat`. The endpoint is located at `functions/api/chat.js` and is designed for Cloudflare Pages Functions. The research endpoint at `/api/research` supports general research and a `trusted_hr` mode that filters results against a configured HR-domain allowlist and rechecks result hostnames server-side. HR source filtering is not proof that a page is current or applicable to a particular employee.
 
 Live AI responses require:

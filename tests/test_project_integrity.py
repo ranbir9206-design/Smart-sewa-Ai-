@@ -411,3 +411,13 @@ def test_global_university_management_centre_has_admission_fee_attendance_and_pl
     assert 'function uniAnalyse()' in html
     assert 'function uniReset()' in html
     assert 'https://www.ugc.gov.in/' in html
+\n
+def test_global_school_digital_learning_centre_has_capacity_attendance_fees_and_learning_progress():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="global-school-digital-learning-centre"' in html
+    assert 'id="schDaysAttended"' in html
+    assert 'id="schAid"' in html
+    assert 'id="schMarks"' in html
+    assert 'function schAnalyse()' in html
+    assert 'function schReset()' in html
+    assert 'https://ncert.nic.in/' in html

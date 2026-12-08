@@ -724,6 +724,44 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 
 
 
+
+<div class="tool" id="global-business-industry-research">
+<h3>🌍 Global Business & Industry Research Centre</h3>
+<p class="sub">ਦੋ ਦੇਸ਼ਾਂ/ਮਾਰਕੀਟਾਂ ਵਿੱਚ ਕਿਸੇ ਉਦਯੋਗ ਦੇ ਮੌਕੇ, ਮੁਕਾਬਲੇ ਅਤੇ ਦਾਖ਼ਲੇ ਦੇ ਜੋਖਮ ਦੀ ਤੁਲਨਾ ਕਰੋ। ਅੰਕੜੇ ਆਪਣੀ ਖੋਜ ਦੇ ਆਧਾਰ ’ਤੇ ਭਰੋ।</p>
+<div class="grid">
+<div><h4>Market A</h4>
+<label for="gbrCountryA">ਦੇਸ਼ / ਮਾਰਕੀਟ</label><input id="gbrCountryA" maxlength="80" placeholder="India">
+<label for="gbrIndustryA">ਉਦਯੋਗ</label><select id="gbrIndustryA"><option>IT & Software</option><option>Manufacturing</option><option>Agriculture & Food</option><option>Energy & Clean Technology</option><option>Healthcare & Pharma</option><option>Finance & FinTech</option><option>Retail & E-commerce</option><option>Media & Entertainment</option><option>Transport & Logistics</option><option>Education</option><option>Construction & Infrastructure</option><option>Tourism & Hospitality</option></select>
+<label for="gbrSizeA">ਅੰਦਾਜ਼ਿਤ ਸਾਲਾਨਾ ਮਾਰਕੀਟ ਆਕਾਰ (USD)</label><input id="gbrSizeA" type="number" min="0" max="100000000000000" step="1000">
+<label for="gbrGrowthA">ਅੰਦਾਜ਼ਿਤ ਸਾਲਾਨਾ ਮਾਰਕੀਟ ਵਾਧਾ (%)</label><input id="gbrGrowthA" type="number" min="-100" max="100" step="0.1">
+<label for="gbrCompetitionA">ਮੁਕਾਬਲੇ ਦੀ ਤੀਬਰਤਾ (1 ਘੱਟ – 5 ਉੱਚੀ)</label><select id="gbrCompetitionA"><option value="1">1 - ਘੱਟ</option><option value="2">2</option><option value="3" selected>3 - ਦਰਮਿਆਨੀ</option><option value="4">4</option><option value="5">5 - ਉੱਚੀ</option></select>
+<label for="gbrRegulationA">ਨਿਯਮਕ ਜਟਿਲਤਾ (1 ਘੱਟ – 5 ਉੱਚੀ)</label><select id="gbrRegulationA"><option value="1">1 - ਘੱਟ</option><option value="2">2</option><option value="3" selected>3 - ਦਰਮਿਆਨੀ</option><option value="4">4</option><option value="5">5 - ਉੱਚੀ</option></select>
+<label for="gbrInfrastructureA">Infrastructure readiness (1 ਘੱਟ – 5 ਉੱਚੀ)</label><select id="gbrInfrastructureA"><option value="1">1 - ਘੱਟ</option><option value="2">2</option><option value="3" selected>3 - ਦਰਮਿਆਨੀ</option><option value="4">4</option><option value="5">5 - ਉੱਚੀ</option></select>
+<label for="gbrAccessA">Market / trade access (1 ਘੱਟ – 5 ਉੱਚੀ)</label><select id="gbrAccessA"><option value="1">1 - ਘੱਟ</option><option value="2">2</option><option value="3" selected>3 - ਦਰਮਿਆਨੀ</option><option value="4">4</option><option value="5">5 - ਉੱਚੀ</option></select>
+</div><div><h4>Market B</h4>
+<label for="gbrCountryB">ਦੇਸ਼ / ਮਾਰਕੀਟ</label><input id="gbrCountryB" maxlength="80" placeholder="Market B">
+<label for="gbrIndustryB">ਉਦਯੋਗ</label><select id="gbrIndustryB"><option>IT & Software</option><option>Manufacturing</option><option>Agriculture & Food</option><option>Energy & Clean Technology</option><option>Healthcare & Pharma</option><option>Finance & FinTech</option><option>Retail & E-commerce</option><option>Media & Entertainment</option><option>Transport & Logistics</option><option>Education</option><option>Construction & Infrastructure</option><option>Tourism & Hospitality</option></select>
+<label for="gbrSizeB">ਅੰਦਾਜ਼ਿਤ ਸਾਲਾਨਾ ਮਾਰਕੀਟ ਆਕਾਰ (USD)</label><input id="gbrSizeB" type="number" min="0" max="100000000000000" step="1000">
+<label for="gbrGrowthB">ਅੰਦਾਜ਼ਿਤ ਸਾਲਾਨਾ ਮਾਰਕੀਟ ਵਾਧਾ (%)</label><input id="gbrGrowthB" type="number" min="-100" max="100" step="0.1">
+<label for="gbrCompetitionB">ਮੁਕਾਬਲੇ ਦੀ ਤੀਬਰਤਾ (1 ਘੱਟ – 5 ਉੱਚੀ)</label><select id="gbrCompetitionB"><option value="1">1 - ਘੱਟ</option><option value="2">2</option><option value="3" selected>3 - ਦਰਮਿਆਨੀ</option><option value="4">4</option><option value="5">5 - ਉੱਚੀ</option></select>
+<label for="gbrRegulationB">ਨਿਯਮਕ ਜਟਿਲਤਾ (1 ਘੱਟ – 5 ਉੱਚੀ)</label><select id="gbrRegulationB"><option value="1">1 - ਘੱਟ</option><option value="2">2</option><option value="3" selected>3 - ਦਰਮਿਆਨੀ</option><option value="4">4</option><option value="5">5 - ਉੱਚੀ</option></select>
+<label for="gbrInfrastructureB">Infrastructure readiness (1 ਘੱਟ – 5 ਉੱਚੀ)</label><select id="gbrInfrastructureB"><option value="1">1 - ਘੱਟ</option><option value="2">2</option><option value="3" selected>3 - ਦਰਮਿਆਨੀ</option><option value="4">4</option><option value="5">5 - ਉੱਚੀ</option></select>
+<label for="gbrAccessB">Market / trade access (1 ਘੱਟ – 5 ਉੱਚੀ)</label><select id="gbrAccessB"><option value="1">1 - ਘੱਟ</option><option value="2">2</option><option value="3" selected>3 - ਦਰਮਿਆਨੀ</option><option value="4">4</option><option value="5">5 - ਉੱਚੀ</option></select>
+</div>
+</div>
+<div class="utility-actions" style="margin-top:12px"><button class="btn" type="button" onclick="globalBusinessCompare()">Global Market Compare ਕਰੋ</button><button class="utility-btn" type="button" onclick="globalBusinessReset()">ਸਾਫ਼ ਕਰੋ</button></div>
+<div id="globalBusinessResult" class="result" role="status" aria-live="polite"></div>
+<div style="margin-top:14px"><h4>ਭਰੋਸੇਯੋਗ ਖੋਜ ਸਰੋਤ</h4>
+<ul>
+<li><a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">World Bank Open Data</a> — ਦੇਸ਼ਾਂ ਦੇ ਆਰਥਿਕ ਅਤੇ ਵਿਕਾਸ ਸੂਚਕ।</li>
+<li><a href="https://stat.unido.org/" target="_blank" rel="noopener noreferrer">UNIDO Statistics</a> — ਉਦਯੋਗਿਕ ਉਤਪਾਦਨ ਅਤੇ manufacturing ਡਾਟਾ।</li>
+<li><a href="https://comtradeplus.un.org/" target="_blank" rel="noopener noreferrer">UN Comtrade</a> — ਦੇਸ਼ਾਂ ਅਨੁਸਾਰ ਆਯਾਤ/ਨਿਰਯਾਤ ਵਪਾਰ ਡਾਟਾ।</li>
+<li><a href="https://www.wto.org/english/res_e/statis_e/statis_e.htm" target="_blank" rel="noopener noreferrer">WTO Trade Statistics</a> — ਵਪਾਰ, ਸੇਵਾਵਾਂ ਅਤੇ tariffs।</li>
+<li><a href="https://www.imf.org/en/Data" target="_blank" rel="noopener noreferrer">IMF Data</a> — macroeconomic ਅਤੇ financial indicators।</li>
+</ul>
+<p class="sub">ਸਕੋਰ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਦਾਖ਼ਲ ਕੀਤੇ ਅਨੁਮਾਨਾਂ ਦਾ decision-support ਹੈ, ਅਸਲ market research ਜਾਂ ਕਿਸੇ ਦੇਸ਼ ਦੀ official rating ਨਹੀਂ। ਹਰ ਮਾਰਕੀਟ ਲਈ ਤਾਜ਼ਾ ਅੰਕੜੇ, tax, tariffs, licenses, sanctions, currency ਅਤੇ local laws ਵੱਖਰੇ verify ਕਰੋ।</p></div>
+</div>
+
 <section id="enterprise-industry-centre" style="margin-top:24px">
 <h2>🏢 SMART ENTERPRISE & INDUSTRY CENTRE</h2>
 <p class="sub">Startup ਤੋਂ ਲੈ ਕੇ ਵੱਡੀਆਂ ਕੰਪਨੀਆਂ, multinational firms ਅਤੇ enterprise teams ਤੱਕ—planning, operations, people, finance ਅਤੇ growth ਲਈ ਸਾਂਝਾ workspace।</p>
@@ -2656,6 +2694,47 @@ function farmReset(){['farmCropName','farmArea','farmYield','farmPrice','farmInp
 
 function fcMoney(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);}
 function fcEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function gbrEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function globalBusinessCompare(){
+ const out=document.getElementById('globalBusinessResult'),markets=[];
+ for(const x of ['A','B']){
+  const country=document.getElementById('gbrCountry'+x).value.trim();
+  const industry=document.getElementById('gbrIndustry'+x).value;
+  const size=Number(document.getElementById('gbrSize'+x).value);
+  const growth=Number(document.getElementById('gbrGrowth'+x).value);
+  const competition=Number(document.getElementById('gbrCompetition'+x).value);
+  const regulation=Number(document.getElementById('gbrRegulation'+x).value);
+  const infrastructure=Number(document.getElementById('gbrInfrastructure'+x).value);
+  const access=Number(document.getElementById('gbrAccess'+x).value);
+  if(!country||country.length>80||!Number.isFinite(size)||size<0||size>1e14||!Number.isFinite(growth)||growth< -100||growth>100||![1,2,3,4,5].includes(competition)||![1,2,3,4,5].includes(regulation)||![1,2,3,4,5].includes(infrastructure)||![1,2,3,4,5].includes(access)){
+   out.textContent='ਦੋਵਾਂ ਮਾਰਕੀਟਾਂ ਲਈ ਨਾਮ, ਮਾਰਕੀਟ ਆਕਾਰ ਅਤੇ ਸਹੀ 1–5 ratings ਭਰੋ। Growth -100% ਤੋਂ 100% ਵਿਚਕਾਰ ਹੋਵੇ।';return;
+  }
+  const sizeScore=size===0?0:Math.min(20,Math.log10(size+1)/14*20);
+  const growthScore=Math.max(0,Math.min(25,(growth+100)/200*25));
+  const competitionScore=(6-competition)*5;
+  const regulationScore=(6-regulation)*5;
+  const infrastructureScore=infrastructure*5;
+  const accessScore=access*5;
+  const score=Math.round((sizeScore+growthScore+competitionScore+regulationScore+infrastructureScore+accessScore)*10)/10;
+  markets.push({country,industry,size,growth,competition,regulation,infrastructure,access,score});
+ }
+ const rows=markets.map(m=>'<tr><th>'+gbrEscape(m.country)+'</th><td>'+gbrEscape(m.industry)+'</td><td>$'+m.size.toLocaleString('en-US')+'</td><td>'+m.growth.toFixed(1)+'%</td><td>'+m.score.toFixed(1)+'/100</td></tr>').join('');
+ const a=markets[0],b=markets[1],sameIndustry=a.industry===b.industry;
+ let priority=a.score===b.score?'ਦੋਵਾਂ ਮਾਰਕੀਟਾਂ ਦਾ score ਬਰਾਬਰ ਹੈ':a.score>b.score?gbrEscape(a.country):gbrEscape(b.country);
+ out.innerHTML='<h4>Global Market Comparison</h4><div style="overflow-x:auto"><table><thead><tr><th>ਮਾਰਕੀਟ</th><th>ਉਦਯੋਗ</th><th>Market size (USD)</th><th>Growth</th><th>Opportunity score</th></tr></thead><tbody>'+rows+'</tbody></table></div><p>ਮੌਜੂਦਾ ਦਾਖ਼ਲ ਕੀਤੇ ਅਨੁਮਾਨਾਂ ਅਨੁਸਾਰ ਵੱਧ ਸਕੋਰ ਵਾਲੀ ਮਾਰਕੀਟ: <strong>'+priority+'</strong></p><p>'+(!sameIndustry?'ਚੇਤਾਵਨੀ: ਦੋਵਾਂ ਮਾਰਕੀਟਾਂ ਦੇ ਉਦਯੋਗ ਵੱਖਰੇ ਹਨ; score ਦੀ ਸਿੱਧੀ ਤੁਲਨਾ ਸਾਵਧਾਨੀ ਨਾਲ ਕਰੋ।':'ਦੋਵਾਂ ਮਾਰਕੀਟਾਂ ਲਈ ਉਦਯੋਗ ਇੱਕੋ ਹੈ।')+'</p><p class="sub">Score ਵਿੱਚ market size 20%, growth 25%, competition 15%, regulation 15%, infrastructure 15% ਅਤੇ access 15% ਭਾਰ ਰੱਖਦੇ ਹਨ। ਇਹ heuristic ਹੈ, validated forecasting model ਨਹੀਂ।</p>';
+}
+function globalBusinessReset(){
+ ['A','B'].forEach(x=>{
+  document.getElementById('gbrCountry'+x).value='';
+  document.getElementById('gbrSize'+x).value='';
+  document.getElementById('gbrGrowth'+x).value='';
+  ['Competition','Regulation','Infrastructure','Access'].forEach(k=>document.getElementById('gbr'+k+x).value='3');
+  document.getElementById('gbrIndustry'+x).selectedIndex=0;
+ });
+ document.getElementById('globalBusinessResult').textContent='ਦੋ ਮਾਰਕੀਟਾਂ ਦੇ ਅੰਕੜੇ ਭਰ ਕੇ ਤੁਲਨਾ ਕਰੋ।';
+}
+
 function companyFinancialCompare(){
  const out=document.getElementById('companyFinancialResult'),companies=[];
  for(const x of ['A','B']){

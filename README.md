@@ -154,3 +154,10 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Compares two user-entered company profiles using revenue, net profit, profit margin, debt, cash, and current ratio.
 - Validates numeric inputs, safely escapes company names in the report, and provides a side-by-side table with simple comparative indicators.
 - This is not a credit rating, audit, valuation, or investment recommendation. Use comparable reporting periods and audited statements; sector context and cash-flow quality matter.
+
+
+## Global Business & Industry Research Centre
+
+- Compares two user-entered country/industry market profiles using market size, expected growth, competition, regulatory complexity, infrastructure readiness, and market/trade access.
+- Produces a transparent heuristic opportunity score and flags when the selected industries differ. It does not fetch live company or country statistics and is not a validated forecast.
+- Includes official research links for World Bank Open Data, UNIDO industrial statistics, UN Comtrade, WTO trade statistics, and IMF data. Users must verify current data, tariffs, tax, licensing, sanctions, currency, and local legal requirements independently.

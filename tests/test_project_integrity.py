@@ -136,6 +136,14 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn("file.size>8*1024*1024", self.source)
         self.assertIn("pdf.numPages>8", self.source)
 
+    def test_language_switch_persists_and_has_safe_fallback(self):
+        source = HTML.read_text(encoding="utf-8")
+        self.assertIn("function applySmartLanguage(lang)", source)
+        self.assertIn("smartSevaLanguage", source)
+        self.assertIn("applySmartLanguage(saved)", source)
+        self.assertIn("chosen==='hi'?el.dataset.pa:el.dataset.en", source)
+        self.assertIn("सेवा खोजें", source)
+
     def test_no_common_secret_assignment_in_frontend(self):
         patterns = [
             r"(?i)sk-[A-Za-z0-9_-]{20,}",

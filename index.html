@@ -735,6 +735,37 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <label for="entTeam">ਕਰਮਚਾਰੀਆਂ ਦੀ ਗਿਣਤੀ (ਅੰਦਾਜ਼ਨ)</label><input id="entTeam" type="number" min="0" max="10000000" placeholder="ਜਿਵੇਂ 250">
 <button class="btn" type="button" onclick="entBuildPlan()">Growth Plan ਬਣਾਓ</button><div id="entPlanOut" class="result" aria-live="polite"></div></div>
 <div class="tool"><h3>📊 Enterprise KPI Planner</h3><label for="entKpiName">KPI / ਮਾਪਦੰਡ</label><input id="entKpiName" maxlength="100" placeholder="ਜਿਵੇਂ Monthly Sales"><label for="entKpiTarget">ਟੀਚਾ</label><input id="entKpiTarget" type="number" placeholder="ਜਿਵੇਂ 100000"><label for="entKpiActual">ਮੌਜੂਦਾ ਨਤੀਜਾ</label><input id="entKpiActual" type="number" placeholder="ਜਿਵੇਂ 75000"><button class="btn" type="button" onclick="entCalcKpi()">Progress ਕੱਢੋ</button><div id="entKpiOut" class="result" aria-live="polite"></div></div>
+<div class="tool" id="company-intelligence-analysis">
+<h3>📊 Company Performance, Risk & Growth Analysis</h3>
+<p class="sub">ਆਪਣੇ business ਦੇ ਪਿਛਲੇ ਅਤੇ ਮੌਜੂਦਾ ਅੰਕੜੇ ਭਰੋ। ਇਹ local calculation ਹੈ; ਕੋਈ company database ਜਾਂ live financial feed ਨਹੀਂ।</p>
+<div class="grid">
+<div>
+<h4>1. Performance Analysis</h4>
+<label for="ciPrevRevenue">ਪਿਛਲੀ ਮਿਆਦ ਦੀ ਆਮਦਨ (₹)</label><input id="ciPrevRevenue" type="number" min="0" max="100000000000" step="0.01">
+<label for="ciCurrentRevenue">ਮੌਜੂਦਾ ਮਿਆਦ ਦੀ ਆਮਦਨ (₹)</label><input id="ciCurrentRevenue" type="number" min="0" max="100000000000" step="0.01">
+<label for="ciPrevProfit">ਪਿਛਲੀ ਮਿਆਦ ਦਾ ਨਫ਼ਾ (₹)</label><input id="ciPrevProfit" type="number" min="-100000000000" max="100000000000" step="0.01">
+<label for="ciCurrentProfit">ਮੌਜੂਦਾ ਮਿਆਦ ਦਾ ਨਫ਼ਾ (₹)</label><input id="ciCurrentProfit" type="number" min="-100000000000" max="100000000000" step="0.01">
+</div>
+<div>
+<h4>2. Business Risk Assessment</h4>
+<p class="sub">ਹਰ ਖੇਤਰ ਲਈ ਆਪਣੇ ਅਨੁਸਾਰ ਜੋਖਮ ਚੁਣੋ।</p>
+<label for="ciCashRisk">Cash flow / ਨਕਦੀ ਜੋਖਮ</label><select id="ciCashRisk"><option value="0">ਘੱਟ</option><option value="1" selected>ਦਰਮਿਆਨਾ</option><option value="2">ਉੱਚਾ</option></select>
+<label for="ciDebtRisk">ਕਰਜ਼ਾ / EMI ਜੋਖਮ</label><select id="ciDebtRisk"><option value="0">ਘੱਟ</option><option value="1" selected>ਦਰਮਿਆਨਾ</option><option value="2">ਉੱਚਾ</option></select>
+<label for="ciMarketRisk">Market / ਗਾਹਕ ਮੰਗ ਜੋਖਮ</label><select id="ciMarketRisk"><option value="0">ਘੱਟ</option><option value="1" selected>ਦਰਮਿਆਨਾ</option><option value="2">ਉੱਚਾ</option></select>
+<label for="ciSupplyRisk">Supplier / ਸਪਲਾਈ ਜੋਖਮ</label><select id="ciSupplyRisk"><option value="0">ਘੱਟ</option><option value="1" selected>ਦਰਮਿਆਨਾ</option><option value="2">ਉੱਚਾ</option></select>
+<label for="ciComplianceRisk">Legal / Compliance ਜੋਖਮ</label><select id="ciComplianceRisk"><option value="0">ਘੱਟ</option><option value="1" selected>ਦਰਮਿਆਨਾ</option><option value="2">ਉੱਚਾ</option></select>
+</div>
+<div>
+<h4>3. Growth Opportunity Analysis</h4>
+<label for="ciTargetRevenue">ਅਗਲੀ ਮਿਆਦ ਦਾ ਆਮਦਨ ਟੀਚਾ (₹)</label><input id="ciTargetRevenue" type="number" min="0" max="100000000000" step="0.01">
+<label for="ciMonthlyGrowth">ਅੰਦਾਜ਼ਿਤ ਮਹੀਨਾਵਾਰ ਵਾਧਾ (%)</label><input id="ciMonthlyGrowth" type="number" min="0" max="100" step="0.1" value="3">
+<label for="ciGrowthInvestment">ਵਾਧੇ ਲਈ ਨਿਵੇਸ਼ ਬਜਟ (₹)</label><input id="ciGrowthInvestment" type="number" min="0" max="100000000000" step="0.01" value="0">
+</div>
+</div>
+<div class="utility-actions" style="margin-top:12px"><button class="btn" type="button" onclick="companyIntelligenceAnalyse()">ਪੂਰਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ</button><button class="utility-btn" type="button" onclick="companyIntelligenceReset()">ਸਾਫ਼ ਕਰੋ</button></div>
+<div id="companyIntelligenceResult" class="result" role="status" aria-live="polite"></div>
+<div class="notice" style="margin-top:12px">ਨਤੀਜੇ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਭਰੇ ਅੰਕੜਿਆਂ ਅਤੇ self-assessment ਉੱਤੇ ਆਧਾਰਿਤ ਹਨ। ਇਹ audit, credit rating, legal compliance opinion ਜਾਂ ਨਿਵੇਸ਼ ਸਲਾਹ ਨਹੀਂ।</div>
+</div>
 <div class="tool"><h3>🛡️ Enterprise Readiness Checklist</h3>
 <label><input type="checkbox"> Governance, roles ਅਤੇ approval matrix</label><br><label><input type="checkbox"> Finance controls ਅਤੇ audit trail</label><br><label><input type="checkbox"> HR policies ਅਤੇ employee safety</label><br><label><input type="checkbox"> Data privacy ਅਤੇ cybersecurity plan</label><br><label><input type="checkbox"> Vendor / supply-chain risk review</label><br><label><input type="checkbox"> Business continuity ਅਤੇ disaster recovery</label><br><label><input type="checkbox"> Applicable licences, tax ਅਤੇ legal compliance verify</label><br><label><input type="checkbox"> Customer feedback ਅਤੇ quality process</label></div>
 </div>
@@ -2594,6 +2625,38 @@ function farmCalculate(){
  document.getElementById('farmResult').innerHTML='<h3>'+crop+' — ਨਤੀਜਾ</h3><p>ਕੁੱਲ ਉਪਜ: <strong>'+quintals.toLocaleString('en-IN',{maximumFractionDigits:2})+' ਕੁਇੰਟਲ</strong></p><p>ਕੁੱਲ ਵਿਕਰੀ ਆਮਦਨ: <strong>'+farmMoney(revenue)+'</strong></p><p>ਕੁੱਲ ਅੰਦਾਜ਼ਿਤ ਖਰਚਾ: <strong>'+farmMoney(cost)+'</strong></p><p>'+status+': <strong>'+farmMoney(Math.abs(net))+'</strong></p><p>Break-even ਭਾਅ: <strong>'+farmMoney(breakEven)+' ਪ੍ਰਤੀ ਕੁਇੰਟਲ</strong></p>';
 }
 function farmReset(){['farmCropName','farmArea','farmYield','farmPrice','farmInputCost','farmLabourCost','farmOtherCost'].forEach((id)=>{const el=document.getElementById(id);if(el)el.value=id==='farmArea'?'1':(['farmLabourCost','farmOtherCost'].includes(id)?'0':'');});document.getElementById('farmResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ ਹਿਸਾਬ ਕਰੋ।';}
+
+
+function companyIntelligenceMoney(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);}
+function companyIntelligenceAnalyse(){
+ const ids=['ciPrevRevenue','ciCurrentRevenue','ciPrevProfit','ciCurrentProfit','ciTargetRevenue','ciMonthlyGrowth','ciGrowthInvestment'];
+ const values=ids.map(id=>Number(document.getElementById(id).value));
+ const out=document.getElementById('companyIntelligenceResult');
+ const max=1e11;
+ if(values.some((v,i)=>!Number.isFinite(v)||Math.abs(v)>max||(i!==2&&i!==3&&v<0))||values[5]<0||values[5]>100){
+  out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਅੰਕ ਭਰੋ। ਆਮਦਨ/ਬਜਟ ਨਕਾਰਾਤਮਕ ਨਹੀਂ ਹੋ ਸਕਦੇ ਅਤੇ ਮਹੀਨਾਵਾਰ ਵਾਧਾ 0–100% ਹੋਵੇ।';return;
+ }
+ const [prevRev,currentRev,prevProfit,currentProfit,target,growth,budget]=values;
+ const riskIds=['ciCashRisk','ciDebtRisk','ciMarketRisk','ciSupplyRisk','ciComplianceRisk'];
+ const riskNames=['ਨਕਦੀ ਪ੍ਰਵਾਹ','ਕਰਜ਼ਾ / EMI','Market / ਗਾਹਕ ਮੰਗ','Supplier / ਸਪਲਾਈ','Legal / Compliance'];
+ const riskValues=riskIds.map(id=>Number(document.getElementById(id).value));
+ if(riskValues.some(v=>![0,1,2].includes(v))){out.textContent='Risk assessment ਲਈ ਸਹੀ ਚੋਣ ਕਰੋ।';return;}
+ const score=riskValues.reduce((a,b)=>a+b,0),riskLevel=score>=7?'ਉੱਚਾ':score>=4?'ਦਰਮਿਆਨਾ':'ਘੱਟ';
+ const revenueGrowth=prevRev>0?(currentRev-prevRev)/prevRev*100:null;
+ const prevMargin=prevRev>0?prevProfit/prevRev*100:null;
+ const currentMargin=currentRev>0?currentProfit/currentRev*100:null;
+ const gap=target-currentRev;
+ let months='ਟੀਚਾ ਪੂਰਾ ਜਾਂ ਪਾਰ ਹੈ';
+ if(gap>0){if(growth===0)months='ਵਾਧਾ 0% ਹੈ—ਇਸ ਰਫ਼ਤਾਰ ਨਾਲ ਟੀਚਾ ਨਹੀਂ ਪਹੁੰਚੇਗਾ';else months=Math.ceil(Math.log(target/currentRev)/Math.log(1+growth/100))+' ਮਹੀਨੇ (ਸਿਧਾਂਤਕ ਅੰਦਾਜ਼ਾ)';}
+ const riskRows=riskNames.map((name,i)=>'<li>'+name+': <strong>'+['ਘੱਟ','ਦਰਮਿਆਨਾ','ਉੱਚਾ'][riskValues[i]]+'</strong></li>').join('');
+ out.innerHTML='<h4>Company Intelligence Report</h4><p>ਆਮਦਨ ਵਿੱਚ ਬਦਲਾਅ: <strong>'+(revenueGrowth===null?'ਪਿਛਲੀ ਆਮਦਨ 0 ਹੋਣ ਕਰਕੇ ਨਹੀਂ ਕੱਢਿਆ ਜਾ ਸਕਦਾ':revenueGrowth.toFixed(2)+'%')+'</strong></p><p>ਪਿਛਲਾ profit margin: <strong>'+(prevMargin===null?'N/A':prevMargin.toFixed(2)+'%')+'</strong></p><p>ਮੌਜੂਦਾ profit margin: <strong>'+(currentMargin===null?'N/A':currentMargin.toFixed(2)+'%')+'</strong></p><hr><p>ਕੁੱਲ risk score: <strong>'+score+'/10 — '+riskLevel+'</strong></p><ul>'+riskRows+'</ul><p>ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਉੱਚੇ ਜੋਖਮ ਵਾਲੇ ਖੇਤਰਾਂ ਲਈ ਜ਼ਿੰਮੇਵਾਰ ਵਿਅਕਤੀ, ਰੋਕਥਾਮ ਕਦਮ ਅਤੇ review date ਤੈਅ ਕਰੋ।</p><hr><p>ਟੀਚੇ ਤੱਕ ਬਾਕੀ ਆਮਦਨ: <strong>'+companyIntelligenceMoney(Math.max(0,gap))+'</strong></p><p>ਅੰਦਾਜ਼ਿਤ ਸਮਾਂ: <strong>'+(currentRev>0?months:'ਮੌਜੂਦਾ ਆਮਦਨ 0 ਹੈ; growth projection ਲਈ positive base ਲੋੜੀਂਦਾ ਹੈ')+'</strong></p><p>ਵਾਧੇ ਲਈ ਦਰਜ ਬਜਟ: <strong>'+companyIntelligenceMoney(budget)+'</strong></p><p class="sub">Projection ਵਿੱਚ ਸਥਿਰ ਮਹੀਨਾਵਾਰ compound growth ਮੰਨਿਆ ਗਿਆ ਹੈ; ਮੌਸਮੀਅਤ, ਮੁਕਾਬਲਾ, ਮਹਿੰਗਾਈ ਅਤੇ cash constraints ਸ਼ਾਮਲ ਨਹੀਂ।</p>';
+}
+function companyIntelligenceReset(){
+ ['ciPrevRevenue','ciCurrentRevenue','ciPrevProfit','ciCurrentProfit','ciTargetRevenue','ciGrowthInvestment'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('ciMonthlyGrowth').value='3';
+ ['ciCashRisk','ciDebtRisk','ciMarketRisk','ciSupplyRisk','ciComplianceRisk'].forEach(id=>document.getElementById(id).value='1');
+ document.getElementById('companyIntelligenceResult').textContent='ਕੰਪਨੀ ਦੇ ਅੰਕੜੇ ਭਰ ਕੇ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ।';
+}
 
 function businessCashMoney(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);}
 function businessCashflowCalculate(){

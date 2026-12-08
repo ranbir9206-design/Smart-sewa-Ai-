@@ -15,7 +15,18 @@ India-first multilingual digital support platform for employees, families, stude
 - Fun, quizzes and future-technology learning
 - Searchable service cards, quick-access dashboard and dark mode
 - Date and duration calculator
-- PWA manifest and service-worker support for eligible HTTPS hosting
+- PWA manifest and service-worker support for eligible HTTPS hosting\n- Global Innovation Lab with a local idea-to-blueprint workflow
+- SMART Future Research Hub with local idea capture and TXT export
+- SMART MIND research roadmap for responsible brain–computer interface exploration
+- SMART SPACE research roadmap for future lunar and Martian settlement
+- SMART Research Brief Builder for recording user-provided source notes and open questions
+
+
+## Innovation and future-research status
+
+The Innovation Lab and Research Brief Builder are planning and record-keeping tools. They do not currently perform autonomous web research, verify source documents, prove novelty or generate validated engineering designs.
+
+SMART MIND and SMART SPACE are research roadmaps, not implemented brain–computer interface, medical, spacecraft or space-habitat technologies. User-entered idea records are stored locally in the browser on that device unless the user exports them.
 
 ## AI connection and deployment
 

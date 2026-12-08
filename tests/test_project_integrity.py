@@ -44,8 +44,14 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('function mfCalculateRevenueMix()', self.source)
         self.assertIn('function mfResetRevenueMix()', self.source)
         self.assertIn('id="mfRevenueMixResult" class="result" role="status" aria-live="polite"', self.source)
-        self.assertIn('const breakEven=retention>0?totalCost/retention:null', self.source)
+        self.assertIn('breakEven=retention>0?totalCost/retention:null', self.source)
         self.assertIn('Streaming / digital revenue', self.source)
+    def test_smart_revision_and_mock_score_tools_validate_inputs(self):
+        self.assertIn('id="smart-revision-mock-centre"', self.source)
+        self.assertIn('function makeRevisionSchedule()', self.source)
+        self.assertIn('function calculateMockScore()', self.source)
+        self.assertIn('correct+wrong!==attempt', self.source)
+        self.assertIn('id="mockScoreResult" class="result" role="status" aria-live="polite"', self.source)
     def test_html_is_present_and_nonempty(self):
         self.assertTrue(HTML.exists())
         self.assertGreater(len(self.source), 10000)

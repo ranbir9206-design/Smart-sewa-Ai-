@@ -362,6 +362,38 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
+
+<section id="rule-circular-comparison" style="margin-top:24px" aria-labelledby="ruleCompareTitle">
+<div class="tool">
+<h2 id="ruleCompareTitle">⚖️ SMART AI — Rule & Circular Comparison Engine</h2>
+<p class="sub">ਪੁਰਾਣੇ ਅਤੇ ਨਵੇਂ ਸਰਕੂਲਰ/ਨਿਯਮਾਂ ਦਾ ਟੈਕਸਟ ਪੇਸਟ ਕਰੋ। AI ਬਦਲਾਅ, ਨਵੇਂ ਲਾਭ, ਹਟਾਈਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਅਸਪਸ਼ਟ ਗੱਲਾਂ ਦੀ ਤੁਲਨਾ ਕਰੇਗਾ।</p>
+<div class="grid">
+<div class="card">
+<label for="rcOldName">ਪੁਰਾਣੇ ਦਸਤਾਵੇਜ਼ ਦਾ ਨਾਮ</label>
+<input id="rcOldName" maxlength="160" placeholder="ਪੁਰਾਣਾ ਸਰਕੂਲਰ / ਨੋਟੀਫਿਕੇਸ਼ਨ">
+<label for="rcOldText">ਪੁਰਾਣੇ ਨਿਯਮ ਦਾ ਟੈਕਸਟ</label>
+<textarea id="rcOldText" rows="9" maxlength="22000" placeholder="ਪੁਰਾਣੇ ਸਰਕੂਲਰ ਦਾ ਟੈਕਸਟ ਪੇਸਟ ਕਰੋ"></textarea>
+</div>
+<div class="card">
+<label for="rcNewName">ਨਵੇਂ ਦਸਤਾਵੇਜ਼ ਦਾ ਨਾਮ</label>
+<input id="rcNewName" maxlength="160" placeholder="ਨਵਾਂ ਸਰਕੂਲਰ / ਨੋਟੀਫਿਕੇਸ਼ਨ">
+<label for="rcNewText">ਨਵੇਂ ਨਿਯਮ ਦਾ ਟੈਕਸਟ</label>
+<textarea id="rcNewText" rows="9" maxlength="22000" placeholder="ਨਵੇਂ ਸਰਕੂਲਰ ਦਾ ਟੈਕਸਟ ਪੇਸਟ ਕਰੋ"></textarea>
+</div>
+</div>
+<div class="card">
+<label for="rcFocus">ਤੁਲਨਾ ਕਿਸ ਪੱਖੋਂ ਕਰਨੀ ਹੈ?</label>
+<input id="rcFocus" maxlength="1000" placeholder="ਜਿਵੇਂ ਕਰਮਚਾਰੀਆਂ ਦੇ ਲਾਭ, ਯੋਗਤਾ, ਤਨਖਾਹ, ਛੁੱਟੀ ਜਾਂ ਲਾਗੂ ਹੋਣ ਦੀ ਮਿਤੀ">
+<label for="rcLanguage">ਜਵਾਬ ਦੀ ਭਾਸ਼ਾ</label>
+<select id="rcLanguage"><option value="pa">ਪੰਜਾਬੀ</option><option value="hi">ਹਿੰਦੀ</option><option value="en">English</option></select>
+<button class="btn" id="rcRun" type="button" onclick="rcCompare()">ਦੋਵੇਂ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ</button>
+<p id="rcStatus" class="sub" aria-live="polite"></p>
+<div id="rcAnswer" class="result" style="white-space:pre-wrap;display:none" aria-live="polite"></div>
+</div>
+<p class="sub">ਦੋਵੇਂ ਟੈਕਸਟ AI ਸੇਵਾ ਨੂੰ ਭੇਜੇ ਜਾਣਗੇ। Aadhaar, PAN, ਬੈਂਕ ਵੇਰਵੇ, OTP, ਪਾਸਵਰਡ ਜਾਂ ਗੁਪਤ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਨਾ ਪਾਓ। ਨਤੀਜਾ ਮੂਲ ਨਿਯਮਾਂ ਦੀ ਥਾਂ ਨਹੀਂ ਲੈਂਦਾ; ਲਾਗੂ ਹੋਣ ਦੀ ਮਿਤੀ, ਸੋਧ/ਰੱਦ ਕਰਨ ਵਾਲੀਆਂ ਧਾਰਾਵਾਂ ਅਤੇ ਅਧਿਕਾਰਤ ਕਾਪੀ ਜ਼ਰੂਰ ਜਾਂਚੋ।</p>
+</div>
+</section>
+
 <section id="record-centre"><h2>🗂️ Personal Document & Record Centre</h2>
 <p class="sub">ਆਪਣੇ ਮਹੱਤਵਪੂਰਨ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਸੂਚੀ, ਜਾਰੀ ਹੋਣ ਦੀ ਤਾਰੀਖ ਅਤੇ ਮਿਆਦ ਖਤਮ ਹੋਣ ਦੀ ਤਾਰੀਖ ਦਾ ਰਿਕਾਰਡ ਰੱਖੋ।</p>
 <div class="tool"><div class="row">
@@ -2066,6 +2098,23 @@ async function diExtractPdf(){
   status.textContent='ਪੜ੍ਹਨਾ ਪੂਰਾ। '+pdf.numPages+' ਪੰਨੇ ਪ੍ਰੋਸੈਸ ਕੀਤੇ। ਕਿਰਪਾ ਕਰਕੇ ਟੈਕਸਟ ਦੀ ਜਾਂਚ ਕਰੋ।';
  }catch(error){status.textContent=error.message||'PDF ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।';}
  finally{if(worker){try{await worker.terminate();}catch(e){}}button.disabled=false;}
+}
+async function rcCompare(){
+ const oldText=document.getElementById('rcOldText').value.trim(),newText=document.getElementById('rcNewText').value.trim();
+ const oldName=document.getElementById('rcOldName').value.trim(),newName=document.getElementById('rcNewName').value.trim();
+ const focus=document.getElementById('rcFocus').value.trim(),language=document.getElementById('rcLanguage').value;
+ const status=document.getElementById('rcStatus'),box=document.getElementById('rcAnswer'),button=document.getElementById('rcRun');
+ box.style.display='none';box.textContent='';
+ if(oldText.length<80||newText.length<80){status.textContent='ਦੋਵੇਂ ਦਸਤਾਵੇਜ਼ਾਂ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ 80-80 ਅੱਖਰਾਂ ਦਾ ਟੈਕਸਟ ਪਾਓ।';return;}
+ button.disabled=true;status.textContent='ਦੋਵੇਂ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਤੁਲਨਾ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ…';
+ try{
+  const response=await fetch('/api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({old_text:oldText,new_text:newText,old_name:oldName,new_name:newName,focus,language})});
+  let data={};try{data=await response.json();}catch(e){}
+  if(!response.ok||data.status!=='compared'){status.textContent=data.error||('ਤੁਲਨਾ ਪੂਰੀ ਨਹੀਂ ਹੋਈ (HTTP '+response.status+').');return;}
+  box.textContent=data.comparison+'\n\n---\nਨੋਟ: ਅਸਲ ਅਧਿਕਾਰਤ ਦਸਤਾਵੇਜ਼ ਅਤੇ ਲਾਗੂ ਹੋਣ ਦੀਆਂ ਤਾਰੀਖਾਂ ਮਨੁੱਖੀ ਤੌਰ ’ਤੇ verify ਕਰੋ।';box.style.display='block';
+  status.textContent='ਤੁਲਨਾ ਤਿਆਰ ਹੈ। ਦੋਵੇਂ ਟੈਕਸਟ ਦੇ '+(data.characters_received||0)+' ਅੱਖਰ ਵੇਖੇ ਗਏ।';
+ }catch(e){status.textContent='Network ਜਾਂ deployment ਸਮੱਸਿਆ। /api/compare route ਦੀ ਉਪਲਬਧਤਾ ਜਾਂਚੋ।';}
+ finally{button.disabled=false;}
 }
 async function diAnalyseDocument(){
  const name=document.getElementById('diDocName').value.trim();

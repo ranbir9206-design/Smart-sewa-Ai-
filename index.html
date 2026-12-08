@@ -2299,6 +2299,43 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <li><a href="https://egazette.gov.in/" target="_blank" rel="noopener noreferrer">e-Gazette of India</a></li>
 </ul>
 <p class="sub">ਕਾਨੂੰਨ jurisdiction, facts ਅਤੇ amendments ਅਨੁਸਾਰ ਬਦਲਦਾ ਹੈ। Deadline/limitation ਸਿਰਫ਼ ਤੁਹਾਡੇ ਵੱਲੋਂ ਭਰੀ ਮਿਤੀ ਦੀ ਯਾਦ ਦਿਵਾਉਂਦੀ ਹੈ—ਇਹ ਕਾਨੂੰਨੀ calculation ਜਾਂ filing advice ਨਹੀਂ। Official court status, orders, latest legislation ਅਤੇ local rules ਖੁਦ verify ਕਰੋ; urgent deadlines ਲਈ qualified lawyer/legal aid ਨਾਲ ਤੁਰੰਤ ਸੰਪਰਕ ਕਰੋ।</p></section>
+<section class="card" id="global-agriculture-dairy-livestock-food-processing-centre"><h2>🌾 Global Agriculture, Dairy, Livestock & Food Processing Centre</h2><p>Farm crop economics, dairy herd production, livestock cost planning ਅਤੇ food-processing batch estimates. ਇਹ user-entered figures ਉੱਤੇ ਆਧਾਰਿਤ planning calculator ਹੈ—agronomy, veterinary treatment, food-safety approval ਜਾਂ market-price feed ਨਹੀਂ।</p>
+<h3>1. Farm & Crop Profit Planner</h3><div class="grid">
+<label>Crop name<input id="agCrop" maxlength="100" placeholder="e.g. Wheat"></label>
+<label>Farm area (acres)<input id="agArea" type="number" min="0" max="1000000" step="0.01" value="5"></label>
+<label>Expected yield (kg/acre)<input id="agYield" type="number" min="0" max="1000000" value="4500"></label>
+<label>Sale price (₹/quintal)<input id="agPrice" type="number" min="0" max="100000000" value="2500"></label>
+<label>Input cost per acre (₹)<input id="agInputCost" type="number" min="0" max="100000000" value="18000"></label>
+<label>Labour, transport & other total cost (₹)<input id="agOtherCost" type="number" min="0" max="100000000000" value="15000"></label>
+</div>
+<h3>2. Dairy & Livestock Production Planner</h3><div class="grid">
+<label>Number of milking animals<input id="agAnimals" type="number" min="0" max="1000000" value="10"></label>
+<label>Average milk per animal per day (litres)<input id="agMilk" type="number" min="0" max="1000" step="0.1" value="8"></label>
+<label>Milk sale price (₹/litre)<input id="agMilkPrice" type="number" min="0" max="100000" step="0.01" value="40"></label>
+<label>Production days<input id="agDays" type="number" min="0" max="366" value="30"></label>
+<label>Daily feed cost per animal (₹)<input id="agFeed" type="number" min="0" max="100000" step="0.01" value="180"></label>
+<label>Veterinary, labour & other dairy cost (₹ for period)<input id="agDairyOther" type="number" min="0" max="100000000000" value="10000"></label>
+</div>
+<h3>3. Food Processing Batch Planner</h3><div class="grid">
+<label>Raw material quantity (kg)<input id="agRaw" type="number" min="0" max="100000000" step="0.01" value="1000"></label>
+<label>Usable product yield (%)<input id="agProcessYield" type="number" min="0" max="100" step="0.1" value="85"></label>
+<label>Processed product sale price (₹/kg)<input id="agProductPrice" type="number" min="0" max="100000000" step="0.01" value="60"></label>
+<label>Raw material cost (₹)<input id="agRawCost" type="number" min="0" max="100000000000" value="30000"></label>
+<label>Processing, packaging & labour cost (₹)<input id="agProcessCost" type="number" min="0" max="100000000000" value="12000"></label>
+<label>Other batch expenses (₹)<input id="agBatchOther" type="number" min="0" max="100000000000" value="3000"></label>
+</div>
+<p><button type="button" onclick="agAnalyse()">Calculate agriculture & food business estimates</button> <button type="button" onclick="agReset()">Reset</button></p><div id="agResult" class="result" role="status" aria-live="polite">ਆਪਣੇ ਅੰਕੜੇ ਭਰ ਕੇ farm, dairy ਅਤੇ processing report ਬਣਾਓ।</div>
+<h3>Official agriculture, animal husbandry & food resources</h3><ul>
+<li><a href="https://agricoop.gov.in/" target="_blank" rel="noopener noreferrer">Department of Agriculture & Farmers Welfare</a></li>
+<li><a href="https://agmarknet.gov.in/" target="_blank" rel="noopener noreferrer">AGMARKNET — market information</a></li>
+<li><a href="https://www.icar.gov.in/" target="_blank" rel="noopener noreferrer">ICAR — agricultural research</a></li>
+<li><a href="https://dahd.gov.in/" target="_blank" rel="noopener noreferrer">Department of Animal Husbandry & Dairying</a></li>
+<li><a href="https://www.nddb.coop/" target="_blank" rel="noopener noreferrer">National Dairy Development Board</a></li>
+<li><a href="https://www.fssai.gov.in/" target="_blank" rel="noopener noreferrer">FSSAI — food safety and licensing</a></li>
+<li><a href="https://mofpi.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Food Processing Industries</a></li>
+<li><a href="https://www.pau.edu/" target="_blank" rel="noopener noreferrer">Punjab Agricultural University</a></li>
+</ul>
+<p class="sub">All calculations are indicative and exclude taxes, financing, depreciation, spoilage, seasonal yield variation and contract-specific deductions unless entered. Milk yield, feed ration, animal health, crop inputs and processing yields must be checked with qualified local experts. Food businesses must verify applicable FSSAI licensing, hygiene, labelling and local requirements. No live mandi prices, weather, soil, veterinary records, sensors or food-supply APIs are connected.</p></section>
 <script>
 
 
@@ -2853,6 +2890,20 @@ function lawAnalyse(){
  out.textContent=report.join('\n');out.style.display='block';
 }
 function lawReset(){['lawMatterType','lawJurisdiction','lawForum','lawNextDate','lawDeadline','lawResearchTopic'].forEach(id=>document.getElementById(id).value='');[['lawMilestonesDone',0],['lawMilestonesTotal',5],['lawBudget',0],['lawSpent',0],['lawIdentityDocs',0],['lawOrdersDocs',0],['lawEvidence',0],['lawChronology',0]].forEach(([id,v])=>document.getElementById(id).value=v);document.getElementById('lawStage').selectedIndex=0;document.getElementById('lawSourceCountry').value='India';document.getElementById('lawReviewed').checked=false;document.getElementById('lawRulesVerified').checked=false;const out=document.getElementById('lawResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ legal matter report ਬਣਾਓ।';out.style.display='none';}
+
+function agAnalyse(){
+ const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('agResult');
+ const ids=['agArea','agYield','agPrice','agInputCost','agOtherCost','agAnimals','agMilk','agMilkPrice','agDays','agFeed','agDairyOther','agRaw','agProcessYield','agProductPrice','agRawCost','agProcessCost','agBatchOther'];
+ for(const id of ids){const e=$(id),v=Number(e.value);if(e.value===''||!Number.isFinite(v)||v<Number(e.min)||v>Number(e.max)){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}}
+ const money=v=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(v);
+ const kg=n('agArea')*n('agYield'),quintals=kg/100, farmRevenue=quintals*n('agPrice'),farmCost=n('agArea')*n('agInputCost')+n('agOtherCost');
+ const milk=n('agAnimals')*n('agMilk')*n('agDays'),milkRevenue=milk*n('agMilkPrice'),dairyCost=n('agAnimals')*n('agFeed')*n('agDays')+n('agDairyOther');
+ const finished=n('agRaw')*n('agProcessYield')/100,processRevenue=finished*n('agProductPrice'),processCost=n('agRawCost')+n('agProcessCost')+n('agBatchOther');
+ const farmProfit=farmRevenue-farmCost,dairyProfit=milkRevenue-dairyCost,processProfit=processRevenue-processCost;
+ const report=['AGRICULTURE, DAIRY & FOOD PROCESSING ESTIMATE','FARM / CROP: '+($('agCrop').value.trim()||'Not entered'),'Harvest estimate: '+kg.toLocaleString('en-IN',{maximumFractionDigits:1})+' kg ('+quintals.toFixed(2)+' quintals)','Crop gross revenue: '+money(farmRevenue),'Crop total entered costs: '+money(farmCost),'Indicative crop net margin: '+money(farmProfit),'DAIRY / LIVESTOCK','Milk production for entered period: '+milk.toLocaleString('en-IN',{maximumFractionDigits:1})+' litres','Milk gross revenue: '+money(milkRevenue),'Feed + other entered dairy costs: '+money(dairyCost),'Indicative dairy net margin: '+money(dairyProfit),'FOOD PROCESSING','Estimated finished product: '+finished.toLocaleString('en-IN',{maximumFractionDigits:1})+' kg','Processing gross revenue: '+money(processRevenue),'Raw material + processing + other costs: '+money(processCost),'Indicative processing net margin: '+money(processProfit),'Combined indicative margin: '+money(farmProfit+dairyProfit+processProfit),'These are separate activity estimates; do not add them if the same raw material, costs or sales are counted in more than one section.'];
+ out.textContent=report.join('\n');out.style.display='block';
+}
+function agReset(){[['agCrop',''],['agArea',0],['agYield',0],['agPrice',0],['agInputCost',0],['agOtherCost',0],['agAnimals',0],['agMilk',0],['agMilkPrice',0],['agDays',0],['agFeed',0],['agDairyOther',0],['agRaw',0],['agProcessYield',0],['agProductPrice',0],['agRawCost',0],['agProcessCost',0],['agBatchOther',0]].forEach(([id,v])=>document.getElementById(id).value=v);const out=document.getElementById('agResult');out.textContent='ਆਪਣੇ ਅੰਕੜੇ ਭਰ ਕੇ farm, dairy ਅਤੇ processing report ਬਣਾਓ।';out.style.display='none';}
 
 </script>
 </body></html>');

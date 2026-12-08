@@ -905,6 +905,19 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <div class="result" id="examPlanResult" aria-live="polite"></div>
 </div>
 
+<div class="tool" id="ai-personal-tutor">
+<h3>🤖 AI Personal Tutor | ਨਿੱਜੀ AI ਅਧਿਆਪਕ</h3>
+<p class="sub">ਆਪਣਾ ਪੱਧਰ, ਵਿਸ਼ਾ ਅਤੇ ਸਵਾਲ ਦਿਓ। ਉਪਲਬਧ ਹੋਣ ’ਤੇ SMART SEVA AI ਤੁਹਾਨੂੰ ਕਦਮ-ਦਰ-ਕਦਮ ਸਮਝਾਏਗਾ।</p>
+<div class="row">
+<div class="field"><label for="tutorLevel">ਪੜ੍ਹਾਈ ਦਾ ਪੱਧਰ</label><select id="tutorLevel"><option>Class 6–8</option><option>Class 9–10</option><option>Class 11–12</option><option>College / University</option><option>Competitive Exam</option><option>Professional Learning</option></select></div>
+<div class="field"><label for="tutorSubject">ਵਿਸ਼ਾ</label><input id="tutorSubject" maxlength="100" placeholder="ਜਿਵੇਂ ਗਣਿਤ, ਵਿਗਿਆਨ, ਇਤਿਹਾਸ"></div>
+<div class="field"><label for="tutorMode">ਸਮਝਾਉਣ ਦਾ ਤਰੀਕਾ</label><select id="tutorMode"><option value="simple">ਸੌਖੀ ਭਾਸ਼ਾ ਅਤੇ ਉਦਾਹਰਨਾਂ</option><option value="step">ਕਦਮ-ਦਰ-ਕਦਮ ਹੱਲ</option><option value="quiz">ਪਹਿਲਾਂ ਸਵਾਲ ਪੁੱਛ ਕੇ ਸਿਖਾਓ</option><option value="exam">ਇਮਤਿਹਾਨ ਲਈ ਸੰਖੇਪ ਨੋਟਸ</option></select></div>
+</div>
+<div class="field" style="margin-top:12px"><label for="tutorQuestion">ਆਪਣਾ ਸਵਾਲ ਜਾਂ Topic ਲਿਖੋ</label><textarea id="tutorQuestion" rows="4" maxlength="1800" placeholder="ਜਿਵੇਂ ਪ੍ਰਕਾਸ਼ ਸੰਸ਼ਲੇਸ਼ਣ ਕੀ ਹੈ? ਇੱਕ ਉਦਾਹਰਨ ਨਾਲ ਸਮਝਾਓ।"></textarea></div>
+<button class="btn" id="tutorAskBtn" type="button" onclick="askPersonalTutor()">AI Tutor ਤੋਂ ਸਿੱਖੋ</button>
+<div class="result" id="tutorResult" role="status" aria-live="polite" style="white-space:pre-wrap"></div>
+<p class="sub">AI ਜਵਾਬਾਂ ਵਿੱਚ ਗਲਤੀ ਹੋ ਸਕਦੀ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਤੱਥ, ਗਣਿਤ ਅਤੇ ਇਮਤਿਹਾਨੀ ਸਿਲੇਬਸ ਨੂੰ ਕਿਤਾਬ ਜਾਂ ਅਧਿਕਾਰਤ ਸਰੋਤ ਨਾਲ ਜਾਂਚੋ। AI Tutor ਲਈ ਸਰਵਰ ਉੱਤੇ /api/chat ਅਤੇ ਲੋੜੀਂਦੀ API configuration ਚਾਲੂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।</p>
+</div>
 <div class="tool" id="smart-revision-mock-centre">
 <h3>🧠 Smart Revision Scheduler & Mock Test Score Tracker</h3>
 <p class="sub">Spaced revision ਲਈ ਅਗਲੀਆਂ ਦੁਹਰਾਈਆਂ ਦੀ ਤਾਰੀਖ ਅਤੇ mock test ਦੀ ਕਾਰਗੁਜ਼ਾਰੀ ਦਾ ਹਿਸਾਬ।</p>
@@ -2621,6 +2634,17 @@ function makeRevisionSchedule(){
  const fmt=d=>d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
  const dates=[0,1,7,30].map(days=>{const d=new Date(base);d.setDate(d.getDate()+days);return d;});
  out.innerHTML='<h4>'+subject.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</h4><ol>'+dates.map((d,i)=>'<li>'+['ਪਹਿਲੀ ਪੜ੍ਹਾਈ','1 ਦਿਨ ਬਾਅਦ','7 ਦਿਨ ਬਾਅਦ','30 ਦਿਨ ਬਾਅਦ'][i]+': <strong>'+fmt(d)+'</strong></li>').join('')+'</ol><p class="sub">ਇਹ ਸੁਝਾਈਆਂ ਮਿਤੀਆਂ ਹਨ; ਆਪਣੀ ਤਿਆਰੀ ਅਨੁਸਾਰ ਬਦਲ ਸਕਦੇ ਹੋ।</p>';
+}
+async function askPersonalTutor(){
+ const level=document.getElementById('tutorLevel').value,subject=document.getElementById('tutorSubject').value.trim(),mode=document.getElementById('tutorMode').value,question=document.getElementById('tutorQuestion').value.trim(),out=document.getElementById('tutorResult'),button=document.getElementById('tutorAskBtn');
+ if(!subject||!question){out.style.display='block';out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਵਿਸ਼ਾ ਅਤੇ ਸਵਾਲ ਦੋਵੇਂ ਲਿਖੋ।';return;}
+ if(question.length>1800){out.style.display='block';out.textContent='ਸਵਾਲ 1800 ਅੱਖਰਾਂ ਤੋਂ ਛੋਟਾ ਰੱਖੋ।';return;}
+ const styles={simple:'ਸੌਖੀ ਭਾਸ਼ਾ ਵਰਤੋ, ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਦੀਆਂ ਉਦਾਹਰਨਾਂ ਦਿਓ ਅਤੇ ਔਖੇ ਸ਼ਬਦ ਸਮਝਾਓ।',step:'ਹੱਲ ਨੂੰ ਛੋਟੇ, ਨੰਬਰਵਾਰ ਕਦਮਾਂ ਵਿੱਚ ਦਿਖਾਓ ਅਤੇ ਹਰ ਕਦਮ ਦਾ ਕਾਰਨ ਦੱਸੋ।',quiz:'ਸਿੱਧਾ ਪੂਰਾ ਜਵਾਬ ਨਾ ਦਿਓ; ਪਹਿਲਾਂ ਇੱਕ ਛੋਟਾ ਸੰਕੇਤ ਅਤੇ ਇੱਕ ਜਾਂਚ-ਸਵਾਲ ਦਿਓ, ਫਿਰ ਸਮਝਾਓ।',exam:'ਇਮਤਿਹਾਨ ਲਈ ਪਰਿਭਾਸ਼ਾ, ਮੁੱਖ ਬਿੰਦੂ, ਉਦਾਹਰਨ ਅਤੇ 3 ਦੁਹਰਾਈ ਸਵਾਲ ਦਿਓ।'};
+ const prompt='Act as a patient educational tutor. Student level: '+level+'. Subject: '+subject+'. Teaching style: '+styles[mode]+' Answer in the selected app language ('+document.getElementById('lang').value+'). Keep explanations age-appropriate, accurate, structured and encouraging. If information is uncertain, say so; never invent syllabus facts. Student question: '+question;
+ button.disabled=true;out.style.display='block';out.textContent='AI Tutor ਜਵਾਬ ਤਿਆਰ ਕਰ ਰਿਹਾ ਹੈ…';
+ try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt,language:document.getElementById('lang').value})});const data=await response.json();if(!response.ok)throw new Error(data.error||'AI ਸੇਵਾ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ।');out.textContent=data.reply||'ਜਵਾਬ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋਇਆ।';}
+ catch(error){out.textContent='AI Tutor ਨਾਲ ਸੰਪਰਕ ਨਹੀਂ ਹੋ ਸਕਿਆ। '+error.message+'\n\nਇਸ ਫੀਚਰ ਲਈ /api/chat backend ਅਤੇ API configuration ਦੀ ਲੋੜ ਹੈ।';}
+ finally{button.disabled=false;}
 }
 function calculateMockScore(){
  const total=Number(document.getElementById('mockTotal').value),attempt=Number(document.getElementById('mockAttempted').value),correct=Number(document.getElementById('mockCorrect').value),wrong=Number(document.getElementById('mockWrong').value),positive=Number(document.getElementById('mockPositive').value),negative=Number(document.getElementById('mockNegative').value),out=document.getElementById('mockScoreResult');

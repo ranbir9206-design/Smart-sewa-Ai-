@@ -300,3 +300,14 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Manual aggregate planning only: does not file grievances, connect to government case systems, decide statutory deadlines, approve budgets or determine service eligibility.
 - Never enter citizen names, addresses, phone numbers, Aadhaar, case documents or other personal/sensitive information. Verify actual deadlines and procedures with the relevant department.
 - The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.
+
+
+## Global Banking, Insurance & Financial Services Centre
+
+- Loan EMI, total repayment and simplified interest estimator.
+- Bank deposit maturity and interest estimator with yearly, half-yearly, quarterly and monthly compounding assumptions.
+- Household income/expense and premium affordability illustration, plus a basic income-years-and-debt life-cover gap model.
+- Official RBI, DICGC, IRDAI, policyholder and NPCI resource links.
+- Estimates only: excludes many product-specific charges, taxes, changing rates, exclusions, underwriting and policy conditions; does not provide regulated financial advice or select products.
+- Never enter account/card numbers, PINs, passwords, OTPs, Aadhaar or policyholder personal data. Verify rates, deposit protection and policy wording with regulated institutions.
+- The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.

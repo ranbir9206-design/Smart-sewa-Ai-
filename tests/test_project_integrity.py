@@ -184,5 +184,23 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertNotIn('caches.match("./index.html")', worker.split('if (!STATIC_ASSET.test(url.pathname)) return;')[1])
 
 
+    def test_pwa_manifest_and_cached_core_assets_are_valid(self):
+        import json
+        manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest.get("name"), "SMART SEVA AI")
+        self.assertEqual(manifest.get("short_name"), "SMART SEVA")
+        self.assertEqual(manifest.get("start_url"), "./")
+        self.assertEqual(manifest.get("display"), "standalone")
+        self.assertIn(manifest.get("lang"), {"pa", "hi", "en"})
+        self.assertTrue(manifest.get("icons"))
+        for icon in manifest["icons"]:
+            icon_path = icon.get("src", "")
+            self.assertTrue(icon_path and (ROOT / icon_path).is_file(), f"Missing PWA icon: {icon_path}")
+        worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+        for asset in ["./", "./index.html", "./manifest.json", "./icon.svg"]:
+            self.assertIn(asset, worker)
+            if asset != "./":
+                self.assertTrue((ROOT / asset.removeprefix("./")).is_file(), f"Missing core asset: {asset}")
+        self.assertIn('rel="manifest" href="manifest.json"', self.source)
 if __name__ == "__main__":
     unittest.main(verbosity=2)

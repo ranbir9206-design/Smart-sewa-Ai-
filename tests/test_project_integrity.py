@@ -43,6 +43,7 @@ class ProjectIntegrityTests(unittest.TestCase):
             "advanced-tech-centre",
             "smart-future-research-hub",
             "employee-service-navigator",
+            "document-intelligence",
         }
         self.assertFalse(required - self.parser.ids,
                          f"Missing section IDs: {sorted(required - self.parser.ids)}")
@@ -53,6 +54,7 @@ class ProjectIntegrityTests(unittest.TestCase):
 
     def test_research_and_chat_routes_exist(self):
         self.assertTrue((ROOT / "functions" / "api" / "research.js").exists())
+        self.assertTrue((ROOT / "functions" / "api" / "document.js").exists())
         self.assertTrue((ROOT / "functions" / "api" / "chat.js").exists())
         self.assertTrue((ROOT / "SMART_CENTRAL_AI_BRAIN.md").exists())
 
@@ -69,6 +71,11 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn("isOfficialCandidate", research)
         self.assertIn("official_sources_count", research)
         self.assertIn("TRUSTED_DOMAIN_SUFFIXES", research)
+        document = (ROOT / "functions" / "api" / "document.js").read_text(encoding="utf-8")
+        self.assertIn("MAX_DOCUMENT_CHARS", document)
+        self.assertIn("arrayBuffer()", document)
+        self.assertIn("untrusted", document)
+        self.assertIn("/api/document", self.source)
 
     def test_no_common_secret_assignment_in_frontend(self):
         patterns = [

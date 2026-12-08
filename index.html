@@ -1967,6 +1967,20 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <label>Energy & overhead (₹)<input id="gmOverhead" type="number" min="0" max="100000000000" value="10000"></label>
 </div><p><button type="button" onclick="gmAnalyse()">Analyze factory plan</button> <button type="button" onclick="gmReset()">Reset</button></p><div id="gmResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ factory analysis ਕਰੋ।</div>
 <h3>Industrial & manufacturing resources</h3><ul><li><a href="https://www.bis.gov.in/" target="_blank" rel="noopener">Bureau of Indian Standards</a></li><li><a href="https://www.dpiit.gov.in/" target="_blank" rel="noopener">DPIIT</a></li><li><a href="https://www.unido.org/" target="_blank" rel="noopener">UNIDO</a></li><li><a href="https://www.iso.org/standards.html" target="_blank" rel="noopener">ISO standards</a></li></ul><p class="sub">ਇਹ planning estimate ਹੈ, certified engineering/quality audit ਨਹੀਂ। Machine safety, electrical compliance, labour rules ਅਤੇ product standards ਮਾਹਿਰਾਂ ਤੋਂ verify ਕਰੋ।</p></section>
+<section class="card" id="global-energy-renewable-centre"><h2>⚡ Global Energy, Electricity & Renewable Power Centre</h2><p>Solar, wind, hydro, battery storage ਅਤੇ energy cost ਦੀ ਮੁੱਢਲੀ ਯੋਜਨਾ ਬਣਾਓ। ਸਾਰੇ ਅੰਕ user-entered estimates ਹਨ।</p>
+<div class="grid">
+<label>Project / Site name<input id="geSite" maxlength="100" placeholder="ਉਦਾਹਰਨ: Factory rooftop solar"></label>
+<label>Energy source<select id="geSource"><option>Solar PV</option><option>Wind</option><option>Hydro</option><option>Grid + Renewable Hybrid</option></select></label>
+<label>Installed capacity (kW)<input id="geCapacity" type="number" min="0" max="100000000" step="0.01" value="10"></label>
+<label>Average generation hours/day<input id="geHours" type="number" min="0" max="24" step="0.1" value="5"></label>
+<label>Performance factor (%)<input id="geFactor" type="number" min="0" max="100" step="0.1" value="80"></label>
+<label>Electricity used per day (kWh)<input id="geDemand" type="number" min="0" max="1000000000" step="0.1" value="35"></label>
+<label>Grid tariff (₹/kWh)<input id="geTariff" type="number" min="0" max="100000" step="0.01" value="8"></label>
+<label>System project cost (₹)<input id="geCost" type="number" min="0" max="100000000000" value="600000"></label>
+<label>Battery usable capacity (kWh)<input id="geBattery" type="number" min="0" max="100000000" step="0.1" value="10"></label>
+<label>Battery round-trip efficiency (%)<input id="geEfficiency" type="number" min="1" max="100" step="0.1" value="90"></label>
+</div><p><button type="button" onclick="geAnalyse()">Calculate energy plan</button> <button type="button" onclick="geReset()">Reset</button></p><div id="geResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ energy estimate ਕਰੋ।</div>
+<h3>Official energy resources</h3><ul><li><a href="https://mnre.gov.in/" target="_blank" rel="noopener">Ministry of New and Renewable Energy (India)</a></li><li><a href="https://cea.nic.in/" target="_blank" rel="noopener">Central Electricity Authority</a></li><li><a href="https://powermin.gov.in/" target="_blank" rel="noopener">Ministry of Power</a></li><li><a href="https://www.iea.org/" target="_blank" rel="noopener">International Energy Agency</a></li><li><a href="https://www.irena.org/" target="_blank" rel="noopener">International Renewable Energy Agency</a></li></ul><p class="sub">ਇਹ indicative planning estimate ਹੈ, guaranteed generation, approved tariff, grid interconnection approval ਜਾਂ investment return ਨਹੀਂ। Site-specific solar/wind resource, weather, degradation, taxes, O&amp;M, subsidies, net-metering rules ਅਤੇ safety approvals ਵੱਖਰੇ verify ਕਰੋ।</p></section>
 <script>
 
 
@@ -2307,6 +2321,22 @@ function gmAnalyse(){
  out.innerHTML='<h3>Factory planning results — '+safe(document.getElementById('gmProduct').value.trim()||'Product')+'</h3><p>Net machine hours: <strong>'+netHours.toFixed(2)+'</strong></p><p>Estimated capacity: <strong>'+Math.floor(capacity).toLocaleString('en-IN')+' units</strong></p><p>Planned machine-hour load: <strong>'+util.toFixed(1)+'%</strong></p><p>Production target attainment: <strong>'+attainment.toFixed(1)+'%</strong></p><p>Quality yield: <strong>'+quality.toFixed(1)+'%</strong></p><p>Indicative capacity × quality index: <strong>'+oee.toFixed(1)+'%</strong></p><p>Total entered production cost: <strong>₹'+total.toLocaleString('en-IN',{maximumFractionDigits:2})+'</strong></p><p>Cost per good unit: <strong>'+(costPerGood===null?'N/A':'₹'+costPerGood.toFixed(2))+'</strong></p><p class="sub">Index is a simplified planning indicator, not standard audited OEE. Capacity assumes constant cycle time and no setup/changeover losses beyond entered downtime.</p>';
 }
 function gmReset(){const defaults={gmPlanned:'1000',gmAvailableHours:'160',gmCycle:'5',gmDowntime:'8',gmActual:'900',gmGood:'870',gmMaterial:'50000',gmLabour:'20000',gmOverhead:'10000'};Object.entries(defaults).forEach(([id,val])=>document.getElementById(id).value=val);document.getElementById('gmProduct').value='';document.getElementById('gmResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ factory analysis ਕਰੋ।';}
+
+
+function geAnalyse(){
+ const ids=['geCapacity','geHours','geFactor','geDemand','geTariff','geCost','geBattery','geEfficiency'];
+ const v=ids.map(id=>Number(document.getElementById(id).value)),out=document.getElementById('geResult');
+ const max=[1e8,24,100,1e9,1e5,1e11,1e8,100];
+ if(v.some((n,i)=>!Number.isFinite(n)||n<0||n>max[i])||v[7]===0){out.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾ ਅੰਦਰ ਭਰੋ; battery efficiency 0 ਤੋਂ ਵੱਧ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।';return;}
+ const [capacity,hours,factor,demand,tariff,cost,battery,eff]=v;
+ if(capacity<=0||hours<=0||factor<=0||demand<=0){out.textContent='Capacity, generation hours, performance factor ਅਤੇ daily demand zero ਤੋਂ ਵੱਧ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';return;}
+ const daily=capacity*hours*factor/100,monthly=daily*30,annual=daily*365,offset=Math.min(100,daily/demand*100),grid=Math.max(0,demand-daily),dailySaving=Math.min(demand,daily)*tariff,annualSaving=dailySaving*365,storageOut=battery*eff/100,backup=storageOut/demand*24;
+ const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+ const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const payback=annualSaving>0?cost/annualSaving:null;
+ out.innerHTML='<h3>'+esc(document.getElementById('geSite').value.trim()||'Energy project')+' — '+esc(document.getElementById('geSource').value)+'</h3><p>Estimated daily generation: <strong>'+daily.toFixed(2)+' kWh</strong></p><p>Estimated monthly generation (30-day basis): <strong>'+monthly.toFixed(2)+' kWh</strong></p><p>Estimated annual generation: <strong>'+annual.toFixed(2)+' kWh</strong></p><p>Daily demand covered by generation: <strong>'+offset.toFixed(1)+'%</strong></p><p>Indicative daily grid shortfall before storage/export: <strong>'+grid.toFixed(2)+' kWh</strong></p><p>Potential annual bill offset at entered tariff: <strong>'+money(annualSaving)+'</strong></p><p>Battery usable output estimate: <strong>'+storageOut.toFixed(2)+' kWh</strong> (about '+backup.toFixed(1)+' hours at entered daily-average demand)</p><p>Simple payback estimate: <strong>'+(payback===null?'Not available':payback.toFixed(1)+' years')+'</strong></p><p class="sub">Simple payback ignores financing, maintenance, degradation, seasonal variability, export compensation, tariff changes, taxes and replacement costs. Battery autonomy estimate assumes constant average load and is not a backup guarantee.</p>';
+}
+function geReset(){const d={geCapacity:'10',geHours:'5',geFactor:'80',geDemand:'35',geTariff:'8',geCost:'600000',geBattery:'10',geEfficiency:'90'};Object.entries(d).forEach(([id,val])=>document.getElementById(id).value=val);document.getElementById('geSite').value='';document.getElementById('geSource').value='Solar PV';document.getElementById('geResult').textContent='ਅੰਕੜੇ ਭਰ ਕੇ energy estimate ਕਰੋ।';}
 
 </script>
 </body></html>');

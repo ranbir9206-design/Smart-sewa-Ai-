@@ -290,6 +290,16 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('function companyFinancialReset()', self.source)
         self.assertIn('function fcEscape(s)', self.source)
 
+
+    def test_global_business_industry_research_has_validated_market_comparison_and_sources(self):
+        self.assertIn('id="global-business-industry-research"', self.source)
+        self.assertIn('id="gbrCountryA"', self.source)
+        self.assertIn('id="gbrSizeB"', self.source)
+        self.assertIn('function globalBusinessCompare()', self.source)
+        self.assertIn('function globalBusinessReset()', self.source)
+        self.assertIn('https://stat.unido.org/', self.source)
+        self.assertIn('https://comtradeplus.un.org/', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 

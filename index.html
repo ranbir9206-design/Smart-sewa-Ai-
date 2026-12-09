@@ -3161,6 +3161,59 @@ function foodSupplyCalc(){
 }
 </script>
 
+
+<section id="global-manufacturing-industrial-centre" class="card" aria-labelledby="mfgCentreTitle">
+<style>
+#global-manufacturing-industrial-centre .mfg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+#global-manufacturing-industrial-centre label{display:block;font-weight:600;margin:8px 0}
+#global-manufacturing-industrial-centre input,#global-manufacturing-industrial-centre select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #9aa4b2;border-radius:8px}
+#global-manufacturing-industrial-centre button{margin:8px 6px 8px 0;padding:10px 14px;border-radius:8px;cursor:pointer}
+#global-manufacturing-industrial-centre .mfg-result{padding:12px;margin-top:10px;border:1px solid #9aa4b2;border-radius:8px;overflow-wrap:anywhere}
+</style>
+<h2 id="mfgCentreTitle">🏭 Global Manufacturing &amp; Industrial Management Centre</h2>
+<p>AI-assisted planning tools for factories, workshops, industrial units, production teams and suppliers. Estimates are based only on figures entered here; this is not a live factory-control, ERP, SCADA, machine-monitoring or safety system.</p>
+<div class="mfg-grid">
+<div><h3>1. Production Plan &amp; Capacity</h3>
+<label for="mfgTarget">Required output (units)</label><input id="mfgTarget" type="number" min="0" value="1000">
+<label for="mfgRate">Production rate (units/hour)</label><input id="mfgRate" type="number" min="0" step="any" value="50">
+<label for="mfgHours">Available hours per shift</label><input id="mfgHours" type="number" min="0" max="24" step="any" value="8">
+<label for="mfgShifts">Shifts per day</label><input id="mfgShifts" type="number" min="0" max="4" step="any" value="2">
+<label for="mfgDays">Working days</label><input id="mfgDays" type="number" min="0" max="366" value="22">
+<button type="button" onclick="mfgCapacityCalc()">Calculate production plan</button><div id="mfgCapacityResult" class="mfg-result" role="status" aria-live="polite">Enter capacity and target output.</div></div>
+<div><h3>2. Unit Cost &amp; Break-even</h3>
+<label for="mfgMaterial">Material cost per unit (₹)</label><input id="mfgMaterial" type="number" min="0" step="any" value="80">
+<label for="mfgLabour">Direct labour per unit (₹)</label><input id="mfgLabour" type="number" min="0" step="any" value="25">
+<label for="mfgOverhead">Variable overhead per unit (₹)</label><input id="mfgOverhead" type="number" min="0" step="any" value="15">
+<label for="mfgFixed">Fixed cost per period (₹)</label><input id="mfgFixed" type="number" min="0" step="any" value="50000">
+<label for="mfgPrice">Selling price per unit (₹)</label><input id="mfgPrice" type="number" min="0" step="any" value="180">
+<button type="button" onclick="mfgCostCalc()">Calculate unit economics</button><div id="mfgCostResult" class="mfg-result" role="status" aria-live="polite">Enter manufacturing costs and selling price.</div></div>
+<div><h3>3. Equipment Effectiveness (OEE)</h3>
+<label for="mfgPlanned">Planned production time (minutes)</label><input id="mfgPlanned" type="number" min="0" value="480">
+<label for="mfgStop">Downtime (minutes)</label><input id="mfgStop" type="number" min="0" value="40">
+<label for="mfgIdeal">Ideal cycle time (seconds/unit)</label><input id="mfgIdeal" type="number" min="0" step="any" value="30">
+<label for="mfgTotal">Total units produced</label><input id="mfgTotal" type="number" min="0" value="800">
+<label for="mfgGood">Good units produced</label><input id="mfgGood" type="number" min="0" value="760">
+<button type="button" onclick="mfgOeeCalc()">Calculate OEE</button><div id="mfgOeeResult" class="mfg-result" role="status" aria-live="polite">Enter shift, downtime and quality figures.</div></div>
+<div><h3>4. Maintenance &amp; Spares Planner</h3>
+<label for="mfgAsset">Machine / asset name</label><input id="mfgAsset" type="text" maxlength="80" placeholder="e.g. Compressor 01">
+<label for="mfgLast">Last maintenance date</label><input id="mfgLast" type="date">
+<label for="mfgInterval">Maintenance interval (days)</label><input id="mfgInterval" type="number" min="1" max="3650" value="30">
+<label for="mfgLead">Spare-parts lead time (days)</label><input id="mfgLead" type="number" min="0" max="3650" value="7">
+<label for="mfgOnHand">Critical spare stock (units)</label><input id="mfgOnHand" type="number" min="0" value="2">
+<label for="mfgUse">Average spare usage (units/day)</label><input id="mfgUse" type="number" min="0" step="any" value="0.2">
+<button type="button" onclick="mfgMaintenanceCalc()">Plan maintenance &amp; spares</button><div id="mfgMaintenanceResult" class="mfg-result" role="status" aria-live="polite">Enter asset and maintenance details.</div></div>
+</div>
+<p class="sub">Planning estimates only. OEE is calculated as availability × performance × quality and can exceed expected ranges if input data or ideal cycle assumptions are inconsistent. Maintenance intervals must follow the manufacturer’s instructions, risk assessment and site procedures. Never use this tool to override lockout/tagout, machine guarding, electrical, chemical, fire, environmental or occupational-safety requirements. No machine telemetry, robotics, PLC, SCADA, ERP, supplier or predictive-maintenance integration is connected.</p>
+<script>
+function mfgNum(id){const el=document.getElementById(id),v=Number(el.value);return el.value.trim()!==''&&Number.isFinite(v)&&v>=0?v:null;}
+function mfgMoney(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}
+function mfgCapacityCalc(){const target=mfgNum('mfgTarget'),rate=mfgNum('mfgRate'),hours=mfgNum('mfgHours'),shifts=mfgNum('mfgShifts'),days=mfgNum('mfgDays'),o=document.getElementById('mfgCapacityResult');if([target,rate,hours,shifts,days].some(v=>v===null)||hours>24||shifts>4){o.textContent='Valid non-negative values ਭਰੋ; hours 0–24 ਅਤੇ shifts 0–4 ਹੋਣ।';return;}const daily=rate*hours*shifts,period=daily*days,needed=rate>0?target/rate:null,daysNeeded=daily>0?target/daily:null;o.textContent='Daily theoretical capacity: '+daily.toLocaleString('en-IN')+' units. Period capacity: '+period.toLocaleString('en-IN')+' units. Target coverage: '+(target===0?'0':period>0?(target/period*100).toFixed(1)+'%':'Capacity unavailable')+'. Estimated machine-hours for target: '+(needed===null?'Not available':needed.toFixed(2))+'; production days at entered shifts: '+(daysNeeded===null?'Not available':daysNeeded.toFixed(2))+'. Assumes stated rate is sustained with no setup, changeover, breakdown, quality loss or material shortage.';}
+function mfgCostCalc(){const m=['mfgMaterial','mfgLabour','mfgOverhead','mfgFixed','mfgPrice'].map(mfgNum),o=document.getElementById('mfgCostResult');if(m.some(v=>v===null)){o.textContent='ਸਾਰੇ cost ਅਤੇ price values zero ਜਾਂ positive ਭਰੋ।';return;}const [mat,lab,ov,fix,price]=m,variable=mat+lab+ov,contribution=price-variable,breakEven=contribution>0?Math.ceil(fix/contribution):null;o.textContent='Estimated variable cost/unit: '+mfgMoney(variable)+'. Contribution/unit: '+mfgMoney(contribution)+'. Break-even volume: '+(breakEven===null?'Not achievable at this price':breakEven.toLocaleString('en-IN')+' units')+'. Estimated operating result at 1,000 units: '+mfgMoney(contribution*1000-fix)+'. Excludes taxes, financing, depreciation, scrap recovery, distribution and other omitted costs.';}
+function mfgOeeCalc(){const p=mfgNum('mfgPlanned'),d=mfgNum('mfgStop'),c=mfgNum('mfgIdeal'),t=mfgNum('mfgTotal'),g=mfgNum('mfgGood'),o=document.getElementById('mfgOeeResult');if([p,d,c,t,g].some(v=>v===null)||d>p||g>t){o.textContent='Check inputs: downtime cannot exceed planned time and good units cannot exceed total units.';return;}if(p===0||t===0||c===0){o.textContent='Planned time, total output and ideal cycle time must be greater than zero.';return;}const run=p-d,availability=run/p,performance=(c*t)/(run*60||1),quality=g/t,oee=availability*performance*quality;o.textContent='Availability: '+(availability*100).toFixed(1)+'%. Performance: '+(performance*100).toFixed(1)+'%. Quality: '+(quality*100).toFixed(1)+'%. Combined OEE: '+(oee*100).toFixed(1)+'%. '+(performance>1?'Note: performance exceeds 100%; review ideal cycle time, units and production-time inputs.':'Compare trends over consistent shifts; one shift alone does not establish root cause.');}
+function mfgMaintenanceCalc(){const name=document.getElementById('mfgAsset').value.trim()||'Unnamed asset',last=document.getElementById('mfgLast').value,interval=mfgNum('mfgInterval'),lead=mfgNum('mfgLead'),stock=mfgNum('mfgOnHand'),use=mfgNum('mfgUse'),o=document.getElementById('mfgMaintenanceResult');if(!last||[interval,lead,stock,use].some(v=>v===null)||interval<1){o.textContent='Valid last-maintenance date ਅਤੇ positive interval ਭਰੋ।';return;}const date=new Date(last+'T00:00:00Z');if(Number.isNaN(date.getTime())){o.textContent='Maintenance date valid ਨਹੀਂ ਹੈ।';return;}date.setUTCDate(date.getUTCDate()+interval);const due=date.toISOString().slice(0,10),reorder=use*lead,need=Math.max(0,Math.ceil(reorder-stock));o.textContent='Asset: '+name+'. Next interval date: '+due+'. Spare reorder threshold (lead-time demand): '+reorder.toFixed(2)+' units. Suggested replenishment to threshold: '+need+' units. Confirm calendar date, operating hours, criticality and OEM maintenance instructions with the responsible engineer; this is not an automated maintenance alert.';}
+</script>
+</section>
+
 <section id="global-retail-commerce-centre" class="card" aria-labelledby="retailCentreTitle">
 <style>
 #global-retail-commerce-centre .retail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}

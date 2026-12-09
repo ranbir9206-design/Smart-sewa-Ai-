@@ -2649,7 +2649,16 @@ function tqOutcomeCalc(){const outcomes=tqNum('tqOutcomes'),covered=tqNum('tqCov
 <label>Average flight duration (hours)<input id="tmFlightHours" type="number" min="0" max="1000" step="0.1" value="2"></label>
 <label>Estimated operating cost per flight (₹)<input id="tmFlightCost" type="number" min="0" max="100000000000" value="500000"></label>
 </div>
-<p><button type="button" onclick="tmAnalyse()">Generate mobility report</button> <button type="button" onclick="tmReset()">Reset</button></p><div id="tmResult" class="result" role="status" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ transport ਅਤੇ mobility report ਬਣਾਓ।</div>
+<h3>5. Railway & Public Transit Capacity Planner</h3><div class="grid">
+<label>Train / transit service name<input id="tmRailName" maxlength="120" placeholder="e.g. Regional route"></label>
+<label>Coaches / cars per service<input id="tmRailCoaches" type="number" min="1" max="1000" value="12"></label>
+<label>Seats per coach / car<input id="tmRailSeats" type="number" min="1" max="10000" value="72"></label>
+<label>Services per day (one direction)<input id="tmRailTrips" type="number" min="0" max="100000" value="8"></label>
+<label>Expected passengers per day<input id="tmRailDemand" type="number" min="0" max="1000000000" value="5000"></label>
+<label>Route length (km)<input id="tmRailDistance" type="number" min="0" max="100000" step="0.1" value="120"></label>
+<label>Average fare per passenger (₹)<input id="tmRailFare" type="number" min="0" max="10000000" step="0.01" value="150"></label>
+</div>
+<p><button type="button" onclick="tmAnalyse()">Generate mobility report</button> <button type="button" onclick="tmReset()">Reset</button></p><p><button type="button" onclick="tmRailAnalyse()">Calculate rail / transit capacity</button></p><div id="tmRailResult" class="result" role="status" aria-live="polite"></div><div id="tmResult" class="result" role="status" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ transport ਅਤੇ mobility report ਬਣਾਓ।</div>
 <h3>Official transport & aviation resources</h3><ul>
 <li><a href="https://morth.nic.in/" target="_blank" rel="noopener noreferrer">Ministry of Road Transport & Highways</a></li>
 <li><a href="https://parivahan.gov.in/" target="_blank" rel="noopener noreferrer">Parivahan</a></li>
@@ -3360,6 +3369,13 @@ function tmAnalyse(){
  const capacity=n('tmSeats')*n('tmFlights'),load=n('tmPassengers')&&capacity?n('tmPassengers')/capacity*100:0,flightHours=n('tmFlights')*n('tmFlightHours'),aviationCost=n('tmFlights')*n('tmFlightCost');
  const report=['TRANSPORT FLEET & TRIP','Fleet / route: '+($('tmFleet').value.trim()||'Not entered'),'Total fleet distance: '+km.toLocaleString('en-IN')+' km','Estimated fuel use: '+litres.toFixed(1)+' litres','Estimated fleet trip cost: '+money(fleetCost),'ELECTRIC VEHICLE CHARGING','Total grid energy required: '+gridEnergy.toFixed(1)+' kWh','Estimated charging electricity cost: '+money(evCost),'Estimated charging time per EV/session: '+chargeHours.toFixed(2)+' hours (idealized, before charger sharing or taper effects)','VEHICLE MAINTENANCE','Next service odometer: '+nextDue.toLocaleString('en-IN')+' km','Distance to next service: '+remaining.toLocaleString('en-IN')+' km','Estimated service cost: '+money(n('tmServiceCost')),'AVIATION CAPACITY (NON-OPERATIONAL ESTIMATE)','Aircraft / route: '+($('tmAircraft').value.trim()||'Not entered'),'Total passenger seat capacity: '+capacity.toLocaleString('en-IN'),'Expected passenger load factor: '+load.toFixed(1)+'%','Total planned flight hours: '+flightHours.toFixed(1),'Estimated operating cost: '+money(aviationCost),'Note: separate planning scenarios; do not combine these amounts unless they refer to the same reporting period.'];
  out.textContent=report.join('\n');out.style.display='block';
+}
+function tmRailAnalyse(){
+ const $=id=>document.getElementById(id),ids=['tmRailCoaches','tmRailSeats','tmRailTrips','tmRailDemand','tmRailDistance','tmRailFare'],v=ids.map(id=>Number($(id).value)),out=$('tmRailResult');
+ const max=[1000,10000,100000,1e9,100000,1e7];
+ if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<0||x>max[i])||v[0]<1||v[1]<1){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}
+ const [coaches,seats,trips,demand,distance,fare]=v,capacity=coaches*seats*trips,load=capacity?demand/capacity*100:0,passengerKm=demand*distance,estimatedRevenue=demand*fare;
+ out.textContent=['RAIL & PUBLIC TRANSIT CAPACITY ESTIMATE','Service: '+($('tmRailName').value.trim()||'Not entered'),'Seats per service: '+(coaches*seats).toLocaleString('en-IN'),'Daily one-direction seat capacity: '+capacity.toLocaleString('en-IN'),'Entered daily passenger demand: '+demand.toLocaleString('en-IN'),'Indicative load factor: '+load.toFixed(1)+'%','Capacity surplus: '+Math.max(0,capacity-demand).toLocaleString('en-IN')+' seats/day','Demand above entered capacity: '+Math.max(0,demand-capacity).toLocaleString('en-IN')+' passengers/day','Estimated passenger-kilometres/day: '+passengerKm.toLocaleString('en-IN',{maximumFractionDigits:1}),'Indicative gross fare revenue/day: ₹'+estimatedRevenue.toLocaleString('en-IN',{maximumFractionDigits:2}),'This is a simple capacity scenario; it does not model peak-direction imbalance, seat turnover, standing capacity, train paths, safety limits, timetable feasibility or actual fare rules.'].join('\\n');out.style.display='block';
 }
 function tmReset(){[['tmFleet',''],['tmVehicles',0],['tmDistance',0],['tmEfficiency',1],['tmFuelPrice',0],['tmToll',0],['tmDriverCost',0],['tmEvCount',0],['tmBattery',0],['tmChargeEnergy',0],['tmChargerPower',1],['tmTariff',0],['tmChargeEfficiency',1],['tmOdometer',0],['tmServiceInterval',1],['tmLastService',0],['tmServiceCost',0],['tmAircraft',''],['tmSeats',0],['tmPassengers',0],['tmFlights',0],['tmFlightHours',0],['tmFlightCost',0]].forEach(([id,v])=>document.getElementById(id).value=v);const out=document.getElementById('tmResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ transport ਅਤੇ mobility report ਬਣਾਓ।';out.style.display='none';}
 

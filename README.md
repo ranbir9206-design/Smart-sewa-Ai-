@@ -785,3 +785,14 @@ Includes links to official Indian public-service resources such as eGramSwaraj, 
 - Existing crop yield/profit, irrigation water volume, dairy daily margin and machinery ownership-cost tools remain in place; the separate agriculture/dairy/food-processing centre also remains available.
 - All estimates use manually entered assumptions. They are not crop or feed prescriptions, veterinary advice, guaranteed yields/prices, tariff determinations or procurement orders.
 - No live mandi prices, weather, soil, farm sensors, electricity meters, livestock records, supplier, procurement or government scheme integration is connected. Verify local agronomy, veterinary, tariff and official guidance before acting.
+
+
+## Project-Wide Advanced Module Intelligence Upgrade — December 2026
+- The shared module AI companion now offers four modes across eligible non-structural module sections: Explain & Guide, Advanced Analysis, Verified Research and Action Plan.
+- Verified Research calls the existing `/api/research` endpoint and displays returned evidence links. The endpoint requires server-side `TAVILY_API_KEY` and `OPENAI_API_KEY`; it returns an explicit insufficient-evidence status when no usable sources are found and flags human review.
+- The other modes call the central `/api/chat` endpoint. The shared prompt asks for assumptions, calculation methods, limitations, safe next steps, privacy protection and human review; it must not invent laws, sources, live data or integrations.
+- Improved central AI domain detection and domain-specific safety guidance for HR, law/public services, business, healthcare, environment, agriculture, share-market learning, media, education and future technology.
+- This is a shared capability upgrade, not proof that every individual module has been separately redesigned or runtime-tested. Existing module-specific calculators remain subject to their own limitations.
+- Deployment requirements: Cloudflare Pages Functions with server-side secrets. Never expose provider keys in browser code. Research requires both `TAVILY_API_KEY` and `OPENAI_API_KEY`; chat requires `OPENAI_API_KEY`.
+- Source search is not legal or factual certification. Official-domain matching is heuristic, retrieved excerpts can be outdated or incomplete, and citation-to-claim verification is not automated. Open original sources and retain accountable human review.
+- No live ERP, HRMS, payroll, hospital, banking, marketplace, farm sensor, government case-management or industrial control systems are connected by this upgrade. Do not submit sensitive personal, health, financial, employee or confidential records.

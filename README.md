@@ -705,3 +705,13 @@ Added:
 - Data quality, governance, privacy, responsible-AI and human-review checklist.
 
 All calculations are local, manual, assumption-based planning aids. No database, spreadsheet, ERP, CRM, BI platform, workflow engine or AI model API is connected by these tools. No automated consequential decisions are made. Do not enter personal, employee, health, financial, confidential or identifiable records. Validate source data, assumptions and outputs; maintain accountable human review, especially for high-impact decisions.
+
+
+## Recruitment, Attendance & Workforce Intelligence Enhancements
+
+Expanded the existing Global Jobs, Recruitment & Employment Management Centre (no duplicate centre) with:
+- Aggregate attendance, approved leave and unplanned absence snapshot.
+- Three-shift staffing coverage and reserve-capacity gap planner.
+- New-hire 30 / 60 / 90-day onboarding milestone and mentor / training tracker.
+
+Use aggregate, non-identifiable data only. These tools do not connect to attendance devices, HRMS, payroll, applicant tracking systems or government databases. They do not establish statutory attendance, wages, overtime, leave entitlement or labour-law compliance. Shift plans must be reviewed against applicable working-hour, rest, safety, accessibility and collective-agreement requirements. Do not use aggregate indicators or interview scores as standalone hiring, disciplinary, promotion or termination decisions; keep accountable human review and fair, job-related criteria.

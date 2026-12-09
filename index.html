@@ -2140,6 +2140,48 @@ id="employee-service-navigator" style="margin-top:24px" aria-labelledby="employe
 <button class="btn" type="button" onclick="gsiPartnerReview()">Due-Diligence Status</button>
 <div id="gsiPartnerOut" class="result" role="status" aria-live="polite"></div>
 </div>
+<div class="grid" style="margin-top:14px">
+<div class="tool">
+<h3>📈 Business Model & Break-Even Planner</h3>
+<label for="msmePrice">Selling price per unit</label><input id="msmePrice" type="number" min="0" max="1000000000" step="any">
+<label for="msmeVariable">Variable cost per unit</label><input id="msmeVariable" type="number" min="0" max="1000000000" step="any">
+<label for="msmeFixed">Monthly fixed costs</label><input id="msmeFixed" type="number" min="0" max="100000000000" step="any">
+<label for="msmeVolume">Expected monthly sales (units)</label><input id="msmeVolume" type="number" min="0" max="1000000000" step="1">
+<label for="msmeCurrency">Currency</label><select id="msmeCurrency"><option>INR ₹</option><option>USD $</option><option>EUR €</option><option>GBP £</option><option>Other / entered currency</option></select>
+<button class="btn" type="button" onclick="msmeBusinessModel()">Calculate Business Model</button>
+<div id="msmeModelOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Simplified contribution and break-even arithmetic; excludes tax, financing, depreciation, working-capital timing and seasonality.</p>
+</div>
+<div class="tool">
+<h3>💧 MSME Cash-Flow & Runway Planner</h3>
+<label for="msmeCash">Current available business cash</label><input id="msmeCash" type="number" min="0" max="1000000000000" step="any">
+<label for="msmeReceipts">Expected monthly cash receipts</label><input id="msmeReceipts" type="number" min="0" max="1000000000000" step="any">
+<label for="msmeOutflows">Expected monthly cash outflows</label><input id="msmeOutflows" type="number" min="0" max="1000000000000" step="any">
+<label for="msmeBuffer">Minimum cash buffer to preserve</label><input id="msmeBuffer" type="number" min="0" max="1000000000000" step="any">
+<button class="btn" type="button" onclick="msmeCashRunway()">Estimate Cash Runway</button>
+<div id="msmeCashOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Uses a flat monthly net cash movement assumption; not a cash-flow forecast, credit decision or solvency assessment.</p>
+</div>
+<div class="tool">
+<h3>🗂️ MSME Funding Application Readiness</h3>
+<p class="sub">Tick items only after you have independently checked the document and its accuracy.</p>
+<div id="msmeFundingChecks" class="checklist">
+<label><input type="checkbox"> Business constitution, registration and ownership records</label>
+<label><input type="checkbox"> PAN, applicable tax registrations and bank records</label>
+<label><input type="checkbox"> Udyam registration details, if applicable</label>
+<label><input type="checkbox"> Recent financial statements and tax returns</label>
+<label><input type="checkbox"> Bank statements and existing loan obligations</label>
+<label><input type="checkbox"> Project report, quotations and use-of-funds schedule</label>
+<label><input type="checkbox"> Cash-flow forecast and repayment assumptions</label>
+<label><input type="checkbox"> Licences, premises and sector approvals, if applicable</label>
+<label><input type="checkbox"> Collateral / guarantee requirements clarified with lender</label>
+<label><input type="checkbox"> Current scheme terms and eligibility checked on official portal</label>
+</div>
+<button class="btn" type="button" onclick="msmeFundingReadiness()">Review Funding Readiness</button>
+<div id="msmeFundingOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Checklist completion is not loan eligibility, sanction, subsidy approval or a promise of funding. Do not enter account numbers, credentials or identity documents here.</p>
+</div>
+</div>
 <div class="tool" style="margin-top:14px">
 <h3>🌍 Official Startup & Investor Resources</h3>
 <ul>
@@ -5243,6 +5285,27 @@ function gsiPartnerReview(){
  const name=document.getElementById('gsiPartner').value.trim(),out=document.getElementById('gsiPartnerOut'),checks=[...document.querySelectorAll('#gsiChecks input[type="checkbox"]')],done=checks.filter(c=>c.checked).length;
  if(!name||name.length>120){out.textContent='ਪਹਿਲਾਂ partner/investor ਦਾ ਨਾਮ ਭਰੋ।';return;}
  out.innerHTML='<h4>'+gsiEsc(name)+' — Due Diligence</h4><p>Checklist progress: <strong>'+done+'/'+checks.length+'</strong></p><p>'+(done===checks.length?'ਸਾਰੇ checklist points marked complete ਹਨ; evidence ਅਤੇ independent professional review ਫਿਰ ਵੀ ਲਾਜ਼ਮੀ ਹਨ.':'ਬਾਕੀ '+(checks.length-done)+' checks ਪੂਰੇ ਹੋਣ ਤੱਕ agreement ਜਾਂ payment ਲਈ ਜਲਦਬਾਜ਼ੀ ਨਾ ਕਰੋ.')+'</p><p class="sub">Checkbox tick ਕਰਨਾ verification ਦਾ ਸਬੂਤ ਨਹੀਂ; supporting documents ਅਤੇ independent checks ਸੰਭਾਲੋ।</p>';
+}
+
+
+function msmeBusinessModel(){
+ const ids=['msmePrice','msmeVariable','msmeFixed','msmeVolume'],v=ids.map(id=>Number(document.getElementById(id).value)),out=document.getElementById('msmeModelOut');
+ if(v.some(n=>!Number.isFinite(n)||n<0||n>1e12)||!Number.isInteger(v[3])){out.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਭਰੋ; sales units ਪੂਰੇ ਅੰਕ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';return;}
+ const [price,variable,fixed,volume]=v,contribution=price-variable,currency=document.getElementById('msmeCurrency').value;
+ if(contribution<=0){out.textContent='Selling price, variable cost ਤੋਂ ਵੱਧ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ; ਨਹੀਂ ਤਾਂ break-even ਸੰਭਵ ਨਹੀਂ।';return;}
+ const be=fixed/contribution,revenue=price*volume,totalContribution=contribution*volume,operating=totalContribution-fixed;
+ out.innerHTML='<h4>Business Model Snapshot</h4><p>Contribution per unit: <strong>'+currency+' '+contribution.toLocaleString('en-IN',{maximumFractionDigits:2})+'</strong></p><p>Break-even sales: <strong>'+Math.ceil(be).toLocaleString('en-IN')+' units/month</strong></p><p>Expected monthly revenue: '+currency+' '+revenue.toLocaleString('en-IN',{maximumFractionDigits:2})+'</p><p>Indicative monthly operating surplus/shortfall: <strong>'+currency+' '+operating.toLocaleString('en-IN',{maximumFractionDigits:2})+'</strong></p><p class="sub">Before tax, interest, depreciation and other excluded costs. Validate assumptions against actual records.</p>';
+}
+function msmeCashRunway(){
+ const ids=['msmeCash','msmeReceipts','msmeOutflows','msmeBuffer'],v=ids.map(id=>Number(document.getElementById(id).value)),out=document.getElementById('msmeCashOut');
+ if(v.some(n=>!Number.isFinite(n)||n<0||n>1e12)){out.textContent='ਸਾਰੇ cash figures 0 ਤੋਂ ਉੱਪਰ ਸਹੀ ਭਰੋ।';return;}
+ const [cash,receipts,outflows,buffer]=v,net=receipts-outflows,usable=Math.max(0,cash-buffer);
+ let detail=net<0?'Cash runway to minimum buffer: '+(usable/Math.abs(net)).toFixed(1)+' months.':net===0?'Cash balance is flat under these assumptions.':'Monthly net cash increase: '+net.toLocaleString('en-IN',{maximumFractionDigits:2})+'.';
+ out.innerHTML='<h4>Cash-flow Snapshot</h4><p>Monthly net cash movement: <strong>'+net.toLocaleString('en-IN',{maximumFractionDigits:2})+'</strong></p><p>'+detail+'</p><p>Cash above stated buffer: '+usable.toLocaleString('en-IN',{maximumFractionDigits:2})+'</p><p class="sub">Assumes receipts and outflows remain constant; late payments, inventory, tax, debt service and one-off costs can materially change runway.</p>';
+}
+function msmeFundingReadiness(){
+ const checks=[...document.querySelectorAll('#msmeFundingChecks input[type="checkbox"]')],done=checks.filter(x=>x.checked).length,out=document.getElementById('msmeFundingOut');
+ out.innerHTML='<h4>Document checklist: '+done+'/'+checks.length+' marked</h4><p>'+(done===checks.length?'All listed items are marked; lender and scheme-specific documents may still be required.':'Remaining checklist items: '+(checks.length-done)+'. Gather and verify supporting records before applying.')+'</p><p class="sub">This is a preparation tracker only, not an eligibility score or funding approval.</p>';
 }
 
 function gcoEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}

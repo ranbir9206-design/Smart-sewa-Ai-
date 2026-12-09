@@ -414,3 +414,10 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Uses manually entered, non-identifying operational figures only. No patient records, EMR/HIS, laboratory, pharmacy, medical-device, live bed-board or procurement integration is connected.
 - Not a clinical decision-support tool: it does not diagnose, triage, prescribe or recommend treatment. Staffing ratios are assumptions, not clinical standards; qualified healthcare leadership and applicable privacy, licensing, infection-control, biomedical-waste and safety rules govern real operations.
 
+
+## Global Teaching, Assessment & Academic Quality Centre
+
+- Adds lesson-timeline planning, weighted assessment score calculation, assessment blueprint mark allocation, and learning-outcome/activity coverage review.
+- Complements the existing school, university, online-learning and skills-development centres; uses manually entered planning data and does not create official grades, validated exam papers or accreditation evidence.
+- Use anonymised/sample information only. Follow institutional grading rules, curriculum requirements, accessibility standards and qualified academic review.
+

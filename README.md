@@ -435,3 +435,10 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Outputs are administrative aids only. They do not determine applicable law, establish legal rights, constitute legal advice, validate contracts, calculate statutory limitation periods or guarantee valid service.
 - Verify current legislation, amendments, regulator guidance, local filing/service requirements and deadlines with official authorities and qualified local counsel. Avoid entering confidential, privileged or sensitive personal information.
 
+
+## Global Agriculture, Farming, Dairy & AgriTech AI Centre
+
+- Adds a crop yield/revenue/cost estimator, irrigation water-volume calculator, dairy daily milk/feed-cost planner and farm machinery hourly ownership-cost estimator.
+- Tools use user-entered assumptions and provide indicative arithmetic only. They do not provide agronomic or veterinary prescriptions, guaranteed returns, live mandi prices, weather forecasts, soil diagnostics or equipment telemetry.
+- Validate crop plans with local KVKs/agricultural universities, soil testing and official advisories. Dairy health and feed decisions should be reviewed by qualified veterinary professionals. No farm, land, animal or financial personal data should be entered if confidential.
+

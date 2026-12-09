@@ -545,3 +545,12 @@ Added four non-clinical administrative planning tools:
 
 No live ERP, LIMS, QMS, MES, pharmacovigilance, clinical-trial, regulator, laboratory instrument, supplier or validated batch-record integration is connected. Do not enter patient-identifiable or protected research information. These tools do not provide diagnosis, prescribing, formulation or synthesis instructions, chemical hazard assessments, GMP/GxP validation, batch release or regulatory approval. Follow current laws and qualified QA/QC, EHS and regulatory review.
 
+## Insurance Risk Management & Actuarial Scenario Tools
+
+The existing Global Banking, Finance, Insurance & Accounting Centre now includes:
+- Aggregate claims frequency and severity scenario calculator.
+- Simplified loss ratio, expense ratio and combined ratio calculator.
+- Mechanical opening-to-closing claims reserve scenario.
+
+These are illustrative arithmetic tools, not actuarial opinions, pricing or underwriting recommendations, solvency calculations, statutory reserve valuations or regulatory submissions. They do not use validated claims triangles, policy-level data, discounting, inflation, reinsurance, exposure mix or jurisdiction-specific actuarial assumptions. Use aggregated non-identifiable data and obtain qualified actuarial review. No live insurer, claims, policy administration, reinsurance or regulator integration is connected.
+

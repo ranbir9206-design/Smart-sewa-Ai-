@@ -3163,6 +3163,57 @@ function foodSupplyCalc(){
 
 
 
+
+<section id="global-healthcare-hospital-admin-centre" class="card" aria-labelledby="healthAdminTitle">
+<style>
+#global-healthcare-hospital-admin-centre .ha-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+#global-healthcare-hospital-admin-centre label{display:block;font-weight:600;margin:8px 0}
+#global-healthcare-hospital-admin-centre input,#global-healthcare-hospital-admin-centre select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #9aa4b2;border-radius:8px}
+#global-healthcare-hospital-admin-centre button{margin:8px 6px 8px 0;padding:10px 14px;border-radius:8px;cursor:pointer}
+#global-healthcare-hospital-admin-centre .ha-result{padding:12px;margin-top:10px;border:1px solid #9aa4b2;border-radius:8px;overflow-wrap:anywhere}
+</style>
+<h2 id="healthAdminTitle">🏥 Global Healthcare, Hospitals &amp; Medical Administration AI Centre</h2>
+<p>Administrative planning tools for hospitals, clinics, diagnostic centres, care facilities and healthcare operations teams. Use aggregate, non-identifying operational figures only. Do not enter patient names, contact details, medical records, diagnoses or other personal health information.</p>
+<div class="ha-grid">
+<div><h3>1. Bed Occupancy &amp; Capacity</h3>
+<label for="haBeds">Staffed / available beds</label><input id="haBeds" type="number" min="0" step="1" value="100">
+<label for="haOccupied">Currently occupied beds</label><input id="haOccupied" type="number" min="0" step="1" value="72">
+<label for="haAdmissions">Expected admissions per day</label><input id="haAdmissions" type="number" min="0" step="any" value="12">
+<label for="haDischarges">Expected discharges per day</label><input id="haDischarges" type="number" min="0" step="any" value="10">
+<button type="button" onclick="haBedCalc()">Calculate bed capacity</button><div id="haBedResult" class="ha-result" role="status" aria-live="polite">Enter aggregate bed and flow figures.</div></div>
+<div><h3>2. Appointment &amp; Clinic Capacity</h3>
+<label for="haRooms">Consultation rooms</label><input id="haRooms" type="number" min="0" step="1" value="6">
+<label for="haHours">Clinic hours per day</label><input id="haHours" type="number" min="0" max="24" step="any" value="8">
+<label for="haMinutes">Average appointment slot (minutes)</label><input id="haMinutes" type="number" min="1" max="480" step="any" value="15">
+<label for="haUtil">Planned utilisation (%)</label><input id="haUtil" type="number" min="0" max="100" step="any" value="80">
+<label for="haDemand">Expected appointments per day</label><input id="haDemand" type="number" min="0" step="any" value="180">
+<button type="button" onclick="haClinicCalc()">Estimate clinic capacity</button><div id="haClinicResult" class="ha-result" role="status" aria-live="polite">Enter clinic schedule assumptions.</div></div>
+<div><h3>3. Staff Coverage Planner</h3>
+<label for="haRole">Staff category</label><select id="haRole"><option>Nursing team</option><option>Doctors</option><option>Technicians</option><option>Administrative staff</option><option>Support services</option></select>
+<label for="haWorkload">Workload units per day</label><input id="haWorkload" type="number" min="0" step="any" value="120">
+<label for="haPerStaff">Planning workload units per staff/day</label><input id="haPerStaff" type="number" min="0" step="any" value="20">
+<label for="haPresent">Staff available for this shift</label><input id="haPresent" type="number" min="0" step="any" value="7">
+<label for="haReserve">Relief / absence buffer (%)</label><input id="haReserve" type="number" min="0" max="100" step="any" value="15">
+<button type="button" onclick="haStaffCalc()">Estimate staffing coverage</button><div id="haStaffResult" class="ha-result" role="status" aria-live="polite">Enter workload and staffing assumptions.</div></div>
+<div><h3>4. Medical Supplies Reorder Planner</h3>
+<label for="haItem">Supply / equipment consumable</label><input id="haItem" type="text" maxlength="80" placeholder="Use generic item label only">
+<label for="haStock">Usable stock on hand</label><input id="haStock" type="number" min="0" step="any" value="600">
+<label for="haUse">Average daily usage</label><input id="haUse" type="number" min="0" step="any" value="40">
+<label for="haLead">Supplier lead time (days)</label><input id="haLead" type="number" min="0" step="any" value="7">
+<label for="haSafety">Safety stock</label><input id="haSafety" type="number" min="0" step="any" value="100">
+<label for="haPack">Order pack size</label><input id="haPack" type="number" min="0" step="any" value="100">
+<button type="button" onclick="haSupplyCalc()">Calculate reorder quantity</button><div id="haSupplyResult" class="ha-result" role="status" aria-live="polite">Enter generic stock-control figures.</div></div>
+</div>
+<p class="sub">For operational planning only; not clinical decision support, diagnosis, triage, prescribing, treatment advice or a substitute for qualified healthcare professionals. Staff workload ratios are user-defined assumptions, not safe-staffing standards. Follow applicable licensing, infection prevention, biomedical waste, medicine storage, cold-chain, device maintenance, emergency preparedness, privacy and health-data laws. This module does not connect to hospital information systems, electronic medical records, laboratory systems, pharmacy systems, devices or live bed boards.</p>
+<script>
+function haNum(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)&&v>=0?v:null;}
+function haBedCalc(){const beds=haNum('haBeds'),occupied=haNum('haOccupied'),admit=haNum('haAdmissions'),discharge=haNum('haDischarges'),o=document.getElementById('haBedResult');if([beds,occupied,admit,discharge].some(v=>v===null)||!Number.isInteger(beds)||!Number.isInteger(occupied)||occupied>beds){o.textContent='Check values: bed counts must be whole numbers and occupancy cannot exceed available beds.';return;}const available=beds-occupied,forecast=occupied+admit-discharge;o.textContent='Current occupancy: '+(beds?((occupied/beds)*100).toFixed(1)+'%':'Not applicable')+'. Currently available beds: '+available+'. Indicative next-day occupied beds: '+forecast+'. '+(forecast>beds?'Forecast exceeds staffed capacity by '+(forecast-beds)+' beds.':forecast<0?'Review admissions/discharges: forecast is below zero.':'Forecast remaining capacity: '+(beds-forecast)+' beds.')+' This simple flow estimate ignores length of stay, ward-level constraints, isolation needs and acuity.';}
+function haClinicCalc(){const rooms=haNum('haRooms'),hours=haNum('haHours'),mins=haNum('haMinutes'),util=haNum('haUtil'),demand=haNum('haDemand'),o=document.getElementById('haClinicResult');if([rooms,hours,mins,util,demand].some(v=>v===null)||!Number.isInteger(rooms)||hours>24||mins<1||mins>480||util>100){o.textContent='Check rooms, hours, appointment length and utilisation values.';return;}const theoretical=rooms*hours*60/mins,planned=theoretical*util/100;o.textContent='Theoretical daily slots: '+theoretical.toFixed(1)+'. Planned slots at '+util+'% utilisation: '+planned.toFixed(1)+'. Expected demand: '+demand.toFixed(1)+'. Indicative capacity balance: '+(planned-demand).toFixed(1)+' slots. Assumes rooms operate concurrently for all entered hours; breaks, cleaning, emergency work and clinician availability may reduce capacity.';}
+function haStaffCalc(){const workload=haNum('haWorkload'),per=haNum('haPerStaff'),present=haNum('haPresent'),buffer=haNum('haReserve'),o=document.getElementById('haStaffResult'),role=document.getElementById('haRole').value;if([workload,per,present,buffer].some(v=>v===null)||per===0||buffer>100){o.textContent='Enter a positive workload capacity per staff member and valid buffer up to 100%.';return;}const base=workload/per,required=Math.ceil(base*(1+buffer/100)),gap=Math.max(0,required-present);o.textContent='Category: '+role+'. Base workload estimate: '+base.toFixed(1)+' staff-equivalents. With '+buffer+'% planning buffer: '+required+' staff-equivalents. Available: '+present+'. Indicative gap: '+gap+'. This is not a clinical staffing recommendation; determine safe staffing using patient acuity, local regulations, professional standards and responsible clinical leadership.';}
+function haSupplyCalc(){const stock=haNum('haStock'),use=haNum('haUse'),lead=haNum('haLead'),safety=haNum('haSafety'),pack=haNum('haPack'),o=document.getElementById('haSupplyResult'),item=document.getElementById('haItem').value.trim()||'Unspecified supply';if([stock,use,lead,safety,pack].some(v=>v===null)){o.textContent='All stock planning values must be zero or positive.';return;}const cover=use>0?stock/use:null,trigger=use*lead+safety,shortfall=Math.max(0,trigger-stock),qty=shortfall===0?0:pack>0?Math.ceil(shortfall/pack)*pack:null;o.textContent='Item: '+item+'. Estimated stock cover: '+(cover===null?'No usage entered':cover.toFixed(1)+' days')+'. Reorder trigger: '+trigger.toFixed(2)+' units. Quantity needed to trigger: '+shortfall.toFixed(2)+' units. Suggested order rounded to pack size: '+(qty===null?'Enter positive pack size':qty.toFixed(2))+' units. Check expiry, lot/batch traceability, storage conditions, approved suppliers and actual procurement rules before ordering.';}
+</script>
+</section>
+
 <section id="global-logistics-supply-chain-centre" class="card" aria-labelledby="logisticsCentreTitle">
 <style>
 #global-logistics-supply-chain-centre .log-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}

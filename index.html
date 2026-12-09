@@ -1859,7 +1859,58 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 </section>
 
-<section id="employee-service-navigator" style="margin-top:24px" aria-labelledby="employeeNavigatorTitle">
+<section 
+<section id="government-employee-service-rules-centre" style="margin-top:24px">
+<div class="tool">
+<h2>🏛️ Government Employee Service Rules, Promotions, Increments & Retirement Management Centre</h2>
+<p class="sub">Service administration planning aids for government, PSU, board and organizational employees. Rules differ by employer, cadre, jurisdiction and appointment terms; these tools do not decide legal eligibility or sanction benefits.</p>
+<div class="grid">
+<div class="card"><h3>📆 Qualifying Service Timeline Estimator</h3>
+<label for="svcStartDate">Service start date</label><input id="svcStartDate" type="date">
+<label for="svcEndDate">Service end / calculation date</label><input id="svcEndDate" type="date">
+<label for="svcExcludedDays">Potentially excluded days (manual input)</label><input id="svcExcludedDays" type="number" min="0" max="50000" value="0">
+<button class="btn" type="button" onclick="svcTimelineCalc()">Estimate calendar service</button><p id="svcTimelineResult" aria-live="polite"></p></div>
+<div class="card"><h3>📈 Increment & Pay Progression Scenario</h3>
+<label for="svcBasic">Current basic pay (₹)</label><input id="svcBasic" type="number" min="0" step="0.01" value="40572">
+<label for="svcIncrementRate">Illustrative annual increment (%)</label><input id="svcIncrementRate" type="number" min="0" max="100" step="0.01" value="3">
+<label for="svcIncrementCount">Number of increments to project</label><input id="svcIncrementCount" type="number" min="0" max="50" value="5">
+<label for="svcOtherPay">Other fixed monthly pay components (₹)</label><input id="svcOtherPay" type="number" min="0" step="0.01" value="0">
+<button class="btn" type="button" onclick="svcIncrementCalc()">Project illustrative pay</button><p id="svcIncrementResult" aria-live="polite"></p></div>
+<div class="card"><h3>🎖️ Promotion / MACP Readiness Checklist</h3>
+<p>Use as a document-preparation checklist only; not an eligibility decision.</p>
+<label><input type="checkbox" id="svcPromoRules"> Applicable recruitment / promotion rules identified</label><br>
+<label><input type="checkbox" id="svcPromoService"> Qualifying service and appointment dates verified</label><br>
+<label><input type="checkbox" id="svcPromoCadre"> Cadre strength, vacancy or scheme position checked</label><br>
+<label><input type="checkbox" id="svcPromoAcr"> APAR / performance records checked as applicable</label><br>
+<label><input type="checkbox" id="svcPromoVigilance"> Vigilance / disciplinary status reviewed by authorized office</label><br>
+<label><input type="checkbox" id="svcPromoTraining"> Required training / qualification evidence available</label><br>
+<label><input type="checkbox" id="svcPromoSeniority"> Seniority list and objections verified</label><br>
+<label><input type="checkbox" id="svcPromoOrder"> Competent-authority order / committee record obtained</label><br>
+<button class="btn" type="button" onclick="svcPromoReview()">Review checklist</button><p id="svcPromoResult" aria-live="polite"></p></div>
+<div class="card"><h3>📚 Service Book & Pay-Fixation Audit Checklist</h3>
+<label><input type="checkbox" id="svcBookJoin"> Appointment, joining and probation entries</label><br>
+<label><input type="checkbox" id="svcBookPay"> Pay level, initial fixation and subsequent revisions</label><br>
+<label><input type="checkbox" id="svcBookIncrement"> Annual increment and promotion / MACP orders</label><br>
+<label><input type="checkbox" id="svcBookLeave"> Leave account and service interruptions</label><br>
+<label><input type="checkbox" id="svcBookTransfer"> Transfer, deputation and lien entries</label><br>
+<label><input type="checkbox" id="svcBookNominee"> Nomination records reviewed through authorized channel</label><br>
+<label><input type="checkbox" id="svcBookVerify"> Entries authenticated by competent authority</label><br>
+<button class="btn" type="button" onclick="svcBookReview()">Review record completeness</button><p id="svcBookResult" aria-live="polite"></p></div>
+<div class="card"><h3>🧓 Retirement Readiness & Settlement Tracker</h3>
+<label for="svcRetireDate">Expected retirement date</label><input id="svcRetireDate" type="date">
+<label><input type="checkbox" id="svcRetService"> Service verification / qualifying service statement</label><br>
+<label><input type="checkbox" id="svcRetPension"> Pension / retirement benefit papers prepared</label><br>
+<label><input type="checkbox" id="svcRetLeave"> Leave balance / encashment statement checked</label><br>
+<label><input type="checkbox" id="svcRetNominee"> Nomination and family particulars verified securely</label><br>
+<label><input type="checkbox" id="svcRetNoDues"> No-dues / departmental clearance process started</label><br>
+<label><input type="checkbox" id="svcRetPay"> Pay, dues and recoveries reconciled</label><br>
+<label><input type="checkbox" id="svcRetAuthority"> Pension / settlement case acknowledged by office</label><br>
+<button class="btn" type="button" onclick="svcRetirementReview()">Review retirement readiness</button><p id="svcRetirementResult" aria-live="polite"></p></div>
+</div>
+<p class="sub">Do not enter employee names, employee numbers, Aadhaar/PAN, bank details, medical information or confidential vigilance/disciplinary records. Qualifying service, promotion/MACP, pay fixation, increments, pension and retirement settlements must be determined by the competent authority under the applicable current rules and official records.</p>
+</div>
+</section>
+id="employee-service-navigator" style="margin-top:24px" aria-labelledby="employeeNavigatorTitle">
 <div class="tool">
 <h2 id="employeeNavigatorTitle">🧭 SMART SEVA AI – Employee Service Navigator</h2>
 <p class="sub">ਆਪਣੇ ਸਰਵਿਸ ਮਾਮਲੇ ਨੂੰ ਸਹੀ ਤਰੀਕੇ ਨਾਲ ਸਮਝੋ, ਲੋੜੀਂਦੇ ਰਿਕਾਰਡ ਇਕੱਠੇ ਕਰੋ ਅਤੇ ਅਧਿਕਾਰਤ ਨਿਯਮ ਲੱਭਣ ਲਈ ਇੱਕ ਸਾਫ਼ ਕੇਸ-ਬ੍ਰੀਫ ਤਿਆਰ ਕਰੋ।</p>
@@ -3327,6 +3378,15 @@ function payPfCalc(){const ids=['pfWage','pfEmployeeRate','pfEmployerRate','pfMo
 function payEmployerCost(){const ids=['costGross','costEmployerRate','costOther','costHeadcount'],v=ids.map(payNum),o=document.getElementById('payEmployerResult');if(v.some(x=>x===null)){o.textContent='Enter valid non-negative employer cost assumptions.';return;}const [gross,rate,other,n]=v,per=gross+gross*rate/100+other;o.textContent='Estimated monthly cost per employee: '+payMoney(per)+'\\nEstimated monthly cost for '+n+' employees: '+payMoney(per*n)+'\\nEstimated annual cost: '+payMoney(per*n*12)+'\\nIllustrative only; confirm which earnings attract each employer contribution.';}
 function payReconcile(){const ids=['recGross','recDeductions','recNet','recTolerance'],v=ids.map(payNum),o=document.getElementById('payReconcileResult');if(v.some(x=>x===null)){o.textContent='Enter valid non-negative totals and tolerance.';return;}const [gross,ded,bank,tol]=v,expected=gross-ded,diff=bank-expected;o.textContent='Expected net payroll: '+payMoney(expected)+'\\nPayment-file net total: '+payMoney(bank)+'\\nDifference (payment file − expected): '+payMoney(diff)+'\\n'+(Math.abs(diff)<=tol?'Within the entered tolerance.':'Variance exceeds tolerance; reconcile employee-level authorized records securely outside this demo tool.')+'\\nThis tool does not connect to banks or payroll systems.';}
 function payPensionScenario(){const ids=['penCorpus','penWithdrawal','penOther'],v=ids.map(payNum),o=document.getElementById('payPensionResult');if(v.some(x=>x===null)){o.textContent='Enter valid corpus, withdrawal rate and other income.';return;}const [corpus,rate,other]=v,annual=corpus*rate/100+other;o.textContent='Illustrative annual withdrawal: '+payMoney(corpus*rate/100)+'\\nOther annual income entered: '+payMoney(other)+'\\nTotal illustrative annual income: '+payMoney(annual)+'\\nMonthly equivalent: '+payMoney(annual/12)+'\\nExcludes inflation, investment returns, longevity, tax, commutation, annuity terms and scheme rules; not a pension entitlement estimate.';}
+
+function svcNumber(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)&&v>=Number(e.min)&&v<=Number(e.max)?v:null;}
+function svcMoney(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}
+function svcTimelineCalc(){const start=document.getElementById('svcStartDate').value,end=document.getElementById('svcEndDate').value,excluded=svcNumber('svcExcludedDays'),o=document.getElementById('svcTimelineResult');if(!start||!end||excluded===null){o.textContent='ਦੋਵੇਂ ਤਾਰੀਖਾਂ ਅਤੇ excluded days ਸਹੀ ਭਰੋ।';return;}const a=new Date(start+'T00:00:00Z'),b=new Date(end+'T00:00:00Z');if(b<a){o.textContent='End date, start date ਤੋਂ ਪਹਿਲਾਂ ਨਹੀਂ ਹੋ ਸਕਦੀ।';return;}const days=Math.floor((b-a)/86400000)+1,net=days-excluded;if(net<0){o.textContent='Excluded days calendar period ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੇ।';return;}o.textContent='Calendar period (inclusive): '+days+' days\\nAfter manually entered exclusions: '+net+' days\\nApproximate years (365.2425-day basis): '+(net/365.2425).toFixed(2)+'\\nThis is date arithmetic only; it does not determine qualifying service, breaks, pensionable service or legal treatment of leave/suspension.';}
+function svcIncrementCalc(){const ids=['svcBasic','svcIncrementRate','svcIncrementCount','svcOtherPay'],v=ids.map(svcNumber),o=document.getElementById('svcIncrementResult');if(v.some(x=>x===null)){o.textContent='Pay and increment assumptions valid limits ਅੰਦਰ ਭਰੋ।';return;}const [basic,rate,count,other]=v,projected=basic*Math.pow(1+rate/100,count);o.textContent='Current basic pay: '+svcMoney(basic)+'\\nProjected basic after '+count+' compounding increments: '+svcMoney(projected)+'\\nProjected monthly total including fixed other components: '+svcMoney(projected+other)+'\\nIllustrative compound-rate scenario only; actual pay matrix, rounding, increment date, promotion fixation, DA and rules are not applied.';}
+function svcChecklist(ids,resultId,label){const done=ids.filter(id=>document.getElementById(id).checked).length,total=ids.length,o=document.getElementById(resultId);o.textContent=label+': '+done+' / '+total+' items marked complete ('+(done/total*100).toFixed(1)+'%).\\nThis is a self-review checklist, not official certification, eligibility confirmation or approval.';}
+function svcPromoReview(){svcChecklist(['svcPromoRules','svcPromoService','svcPromoCadre','svcPromoAcr','svcPromoVigilance','svcPromoTraining','svcPromoSeniority','svcPromoOrder'],'svcPromoResult','Promotion / MACP preparation');}
+function svcBookReview(){svcChecklist(['svcBookJoin','svcBookPay','svcBookIncrement','svcBookLeave','svcBookTransfer','svcBookNominee','svcBookVerify'],'svcBookResult','Service book audit');}
+function svcRetirementReview(){const d=document.getElementById('svcRetireDate').value,o=document.getElementById('svcRetirementResult');if(!d){o.textContent='Expected retirement date ਭਰੋ।';return;}const ids=['svcRetService','svcRetPension','svcRetLeave','svcRetNominee','svcRetNoDues','svcRetPay','svcRetAuthority'],done=ids.filter(id=>document.getElementById(id).checked).length,ret=new Date(d+'T00:00:00Z'),now=new Date(),days=Math.ceil((ret-now)/86400000);o.textContent='Expected retirement date: '+d+'\\nCalendar days from today: '+days+'\\nReadiness checklist: '+done+' / '+ids.length+' items marked complete ('+(done/ids.length*100).toFixed(1)+'%).\\nConfirm processing timelines and documents with the pension / HR office; this tracker does not calculate pension entitlement.';}
 function makeHrPolicy(){const org=document.getElementById('hrOrgName').value.trim()||'ਸੰਸਥਾ ਦਾ ਨਾਮ';const type=document.getElementById('hrPolicyType').value;const policies={attendance:'Attendance & Working Hours Policy\\n\\n1. ਕੰਮ ਦੇ ਦਿਨ ਅਤੇ ਸਮਾਂ ਸੰਸਥਾ ਵੱਲੋਂ ਲਿਖਤੀ ਤੌਰ ਤੇ ਸੂਚਿਤ ਕੀਤਾ ਜਾਵੇਗਾ।\\n2. ਕਰਮਚਾਰੀ ਸਮੇਂ ਸਿਰ ਹਾਜ਼ਰੀ ਦਰਜ ਕਰਨਗੇ।\\n3. ਦੇਰੀ, ਗੈਰਹਾਜ਼ਰੀ ਅਤੇ overtime ਦੀ ਮਨਜ਼ੂਰੀ ਨਿਰਧਾਰਤ ਪ੍ਰਕਿਰਿਆ ਅਨੁਸਾਰ ਹੋਵੇਗੀ।',leave:'Leave Policy\\n\\n1. ਛੁੱਟੀਆਂ ਦੀ ਯੋਗਤਾ ਲਾਗੂ ਕਾਨੂੰਨ ਅਤੇ ਸੰਸਥਾ ਦੇ ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਹੋਵੇਗੀ।\\n2. ਕਰਮਚਾਰੀ ਸੰਭਵ ਹੋਣ ਤੇ ਪਹਿਲਾਂ ਅਰਜ਼ੀ ਦੇਣਗੇ।\\n3. ਐਮਰਜੈਂਸੀ ਛੁੱਟੀ ਬਾਰੇ ਜਲਦੀ ਸੂਚਨਾ ਦਿੱਤੀ ਜਾਵੇਗੀ।',conduct:'Workplace Conduct Policy\\n\\n1. ਸਾਰੇ ਕਰਮਚਾਰੀ ਸਨਮਾਨਜਨਕ ਅਤੇ ਪੇਸ਼ੇਵਰ ਵਿਹਾਰ ਰੱਖਣਗੇ।\\n2. ਭੇਦਭਾਵ, ਤੰਗ-ਪਰੇਸ਼ਾਨੀ ਅਤੇ ਬਦਲੇ ਦੀ ਕਾਰਵਾਈ ਮਨਜ਼ੂਰ ਨਹੀਂ।\\n3. ਸ਼ਿਕਾਇਤਾਂ ਨਿਰਧਾਰਤ ਅੰਦਰੂਨੀ ਪ੍ਰਕਿਰਿਆ ਰਾਹੀਂ ਦਰਜ ਕੀਤੀਆਂ ਜਾਣ।',onboarding:'Joining & Onboarding Policy\\n\\n1. ਨਿਯੁਕਤੀ ਅਤੇ joining ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾਵੇਗੀ।\\n2. ਕਰਮਚਾਰੀ ਨੂੰ ਕੰਮ, reporting manager ਅਤੇ ਸੁਰੱਖਿਆ ਨਿਯਮ ਸਮਝਾਏ ਜਾਣਗੇ।\\n3. ਲੋੜੀਂਦੀ training ਅਤੇ system access ਦਿੱਤੀ ਜਾਵੇਗੀ।'};document.getElementById('hrPolicyOutput').value=org+'\\n'+policies[type]+'\\n\\nਇਹ ਮੁੱਢਲਾ ਖਾਕਾ ਹੈ; ਲਾਗੂ ਕਾਨੂੰਨ ਅਤੇ ਸੰਸਥਾ ਦੀ ਮਨਜ਼ੂਰੀ ਅਨੁਸਾਰ ਸੋਧੋ।'}
 function copyHrPolicy(){const box=document.getElementById('hrPolicyOutput');if(!box.value){alert('ਪਹਿਲਾਂ ਖਾਕਾ ਬਣਾਓ।');return}box.select();if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(box.value).then(()=>alert('ਖਾਕਾ ਕਾਪੀ ਹੋ ਗਿਆ।')).catch(()=>document.execCommand('copy'))}else{document.execCommand('copy');alert('ਖਾਕਾ ਕਾਪੀ ਹੋ ਗਿਆ।')}}
 function calcHrSalary(){const b=Math.max(0,Number(document.getElementById('hrBasic').value)||0),a=Math.max(0,Number(document.getElementById('hrAllow').value)||0),d=Math.max(0,Number(document.getElementById('hrDeduct').value)||0);const gross=b+a,net=gross-d;document.getElementById('hrSalaryOutput').textContent='ਕੁੱਲ ਤਨਖਾਹ: ₹'+gross.toLocaleString('en-IN')+' | ਅੰਦਾਜ਼ਨ ਹੱਥ ਵਿੱਚ: ₹'+net.toLocaleString('en-IN')+(net<0?' (ਕਟੌਤੀਆਂ ਦੀ ਜਾਂਚ ਕਰੋ)':'');}

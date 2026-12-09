@@ -445,3 +445,10 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Tools use user-entered assumptions and provide indicative arithmetic only. They do not provide agronomic or veterinary prescriptions, guaranteed returns, live mandi prices, weather forecasts, soil diagnostics or equipment telemetry.
 - Validate crop plans with local KVKs/agricultural universities, soil testing and official advisories. Dairy health and feed decisions should be reviewed by qualified veterinary professionals. No farm, land, animal or financial personal data should be entered if confidential.
 
+## Global Energy, Electricity & Renewable Power Centre
+
+- Existing renewable-energy estimator models indicative generation, demand coverage, grid shortfall, battery output and simple payback from user-entered assumptions.
+- Adds a flat-rate electricity bill estimate with entered fixed charges, other fees and solar/export credits; actual utility slab tariffs and billing rules are not encoded.
+- Adds solar PV capacity, panel-count and approximate site-area planning using entered daily demand, peak-sun-hours and performance ratio.
+- Adds battery nominal-capacity and module-count estimation using critical load, backup duration, depth of discharge and system efficiency.
+- Manual estimates only: no utility meter, DISCOM billing, live solar irradiance/weather, grid approval, subsidy, net-metering or battery telemetry integration. Obtain qualified electrical/structural review and verify current local utility rules before installation.

@@ -421,3 +421,10 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Complements the existing school, university, online-learning and skills-development centres; uses manually entered planning data and does not create official grades, validated exam papers or accreditation evidence.
 - Use anonymised/sample information only. Follow institutional grading rules, curriculum requirements, accessibility standards and qualified academic review.
 
+
+## Global Banking, Finance, Insurance & Accounting AI Centre
+
+- Adds an illustrative loan EMI estimator, business cash-flow projection, budget-versus-actual variance calculator and high-level insurance coverage-gap estimator.
+- Calculations use manually entered figures only. No bank, payment, credit-bureau, insurer, accounting, tax-authority or investment-platform integration is connected.
+- Not financial, investment, credit, tax, insurance-underwriting or legal advice. Users should verify lender terms, policy wording, accounting treatment and local regulatory requirements with qualified providers. Never enter passwords, PINs, card details, account numbers or one-time passcodes.
+

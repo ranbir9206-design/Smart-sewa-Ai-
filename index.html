@@ -3084,6 +3084,83 @@ function thReset(){[['thTrip',''],['thPeople',1],['thDays',1],['thDaily',0],['th
 
 </script>
 
+
+<section id="global-food-restaurants-hospitality-supply-centre" class="card" aria-labelledby="foodCentreTitle">
+<h2 id="foodCentreTitle">🍽️ Global Food, Restaurants, Catering &amp; Food Supply Centre</h2>
+<p>AI-assisted operating and planning tools for restaurants, cafés, cloud kitchens, caterers, food manufacturers, distributors and institutional kitchens. All calculations use manually entered figures; this is not a live POS, inventory, supplier, delivery or food-safety system.</p>
+<div class="grid">
+<div><h3>1. Restaurant Daily Performance</h3>
+<label for="foodOrders">Orders / covers per day</label><input id="foodOrders" type="number" min="0" max="10000000" value="80">
+<label for="foodAvgBill">Average bill per order (₹)</label><input id="foodAvgBill" type="number" min="0" max="100000000" step="0.01" value="350">
+<label for="foodDailyCost">Daily food + operating cost (₹)</label><input id="foodDailyCost" type="number" min="0" max="100000000000" value="18000">
+<label for="foodDays">Operating days in period</label><input id="foodDays" type="number" min="1" max="366" value="30">
+<button type="button" onclick="foodRestaurantCalc()">Calculate restaurant performance</button><div id="foodRestaurantResult" class="result" role="status" aria-live="polite">Enter daily sales and costs.</div></div>
+<div><h3>2. Menu Item Cost &amp; Pricing</h3>
+<label for="foodItem">Menu item name</label><input id="foodItem" maxlength="100" placeholder="e.g. Thali">
+<label for="foodIngredient">Ingredient cost per serving (₹)</label><input id="foodIngredient" type="number" min="0" max="10000000" step="0.01" value="65">
+<label for="foodPackaging">Packaging / variable cost (₹)</label><input id="foodPackaging" type="number" min="0" max="10000000" step="0.01" value="10">
+<label for="foodTarget">Target food-cost ratio (%)</label><input id="foodTarget" type="number" min="1" max="100" step="0.1" value="30">
+<label for="foodMenuPrice">Current selling price (₹)</label><input id="foodMenuPrice" type="number" min="0" max="10000000" step="0.01" value="250">
+<button type="button" onclick="foodMenuCalc()">Calculate menu price</button><div id="foodMenuResult" class="result" role="status" aria-live="polite">Estimate the price and contribution per serving.</div></div>
+<div><h3>3. Food Inventory &amp; Waste Tracker</h3>
+<label for="foodOpening">Opening stock (kg / units)</label><input id="foodOpening" type="number" min="0" max="100000000" step="0.01" value="100">
+<label for="foodReceived">Stock received</label><input id="foodReceived" type="number" min="0" max="100000000" step="0.01" value="40">
+<label for="foodUsed">Stock used / sold</label><input id="foodUsed" type="number" min="0" max="100000000" step="0.01" value="105">
+<label for="foodWasted">Spoiled / wasted quantity</label><input id="foodWasted" type="number" min="0" max="100000000" step="0.01" value="5">
+<label for="foodUnitCost">Average stock cost per unit (₹)</label><input id="foodUnitCost" type="number" min="0" max="10000000" step="0.01" value="50">
+<button type="button" onclick="foodStockCalc()">Calculate stock &amp; waste</button><div id="foodStockResult" class="result" role="status" aria-live="polite">Track estimated closing stock and waste value.</div></div>
+<div><h3>4. Supply &amp; Delivery Capacity Planner</h3>
+<label for="foodDemand">Expected orders per day</label><input id="foodDemand" type="number" min="0" max="10000000" value="120">
+<label for="foodCapacity">Orders handled per worker / day</label><input id="foodCapacity" type="number" min="0.01" max="1000000" step="0.1" value="25">
+<label for="foodWorkers">Available workers</label><input id="foodWorkers" type="number" min="0" max="1000000" value="4">
+<label for="foodLead">Supplier lead time (days)</label><input id="foodLead" type="number" min="0" max="3650" value="3">
+<label for="foodDailyUse">Average daily ingredient requirement (kg)</label><input id="foodDailyUse" type="number" min="0" max="10000000" step="0.01" value="35">
+<label for="foodSafety">Safety stock (days)</label><input id="foodSafety" type="number" min="0" max="365" value="2">
+<button type="button" onclick="foodSupplyCalc()">Calculate supply capacity</button><div id="foodSupplyResult" class="result" role="status" aria-live="polite">Estimate staffing and ingredient reorder point.</div></div>
+</div>
+<h3>Official food business &amp; supply resources</h3>
+<ul>
+<li><a href="https://www.fssai.gov.in/" target="_blank" rel="noopener noreferrer">FSSAI — food safety, licensing and standards</a></li>
+<li><a href="https://mofpi.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Food Processing Industries</a></li>
+<li><a href="https://agmarknet.gov.in/" target="_blank" rel="noopener noreferrer">AGMARKNET — agricultural market information</a></li>
+<li><a href="https://www.apeda.gov.in/" target="_blank" rel="noopener noreferrer">APEDA — agricultural and processed food exports</a></li>
+<li><a href="https://www.niftem.ac.in/" target="_blank" rel="noopener noreferrer">NIFTEM — food technology and entrepreneurship</a></li>
+<li><a href="https://www.nccd.gov.in/" target="_blank" rel="noopener noreferrer">National Centre for Cold-chain Development</a></li>
+</ul>
+<p class="sub">Planning estimates only. Restaurant revenue excludes taxes, discounts, commissions and unentered costs. Menu price is a simplified food-cost model, not a complete tax or profitability calculation. Stock balance assumes all quantities use the same unit and period. Supplier reorder point is daily use × (lead time + safety-stock days). Verify FSSAI registration/licensing, hygiene, allergen controls, labelling, weights and measures, labour, fire and local permissions with the relevant authorities. Do not enter customer personal, payment or confidential supplier data. No live market prices, traceability, cold-chain sensors, POS, delivery marketplace, payment gateway or inventory API is connected.</p>
+</section>
+
+<script>
+function foodNumbers(ids,out){
+ const values={};
+ for(const id of ids){const e=document.getElementById(id),v=Number(e.value);if(e.value===''||!Number.isFinite(v)||v<Number(e.min)||v>Number(e.max)){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return null;}values[id]=v;}
+ return values;
+}
+function foodMoney(v){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(v);}
+function foodRestaurantCalc(){
+ const o=document.getElementById('foodRestaurantResult'),v=foodNumbers(['foodOrders','foodAvgBill','foodDailyCost','foodDays'],o);if(!v)return;
+ const sales=v.foodOrders*v.foodAvgBill,periodSales=sales*v.foodDays,cost=v.foodDailyCost*v.foodDays;
+ o.textContent='Daily gross sales: '+foodMoney(sales)+'\nPeriod gross sales: '+foodMoney(periodSales)+'\nEntered period costs: '+foodMoney(cost)+'\nIndicative surplus / deficit: '+foodMoney(periodSales-cost)+'\nAverage order value: '+foodMoney(v.foodAvgBill)+'\nExcludes taxes, discounts, commissions and unentered expenses.';o.style.display='block';
+}
+function foodMenuCalc(){
+ const o=document.getElementById('foodMenuResult'),v=foodNumbers(['foodIngredient','foodPackaging','foodTarget','foodMenuPrice'],o);if(!v)return;
+ const cost=v.foodIngredient+v.foodPackaging,price=cost/(v.foodTarget/100),ratio=v.foodMenuPrice>0?cost/v.foodMenuPrice*100:null;
+ o.textContent='Menu item: '+(document.getElementById('foodItem').value.trim()||'Not entered')+'\nEntered variable cost / serving: '+foodMoney(cost)+'\nSuggested price at target food-cost ratio: '+foodMoney(price)+'\nCurrent food-cost ratio: '+(ratio===null?'Not available':ratio.toFixed(1)+'%')+'\nContribution before other overheads at current price: '+foodMoney(v.foodMenuPrice-cost);o.style.display='block';
+}
+function foodStockCalc(){
+ const o=document.getElementById('foodStockResult'),v=foodNumbers(['foodOpening','foodReceived','foodUsed','foodWasted','foodUnitCost'],o);if(!v)return;
+ const available=v.foodOpening+v.foodReceived,closing=available-v.foodUsed-v.foodWasted;
+ if(v.foodUsed+v.foodWasted>available){o.textContent='Used + wasted quantity cannot exceed opening stock + received stock.';o.style.display='block';return;}
+ o.textContent='Available stock: '+(available).toLocaleString('en-IN')+' units\nEstimated closing stock: '+closing.toLocaleString('en-IN')+' units\nWaste quantity: '+v.foodWasted.toLocaleString('en-IN')+' units\nEstimated waste value: '+foodMoney(v.foodWasted*v.foodUnitCost)+'\nWaste share of available stock: '+(available?((v.foodWasted/available)*100).toFixed(1):'0.0')+'%';o.style.display='block';
+}
+function foodSupplyCalc(){
+ const o=document.getElementById('foodSupplyResult'),v=foodNumbers(['foodDemand','foodCapacity','foodWorkers','foodLead','foodDailyUse','foodSafety'],o);if(!v)return;
+ if(v.foodCapacity<=0){o.textContent='Worker capacity must be greater than zero.';o.style.display='block';return;}
+ const needed=Math.ceil(v.foodDemand/v.foodCapacity),reorder=v.foodDailyUse*(v.foodLead+v.foodSafety);
+ o.textContent='Estimated workers required: '+needed+'\nAvailable workers: '+v.foodWorkers+'\nIndicative staffing gap: '+Math.max(0,needed-v.foodWorkers)+'\nDaily ingredient use: '+v.foodDailyUse.toLocaleString('en-IN')+' units\nReorder point: '+reorder.toLocaleString('en-IN',{maximumFractionDigits:2})+' units (lead time + safety stock).';o.style.display='block';
+}
+</script>
+
 <section id="global-retail-commerce-centre" class="card" aria-labelledby="retailCentreTitle">
 <style>
 #global-retail-commerce-centre .retail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}

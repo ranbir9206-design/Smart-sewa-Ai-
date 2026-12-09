@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b52">
+<title>Global Food, Restaurants, Agriculture & Supply AI Centre | SMART SEVA AI</title>
+<style>
+:root{--navy:#102b52;--blue:#1769aa;--gold:#f2b544;--ink:#17243a;--muted:#64748b;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Noto Sans Gurmukhi",sans-serif}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:26px max(5vw,18px) 38px}
+header a{color:white}main{max-width:1100px;margin:auto;padding:20px}.hero{max-width:1000px;margin:20px auto}.hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:8px 0}.hero p{max-width:760px;color:#e3edf8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}.card{background:white;border:1px solid #e1e8f0;border-radius:14px;padding:18px;box-shadow:0 5px 18px #17385c09}.card h2,.card h3{margin-top:0}.sub{color:var(--muted);font-size:.94rem}.field{margin:10px 0}.field label{display:block;font-weight:650;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+button,.btn{display:inline-block;border:0;border-radius:9px;background:var(--gold);color:#182c49;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer;text-decoration:none;min-height:44px}.secondary{background:#e8eef6;color:#18304e}.result{display:none;margin-top:12px;padding:13px;background:#edf6ff;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}.notice{background:#fff8e8;border-left:4px solid var(--gold);padding:12px;border-radius:8px}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{text-decoration:none}
+footer{text-align:center;padding:24px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav><a href="index.html">← SMART SEVA AI Home</a><a href="#planning">Planning Tools</a><a href="#assistant">AI Assistant</a></nav>
+<div class="hero"><div>GLOBAL SERVICES • FOOD SYSTEMS</div><h1>🌾 Global Food, Restaurants, Agriculture & Food Supply AI Centre</h1><p>ਕਿਸਾਨਾਂ, food businesses, restaurants, caterers, distributors ਅਤੇ food supply teams ਲਈ planning tools — ਇੱਕ ਥਾਂ। Tools ਤੁਹਾਡੇ ਦਰਜ ਕੀਤੇ ਅੰਕੜਿਆਂ ਉੱਤੇ ਕੰਮ ਕਰਦੇ ਹਨ।</p></div></header>
+<main>
+<section class="notice"><strong>ਜ਼ਰੂਰੀ ਨੋਟ:</strong> ਇਹ planning prototype ਹੈ। ਇਸ ਵਿੱਚ live mandi prices, weather, crop disease detection, food safety certification, restaurant booking, supplier verification ਜਾਂ government scheme integration ਨਹੀਂ ਹੈ। ਖੇਤੀ, veterinary, food-safety, tax ਅਤੇ trade ਫੈਸਲੇ ਤੋਂ ਪਹਿਲਾਂ ਮੌਜੂਦਾ ਅਧਿਕਾਰਤ ਨਿਯਮ ਅਤੇ ਮਾਹਿਰ ਦੀ ਸਲਾਹ ਜਾਂਚੋ।</section>
+<section id="planning">
+<h2>📊 Food & Agriculture Planning Tools</h2>
+<div class="grid">
+<article class="card"><h3>🌱 Crop Profit & Break-Even Planner</h3>
+<div class="field"><label for="crop">Crop / ਫਸਲ</label><input id="crop" maxlength="70" placeholder="Wheat / ਕਣਕ"></div>
+<div class="row"><div class="field"><label for="area">Area (acres)</label><input id="area" type="number" min="0.01" max="100000" step="any" value="1"></div><div class="field"><label for="yield">Yield (quintals/acre)</label><input id="yield" type="number" min="0" max="100000" step="any" value="20"></div></div>
+<div class="row"><div class="field"><label for="price">Sale price (₹/quintal)</label><input id="price" type="number" min="0" max="10000000" step="any" value="2400"></div><div class="field"><label for="cost">Total cost (₹)</label><input id="cost" type="number" min="0" max="1000000000" step="any" value="30000"></div></div>
+<button type="button" onclick="cropPlan()">Calculate crop scenario</button><div id="cropOut" class="result" role="status" aria-live="polite"></div></article>
+<article class="card"><h3>🍽️ Restaurant Menu Cost & Margin</h3>
+<div class="field"><label for="dish">Dish / item name</label><input id="dish" maxlength="80" placeholder="Meal / thali"></div>
+<div class="row"><div class="field"><label for="ingredient">Ingredients cost per serving (₹)</label><input id="ingredient" type="number" min="0" max="1000000" step="any" value="55"></div><div class="field"><label for="pack">Packaging + other variable cost (₹)</label><input id="pack" type="number" min="0" max="1000000" step="any" value="10"></div></div>
+<div class="row"><div class="field"><label for="sell">Selling price (₹)</label><input id="sell" type="number" min="0" max="1000000" step="any" value="120"></div><div class="field"><label for="daily">Expected servings/day</label><input id="daily" type="number" min="0" max="1000000" step="1" value="50"></div></div>
+<div class="field"><label for="fixed">Monthly fixed costs (₹)</label><input id="fixed" type="number" min="0" max="100000000" step="any" value="60000"></div>
+<button type="button" onclick="menuPlan()">Calculate menu economics</button><div id="menuOut" class="result" role="status" aria-live="polite"></div></article>
+<article class="card"><h3>🚚 Food Supply & Cold-Chain Cost Planner</h3>
+<div class="row"><div class="field"><label for="quantity">Quantity (kg)</label><input id="quantity" type="number" min="0.01" max="100000000" step="any" value="1000"></div><div class="field"><label for="unit">Purchase cost (₹/kg)</label><input id="unit" type="number" min="0" max="1000000" step="any" value="40"></div></div>
+<div class="row"><div class="field"><label for="freight">Transport (₹)</label><input id="freight" type="number" min="0" max="100000000" step="any" value="4000"></div><div class="field"><label for="cold">Cold storage / handling (₹)</label><input id="cold" type="number" min="0" max="100000000" step="any" value="1500"></div></div>
+<div class="row"><div class="field"><label for="loss">Expected wastage (%)</label><input id="loss" type="number" min="0" max="100" step="any" value="2"></div><div class="field"><label for="margin">Target margin on selling price (%)</label><input id="margin" type="number" min="0" max="99" step="any" value="15"></div></div>
+<button type="button" onclick="supplyPlan()">Estimate landed cost & price</button><div id="supplyOut" class="result" role="status" aria-live="polite"></div></article>
+<article class="card"><h3>🧼 Food Safety & Hygiene Readiness</h3><p class="sub">Tick only after the practice or record is actually verified.</p>
+<div id="safetyChecks">
+<label><input type="checkbox"> Applicable food business registration/licence checked with authority</label><br>
+<label><input type="checkbox"> Potable water and cleaning records reviewed</label><br>
+<label><input type="checkbox"> Temperature monitoring and cold-chain logs maintained</label><br>
+<label><input type="checkbox"> Cross-contamination controls and allergen information reviewed</label><br>
+<label><input type="checkbox"> Pest-control and waste-disposal records maintained</label><br>
+<label><input type="checkbox"> Staff hygiene training and illness reporting process documented</label><br>
+<label><input type="checkbox"> Supplier traceability, batch and expiry records available</label><br>
+<label><input type="checkbox"> Complaint, recall and corrective-action process documented</label>
+</div><button type="button" class="secondary" onclick="checkSafety()">Review checklist</button><div id="safetyOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Checklist completion is not an FSSAI licence, inspection, audit or food-safety certification.</p></article>
+<article class="card"><h3>🥛 Dairy Unit Daily Margin Planner</h3>
+<div class="row"><div class="field"><label for="litres">Milk sold (litres/day)</label><input id="litres" type="number" min="0" max="10000000" step="any" value="100"></div><div class="field"><label for="milkprice">Sale price (₹/litre)</label><input id="milkprice" type="number" min="0" max="100000" step="any" value="50"></div></div>
+<div class="row"><div class="field"><label for="feed">Feed cost/day (₹)</label><input id="feed" type="number" min="0" max="100000000" step="any" value="1800"></div><div class="field"><label for="dairyother">Other daily costs (₹)</label><input id="dairyother" type="number" min="0" max="100000000" step="any" value="500"></div></div>
+<button type="button" onclick="dairyPlan()">Estimate daily & monthly margin</button><div id="dairyOut" class="result" role="status" aria-live="polite"></div></article>
+<article class="card"><h3>📦 Food Inventory Reorder Planner</h3>
+<div class="row"><div class="field"><label for="demand">Average use/day (units)</label><input id="demand" type="number" min="0" max="10000000" step="any" value="25"></div><div class="field"><label for="lead">Supplier lead time (days)</label><input id="lead" type="number" min="0" max="3650" step="any" value="4"></div></div>
+<div class="row"><div class="field"><label for="buffer">Safety stock (units)</label><input id="buffer" type="number" min="0" max="100000000" step="any" value="30"></div><div class="field"><label for="stock">Current usable stock (units)</label><input id="stock" type="number" min="0" max="100000000" step="any" value="80"></div></div>
+<button type="button" onclick="inventoryPlan()">Calculate reorder point</button><div id="inventoryOut" class="result" role="status" aria-live="polite"></div></article>
+</div></section>
+<section class="card"><h2>🌐 Official Reference Portals</h2><ul>
+<li><a href="https://fssai.gov.in/" target="_blank" rel="noopener noreferrer">FSSAI</a> — food safety and licensing information.</li>
+<li><a href="https://agriwelfare.gov.in/" target="_blank" rel="noopener noreferrer">Department of Agriculture & Farmers Welfare</a> — official agriculture programmes.</li>
+<li><a href="https://icar.org.in/" target="_blank" rel="noopener noreferrer">ICAR</a> — agricultural research and extension resources.</li>
+<li><a href="https://enam.gov.in/" target="_blank" rel="noopener noreferrer">e-NAM</a> — national agricultural market platform.</li>
+<li><a href="https://dahd.gov.in/" target="_blank" rel="noopener noreferrer">Department of Animal Husbandry & Dairying</a> — official livestock and dairy resources.</li>
+<li><a href="https://www.fao.org/" target="_blank" rel="noopener noreferrer">FAO</a> — international food and agriculture resources.</li>
+</ul><p class="sub">These are reference links, not live integrations. Confirm current rules, prices, procurement, eligibility and food-safety requirements directly with the relevant authority.</p></section>
+<section id="assistant" class="card"><h2>🤖 Food & Agriculture AI Companion</h2><p class="sub">Module-specific question to the central SMART SEVA AI chat endpoint. Live response requires a deployed compatible backend and server-side OPENAI_API_KEY.</p>
+<div class="field"><label for="aiQuestion">Your question</label><textarea id="aiQuestion" rows="4" maxlength="2000" placeholder="Ask about menu costing, crop planning, food supply operations or record preparation. Do not include personal or confidential data."></textarea></div>
+<button type="button" onclick="askFoodAI()">Ask AI Assistant</button><div id="aiOut" class="result" role="status" aria-live="polite"></div>
+</section>
+<p class="notice">Privacy: inputs are processed in this page and are not saved by this module. The AI question is sent to the configured SMART SEVA AI backend. Do not enter customer identities, bank credentials, health records, employee records or confidential business information.</p>
+</main><footer>SMART SEVA AI • Global Food & Agriculture Centre • Planning prototype</footer>
+<script>
+'use strict';
+const num=id=>{const el=document.getElementById(id);const v=Number(el.value);if(!el.value.trim()||!Number.isFinite(v)||v<0||!el.checkValidity())throw new Error('Please enter valid non-negative values in all required fields.');return v};
+const show=(id,msg)=>{const el=document.getElementById(id);el.textContent=msg;el.style.display='block'};
+const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+function cropPlan(){try{const a=num('area'),y=num('yield'),p=num('price'),c=num('cost');if(a<=0||y<=0)throw Error('Area and yield must be greater than zero.');const qty=a*y,rev=qty*p,profit=rev-c,be=c/qty;show('cropOut',`Crop: ${document.getElementById('crop').value||'Not named'}\nEstimated output: ${qty.toFixed(2)} quintals\nGross revenue: ${money(rev)}\nEstimated net: ${money(profit)}\nBreak-even sale price: ${money(be)} per quintal`)}catch(e){show('cropOut',e.message)}}
+function menuPlan(){try{const ing=num('ingredient'),pack=num('pack'),sell=num('sell'),daily=num('daily'),fixed=num('fixed'),cost=ing+pack,contrib=sell-cost,monthly=contrib*daily*30-fixed;if(sell<=0||daily<=0)throw Error('Selling price and servings/day must be greater than zero.');show('menuOut',`Item: ${document.getElementById('dish').value||'Not named'}\nVariable cost/serving: ${money(cost)}\nContribution/serving: ${money(contrib)}\nContribution margin: ${(contrib/sell*100).toFixed(1)}%\nEstimated monthly operating surplus before tax/finance: ${money(monthly)}\nBreak-even servings/day: ${contrib>0?(fixed/30/contrib).toFixed(1):'Not achievable at this price'}`)}catch(e){show('menuOut',e.message)}}
+function supplyPlan(){try{const q=num('quantity'),u=num('unit'),f=num('freight'),c=num('cold'),w=num('loss'),m=num('margin');if(q<=0||w>=100||m>=100)throw Error('Quantity must be positive; wastage and margin must be below 100%.');const good=q*(1-w/100),total=q*u+f+c,unit=total/good,price=unit/(1-m/100);show('supplyOut',`Usable quantity after estimated wastage: ${good.toFixed(2)} kg\nTotal landed cost: ${money(total)}\nCost per usable kg: ${money(unit)}\nIndicative selling price/kg for target gross margin: ${money(price)}\nAssumes uniform wastage and excludes taxes, finance and unlisted costs.`)}catch(e){show('supplyOut',e.message)}}
+function checkSafety(){const all=[...document.querySelectorAll('#safetyChecks input')],n=all.filter(x=>x.checked).length;show('safetyOut',`${n} of ${all.length} checklist items marked complete. This is a self-review only, not a compliance finding or certification.`)}
+function dairyPlan(){try{const l=num('litres'),p=num('milkprice'),f=num('feed'),o=num('dairyother'),rev=l*p,net=rev-f-o;show('dairyOut',`Daily revenue: ${money(rev)}\nDaily indicative margin: ${money(net)}\n30-day indicative margin: ${money(net*30)}\nExcludes animal health, labour, depreciation, loan costs and seasonal variation.`)}catch(e){show('dairyOut',e.message)}}
+function inventoryPlan(){try{const d=num('demand'),l=num('lead'),b=num('buffer'),s=num('stock'),rp=d*l+b,order=Math.max(0,rp-s);show('inventoryOut',`Reorder point: ${rp.toFixed(2)} units\nSuggested replenishment to reach reorder point: ${order.toFixed(2)} units\nReview expiry, minimum order quantity, shelf life and supplier variability before ordering.`)}catch(e){show('inventoryOut',e.message)}}
+async function askFoodAI(){const q=document.getElementById('aiQuestion').value.trim();if(q.length<8){show('aiOut','Please enter a more detailed question.');return}const out=document.getElementById('aiOut');show('aiOut','Connecting to SMART SEVA AI…');try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,language:'pa',context:'Global Food, Restaurants, Agriculture & Food Supply Centre. Provide practical planning guidance, state assumptions, avoid inventing live prices or legal/food-safety requirements, and recommend checking official sources.'})});const data=await res.json();if(!res.ok)throw new Error(data.error||'AI service unavailable.');out.textContent=data.reply||data.answer||'No response was returned.'}catch(e){out.textContent=e.message+' Live AI requires a deployed backend and configured server-side API key.'}}
+</script>
+</body></html>

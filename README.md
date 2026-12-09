@@ -743,3 +743,11 @@ Includes links to official Indian public-service resources such as eGramSwaraj, 
 - Calculations use user-entered assumptions only. They are not customs valuation, tariff classification, tax advice, exchange-rate forecasts, or official declarations.
 - No live DGFT, ICEGATE, customs broker, bank/FX, shipping carrier, sanctions-screening or trade-data API is connected. Checklist state and results are local page displays, not submitted or persisted records.
 - Verify HS code, origin, current tariff, licensing, sanctions/restrictions, valuation, taxes and shipment documents with official authorities and qualified trade professionals before any transaction.
+
+
+## Global Tourism, Travel, Hotels & Hospitality Management Centre — Enhancements
+- Expanded the existing centre (no duplicate centre) with hotel booking-channel net-yield comparison, housekeeping / room-turnover capacity planning, and group-trip budget splitting with contingency.
+- Existing travel budget, hotel occupancy / revenue, tour-package profitability and hospitality staffing scenarios remain available.
+- All outputs are user-entered planning estimates; staffing capacity and service targets are assumptions, not legal, labour, fire, accessibility or safety standards.
+- No live airline, hotel, OTA, booking, payment, weather, visa, border, destination-safety, PMS, channel-manager or housekeeping system integration is connected. Results are displayed locally and are not booking or transaction records.
+- Confirm current entry requirements, travel advisories, accessibility, insurance, cancellation conditions and local regulations with official sources and providers before travel.

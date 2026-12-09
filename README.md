@@ -796,3 +796,10 @@ Includes links to official Indian public-service resources such as eGramSwaraj, 
 - Deployment requirements: Cloudflare Pages Functions with server-side secrets. Never expose provider keys in browser code. Research requires both `TAVILY_API_KEY` and `OPENAI_API_KEY`; chat requires `OPENAI_API_KEY`.
 - Source search is not legal or factual certification. Official-domain matching is heuristic, retrieved excerpts can be outdated or incomplete, and citation-to-claim verification is not automated. Open original sources and retain accountable human review.
 - No live ERP, HRMS, payroll, hospital, banking, marketplace, farm sensor, government case-management or industrial control systems are connected by this upgrade. Do not submit sensitive personal, health, financial, employee or confidential records.
+
+
+## Continuous Verification & API Safety Tests
+- Added `scripts/verify-project.mjs` to check module-section coverage, duplicate HTML IDs, the shared four-mode AI installer, frontend endpoint wiring, and JavaScript syntax for the installer and both API handlers.
+- Added `test/api-handlers.test.mjs` with automated checks for disallowed origins, missing server-side secrets, invalid/oversized chat input, malformed JSON, short research questions, and explicit insufficient-evidence behavior.
+- Added GitHub Actions workflow `.github/workflows/verify.yml` to run the static verification and Node.js API tests on pushes to `main`, pull requests, and manual dispatch.
+- These checks do not replace browser/device testing, accessibility testing, penetration testing, provider integration tests with real credentials, or validation of every module-specific calculator.

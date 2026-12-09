@@ -735,3 +735,11 @@ Includes links to official Indian public-service resources such as eGramSwaraj, 
 - Scope is non-operational administration and community safety. It does not provide tactical deployment, surveillance, individual risk scoring, or automated enforcement decisions.
 - Entries and calculations are browser-local display only; no case-management, police, emergency dispatch, identity, evidence, or government database integration is connected. Do not enter sensitive personal or operational details.
 - Metrics and budgets are user-entered planning estimates, not official service standards, legal certification, or procurement quotes. Real incidents must be handled through the competent local authority and applicable emergency channels.
+
+
+## Global Export–Import & International Trade Centre — Enhancements
+- Extended the existing trade centre (no duplicate centre) with an illustrative import landed-cost / duty scenario, foreign-exchange exposure sensitivity calculator, and customs-clearance milestone checklist.
+- Existing export landed-cost, export readiness and market-opportunity comparison tools remain in place.
+- Calculations use user-entered assumptions only. They are not customs valuation, tariff classification, tax advice, exchange-rate forecasts, or official declarations.
+- No live DGFT, ICEGATE, customs broker, bank/FX, shipping carrier, sanctions-screening or trade-data API is connected. Checklist state and results are local page displays, not submitted or persisted records.
+- Verify HS code, origin, current tariff, licensing, sanctions/restrictions, valuation, taxes and shipment documents with official authorities and qualified trade professionals before any transaction.

@@ -369,3 +369,14 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Manual estimates only: no live hotel/flight inventory, booking, fares, weather, visa status, border rules or destination-safety integration.
 - Verify current entry requirements, travel advisories, insurance, accessibility, cancellation terms and local regulations with official sources/providers. Staffing assumptions are not legal or safety standards.
 - The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.
+
+
+## Global Retail, E-Commerce, Shopping & Consumer Services Centre
+
+- Inventory and reorder planner estimates reorder point, suggested replenishment quantity and stock cover from user-entered sales, lead-time, safety-stock and inventory figures.
+- Product pricing estimator calculates a suggested selling price against entered product/fulfilment costs, marketplace fees and target margin.
+- Order fulfilment estimator summarizes shipping and handling cost and a simple expected-return exposure estimate.
+- Customer-service assistant drafts responses for delivery delays, damaged products, refund/return requests and general enquiries.
+- Contextual Retail AI Companion sends the user's question to the shared `/api/chat` endpoint and follows the selected app language.
+- No live marketplace, payment gateway, courier, POS, ERP, inventory database, customer account or order system is connected. AI responses require the deployed backend and configured provider secret.
+- Estimates are planning aids only. Verify current GST, consumer-protection, product-safety, privacy, marketplace, packaging and e-commerce requirements with official sources. Do not enter customer personal or payment data.

@@ -2874,6 +2874,49 @@ function tqOutcomeCalc(){const outcomes=tqNum('tqOutcomes'),covered=tqNum('tqCov
 <li><a href="https://bis.gov.in/" target="_blank" rel="noopener noreferrer">Bureau of Indian Standards</a></li>
 </ul>
 </section>
+<section class="card" id="global-chemicals-pharmaceuticals-biotechnology-centre">
+<h2>🧪 Global Chemicals, Pharmaceuticals & Biotechnology AI Centre</h2>
+<p>Pharma, chemical, biotech and laboratory organizations ਲਈ non-clinical administration, stock visibility, quality-document tracking and project planning. ਇਹ centre medicine prescribe ਨਹੀਂ ਕਰਦਾ, chemical synthesis/formulation instructions ਨਹੀਂ ਦਿੰਦਾ ਅਤੇ regulated batch release approve ਨਹੀਂ ਕਰਦਾ।</p>
+<h3>1. Regulated Inventory & Expiry / FEFO Planner</h3><div class="grid">
+<label>Material / SKU reference<input id="cpMaterial" maxlength="100" placeholder="Internal material code"></label>
+<label>Available stock (packs / units)<input id="cpStock" type="number" min="0" max="100000000" value="1200"></label>
+<label>Average daily usage (units)<input id="cpDailyUse" type="number" min="0" max="10000000" step="0.1" value="25"></label>
+<label>Earliest expiry date<input id="cpExpiry" type="date"></label>
+<label>Supplier lead time (days)<input id="cpLead" type="number" min="0" max="3650" value="21"></label>
+<label>Safety stock (units)<input id="cpSafety" type="number" min="0" max="100000000" value="150"></label>
+</div>
+<h3>2. Quality Documentation & CAPA Tracker</h3><div class="grid">
+<label>Open quality records<input id="cpOpenRecords" type="number" min="0" max="1000000" value="18"></label>
+<label>Records due this period<input id="cpDueRecords" type="number" min="0" max="1000000" value="7"></label>
+<label>Records closed<input id="cpClosedRecords" type="number" min="0" max="1000000" value="5"></label>
+<label>Overdue records<input id="cpOverdueRecords" type="number" min="0" max="1000000" value="2"></label>
+<label>Target closure rate (%)<input id="cpTargetRate" type="number" min="0" max="100" step="0.1" value="90"></label>
+</div>
+<h3>3. Laboratory & Facility Capacity Planner</h3><div class="grid">
+<label>Available instrument / workstation hours per day<input id="cpAvailableHours" type="number" min="0" max="100000" step="0.1" value="40"></label>
+<label>Planned booked hours per day<input id="cpBookedHours" type="number" min="0" max="100000" step="0.1" value="32"></label>
+<label>Working days per month<input id="cpWorkingDays" type="number" min="0" max="31" value="22"></label>
+<label>Planned monthly tests / projects<input id="cpMonthlyTests" type="number" min="0" max="10000000" value="420"></label>
+<label>Average instrument hours per test / project<input id="cpHoursPerTest" type="number" min="0" max="100000" step="0.01" value="1.5"></label>
+</div>
+<h3>4. Regulatory Submission & Project Milestone Tracker</h3><div class="grid">
+<label>Project / submission name<input id="cpProjectName" maxlength="120" placeholder="Project reference"></label>
+<label>Total planned milestones<input id="cpMilestones" type="number" min="1" max="100000" value="12"></label>
+<label>Milestones completed<input id="cpCompleted" type="number" min="0" max="100000" value="5"></label>
+<label>Milestones overdue<input id="cpLate" type="number" min="0" max="100000" value="1"></label>
+<label>Approved project budget (₹)<input id="cpBudget" type="number" min="0" max="1000000000000" value="2500000"></label>
+<label>Actual spend to date (₹)<input id="cpSpend" type="number" min="0" max="1000000000000" value="950000"></label>
+</div>
+<p><button type="button" onclick="cpInventoryAnalyse()">Review inventory</button> <button type="button" onclick="cpQualityAnalyse()">Review quality records</button> <button type="button" onclick="cpCapacityAnalyse()">Review facility capacity</button> <button type="button" onclick="cpProjectAnalyse()">Review project progress</button></p>
+<div id="cpInventoryResult" class="result" role="status" aria-live="polite"></div><div id="cpQualityResult" class="result" role="status" aria-live="polite"></div><div id="cpCapacityResult" class="result" role="status" aria-live="polite"></div><div id="cpProjectResult" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Regulatory and safety boundary: do not enter patient-identifiable information, confidential formulas, hazardous process instructions or protected research data. These tools are administrative aids only—not GMP/GxP validation, batch disposition, pharmacovigilance, clinical decision support, chemical hazard assessment or regulatory approval. Follow current CDSCO, IPC, BIS, CPCB, state and applicable international requirements; use qualified QA/QC, EHS and regulatory professionals.</p>
+<h3>Official resources</h3><ul>
+<li><a href="https://cdsco.gov.in/" target="_blank" rel="noopener noreferrer">Central Drugs Standard Control Organisation</a></li>
+<li><a href="https://ipc.gov.in/" target="_blank" rel="noopener noreferrer">Indian Pharmacopoeia Commission</a></li>
+<li><a href="https://dbtindia.gov.in/" target="_blank" rel="noopener noreferrer">Department of Biotechnology</a></li>
+<li><a href="https://cpcb.nic.in/" target="_blank" rel="noopener noreferrer">Central Pollution Control Board</a></li>
+<li><a href="https://bis.gov.in/" target="_blank" rel="noopener noreferrer">Bureau of Indian Standards</a></li>
+</ul></section>
 <section class="card" id="global-tourism-travel-hotels-hospitality-management-centre"><h2>🌍 Global Tourism, Travel, Hotels & Hospitality Management Centre</h2><p>Trip budget, hotel occupancy, tour package profitability ਅਤੇ hospitality planning ਲਈ manual tools. Live flight/hotel availability, booking, visa decision ਜਾਂ travel-safety feed ਨਾਲ ਕੋਈ connection ਨਹੀਂ।</p>
 <h3>1. Travel Budget & Trip Planner</h3><div class="grid">
 <label>Trip / destination name<input id="thTrip" maxlength="120" placeholder="e.g. Himachal family trip"></label>
@@ -3642,6 +3685,30 @@ function mineRehabAnalyse(){
  if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<Number($(ids[i]).min)||x>Number($(ids[i]).max))){out.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}
  const [area,rate,buffer]=v,base=area*rate,total=base*(1+buffer/100);
  out.textContent=['SITE REHABILITATION BUDGET SCENARIO','Area: '+area.toLocaleString('en-IN')+' hectares','Base estimate: ₹'+base.toLocaleString('en-IN',{maximumFractionDigits:0}),'Contingency: ₹'+(total-base).toLocaleString('en-IN',{maximumFractionDigits:0}),'Indicative total: ₹'+total.toLocaleString('en-IN',{maximumFractionDigits:0}),'Planning allowance only; does not define statutory closure obligations, remediation scope or environmental clearance conditions.'].join('\n');out.style.display='block';
+}
+function cpInventoryAnalyse(){
+ const $=id=>document.getElementById(id),ids=['cpStock','cpDailyUse','cpLead','cpSafety'],v=ids.map(id=>Number($(id).value)),out=$('cpInventoryResult');
+ if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<Number($(ids[i]).min)||x>Number($(ids[i]).max))){out.textContent='ਸਾਰੇ inventory ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}
+ const [stock,daily,lead,safety]=v,reorder=daily*lead+safety,cover=daily>0?stock/daily:null,expiry=$('cpExpiry').value;
+ out.textContent=['INVENTORY VISIBILITY (NON-REGULATORY)','Material: '+($('cpMaterial').value.trim()||'Not entered'),'Estimated stock cover: '+(cover===null?'No daily usage entered':cover.toFixed(1)+' days'),'Planning reorder trigger: '+reorder.toFixed(1)+' units','Current stock: '+stock.toLocaleString('en-IN'),'Earliest expiry date entered: '+(expiry||'Not entered'),'Apply FEFO (first-expiry, first-out) only after verifying approved status, storage conditions, quarantine status, batch identity and authorized disposition in your validated system. This tool does not determine product shelf life or release status.'].join('\n');out.style.display='block';
+}
+function cpQualityAnalyse(){
+ const $=id=>document.getElementById(id),ids=['cpOpenRecords','cpDueRecords','cpClosedRecords','cpOverdueRecords','cpTargetRate'],v=ids.map(id=>Number($(id).value)),out=$('cpQualityResult');
+ if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<Number($(ids[i]).min)||x>Number($(ids[i]).max))||v[2]>v[0]||v[3]>v[0]||v[4]>100){out.textContent='Quality record counts and target rate ਦੀ ਜਾਂਚ ਕਰੋ; closed/overdue records open records ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੇ।';out.style.display='block';return;}
+ const [open,due,closed,overdue,target]=v,rate=open?closed/open*100:100;
+ out.textContent=['QUALITY RECORDS / CAPA ADMINISTRATIVE VIEW','Open records: '+open,'Due this period: '+due,'Closed: '+closed,'Overdue: '+overdue,'Closure ratio against entered open records: '+rate.toFixed(1)+'%','Entered target: '+target.toFixed(1)+'%','Target status: '+(rate>=target?'At / above target':'Below target'),'This is not a QA review, root-cause analysis, effectiveness check or formal CAPA closure approval.'].join('\n');out.style.display='block';
+}
+function cpCapacityAnalyse(){
+ const $=id=>document.getElementById(id),ids=['cpAvailableHours','cpBookedHours','cpWorkingDays','cpMonthlyTests','cpHoursPerTest'],v=ids.map(id=>Number($(id).value)),out=$('cpCapacityResult');
+ if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<Number($(ids[i]).min)||x>Number($(ids[i]).max))||v[1]>v[0]){out.textContent='Facility hours ਸਹੀ ਭਰੋ; booked hours available hours ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੇ।';out.style.display='block';return;}
+ const [available,booked,days,tests,hours]=v,util=available?booked/available*100:0,monthlyAvailable=available*days,monthlyBooked=booked*days,requested=tests*hours;
+ out.textContent=['LAB / FACILITY CAPACITY SCENARIO','Daily utilization: '+util.toFixed(1)+'%','Monthly available hours: '+monthlyAvailable.toFixed(1),'Monthly booked hours: '+monthlyBooked.toFixed(1),'Entered monthly workload hours: '+requested.toFixed(1),'Indicative unbooked hours: '+Math.max(0,monthlyAvailable-monthlyBooked).toFixed(1),'This does not validate instrument suitability, calibration, method capability, staffing competence, containment or safe operating limits.'].join('\n');out.style.display='block';
+}
+function cpProjectAnalyse(){
+ const $=id=>document.getElementById(id),ids=['cpMilestones','cpCompleted','cpLate','cpBudget','cpSpend'],v=ids.map(id=>Number($(id).value)),out=$('cpProjectResult');
+ if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<Number($(ids[i]).min)||x>Number($(ids[i]).max))||v[0]<1||v[1]>v[0]||v[2]>v[0]||v[4]>v[3]){out.textContent='Project figures check ਕਰੋ: completed/overdue milestones total ਤੋਂ ਵੱਧ ਨਹੀਂ ਅਤੇ spend budget ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋਣਾ ਚਾਹੀਦਾ।';out.style.display='block';return;}
+ const [total,done,late,budget,spend]=v;
+ out.textContent=['PROJECT / SUBMISSION ADMINISTRATIVE TRACKER','Project: '+($('cpProjectName').value.trim()||'Not entered'),'Milestones complete: '+done+' / '+total,'Milestone progress: '+(done/total*100).toFixed(1)+'%','Overdue milestones entered: '+late,'Budget utilized: '+(budget?spend/budget*100:0).toFixed(1)+'%','Unspent approved budget: ₹'+(budget-spend).toLocaleString('en-IN',{maximumFractionDigits:0}),'A milestone tracker only; it does not predict approval, regulatory timelines or submission completeness.'].join('\n');out.style.display='block';
 }
 function tmAnalyse(){
  const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('tmResult');

@@ -493,3 +493,13 @@ Enhanced the existing centre with:
 - Ticket / stream unit break-even scenario using user-entered revenue per unit and rights-holder share.
 
 All figures are user-entered planning estimates. No streaming-platform payout, audience analytics, ticketing, label, OTT, distributor or rights-management API is connected. Actual contracts, tax, permits, insurance, rights and distribution terms need independent verification.
+
+## Global Sports, Fitness, Stadium & Sports Management AI Centre
+
+Added four manual planning tools:
+- Tournament match-count and venue-day estimator for round-robin, double round-robin and single-elimination formats.
+- Sports academy monthly fee income, coach/facility cost and break-even enrolment estimate.
+- Stadium event attendance and ticket/sponsorship revenue scenario. It does not determine safe occupancy or replace venue approvals.
+- Athlete training session log using minutes × self-reported RPE as a simple workload metric, not a medical assessment or training prescription.
+
+No live sports scores, official fixtures, ticketing, wearable, stadium sensor or governing-body integrations are connected.

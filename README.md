@@ -400,3 +400,10 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Calculations run locally from user-entered assumptions; no ERP, PLC, SCADA, machine telemetry, robotics, supplier, predictive-maintenance or live factory integration is connected.
 - Safety-critical work must follow OEM instructions, competent engineering review, site risk assessments and applicable occupational, environmental and machine-safety requirements. The tools do not replace industrial controls or safety procedures.
 
+
+## Global Logistics, Warehousing, Transportation & Supply Chain AI Centre
+
+- Adds manual freight quote estimation, fleet fuel-efficiency and operating-cost indicators, warehouse stock-cover/reorder planning, and delivery SLA/returns performance calculations.
+- Tools run locally using user-entered figures. No live GPS/maps, carrier booking, customs, ERP, WMS, telematics, proof-of-delivery or marketplace integration is connected.
+- Estimates are not binding freight tariffs or delivery guarantees. Users must verify actual contracts, chargeable weight, permits, safety requirements, customs rules, insurance and applicable regulations.
+

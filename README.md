@@ -636,3 +636,14 @@ Added employee-facing administrative preparation tools:
 
 These tools do not determine legal rights, limitation periods, misconduct, procedural validity, retaliation or remedies. Verify current employer-specific rules and seek qualified local advice where necessary. Avoid entering sensitive personal, medical, financial, witness or privileged information.
 
+
+
+## Entrepreneurship, Startup & MSME Planning Enhancement
+
+Enhanced the existing Global Startup, Investment & Partnership Centre (no duplicate centre) with:
+- Business model contribution and monthly break-even calculator using user-entered price, variable cost, fixed cost and sales volume.
+- MSME cash-flow and runway scenario using available cash, receipts, outflows and a stated minimum buffer.
+- Funding application document-readiness checklist for registration, financial records, project report, cash-flow assumptions and scheme verification.
+- Existing launch planning, investor-readiness self-assessment, partner due-diligence checklist and official resource links remain available.
+
+These are manual planning aids only. They do not determine Udyam or Startup India status, scheme eligibility, creditworthiness, loan sanction, subsidy approval, valuation or investment returns. Scheme rules, limits, interest rates, collateral/guarantee terms and application windows change; verify current details directly with official portals and the chosen lender. No lender, credit bureau, bank account, government scheme, investor or grant application integration is connected. Never enter passwords, OTPs, bank account numbers or identity-document numbers.

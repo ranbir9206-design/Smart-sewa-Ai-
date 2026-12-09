@@ -336,6 +336,9 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 
 
 ## Global Real Estate, Construction, Infrastructure & Property Management Centre
+- Construction progress and cost-forecast tool compares planned duration, elapsed days, physical completion, approved budget and actual spend; extrapolates indicative final duration/cost at the current average pace.
+- Forecast is a simple scenario only and does not replace a project schedule, quantity survey, certified progress report, contractor valuation or professional cost control.
+
 
 - Construction budget estimate using area, entered per-square-foot rate, land/site cost, professional costs and contingency.
 - Basic entered-quantity material cost estimator for cement, steel, bricks/blocks and other materials.

@@ -503,3 +503,13 @@ Added four manual planning tools:
 - Athlete training session log using minutes × self-reported RPE as a simple workload metric, not a medical assessment or training prescription.
 
 No live sports scores, official fixtures, ticketing, wearable, stadium sensor or governing-body integrations are connected.
+
+## Global Fashion, Textile, Beauty & Lifestyle AI Centre
+
+Added four manual planning tools:
+- Garment order fabric requirement and fabric-cost estimate with wastage allowance.
+- Fashion inventory stock-cover and reorder quantity estimator.
+- Salon monthly revenue, consumables, operating cost and break-even client estimate.
+- Fashion product unit pricing calculator for a user-entered target gross margin.
+
+These are planning estimates only. No live supplier, marketplace, inventory, salon booking or product compliance integration is connected. Verify textile specifications, cosmetic/skin safety, labelling, labour and licensing requirements with qualified professionals and authorities.

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 function loadHandlers(path) {
   const source = readFileSync(path, "utf8").replace(/^export /gm, "");
-  return new Function(source + "\\nreturn { onRequestPost, onRequestOptions };")();
+  return new Function(source + "\nreturn { onRequestPost, onRequestOptions };")();
 }
 const chat = loadHandlers("functions/api/chat.js");
 const research = loadHandlers("functions/api/research.js");

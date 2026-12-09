@@ -484,3 +484,12 @@ Added to the existing Global Innovation Lab:
 - Technology Readiness Level review note records a user-selected TRL, evidence reference and reviewer; it does not certify readiness.
 - Educational space payload mass and energy budget calculator performs simplified arithmetic only. It is not launch, orbital, thermal, radiation, flight or mission-safety engineering.
 - No live telescope, satellite, lab, patent, grant or research database integrations are connected by these tools.
+
+## Music, Film & Creative Industries Centre — Advanced Toolkit
+
+Enhanced the existing centre with:
+- Production schedule and crew/equipment/post-production cost estimate, including a configurable buffer.
+- Release campaign milestone planner with suggested budget allocation and dates.
+- Ticket / stream unit break-even scenario using user-entered revenue per unit and rights-holder share.
+
+All figures are user-entered planning estimates. No streaming-platform payout, audience analytics, ticketing, label, OTT, distributor or rights-management API is connected. Actual contracts, tax, permits, insurance, rights and distribution terms need independent verification.

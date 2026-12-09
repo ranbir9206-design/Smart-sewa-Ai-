@@ -606,3 +606,13 @@ Added manual planning aids:
 
 Eligibility, qualifying service, promotion, MACP, pay fixation, pension and settlement must be verified against current employer-specific rules and competent-authority records. The tools do not process confidential employee records or make official determinations.
 
+## Global Employee Grievance, Disciplinary Proceedings, Appeals & Legal Protection Centre
+
+Added employee-facing administrative preparation tools:
+- Factual representation / appeal first-draft builder.
+- Non-sensitive evidence and document index.
+- Disciplinary proceedings record-readiness checklist.
+- Grievance / appeal stage and user-entered follow-up tracker.
+
+These tools do not determine legal rights, limitation periods, misconduct, procedural validity, retaliation or remedies. Verify current employer-specific rules and seek qualified local advice where necessary. Avoid entering sensitive personal, medical, financial, witness or privileged information.
+

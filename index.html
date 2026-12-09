@@ -2284,6 +2284,51 @@ id="employee-service-navigator" style="margin-top:24px" aria-labelledby="employe
 <p class="sub">The links are research starting points, not a determination that a product is permitted. Confirm current rules with the relevant customs authority and a qualified customs professional before shipping.</p>
 </div>
 </div>
+
+<div class="grid" style="margin-top:14px">
+<div class="tool">
+<h3>🛃 Import Landed-Cost & Duty Scenario</h3>
+<label for="eitImportGoods">Imported goods / description</label><input id="eitImportGoods" maxlength="120">
+<label for="eitImportValue">Customs-assumed goods value</label><input id="eitImportValue" type="number" min="0" step="any" value="100000">
+<label for="eitImportFreight">Freight and insurance</label><input id="eitImportFreight" type="number" min="0" step="any" value="12000">
+<label for="eitImportDuty">Basic duty / tariff assumption (%)</label><input id="eitImportDuty" type="number" min="0" max="500" step="any" value="10">
+<label for="eitImportTax">Additional import tax assumption (%)</label><input id="eitImportTax" type="number" min="0" max="500" step="any" value="18">
+<label for="eitImportOther">Port, broker and other charges</label><input id="eitImportOther" type="number" min="0" step="any" value="5000">
+<label for="eitImportQty">Quantity (units)</label><input id="eitImportQty" type="number" min="0.000001" step="any" value="100">
+<button class="btn" type="button" onclick="eitImportScenario()">Estimate Import Landed Cost</button>
+<div id="eitImportOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Simplified illustration only. Actual customs value, duty sequence, cess, IGST/VAT, exemptions, trade remedies and fees depend on HS code, origin, valuation rules and current law. Do not use as a customs declaration.</p>
+</div>
+<div class="tool">
+<h3>💱 Foreign Exchange Exposure Scenario</h3>
+<label for="eitFxCurrency">Foreign currency code</label><input id="eitFxCurrency" maxlength="8" value="USD">
+<label for="eitFxAmount">Invoice amount in foreign currency</label><input id="eitFxAmount" type="number" min="0" step="any" value="10000">
+<label for="eitFxRate">Current exchange rate (₹ per unit)</label><input id="eitFxRate" type="number" min="0.000001" step="any" value="83">
+<label for="eitFxChange">Rate movement assumption (%)</label><input id="eitFxChange" type="number" min="-90" max="500" step="any" value="5">
+<label for="eitFxDirection">Exposure type</label><select id="eitFxDirection"><option value="pay">Importer: foreign-currency payable</option><option value="receive">Exporter: foreign-currency receivable</option></select>
+<button class="btn" type="button" onclick="eitFxScenario()">Calculate FX Sensitivity</button>
+<div id="eitFxOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Scenario sensitivity only; not a forecast or hedging recommendation. Confirm bank spreads, fees, settlement date and contract terms.</p>
+</div>
+<div class="tool">
+<h3>📋 Customs Clearance & Shipment Milestone Tracker</h3>
+<div class="checklist" id="eitClearanceChecks">
+<label><input type="checkbox"> Product HS classification and origin evidence reviewed</label>
+<label><input type="checkbox"> Import/export licence and restrictions checked</label>
+<label><input type="checkbox"> Commercial invoice and packing list reconciled</label>
+<label><input type="checkbox"> Transport document and insurance confirmed</label>
+<label><input type="checkbox"> Customs declaration prepared by authorized party</label>
+<label><input type="checkbox"> Duties / taxes assessed and payment status confirmed</label>
+<label><input type="checkbox"> Inspection / examination requirements addressed</label>
+<label><input type="checkbox"> Release order and delivery appointment confirmed</label>
+<label><input type="checkbox"> Goods received and quantity / damage checked</label>
+</div>
+<button class="btn" type="button" onclick="eitClearanceReview()">Review Clearance Readiness</button>
+<div id="eitClearanceOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Checklist progress is local to this page and is not an official customs filing or release status.</p>
+</div>
+</div>
+
 </section>
 
 
@@ -4366,6 +4411,9 @@ function psIncident(){const id=document.getElementById('psCaseId').value.trim(),
 function psPerformance(){const n=['psReceived','psResolved','psReferred','psResponse','psTarget'].map(id=>Number(document.getElementById(id).value));if(n.some(v=>!Number.isFinite(v)||v<0)||n[1]+n[2]>n[0]){document.getElementById('psPerformanceResult').textContent='ਅੰਕੜੇ ਜਾਂਚੋ: resolved + referred, received ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੇ।';return;}const rate=n[0]?100*n[1]/n[0]:0;document.getElementById('psPerformanceResult').innerHTML='<p>Resolution rate: <strong>'+rate.toFixed(1)+'%</strong> · Pending / other: <strong>'+(n[0]-n[1]-n[2])+'</strong></p><p>Average response time: <strong>'+n[3].toFixed(1)+' hours</strong> · User-entered target: <strong>'+n[4].toFixed(1)+' hours</strong> · '+(n[3]<=n[4]?'Within entered target':'Above entered target')+'</p><p class="sub">Aggregate indicators only; not an official performance rating or a measure of individual officers.</p>';}
 function psTraining(){const staff=Number(document.getElementById('psStaff').value),trained=Number(document.getElementById('psTrained').value),budget=Number(document.getElementById('psBudget').value),cost=Number(document.getElementById('psCost').value);if([staff,trained,budget,cost].some(v=>!Number.isFinite(v)||v<0)||trained>staff){document.getElementById('psTrainingResult').textContent='ਅੰਕੜੇ ਜਾਂਚੋ: trained staff, total staff ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ।';return;}const gap=staff-trained,need=gap*cost;document.getElementById('psTrainingResult').innerHTML='<p>Training coverage: <strong>'+(staff?100*trained/staff:0).toFixed(1)+'%</strong> · Remaining staff: <strong>'+gap+'</strong></p><p>Indicative remaining budget: <strong>'+money(need)+'</strong> · Budget gap: <strong>'+money(Math.max(0,need-budget))+'</strong></p><p class="sub">Cost per trainee is a manual assumption, not a procurement quote.</p>';}
 function psGovernance(){const ids=['psLegal','psPrivacy','psAccess','psReviewable','psTrainingDone','psAudit'],done=ids.filter(id=>document.getElementById(id).checked).length;document.getElementById('psGovernanceResult').innerHTML='<p>Checklist completed: <strong>'+done+'/'+ids.length+'</strong></p><p>'+(done===ids.length?'All listed checks marked complete. Verify evidence and approvals independently.':'Remaining checks: '+(ids.length-done)+'. Assign an accountable owner and review date.')+'</p><p class="sub">Self-assessment only; it does not certify legal compliance or operational readiness.</p>';}
+function eitImportScenario(){const v=['eitImportValue','eitImportFreight','eitImportDuty','eitImportTax','eitImportOther','eitImportQty'].map(id=>Number(document.getElementById(id).value));const out=document.getElementById('eitImportOut');if(v.some(x=>!Number.isFinite(x)||x<0)||v[5]<=0||v[2]>500||v[3]>500){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕੜੇ ਅਤੇ quantity ਜਾਂਚੋ।';return;}const cif=v[0]+v[1],duty=cif*v[2]/100,tax=(cif+duty)*v[3]/100,total=cif+duty+tax+v[4];out.textContent='Goods: '+(document.getElementById('eitImportGoods').value||'Not specified')+' | Assumed CIF: ₹'+cif.toFixed(2)+' | Duty scenario: ₹'+duty.toFixed(2)+' | Additional tax scenario: ₹'+tax.toFixed(2)+' | Other charges: ₹'+v[4].toFixed(2)+' | Estimated total: ₹'+total.toFixed(2)+' | Estimated cost/unit: ₹'+(total/v[5]).toFixed(2);}
+function eitFxScenario(){const amount=Number(document.getElementById('eitFxAmount').value),rate=Number(document.getElementById('eitFxRate').value),change=Number(document.getElementById('eitFxChange').value),dir=document.getElementById('eitFxDirection').value,out=document.getElementById('eitFxOut');if(![amount,rate,change].every(Number.isFinite)||amount<0||rate<=0||change< -90||change>500){out.textContent='ਕਿਰਪਾ ਕਰਕੇ amount, exchange rate ਅਤੇ movement ਜਾਂਚੋ।';return;}const base=amount*rate,newRate=rate*(1+change/100),newValue=amount*newRate,delta=newValue-base,currency=(document.getElementById('eitFxCurrency').value||'FCY').toUpperCase();out.textContent=currency+' '+amount.toLocaleString()+' | Current INR equivalent: ₹'+base.toFixed(2)+' | Scenario rate: ₹'+newRate.toFixed(4)+' | Scenario INR equivalent: ₹'+newValue.toFixed(2)+' | '+(dir==='pay'?'Importer payable':'Exporter receivable')+' change: ₹'+(dir==='pay'?delta:-delta).toFixed(2)+' ('+(dir==='pay'?'cost':'receipt')+' impact under entered scenario).';}
+function eitClearanceReview(){const boxes=[...document.querySelectorAll('#eitClearanceChecks input[type="checkbox"]')],done=boxes.filter(x=>x.checked).length;document.getElementById('eitClearanceOut').textContent='Checklist completed: '+done+'/'+boxes.length+' ('+(100*done/boxes.length).toFixed(1)+'%). '+(done===boxes.length?'All listed items marked complete; verify original documents and official release independently.':'Outstanding checklist items: '+(boxes.length-done)+'. Assign owners and confirm with the authorized customs broker / authority.');}
 /* Shared AI companion: attaches contextual help to each functional module. */
 function smartModuleAIInstall(){
  const structural=new Set(['smart-dashboard','services','employee-sectors','tools','employee-tools','leave-tools','increment-tool','pay-fixation-tool','da-hra-tool','retirement-tool','grievance-management','public-services','family-finance','education-career','career-guidance','hr-knowledge-centre','document-generator','document-pdf-studio','document-intelligence','trusted-hr-knowledge-engine','universal-hr-intelligence','employee-benefits-calculator','rule-circular-comparison','record-centre','india-centre','digital-skills-centre','health-wellness','application-tracker','company-hr-management','business-centre','enterprise-industry-centre','music-film-industry-centre','family-life-centre','law-advisory','exam-preparation','fun-gaming-tech','ai-assistant','travel-planner','date-calculator','about','personal-assistant-centre','knowledge-research-centre','cyber-safety-centre','reminder-centre','user-personal-dashboard','global-expansion-centre','translation-centre','voice-assistant-centre','video-learning-centre','live-news-centre','global-innovation-lab','smart-future-research-hub','employee-service-navigator','advanced-tech-centre']);

@@ -2582,6 +2582,13 @@ function tqOutcomeCalc(){const outcomes=tqNum('tqOutcomes'),covered=tqNum('tqCov
 <label>Annual maintenance spend (₹)<input id="reMaintenanceSpent" type="number" min="0" max="100000000000" value="75000"></label>
 </div>
 <p><button type="button" onclick="reAnalyse()">Generate property & construction report</button> <button type="button" onclick="reReset()">Reset</button></p><div id="reResult" class="result" role="status" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ construction ਅਤੇ property report ਬਣਾਓ।</div>
+<h3>5. Construction Project Progress & Cost Forecast</h3><p>Track schedule progress and compare actual spending with an entered approved budget. Forecasts are simple extrapolations, not contractor valuations.</p><div class="grid">
+<label>Planned project duration (days)<input id="rePlanDays" type="number" min="1" max="36500" value="240"></label>
+<label>Days elapsed<input id="reElapsedDays" type="number" min="0" max="36500" value="90"></label>
+<label>Physical work completed (%)<input id="reProgressPct" type="number" min="0" max="100" step="0.1" value="35"></label>
+<label>Approved project budget (₹)<input id="reApprovedBudget" type="number" min="0" max="1000000000000" value="5000000"></label>
+<label>Actual project cost to date (₹)<input id="reActualCost" type="number" min="0" max="1000000000000" value="1800000"></label>
+</div><p><button type="button" onclick="reProjectControl()">Calculate project progress & forecast</button></p><div id="reProjectControlResult" class="result" role="status" aria-live="polite">Project figures ਭਰ ਕੇ forecast ਬਣਾਓ।</div>
 <h3>Official standards & property resources</h3><ul>
 <li><a href="https://bis.gov.in/" target="_blank" rel="noopener noreferrer">Bureau of Indian Standards</a></li>
 <li><a href="https://mohua.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Housing & Urban Affairs</a></li>
@@ -3261,6 +3268,20 @@ function reAnalyse(){
 }
 function reReset(){[['reProject',''],['reArea',0],['reRate',0],['reLand',0],['reProfessional',0],['reContingency',0],['reSpent',0],['reCementBags',0],['reCementPrice',0],['reSteelKg',0],['reSteelPrice',0],['reBricks',0],['reBrickPrice',0],['reOtherMaterial',0],['rePurchase',0],['reRent',0],['reVacancy',0],['reAnnualExpense',0],['reTax',0],['reUnits',0],['reUnitMaintenance',0],['reMaintenanceBudget',0],['reMaintenanceSpent',0]].forEach(([id,v])=>document.getElementById(id).value=v);const out=document.getElementById('reResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ construction ਅਤੇ property report ਬਣਾਓ।';out.style.display='none';}
 
+function reProjectControl(){
+ const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('reProjectControlResult');
+ const ids=['rePlanDays','reElapsedDays','reProgressPct','reApprovedBudget','reActualCost'];
+ for(const id of ids){const e=$(id),v=Number(e.value);if(e.value===''||!Number.isFinite(v)||v<Number(e.min)||v>Number(e.max)){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}}
+ const planned=n('rePlanDays'),elapsed=n('reElapsedDays'),progress=n('reProgressPct'),budget=n('reApprovedBudget'),spent=n('reActualCost');
+ if(elapsed>0&&progress===0){out.textContent='Elapsed days ਹੋਣ ਤੇ completed work 0% ਨਹੀਂ ਹੋ ਸਕਦਾ; ਅੰਕੜੇ ਜਾਂਚੋ।';out.style.display='block';return;}
+ const forecastDays=progress>0?elapsed/(progress/100):0;
+ const remainingDays=Math.max(0,forecastDays-elapsed);
+ const forecastCost=progress>0?spent/(progress/100):0;
+ const money=v=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(v);
+ const varianceDays=forecastDays-planned,varianceCost=forecastCost-budget;
+ const lines=['CONSTRUCTION PROJECT CONTROL','Planned duration: '+planned+' days','Elapsed duration: '+elapsed+' days','Physical completion: '+progress.toFixed(1)+'%','Estimated total duration at current pace: '+(progress>0?forecastDays.toFixed(0)+' days':'Not available'),'Indicative remaining duration: '+(progress>0?remainingDays.toFixed(0)+' days':'Not available'),'Schedule variance against plan: '+(progress>0?(varianceDays>0?'+':'')+varianceDays.toFixed(0)+' days':'Not available'),'Approved budget: '+money(budget),'Actual cost to date: '+money(spent),'Indicative final cost at current spend pace: '+(progress>0?money(forecastCost):'Not available'),'Forecast budget variance: '+(progress>0?money(varianceCost):'Not available'),'Note: assumes work progress and spending continue at the same average rate; it does not account for scope changes, staged procurement, retention, taxes, claims or changing productivity.'];
+ out.textContent=lines.join('\n');out.style.display='block';
+}
 function tmAnalyse(){
  const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('tmResult');
  const ids=['tmVehicles','tmDistance','tmEfficiency','tmFuelPrice','tmToll','tmDriverCost','tmEvCount','tmBattery','tmChargeEnergy','tmChargerPower','tmTariff','tmChargeEfficiency','tmOdometer','tmServiceInterval','tmLastService','tmServiceCost','tmSeats','tmPassengers','tmFlights','tmFlightHours','tmFlightCost'];

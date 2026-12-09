@@ -970,6 +970,42 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <div class="notice">ਇਹ tools manual planning estimates ਹਨ। Live sports scores, league fixtures, ticketing, wearable devices, stadium sensors ਜਾਂ governing-body systems ਨਾਲ ਕੋਈ live integration ਨਹੀਂ ਹੈ।</div>
 </section>
 
+<section id="global-fashion-textile-beauty-centre" style="margin-top:24px">
+<h2>👗 Global Fashion, Textile, Beauty & Lifestyle AI Centre</h2>
+<p class="sub">Fashion brands, garment manufacturers, textile units, designers, salons, beauty professionals ਅਤੇ lifestyle businesses ਲਈ planning tools।</p>
+<div class="grid">
+<div class="tool"><h3>🧵 Garment Production & Fabric Planner</h3>
+<label for="fbStyle">Product / garment style</label><input id="fbStyle" maxlength="140" placeholder="e.g. Cotton shirt">
+<label for="fbOrders">Order quantity (pieces)</label><input id="fbOrders" type="number" min="0" max="100000000" value="1000">
+<label for="fbFabric">Fabric per piece (metres)</label><input id="fbFabric" type="number" min="0" max="10000" step="0.01" value="1.8">
+<label for="fbWaste">Fabric wastage allowance (%)</label><input id="fbWaste" type="number" min="0" max="100" value="8">
+<label for="fbRate">Fabric price per metre (₹)</label><input id="fbRate" type="number" min="0" max="10000000" step="0.01" value="120">
+<button class="btn" type="button" onclick="fbFabricPlan()">Fabric requirement ਕੱਢੋ</button><div id="fbFabricOut" class="result" role="status" aria-live="polite"></div></div>
+<div class="tool"><h3>📦 Fashion Inventory & Reorder Planner</h3>
+<label for="fbStock">Current stock (units)</label><input id="fbStock" type="number" min="0" max="100000000" value="250">
+<label for="fbSales">Average daily sales (units)</label><input id="fbSales" type="number" min="0" max="100000000" step="0.1" value="12">
+<label for="fbLead">Supplier lead time (days)</label><input id="fbLead" type="number" min="0" max="3650" value="10">
+<label for="fbSafety">Safety stock (days of sales)</label><input id="fbSafety" type="number" min="0" max="3650" value="5">
+<label for="fbMinOrder">Minimum supplier order quantity</label><input id="fbMinOrder" type="number" min="0" max="100000000" value="50">
+<button class="btn" type="button" onclick="fbInventoryPlan()">Reorder estimate ਬਣਾਓ</button><div id="fbInventoryOut" class="result" role="status" aria-live="polite"></div></div>
+<div class="tool"><h3>💄 Salon & Beauty Service Business Planner</h3>
+<label for="fbClients">Clients per month</label><input id="fbClients" type="number" min="0" max="10000000" value="250">
+<label for="fbTicket">Average service bill (₹)</label><input id="fbTicket" type="number" min="0" max="100000000" value="700">
+<label for="fbProductCost">Product / consumables cost per client (₹)</label><input id="fbProductCost" type="number" min="0" max="100000000" value="120">
+<label for="fbRent">Monthly rent & utilities (₹)</label><input id="fbRent" type="number" min="0" max="1000000000" value="30000">
+<label for="fbStaff">Monthly staff cost (₹)</label><input id="fbStaff" type="number" min="0" max="1000000000" value="45000">
+<label for="fbOther">Other monthly costs (₹)</label><input id="fbOther" type="number" min="0" max="1000000000" value="10000">
+<button class="btn" type="button" onclick="fbSalonPlan()">Monthly salon estimate ਬਣਾਓ</button><div id="fbSalonOut" class="result" role="status" aria-live="polite"></div></div>
+<div class="tool"><h3>📐 Fashion Pricing & Margin Calculator</h3>
+<label for="fbUnitCost">Unit production / purchase cost (₹)</label><input id="fbUnitCost" type="number" min="0" max="100000000" value="450">
+<label for="fbPackaging">Packaging & fulfilment per unit (₹)</label><input id="fbPackaging" type="number" min="0" max="100000000" value="40">
+<label for="fbMarketing">Marketing / selling cost per unit (₹)</label><input id="fbMarketing" type="number" min="0" max="100000000" value="50">
+<label for="fbMargin">Target gross margin (%)</label><input id="fbMargin" type="number" min="0" max="95" value="40">
+<button class="btn" type="button" onclick="fbPricingPlan()">Suggested price ਕੱਢੋ</button><div id="fbPricingOut" class="result" role="status" aria-live="polite"></div></div>
+</div>
+<div class="notice">ਇਹ user-entered planning estimates ਹਨ। Textile quality, colour fastness, skin safety, cosmetic ingredient compliance, labour standards, product labelling, environmental rules ਅਤੇ local licensing ਦੀ ਵੱਖਰੇ ਤੌਰ 'ਤੇ expert/authority ਨਾਲ ਜਾਂਚ ਕਰੋ। ਕੋਈ live marketplace, inventory, supplier ਜਾਂ salon booking integration ਨਹੀਂ।</div>
+</section>
+
 <section id="family-life-centre">
 <h2>🏡 SMART SEVA AI – Family & Personal Life Centre</h2>
 <p class="sub">ਪਰਿਵਾਰਕ ਰੁਟੀਨ, ਘਰੇਲੂ ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਅਤੇ ਮਹੱਤਵਪੂਰਨ ਮਿਤੀਆਂ ਨੂੰ ਸਧਾਰਨ ਢੰਗ ਨਾਲ ਯੋਜਨਾਬੱਧ ਕਰੋ।</p>
@@ -4268,6 +4304,30 @@ function mfBreakEven(){
  if(v.some((x,i)=>document.getElementById(ids[i]).value===''||!Number.isFinite(x)||x<0)||v[1]<=0||v[2]<=0||v[2]>100||v[0]>1e11||v[3]>1e11){o.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';o.style.display='block';return;}
  const [cost,rate,share,units]=v,net=rate*share/100,required=Math.ceil(cost/net),projected=units*net,profit=projected-cost;
  o.textContent=['BREAK-EVEN SCENARIO','Recoverable cost: ₹'+cost.toLocaleString('en-IN'),'Gross revenue per unit: ₹'+rate.toLocaleString('en-IN',{maximumFractionDigits:4}),'Rights-holder share: '+share+'%','Estimated retained revenue per unit: ₹'+net.toLocaleString('en-IN',{maximumFractionDigits:4}),'Units needed to cover entered cost: '+required.toLocaleString('en-IN'),'At entered '+units.toLocaleString('en-IN')+' units, estimated retained revenue: ₹'+projected.toLocaleString('en-IN',{maximumFractionDigits:2}),'Indicative surplus / shortfall: ₹'+profit.toLocaleString('en-IN',{maximumFractionDigits:2}),'Illustrative only; actual streaming rates, ticket net receipts and contract deductions vary.'].join('\\n');o.style.display='block';
+}
+function fbFabricPlan(){
+ const ids=['fbOrders','fbFabric','fbWaste','fbRate'],v=ids.map(id=>Number(document.getElementById(id).value)),name=document.getElementById('fbStyle').value.trim(),o=document.getElementById('fbFabricOut');
+ if(!name||v.some((x,i)=>document.getElementById(ids[i]).value===''||!Number.isFinite(x)||x<0||x>[1e8,1e4,100,1e7][i])){o.textContent='Style name ਅਤੇ ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';o.style.display='block';return;}
+ const [qty,per,waste,rate]=v,base=qty*per,total=base*(1+waste/100),cost=total*rate;
+ o.textContent=['FABRIC REQUIREMENT ESTIMATE','Style: '+name,'Order quantity: '+qty.toLocaleString('en-IN')+' pieces','Net fabric before wastage: '+base.toLocaleString('en-IN',{maximumFractionDigits:2})+' m','With '+waste+'% allowance: '+total.toLocaleString('en-IN',{maximumFractionDigits:2})+' m','Estimated fabric cost: ₹'+cost.toLocaleString('en-IN',{maximumFractionDigits:2}),'Actual consumption depends on size ratio, marker efficiency, fabric width, shrinkage, defects and design.'].join('\\n');o.style.display='block';
+}
+function fbInventoryPlan(){
+ const ids=['fbStock','fbSales','fbLead','fbSafety','fbMinOrder'],v=ids.map(id=>Number(document.getElementById(id).value)),o=document.getElementById('fbInventoryOut');
+ if(v.some((x,i)=>document.getElementById(ids[i]).value===''||!Number.isFinite(x)||x<0||x>[1e8,1e8,3650,3650,1e8][i])){o.textContent='ਸਾਰੇ inventory inputs ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';o.style.display='block';return;}
+ const [stock,sales,lead,safety,min]=v,cover=sales>0?stock/sales:Infinity,trigger=sales*(lead+safety),raw=Math.max(0,Math.ceil(trigger-stock)),order=raw>0?Math.max(raw,min):0;
+ o.textContent=['INVENTORY REORDER ESTIMATE','Current stock: '+stock,'Average daily sales: '+sales,'Estimated stock cover: '+(Number.isFinite(cover)?cover.toFixed(1)+' days':'Not applicable (zero sales)'),'Reorder trigger level: '+trigger.toFixed(1)+' units','Suggested order quantity: '+order.toLocaleString('en-IN'),'Uses steady average sales and lead time; account for seasonality, size/colour mix, returns, supplier reliability and minimum order rules.'].join('\\n');o.style.display='block';
+}
+function fbSalonPlan(){
+ const ids=['fbClients','fbTicket','fbProductCost','fbRent','fbStaff','fbOther'],v=ids.map(id=>Number(document.getElementById(id).value)),o=document.getElementById('fbSalonOut');
+ if(v.some((x,i)=>document.getElementById(ids[i]).value===''||!Number.isFinite(x)||x<0||x>[1e7,1e8,1e8,1e9,1e9,1e9][i])){o.textContent='ਸਾਰੇ business inputs ਸਹੀ ਅਤੇ non-negative ਭਰੋ।';o.style.display='block';return;}
+ const [clients,bill,product,rent,staff,other]=v,revenue=clients*bill,variable=clients*product,cost=variable+rent+staff+other,net=revenue-cost,breakEven=bill>product?Math.ceil((rent+staff+other)/(bill-product)):null;
+ o.textContent=['MONTHLY SALON ESTIMATE','Clients: '+clients,'Service revenue: ₹'+revenue.toLocaleString('en-IN'),'Product / consumables cost: ₹'+variable.toLocaleString('en-IN'),'Fixed costs: ₹'+(rent+staff+other).toLocaleString('en-IN'),'Total estimated costs: ₹'+cost.toLocaleString('en-IN'),'Indicative monthly surplus / shortfall: ₹'+net.toLocaleString('en-IN'),'Break-even clients: '+(breakEven===null?'Not available at entered pricing':breakEven),'Excludes taxes, commissions, payment fees, equipment depreciation and seasonal demand.'].join('\\n');o.style.display='block';
+}
+function fbPricingPlan(){
+ const ids=['fbUnitCost','fbPackaging','fbMarketing','fbMargin'],v=ids.map(id=>Number(document.getElementById(id).value)),o=document.getElementById('fbPricingOut');
+ if(v.some((x,i)=>document.getElementById(ids[i]).value===''||!Number.isFinite(x)||x<0||x>[1e8,1e8,1e8,95][i])){o.textContent='ਸਾਰੇ pricing inputs ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';o.style.display='block';return;}
+ const [cost,pack,marketing,margin]=v,total=cost+pack+marketing,price=total/(1-margin/100),profit=price-total;
+ o.textContent=['FASHION PRICE ESTIMATE','Product cost: ₹'+cost.toLocaleString('en-IN'),'Packaging / fulfilment: ₹'+pack.toLocaleString('en-IN'),'Marketing / selling: ₹'+marketing.toLocaleString('en-IN'),'Total entered unit cost: ₹'+total.toLocaleString('en-IN'),'Target gross margin: '+margin+'%','Suggested pre-tax selling price: ₹'+price.toLocaleString('en-IN',{maximumFractionDigits:2}),'Indicative contribution per unit: ₹'+profit.toLocaleString('en-IN',{maximumFractionDigits:2}),'Does not include GST, discounts, returns, marketplace commissions, overhead or other costs unless entered.'].join('\\n');o.style.display='block';
 }
 function spPlanTournament(){
  const name=document.getElementById('spTournamentName').value.trim(),n=Number(document.getElementById('spTeams').value),format=document.getElementById('spFormat').value,venues=Number(document.getElementById('spVenues').value),perDay=Number(document.getElementById('spMatchesDay').value),o=document.getElementById('spTournamentOut');

@@ -776,3 +776,12 @@ Includes links to official Indian public-service resources such as eGramSwaraj, 
 - Existing bed occupancy, clinic capacity, staff coverage and medical-supply reorder planners remain available.
 - These are administrative planning estimates only. They do not triage, diagnose, prescribe, prioritise patients, determine safe staffing, certify equipment, or assess clinical outcomes.
 - No live HIS / EMR, laboratory, pharmacy, diagnostic device, equipment maintenance, appointment or patient-feedback system is connected. Use anonymous aggregate data only; never enter patient identifiers or health records.
+
+
+## Global Agriculture, Farming, Dairy & AgriTech Centre — Enhancements
+- Added a seasonal crop-input budget and break-even sale-price planner.
+- Added an irrigation pump energy-consumption and electricity-cost estimator.
+- Added a dairy feed-stock cover and reorder quantity planner.
+- Existing crop yield/profit, irrigation water volume, dairy daily margin and machinery ownership-cost tools remain in place; the separate agriculture/dairy/food-processing centre also remains available.
+- All estimates use manually entered assumptions. They are not crop or feed prescriptions, veterinary advice, guaranteed yields/prices, tariff determinations or procurement orders.
+- No live mandi prices, weather, soil, farm sensors, electricity meters, livestock records, supplier, procurement or government scheme integration is connected. Verify local agronomy, veterinary, tariff and official guidance before acting.

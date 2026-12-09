@@ -803,3 +803,9 @@ Includes links to official Indian public-service resources such as eGramSwaraj, 
 - Added `test/api-handlers.test.mjs` with automated checks for disallowed origins, missing server-side secrets, invalid/oversized chat input, malformed JSON, short research questions, and explicit insufficient-evidence behavior.
 - Added GitHub Actions workflow `.github/workflows/verify.yml` to run the static verification and Node.js API tests on pushes to `main`, pull requests, and manual dispatch.
 - These checks do not replace browser/device testing, accessibility testing, penetration testing, provider integration tests with real credentials, or validation of every module-specific calculator.
+
+## Project-wide JavaScript syntax repair
+
+- Fixes an apostrophe inside a single-quoted Punjabi research status message that prematurely terminated its JavaScript string.
+- A separate legacy exam-practice inline script still has a syntax error and remains under investigation; do not treat all website scripts as validated yet.
+- Static parsing is not a substitute for browser, accessibility, API, or end-to-end runtime testing.

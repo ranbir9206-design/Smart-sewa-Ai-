@@ -460,3 +460,4 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Service availability calculator compares reported downtime with an entered SLA availability target; it does not determine contractual compensation rights.
 - Telecom site energy estimator calculates indicative electricity and generator fuel costs from entered load, hours and rates.
 - Manual estimates only: no live operator billing, SIM/subscriber records, network monitoring, coverage maps, speed tests, tower telemetry or SLA verification. Never enter OTPs, passwords or private subscriber data.
+- Railway and public transit capacity planner estimates daily seat capacity, passenger load factor, demand gap, passenger-kilometres and indicative gross fare revenue from user-entered assumptions. It is not a timetable, train-path, rolling-stock safety or operational planning system.

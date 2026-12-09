@@ -6,8 +6,8 @@ const chat = readFileSync("functions/api/chat.js", "utf8");
 const research = readFileSync("functions/api/research.js", "utf8");
 const readme = readFileSync("README.md", "utf8");
 const failures = [];
-const sections = [...html.matchAll(/<section\\b[^>]*id=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
-const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/gi)].map(match => match[1]);
+const sections = [...html.matchAll(/<section\b[^>]*id=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1]);
 const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 
 if (sections.length < 50) failures.push("Expected at least 50 sectioned modules; found " + sections.length);
@@ -21,7 +21,7 @@ if (!chat.includes("export async function onRequestPost") || !research.includes(
 if (!readme.includes("Project-Wide Advanced Module Intelligence Upgrade")) failures.push("README does not document the project-wide AI upgrade.");
 
 const start = html.indexOf("function smartModuleAIInstall(){");
-const marker = "\\nif(document.readyState==='loading')document.addEventListener('DOMContentLoaded',smartModuleAIInstall);else smartModuleAIInstall();";
+const marker = "\nif(document.readyState==='loading')document.addEventListener('DOMContentLoaded',smartModuleAIInstall);else smartModuleAIInstall();";
 const end = html.indexOf(marker, start);
 if (start < 0 || end < 0) failures.push("Could not isolate the shared module AI installer for syntax validation.");
 else {

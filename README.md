@@ -469,3 +469,9 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Incident action register creates a local on-screen record with category, responsible team and review date; it does not transmit or store an alert.
 - Recovery priority indicator helps structure administrative discussion using affected population, life-safety impact, urgency, service dependency and resource availability. It is not an official risk score.
 - Civilian preparedness only. No live dispatch, emergency alerts, rescue routing, surveillance, defence operations or agency integrations. In India, call 112 for immediate emergency assistance and follow official authorities.
+
+### Environment & Sustainability Centre – additional planners
+- Rainwater harvesting planner estimates annual catchment potential and compares it with entered storage and non-potable demand assumptions.
+- Waste circularity planner checks entered organic/recyclable/residual streams, current recovery and target diversion gap.
+- Renewable energy savings scenario estimates simple bill offset, net annual savings and simple payback from user-entered assumptions. It is not an engineering design or investment recommendation.
+- All are indicative calculators, not verified environmental inventories, potable-water assessments, legal waste classification, carbon-credit validation or live sensor/utility integrations.

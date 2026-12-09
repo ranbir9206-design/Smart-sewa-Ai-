@@ -380,3 +380,15 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Contextual Retail AI Companion sends the user's question to the shared `/api/chat` endpoint and follows the selected app language.
 - No live marketplace, payment gateway, courier, POS, ERP, inventory database, customer account or order system is connected. AI responses require the deployed backend and configured provider secret.
 - Estimates are planning aids only. Verify current GST, consumer-protection, product-safety, privacy, marketplace, packaging and e-commerce requirements with official sources. Do not enter customer personal or payment data.
+
+
+## Global Food, Restaurants, Catering & Food Supply Centre
+
+- Restaurant daily and period gross-sales estimate with entered operating costs and indicative surplus/deficit.
+- Menu-item ingredient and packaging cost, target food-cost ratio, suggested menu price and contribution estimate.
+- Food inventory reconciliation for opening stock, receipts, usage, waste, estimated closing balance and waste value.
+- Supply-chain planning for ingredient reorder point using daily use, supplier lead time and safety-stock days; staffing capacity estimate from expected orders.
+- Contextual AI companion is attached by the shared module installer and uses the central `/api/chat` endpoint when the backend and server-side `OPENAI_API_KEY` are configured.
+- Official navigation to FSSAI, MoFPI, AGMARKNET, APEDA, NIFTEM and National Centre for Cold-chain Development.
+- Manual estimates only: no live POS, restaurant booking, food-delivery marketplace, payment gateway, supplier, cold-chain sensor, traceability, stock database or live market-price integration.
+- Verify current FSSAI licensing, hygiene, allergen, labelling, weights-and-measures, labour, fire and local permission requirements with official authorities. Do not enter customer personal/payment data or confidential supplier information.

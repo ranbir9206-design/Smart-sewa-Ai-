@@ -932,6 +932,44 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <p class="sub">ਇਹ planning estimates ਹਨ। Streaming payouts ਬਹੁਤ ਵੱਖਰੇ ਹੋ ਸਕਦੇ ਹਨ ਅਤੇ per-stream rate ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ। Tax, rights ownership, minimum guarantees, refunds, marketing, distributor waterfall ਅਤੇ contract terms ਨੂੰ ਵੱਖਰੇ ਤੌਰ 'ਤੇ verify ਕਰੋ।</p></div></section>
 
 
+<section id="global-sports-fitness-centre" style="margin-top:24px">
+<h2>🏟️ Global Sports, Fitness, Stadium & Sports Management AI Centre</h2>
+<p class="sub">ਖੇਡ ਕਲੱਬਾਂ, ਅਕੈਡਮੀਆਂ, ਕੋਚਾਂ, ਟੂਰਨਾਮੈਂਟ ਆਯੋਜਕਾਂ, ਖਿਡਾਰੀਆਂ ਅਤੇ stadium teams ਲਈ planning ਅਤੇ management tools।</p>
+<div class="grid">
+<div class="tool"><h3>🏆 Tournament Fixture & Match Planner</h3>
+<label for="spTournamentName">Tournament name</label><input id="spTournamentName" maxlength="140" placeholder="e.g. District Football Cup">
+<label for="spTeams">Number of teams</label><input id="spTeams" type="number" min="2" max="128" value="8">
+<label for="spFormat">Format</label><select id="spFormat"><option value="round">Single round-robin</option><option value="double">Double round-robin</option><option value="knockout">Single-elimination knockout</option></select>
+<label for="spVenues">Available venues / courts</label><input id="spVenues" type="number" min="1" max="100" value="2">
+<label for="spMatchesDay">Matches per venue per day</label><input id="spMatchesDay" type="number" min="1" max="100" value="3">
+<button class="btn" type="button" onclick="spPlanTournament()">Fixture estimate ਬਣਾਓ</button><div id="spTournamentOut" class="result" role="status" aria-live="polite"></div></div>
+<div class="tool"><h3>🏫 Sports Academy Budget & Fee Planner</h3>
+<label for="spStudents">Enrolled athletes / students</label><input id="spStudents" type="number" min="0" max="1000000" value="60">
+<label for="spFee">Monthly fee per student (₹)</label><input id="spFee" type="number" min="0" max="100000000" value="1500">
+<label for="spCoachCount">Coaches / trainers</label><input id="spCoachCount" type="number" min="0" max="100000" value="3">
+<label for="spCoachSalary">Monthly cost per coach (₹)</label><input id="spCoachSalary" type="number" min="0" max="100000000" value="25000">
+<label for="spFacility">Monthly facility & utilities (₹)</label><input id="spFacility" type="number" min="0" max="1000000000" value="30000">
+<label for="spOther">Other monthly costs (₹)</label><input id="spOther" type="number" min="0" max="1000000000" value="10000">
+<button class="btn" type="button" onclick="spAcademyBudget()">Academy budget ਕੱਢੋ</button><div id="spAcademyOut" class="result" role="status" aria-live="polite"></div></div>
+<div class="tool"><h3>🎟️ Stadium Event Capacity & Revenue Planner</h3>
+<label for="spCapacity">Approved usable audience capacity</label><input id="spCapacity" type="number" min="0" max="10000000" value="10000">
+<label for="spOccupancy">Expected attendance (%)</label><input id="spOccupancy" type="number" min="0" max="100" value="75">
+<label for="spTicketPrice">Average ticket price (₹)</label><input id="spTicketPrice" type="number" min="0" max="100000000" value="300">
+<label for="spEventCost">Event operating cost (₹)</label><input id="spEventCost" type="number" min="0" max="100000000000" value="1500000">
+<label for="spSponsor">Sponsorship / other income (₹)</label><input id="spSponsor" type="number" min="0" max="100000000000" value="250000">
+<button class="btn" type="button" onclick="spStadiumPlan()">Event estimate ਬਣਾਓ</button><div id="spStadiumOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">ਇਹ ਸਿਰਫ਼ ਵਿੱਤੀ ਅੰਦਾਜ਼ਾ ਹੈ। Venue ਦੀ approved capacity, fire clearance, accessibility, crowd management ਅਤੇ emergency arrangements ਦੀ ਪੁਸ਼ਟੀ venue authorities ਤੋਂ ਕਰੋ।</p></div>
+<div class="tool"><h3>⏱️ Athlete Training Load Log</h3>
+<label for="spAthlete">Athlete identifier (avoid sensitive data)</label><input id="spAthlete" maxlength="80" placeholder="e.g. Player A / squad number">
+<label for="spSession">Training session</label><input id="spSession" maxlength="120" placeholder="e.g. Skills practice">
+<label for="spMinutes">Session duration (minutes)</label><input id="spMinutes" type="number" min="0" max="1440" value="60">
+<label for="spRpe">Athlete-reported effort (RPE 1–10)</label><input id="spRpe" type="number" min="1" max="10" value="5">
+<button class="btn" type="button" onclick="spTrainingLog()">Session load ਦਰਜ ਕਰੋ</button><div id="spTrainingOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Session load = minutes × self-reported effort. ਇਹ ਸਿਰਫ਼ training log ਦਾ ਸਧਾਰਨ ਮਾਪ ਹੈ, medical assessment ਜਾਂ individualized training prescription ਨਹੀਂ। ਦਰਦ, ਚੋਟ ਜਾਂ ਬਿਮਾਰੀ ਹੋਣ ’ਤੇ qualified clinician/coach ਦੀ ਸਲਾਹ ਲਵੋ।</p></div>
+</div>
+<div class="notice">ਇਹ tools manual planning estimates ਹਨ। Live sports scores, league fixtures, ticketing, wearable devices, stadium sensors ਜਾਂ governing-body systems ਨਾਲ ਕੋਈ live integration ਨਹੀਂ ਹੈ।</div>
+</section>
+
 <section id="family-life-centre">
 <h2>🏡 SMART SEVA AI – Family & Personal Life Centre</h2>
 <p class="sub">ਪਰਿਵਾਰਕ ਰੁਟੀਨ, ਘਰੇਲੂ ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਅਤੇ ਮਹੱਤਵਪੂਰਨ ਮਿਤੀਆਂ ਨੂੰ ਸਧਾਰਨ ਢੰਗ ਨਾਲ ਯੋਜਨਾਬੱਧ ਕਰੋ।</p>
@@ -4230,6 +4268,29 @@ function mfBreakEven(){
  if(v.some((x,i)=>document.getElementById(ids[i]).value===''||!Number.isFinite(x)||x<0)||v[1]<=0||v[2]<=0||v[2]>100||v[0]>1e11||v[3]>1e11){o.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';o.style.display='block';return;}
  const [cost,rate,share,units]=v,net=rate*share/100,required=Math.ceil(cost/net),projected=units*net,profit=projected-cost;
  o.textContent=['BREAK-EVEN SCENARIO','Recoverable cost: ₹'+cost.toLocaleString('en-IN'),'Gross revenue per unit: ₹'+rate.toLocaleString('en-IN',{maximumFractionDigits:4}),'Rights-holder share: '+share+'%','Estimated retained revenue per unit: ₹'+net.toLocaleString('en-IN',{maximumFractionDigits:4}),'Units needed to cover entered cost: '+required.toLocaleString('en-IN'),'At entered '+units.toLocaleString('en-IN')+' units, estimated retained revenue: ₹'+projected.toLocaleString('en-IN',{maximumFractionDigits:2}),'Indicative surplus / shortfall: ₹'+profit.toLocaleString('en-IN',{maximumFractionDigits:2}),'Illustrative only; actual streaming rates, ticket net receipts and contract deductions vary.'].join('\\n');o.style.display='block';
+}
+function spPlanTournament(){
+ const name=document.getElementById('spTournamentName').value.trim(),n=Number(document.getElementById('spTeams').value),format=document.getElementById('spFormat').value,venues=Number(document.getElementById('spVenues').value),perDay=Number(document.getElementById('spMatchesDay').value),o=document.getElementById('spTournamentOut');
+ if(!name||!Number.isInteger(n)||n<2||n>128||!Number.isInteger(venues)||venues<1||venues>100||!Number.isInteger(perDay)||perDay<1||perDay>100){o.textContent='Tournament name ਅਤੇ valid team/venue values ਭਰੋ।';o.style.display='block';return;}
+ const matches=format==='round'?n*(n-1)/2:format==='double'?n*(n-1):n-1,days=Math.ceil(matches/(venues*perDay));
+ o.textContent=['TOURNAMENT PLANNING ESTIMATE','Tournament: '+name,'Teams: '+n,'Format: '+(format==='round'?'Single round-robin':format==='double'?'Double round-robin':'Single-elimination knockout'),'Estimated matches: '+matches,'Available venues: '+venues,'Matches per venue/day: '+perDay,'Minimum venue-days at entered capacity: '+days,'Actual schedule must account for rest periods, travel, weather, match duration, officials, draws, byes, playoffs and governing-body rules.'].join('\\n');o.style.display='block';
+}
+function spAcademyBudget(){
+ const ids=['spStudents','spFee','spCoachCount','spCoachSalary','spFacility','spOther'],v=ids.map(id=>Number(document.getElementById(id).value)),o=document.getElementById('spAcademyOut');
+ if(v.some((x,i)=>document.getElementById(ids[i]).value===''||!Number.isFinite(x)||x<0||x>[1e6,1e8,1e5,1e8,1e9,1e9][i])){o.textContent='ਸਾਰੇ budget inputs ਸਹੀ ਅਤੇ non-negative ਭਰੋ।';o.style.display='block';return;}
+ const [students,fee,coaches,salary,facility,other]=v,income=students*fee,cost=coaches*salary+facility+other,net=income-cost,breakeven=fee>0?Math.ceil(cost/fee):null;
+ o.textContent=['ACADEMY MONTHLY ESTIMATE','Students: '+students,'Monthly fee income: ₹'+income.toLocaleString('en-IN'),'Coach cost: ₹'+(coaches*salary).toLocaleString('en-IN'),'Facility & utilities: ₹'+facility.toLocaleString('en-IN'),'Other costs: ₹'+other.toLocaleString('en-IN'),'Total monthly costs: ₹'+cost.toLocaleString('en-IN'),'Indicative monthly surplus / shortfall: ₹'+net.toLocaleString('en-IN'),'Break-even enrolment at entered fee: '+(breakeven===null?'Not available':breakeven+' students'),'Excludes taxes, scholarships, equipment replacement, seasonality, refunds and financing unless entered.'].join('\\n');o.style.display='block';
+}
+function spStadiumPlan(){
+ const ids=['spCapacity','spOccupancy','spTicketPrice','spEventCost','spSponsor'],v=ids.map(id=>Number(document.getElementById(id).value)),o=document.getElementById('spStadiumOut');
+ if(v.some((x,i)=>document.getElementById(ids[i]).value===''||!Number.isFinite(x)||x<0||x>[1e7,100,1e8,1e11,1e11][i])||v[1]>100){o.textContent='ਸਾਰੇ event inputs ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';o.style.display='block';return;}
+ const [capacity,occupancy,price,cost,sponsor]=v,attendees=Math.floor(capacity*occupancy/100),tickets=attendees*price,total=tickets+sponsor,net=total-cost;
+ o.textContent=['STADIUM EVENT ESTIMATE','Approved usable capacity entered: '+capacity.toLocaleString('en-IN'),'Expected attendance: '+attendees.toLocaleString('en-IN'),'Estimated ticket revenue: ₹'+tickets.toLocaleString('en-IN'),'Sponsorship / other income: ₹'+sponsor.toLocaleString('en-IN'),'Total estimated income: ₹'+total.toLocaleString('en-IN'),'Operating cost: ₹'+cost.toLocaleString('en-IN'),'Indicative surplus / shortfall: ₹'+net.toLocaleString('en-IN'),'Do not use this estimate to set a safe occupancy limit; confirm legally approved capacity and event safety requirements separately.'].join('\\n');o.style.display='block';
+}
+function spTrainingLog(){
+ const athlete=document.getElementById('spAthlete').value.trim(),session=document.getElementById('spSession').value.trim(),minutes=Number(document.getElementById('spMinutes').value),rpe=Number(document.getElementById('spRpe').value),o=document.getElementById('spTrainingOut');
+ if(!athlete||!session||!Number.isFinite(minutes)||minutes<0||minutes>1440||!Number.isInteger(rpe)||rpe<1||rpe>10){o.textContent='Athlete label, session, duration ਅਤੇ RPE 1–10 ਸਹੀ ਭਰੋ।';o.style.display='block';return;}
+ o.textContent=['TRAINING SESSION LOG','Athlete label: '+athlete,'Session: '+session,'Duration: '+minutes+' minutes','Self-reported effort: '+rpe+'/10','Session load: '+(minutes*rpe)+' arbitrary units','This simple metric is not a diagnosis, injury-risk prediction or medical recommendation.'].join('\\n');o.style.display='block';
 }
 function mfMakeMusicPlan(){
  const type=document.getElementById('mfMusicType').value,stage=document.getElementById('mfMusicStage').value,budget=Number(document.getElementById('mfMusicBudget').value);

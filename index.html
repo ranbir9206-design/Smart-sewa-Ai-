@@ -2560,6 +2560,65 @@ function lawDateCalc(){const date=document.getElementById('lawStart').value,days
 </section>
 
 
+
+<section class="card" id="global-government-schemes-subsidies-grants-centre" aria-labelledby="schemeCentreTitle">
+<h2 id="schemeCentreTitle">🏛️ Global Government Schemes, Subsidies, Grants & Benefits Centre</h2>
+<p>Scheme discovery preparation, user-defined eligibility pre-screening, subsidy arithmetic and grant tracking for citizens, employees, farmers, students, MSMEs and organizations. Actual rules differ by country, state, department, scheme and application period.</p>
+<div class="grid">
+<div class="tool"><h3>1. Scheme Eligibility Pre-Screen</h3>
+<label for="schemeName">Scheme name / reference</label><input id="schemeName" type="text" maxlength="120" placeholder="Enter scheme name">
+<label for="schemeAge">Applicant age (years, if relevant)</label><input id="schemeAge" type="number" min="0" max="120">
+<label for="schemeMaxAge">Maximum age in scheme notice (if applicable)</label><input id="schemeMaxAge" type="number" min="0" max="120">
+<label for="schemeIncome">Annual household / entity income (₹)</label><input id="schemeIncome" type="number" min="0" max="1000000000000" step="any">
+<label for="schemeIncomeLimit">Income ceiling from current official notice (₹)</label><input id="schemeIncomeLimit" type="number" min="0" max="1000000000000" step="any">
+<label for="schemeResidence">Residence / jurisdiction requirement verified?</label><select id="schemeResidence"><option value="unknown">Not checked</option><option value="yes">Yes</option><option value="no">No</option></select>
+<label for="schemeCategory">Applicant category requirement</label><select id="schemeCategory"><option value="unknown">Not checked</option><option value="yes">Applicant matches official category</option><option value="no">Applicant does not match</option><option value="na">No category condition</option></select>
+<button type="button" onclick="schemePreScreen()">Run preliminary check</button><div class="result" id="schemePreScreenOut" aria-live="polite">Enter conditions copied from the current official scheme notice.</div>
+<p class="sub">A preliminary checklist only. It cannot confirm eligibility, entitlement, selection, funding or approval.</p>
+</div>
+<div class="tool"><h3>2. Subsidy / Benefit Amount Estimator</h3>
+<label for="schemeProjectCost">Eligible project / purchase cost (₹)</label><input id="schemeProjectCost" type="number" min="0" max="1000000000000" step="any">
+<label for="schemeSubRate">Subsidy rate from verified notice (%)</label><input id="schemeSubRate" type="number" min="0" max="100" step="any">
+<label for="schemeSubCap">Maximum subsidy cap from notice (₹)</label><input id="schemeSubCap" type="number" min="0" max="1000000000000" step="any">
+<label for="schemeOtherAid">Other assistance / amount already received (₹)</label><input id="schemeOtherAid" type="number" min="0" max="1000000000000" step="any" value="0">
+<button type="button" onclick="schemeSubsidyCalc()">Estimate indicative subsidy</button><div class="result" id="schemeSubsidyOut" aria-live="polite">Enter verified scheme assumptions.</div>
+</div>
+<div class="tool"><h3>3. Grant Budget & Utilization Tracker</h3>
+<label for="grantApproved">Grant amount approved (₹)</label><input id="grantApproved" type="number" min="0" max="1000000000000" step="any">
+<label for="grantSpent">Amount spent (₹)</label><input id="grantSpent" type="number" min="0" max="1000000000000" step="any">
+<label for="grantCommitted">Committed but unpaid (₹)</label><input id="grantCommitted" type="number" min="0" max="1000000000000" step="any">
+<label for="grantMatch">Required matching contribution (₹), if applicable</label><input id="grantMatch" type="number" min="0" max="1000000000000" step="any">
+<button type="button" onclick="schemeGrantCalc()">Review grant budget</button><div class="result" id="schemeGrantOut" aria-live="polite">Enter approved and actual aggregate figures.</div>
+</div>
+<div class="tool"><h3>4. Application & Disbursement Readiness Tracker</h3>
+<div id="schemeApplicationChecks">
+<label><input type="checkbox"> Current official scheme guidelines and application window checked</label>
+<label><input type="checkbox"> Applicant and beneficiary category confirmed from official rules</label>
+<label><input type="checkbox"> Residence, income, age and other conditions reviewed</label>
+<label><input type="checkbox"> Required registration, licences and supporting records prepared</label>
+<label><input type="checkbox"> Bank account and beneficiary details checked through official secure process</label>
+<label><input type="checkbox"> Project report, quotations, budget and contribution evidence ready</label>
+<label><input type="checkbox"> No-duplicate-benefit / convergence restrictions reviewed</label>
+<label><input type="checkbox"> Application acknowledgement and reference securely retained</label>
+<label><input type="checkbox"> Inspection, utilization certificate and audit requirements noted</label>
+<label><input type="checkbox"> Sanction order and disbursement status verified with department</label>
+</div>
+<button type="button" onclick="schemeApplicationReview()">Review readiness</button><div class="result" id="schemeApplicationOut" aria-live="polite">Mark completed preparation steps.</div>
+</div>
+</div>
+<div class="tool" style="margin-top:14px"><h3>🔎 Official Scheme Discovery Portals (India)</h3>
+<ul>
+<li><a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener noreferrer">myScheme</a> — government scheme discovery and eligibility information.</li>
+<li><a href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer">National Portal of India</a> — government services and scheme information.</li>
+<li><a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">National Scholarship Portal</a> — scholarship applications and services.</li>
+<li><a href="https://dbtbharat.gov.in/" target="_blank" rel="noopener noreferrer">DBT Bharat</a> — Direct Benefit Transfer information.</li>
+<li><a href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer">PM-KISAN</a> — official farmer scheme portal.</li>
+<li><a href="https://msme.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of MSME</a> — MSME schemes and programme information.</li>
+</ul>
+<p class="sub">Portal availability and scheme conditions may change. Always confirm the current notification, application window, eligibility, documents, benefit limits, funding availability, exclusions, grievance route and application status with the responsible department. SMART SEVA AI does not submit applications, guarantee benefits, authenticate beneficiaries or connect to government databases. Never enter passwords, OTPs, Aadhaar/PAN numbers or bank credentials here; use official secure portals.</p>
+</div>
+</section>
+
 <section class="card" id="global-tax-gst-income-compliance-centre" aria-labelledby="taxCentreTitle">
 <h2 id="taxCentreTitle">🧾 Global Taxation, GST, Income Tax & Compliance Centre</h2>
 <p>Tax-planning and reconciliation tools for individuals, businesses and finance teams. India-oriented examples are provided, but users must select and verify the rules applicable to their jurisdiction, tax year, transaction and taxpayer category.</p>
@@ -2699,6 +2758,36 @@ function credChecklistReview(){
  o.textContent='Checklist progress: '+done+'/'+checks.length+' items marked. '+(done===checks.length?'All listed preparation items are marked; lender-specific requirements still apply.':'Outstanding items: '+(checks.length-done)+'.')+' A tick does not verify authenticity, eligibility, creditworthiness or approval.';
 }
 
+
+
+function schemeNum(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)&&v>=0?v:null;}
+function schemeMoney(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}
+function schemePreScreen(){
+ const age=schemeNum('schemeAge'),maxAge=schemeNum('schemeMaxAge'),income=schemeNum('schemeIncome'),limit=schemeNum('schemeIncomeLimit'),res=document.getElementById('schemeResidence').value,cat=document.getElementById('schemeCategory').value,out=document.getElementById('schemePreScreenOut');
+ const checks=[];
+ if(maxAge!==null){if(age===null){out.textContent='Enter applicant age because an age limit was supplied.';return;}checks.push(age<=maxAge);}
+ if(limit!==null){if(income===null){out.textContent='Enter annual income because an income ceiling was supplied.';return;}checks.push(income<=limit);}
+ if(res!=='unknown')checks.push(res==='yes');
+ if(cat!=='unknown'&&cat!=='na')checks.push(cat==='yes');
+ if(!checks.length){out.textContent='No conditions were sufficiently entered. Add verified conditions from the official notice.';return;}
+ out.textContent='Scheme: '+(document.getElementById('schemeName').value.trim()||'Not named')+'\nUser-entered conditions passed: '+checks.filter(Boolean).length+'/'+checks.length+'\n'+(checks.every(Boolean)?'No mismatch found in the entered conditions.':'One or more entered conditions do not match.')+'\nThis is not official eligibility confirmation; other mandatory conditions may apply.';
+}
+function schemeSubsidyCalc(){
+ const cost=schemeNum('schemeProjectCost'),rate=schemeNum('schemeSubRate'),cap=schemeNum('schemeSubCap'),other=schemeNum('schemeOtherAid'),out=document.getElementById('schemeSubsidyOut');
+ if([cost,rate,cap,other].some(x=>x===null)||[cost,cap,other].some(x=>x>1e12)||rate>100){out.textContent='Enter valid cost, rate (0–100%), cap and other assistance.';return;}
+ const gross=Math.min(cost*rate/100,cap),remaining=Math.max(0,gross-other);
+ out.textContent='Eligible cost entered: '+schemeMoney(cost)+'\nRate-based amount: '+schemeMoney(cost*rate/100)+'\nAmount after entered cap: '+schemeMoney(gross)+'\nLess other assistance entered: '+schemeMoney(other)+'\nIndicative remaining amount: '+schemeMoney(remaining)+'\nVerify stacking rules, eligible cost definitions, ceilings and sanction conditions.';
+}
+function schemeGrantCalc(){
+ const vals=['grantApproved','grantSpent','grantCommitted','grantMatch'].map(schemeNum),out=document.getElementById('schemeGrantOut');
+ if(vals.some(x=>x===null)||vals.some(x=>x>1e12)){out.textContent='Enter valid non-negative grant amounts.';return;}
+ const [approved,spent,committed,match]=vals,available=approved-spent-committed;
+ out.textContent='Approved grant: '+schemeMoney(approved)+'\nSpent: '+schemeMoney(spent)+'\nCommitted unpaid: '+schemeMoney(committed)+'\nUncommitted balance: '+schemeMoney(Math.max(0,available))+'\nOverrun against approval: '+schemeMoney(Math.max(0,-available))+'\nMatching contribution requirement entered: '+schemeMoney(match)+'\nCheck eligible expenditure, procurement, milestone and utilization-certificate rules.';
+}
+function schemeApplicationReview(){
+ const items=[...document.querySelectorAll('#schemeApplicationChecks input[type="checkbox"]')],done=items.filter(x=>x.checked).length,out=document.getElementById('schemeApplicationOut');
+ out.textContent='Preparation progress: '+done+'/'+items.length+' items marked. '+(done===items.length?'All listed preparation steps marked; department verification and formal sanction are still required.':'Remaining preparation items: '+(items.length-done)+'.')+' A completed checklist does not mean an application is approved.';
+}
 
 function taxVal(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)&&v>=0?v:null;}
 function taxFmt(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}

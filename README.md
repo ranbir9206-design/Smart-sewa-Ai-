@@ -658,3 +658,15 @@ Enhanced the existing Global Banking, Finance, Insurance & Accounting Centre (no
 - Credit and financial-assistance application preparation checklist covering records, credit report, APR, charges, rate resets, collateral and lender verification.
 
 All outputs are simplified estimates and manual checklists. They do not generate credit scores, determine eligibility, approve loans, provide an offer, or assess creditworthiness. Loan costs may also include compounding conventions, insurance, taxes, variable-rate resets, penalties and lender-specific charges not captured here. Verify current terms directly with regulated lenders and official government / regulator portals. No bank, credit bureau, lender, payment, or government scheme integration is connected. Never enter OTPs, PINs, passwords, card details or full bank credentials.
+
+
+## Global Taxation, GST, Income Tax & Compliance Centre
+
+Added a dedicated tax-planning centre with:
+- GST taxable-value / inclusive-price calculator and CGST-SGST versus IGST arithmetic using a user-verified rate.
+- Aggregate GST output liability, eligible input tax credit and payment reconciliation scenario.
+- TDS scenario estimator with user-entered rate, threshold and threshold-base assumption.
+- Provisional income-tax arithmetic using a user-entered effective rate and tax already paid / credits.
+- Tax filing and compliance readiness checklist, plus official Indian GST, Income Tax, CBIC and India Code links.
+
+These tools are not statutory tax calculators and do not determine applicable rates, tax slabs, eligibility, deductions, filing obligations or due dates. Tax rules depend on jurisdiction, tax year, transaction type, taxpayer status and current notifications. No GST / income-tax portal, return filing, invoice validation, PAN, Aadhaar, bank or payment integration is connected. Verify current official rules and obtain qualified tax review. Never enter passwords, OTPs, identity numbers or bank credentials.

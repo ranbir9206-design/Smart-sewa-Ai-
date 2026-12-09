@@ -670,3 +670,15 @@ Added a dedicated tax-planning centre with:
 - Tax filing and compliance readiness checklist, plus official Indian GST, Income Tax, CBIC and India Code links.
 
 These tools are not statutory tax calculators and do not determine applicable rates, tax slabs, eligibility, deductions, filing obligations or due dates. Tax rules depend on jurisdiction, tax year, transaction type, taxpayer status and current notifications. No GST / income-tax portal, return filing, invoice validation, PAN, Aadhaar, bank or payment integration is connected. Verify current official rules and obtain qualified tax review. Never enter passwords, OTPs, identity numbers or bank credentials.
+
+
+## Global Government Schemes, Subsidies, Grants & Benefits Centre
+
+Added a planning centre with:
+- Preliminary screening against user-entered scheme conditions (age, income, residence and category).
+- Subsidy estimate using user-entered eligible cost, rate, cap and other assistance.
+- Grant budget utilization tracker for approved, spent, committed and matching-contribution amounts.
+- Application and disbursement readiness checklist.
+- Official India discovery and programme portals: myScheme, National Portal of India, National Scholarship Portal, DBT Bharat, PM-KISAN and Ministry of MSME.
+
+The tools do not confirm eligibility, sanction, selection, benefit entitlement or disbursement, and do not submit applications or connect to government databases. Scheme conditions, application windows, caps, documents and availability must be verified against the latest official notification and responsible department. Never enter passwords, OTPs, Aadhaar/PAN numbers or bank credentials into the planning interface.

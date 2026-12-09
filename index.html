@@ -4330,7 +4330,10 @@ function studioPrint(){
  const w=window.open('','_blank');
  if(!w){status.textContent='Popup ਰੋਕਿਆ ਗਿਆ। ਇਸ ਸਾਈਟ ਲਈ popup ਦੀ ਇਜਾਜ਼ਤ ਦੇ ਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';return;}
  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.title)+'</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 24px;line-height:1.65;color:#111}h1{font-size:22px;text-align:center;margin-bottom:28px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}@media print{body{margin:20mm auto;padding:0}}</style></head><body><h1>'+esc(d.title)+'</h1><pre>'+esc(d.body)+'</pre><script>window.onload=()=>window.print()<\/script>
+ w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.title)+'</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 24px;line-height:1.65;color:#111}h1{font-size:22px;text-align:center;margin-bottom:28px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}@media print{body{margin:20mm auto;padding:0}}</style></head><body><h1>'+esc(d.title)+'</h1><pre>'+esc(d.body)+'</pre></body></html>');
+ w.document.close();w.focus();setTimeout(()=>w.print(),250);
+}
+</script>
 <script>
 function smartIndustrySearch(){
  const field=document.getElementById('industryResearchQuestion');

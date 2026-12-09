@@ -3519,6 +3519,53 @@ function tqOutcomeCalc(){const outcomes=tqNum('tqOutcomes'),covered=tqNum('tqCov
 <li><a href="https://www.pau.edu/" target="_blank" rel="noopener noreferrer">Punjab Agricultural University</a></li>
 </ul>
 <p class="sub">All calculations are indicative and exclude taxes, financing, depreciation, spoilage, seasonal yield variation and contract-specific deductions unless entered. Milk yield, feed ration, animal health, crop inputs and processing yields must be checked with qualified local experts. Food businesses must verify applicable FSSAI licensing, hygiene, labelling and local requirements. No live mandi prices, weather, soil, veterinary records, sensors or food-supply APIs are connected.</p></section>
+
+<section class="card" id="global-smart-city-smart-village-panchayat-public-infrastructure-centre">
+<h2>🏙️ Global Smart City, Smart Village, Panchayat & Public Infrastructure Management Centre</h2>
+<p>ਸ਼ਹਿਰਾਂ, ਪਿੰਡਾਂ, ਪੰਚਾਇਤਾਂ ਅਤੇ public bodies ਲਈ ਪਾਣੀ, ਸਫ਼ਾਈ, street lighting, civic assets ਅਤੇ ਜਨਤਕ ਕੰਮਾਂ ਦੀ planning. ਇਹ manual planning centre ਹੈ; ਕੋਈ ਸਰਕਾਰੀ ਰਿਕਾਰਡ ਜਾਂ ਮਨਜ਼ੂਰੀ ਨਹੀਂ।</p>
+<h3>1. Water Supply & Demand Planner</h3><div class="grid">
+<label>Population served<input id="svPopulation" type="number" min="0" max="100000000" value="5000"></label>
+<label>Daily demand per person (litres)<input id="svPerCapita" type="number" min="0" max="10000" step="0.1" value="135"></label>
+<label>Available daily supply (litres)<input id="svSupply" type="number" min="0" max="1000000000000" value="600000"></label>
+<label>Distribution loss (%)<input id="svLoss" type="number" min="0" max="99.9" step="0.1" value="15"></label>
+</div><p><button type="button" onclick="svWaterPlan()">Calculate water balance</button></p><div id="svWaterResult" class="result" role="status" aria-live="polite">Water demand and indicative supply gap.</div>
+<h3>2. Waste Collection & Segregation Planner</h3><div class="grid">
+<label>Daily waste generated (kg)<input id="svWaste" type="number" min="0" max="1000000000" step="0.1" value="2000"></label>
+<label>Collection coverage (%)<input id="svCollection" type="number" min="0" max="100" step="0.1" value="85"></label>
+<label>Segregation at source (%)<input id="svSegregation" type="number" min="0" max="100" step="0.1" value="50"></label>
+<label>Processing capacity (kg/day)<input id="svProcessing" type="number" min="0" max="1000000000" step="0.1" value="1500"></label>
+</div><p><button type="button" onclick="svWastePlan()">Review waste system</button></p><div id="svWasteResult" class="result" role="status" aria-live="polite">Collection, segregation and processing gap.</div>
+<h3>3. Streetlight Energy & Maintenance Planner</h3><div class="grid">
+<label>Streetlights installed<input id="svLights" type="number" min="0" max="10000000" value="500"></label>
+<label>Average wattage per light<input id="svWatt" type="number" min="0" max="10000" step="0.1" value="60"></label>
+<label>Operating hours per day<input id="svHours" type="number" min="0" max="24" step="0.1" value="12"></label>
+<label>Electricity rate (₹/kWh)<input id="svTariff" type="number" min="0" max="100000" step="0.01" value="8"></label>
+<label>Lights needing repair<input id="svRepair" type="number" min="0" max="10000000" value="25"></label>
+</div><p><button type="button" onclick="svLightingPlan()">Estimate lighting cost</button></p><div id="svLightingResult" class="result" role="status" aria-live="polite">Daily/monthly energy and repair workload estimate.</div>
+<h3>4. Public Asset Maintenance & Works Register</h3><div class="grid">
+<label>Assets inspected<input id="svAssets" type="number" min="0" max="10000000" value="100"></label>
+<label>Assets needing maintenance<input id="svNeeds" type="number" min="0" max="10000000" value="15"></label>
+<label>Approved maintenance budget (₹)<input id="svBudget" type="number" min="0" max="100000000000" value="500000"></label>
+<label>Estimated repair cost per asset (₹)<input id="svUnitCost" type="number" min="0" max="100000000" value="12000"></label>
+<label>Urgent / safety-critical assets<input id="svUrgent" type="number" min="0" max="10000000" value="3"></label>
+</div><p><button type="button" onclick="svAssetPlan()">Prioritise maintenance workload</button></p><div id="svAssetResult" class="result" role="status" aria-live="polite">Maintenance cost and indicative budget gap.</div>
+<h3>5. Civic Grievance & Public Works Follow-up</h3><div class="grid">
+<label>New requests received<input id="svRequests" type="number" min="0" max="10000000" value="40"></label>
+<label>Requests resolved<input id="svResolved" type="number" min="0" max="10000000" value="25"></label>
+<label>Requests pending<input id="svPending" type="number" min="0" max="10000000" value="15"></label>
+<label>Works completed<input id="svWorksDone" type="number" min="0" max="10000000" value="8"></label>
+<label>Works planned / active<input id="svWorksTotal" type="number" min="0" max="10000000" value="12"></label>
+</div><p><button type="button" onclick="svCivicReview()">Review civic service status</button></p><div id="svCivicResult" class="result" role="status" aria-live="polite">Aggregate request and public works status.</div>
+<h3>Official public service resources</h3><ul>
+<li><a href="https://mohua.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Housing & Urban Affairs</a></li>
+<li><a href="https://jaljeevanmission.gov.in/" target="_blank" rel="noopener noreferrer">Jal Jeevan Mission</a></li>
+<li><a href="https://swachhbharatmission.ddws.gov.in/" target="_blank" rel="noopener noreferrer">Swachh Bharat Mission (Gramin)</a></li>
+<li><a href="https://egramswaraj.gov.in/" target="_blank" rel="noopener noreferrer">eGramSwaraj — Panchayat planning & accounting</a></li>
+<li><a href="https://www.panchayat.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Panchayati Raj</a></li>
+<li><a href="https://smartcities.gov.in/" target="_blank" rel="noopener noreferrer">Smart Cities Mission</a></li>
+</ul>
+<p class="sub">Planning estimates only. Verify all budgets, tenders, land boundaries, ownership, engineering design, water quality, environmental permissions, public procurement, statutory service standards and project completion against competent authority records. Never publish residents' names, phone numbers, addresses, identity documents or sensitive grievance details in this tool. No live GIS, water meter, utility, municipal, eGramSwaraj, tender or grievance-system integration is connected.</p>
+</section>
 <section class="card" id="global-real-estate-construction-infrastructure-property-management-centre"><h2>🏗️ Global Real Estate, Construction, Infrastructure & Property Management Centre</h2><p>Construction budget, material quantity, property rental yield ਅਤੇ maintenance planning ਲਈ manual estimates. ਇਹ engineer, architect, quantity surveyor, valuer ਜਾਂ legal title verification ਦਾ ਬਦਲ ਨਹੀਂ।</p>
 <h3>1. Construction Project Budget Planner</h3><div class="grid">
 <label>Project / building type<input id="reProject" maxlength="120" placeholder="e.g. Residential building"></label>
@@ -4432,6 +4479,15 @@ function hrOnboardingMilestones(){
  const p=x=>n?(x/n*100).toFixed(1)+'%':'Not applicable (empty cohort)';
  out.textContent='Cohort size: '+n+'\n30-day check-ins: '+d30+' ('+p(d30)+')\n60-day check-ins: '+d60+' ('+p(d60)+')\n90-day check-ins: '+d90+' ('+p(d90)+')\nTraining plans assigned: '+training+' ('+p(training)+')\nMentors assigned: '+mentor+' ('+p(mentor)+')\nUse milestone completion to prompt supportive conversations, not as a standalone performance or termination decision.';
 }
+
+
+function svN(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)&&v>=0?v:null;}
+function svFmt(v){return Number(v).toLocaleString('en-IN',{maximumFractionDigits:2});}
+function svWaterPlan(){const v=['svPopulation','svPerCapita','svSupply','svLoss'].map(svN),o=document.getElementById('svWaterResult');if(v.some(x=>x===null)||v[3]>=100){o.textContent='Enter valid non-negative values; distribution loss must be below 100%.';return;}const [p,d,s,l]=v,need=p*d,net=s*(1-l/100),gap=need-net;o.textContent='Gross daily demand: '+svFmt(need)+' L\nEstimated usable supply after losses: '+svFmt(net)+' L/day\nIndicative daily surplus / gap: '+svFmt(Math.abs(gap))+' L '+(gap>0?'shortfall':gap<0?'surplus':'balanced')+'\nPer-person usable supply: '+(p?svFmt(net/p):'N/A')+' L/day\nVerify local norms, source sustainability and water quality independently.';}
+function svWastePlan(){const v=['svWaste','svCollection','svSegregation','svProcessing'].map(svN),o=document.getElementById('svWasteResult');if(v.some(x=>x===null)||v[1]>100||v[2]>100){o.textContent='Enter valid values; percentages must be 0–100.';return;}const [w,c,s,p]=v,col=w*c/100,seg=col*s/100,uncol=w-col;o.textContent='Collected: '+svFmt(col)+' kg/day\nUncollected estimate: '+svFmt(uncol)+' kg/day\nSegregated collected waste: '+svFmt(seg)+' kg/day\nProcessing capacity gap after collection: '+svFmt(Math.max(0,col-p))+' kg/day\nCollection coverage: '+c+'%; segregation: '+s+'%.\nPlan compliant processing and disposal through authorised local systems.';}
+function svLightingPlan(){const v=['svLights','svWatt','svHours','svTariff','svRepair'].map(svN),o=document.getElementById('svLightingResult');if(v.some(x=>x===null)||v[2]>24||v[4]>v[0]){o.textContent='Check values: hours ≤24 and repair count cannot exceed installed lights.';return;}const [n,w,h,t,r]=v,kwh=n*w*h/1000,cost=kwh*t;o.textContent='Connected load: '+svFmt(n*w/1000)+' kW\nEnergy per day: '+svFmt(kwh)+' kWh\nEstimated daily cost: ₹'+svFmt(cost)+'\nEstimated 30-day cost: ₹'+svFmt(cost*30)+'\nRepair backlog: '+r+' lights ('+(n?svFmt(r/n*100):'0')+'%).\nActual bills depend on tariff slabs, losses, timers and metering.';}
+function svAssetPlan(){const v=['svAssets','svNeeds','svBudget','svUnitCost','svUrgent'].map(svN),o=document.getElementById('svAssetResult');if(v.some(x=>x===null)||v[1]>v[0]||v[4]>v[1]){o.textContent='Maintenance and urgent counts must not exceed inspected / maintenance-needed assets.';return;}const [a,n,b,c,u]=v,est=n*c;o.textContent='Assets inspected: '+a+'\nAssets requiring maintenance: '+n+'\nUrgent / safety-critical cases for prompt qualified assessment: '+u+'\nIndicative total repair estimate: ₹'+svFmt(est)+'\nBudget available: ₹'+svFmt(b)+'\nIndicative budget '+(est>b?'shortfall: ₹'+svFmt(est-b):'remaining: ₹'+svFmt(b-est))+'\nPrioritise public safety through competent inspection and documented procurement.';}
+function svCivicReview(){const v=['svRequests','svResolved','svPending','svWorksDone','svWorksTotal'].map(svN),o=document.getElementById('svCivicResult');if(v.some(x=>x===null)||v[1]>v[0]||v[2]>v[0]||v[3]>v[4]||v[1]+v[2]>v[0]){o.textContent='Check totals: resolved + pending cannot exceed requests; completed works cannot exceed planned / active works.';return;}const [r,d,p,w,t]=v;o.textContent='Requests received: '+r+'\nResolved: '+d+' ('+(r?svFmt(d/r*100):'0')+'%)\nPending: '+p+'\nUnclassified / other: '+(r-d-p)+'\nWorks completed: '+w+'/'+t+' ('+(t?svFmt(w/t*100):'0')+'%)\nThis is an aggregate follow-up aid, not an official grievance register or statutory deadline tracker.';}
 
 function jrAnalyse(){
  const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('jrResult');

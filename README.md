@@ -513,3 +513,14 @@ Added four manual planning tools:
 - Fashion product unit pricing calculator for a user-entered target gross margin.
 
 These are planning estimates only. No live supplier, marketplace, inventory, salon booking or product compliance integration is connected. Verify textile specifications, cosmetic/skin safety, labelling, labour and licensing requirements with qualified professionals and authorities.
+
+## Global Automotive, EV & Vehicle Services Toolkit
+
+Enhanced the existing transport and mobility centre (no duplicate centre) with:
+- Automotive workshop monthly revenue, contribution, operating surplus/deficit and break-even job estimate.
+- Spare-parts reorder point and suggested replenishment quantity from entered usage, supplier lead time, safety stock and target cover.
+- EV versus internal-combustion fleet monthly energy/fuel and maintenance-cost scenario.
+- Existing fleet/trip, EV charging, vehicle service interval, aviation capacity and rail/public-transit planners remain in the same centre.
+
+All tools are manual planning estimates. No live vehicle diagnostics, OEM service bulletins, parts catalogue, dealership/workshop management, charging network, fuel price, vehicle registry, telematics or fleet platform integration is connected. Verify OEM maintenance schedules, part compatibility, warranty, workshop licensing, environmental and road-safety requirements with qualified providers. EV/ICE comparison excludes vehicle purchase, financing, charging infrastructure, battery replacement, taxes, resale and downtime; it is not a vehicle purchase recommendation.
+

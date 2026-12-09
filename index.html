@@ -1348,6 +1348,49 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div>
 <p class="sub">ਗੋਪਨੀਯਤਾ: ਇਸ ਟੂਲ ਵਿੱਚ ਕੋਈ ਸੁਨੇਹਾ ਸਰਵਰ ਨੂੰ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ। ਇੱਥੇ ਕੋਈ OTP, PIN, ਪਾਸਵਰਡ, ਪੂਰਾ ਕਾਰਡ ਨੰਬਰ ਜਾਂ ਬੈਂਕ ਲਾਗਇਨ ਵੇਰਵਾ ਨਾ ਪਾਓ। ਇਹ ਸਿਰਫ਼ ਬੁਨਿਆਦੀ ਸਿੱਖਿਆਤਮਕ ਜਾਂਚ ਹੈ, ਫੋਰੈਂਸਿਕ ਜਾਂ ਕਾਨੂੰਨੀ ਨਤੀਜਾ ਨਹੀਂ।</p>
 </div>
+
+<h3>🧭 1. Cyber Incident Response & Recovery Register</h3>
+<p>Incident facts ਦੀ local planning checklist. Passwords, account numbers ਜਾਂ personal data ਨਾ ਪਾਓ।</p>
+<div class="grid">
+<label>Incident category<select id="cyberIncidentType"><option>Suspicious message / phishing</option><option>Account compromise</option><option>Lost or stolen device</option><option>Suspected data exposure</option><option>Payment fraud</option><option>Malware warning</option><option>Other security concern</option></select></label>
+<label>Incident date<input id="cyberIncidentDate" type="date"></label>
+<label>Business / service impact<select id="cyberImpact"><option>Unknown / assessing</option><option>Low — no confirmed disruption</option><option>Medium — limited service impact</option><option>High — important service affected</option><option>Critical — major outage or sensitive data concern</option></select></label>
+<label>Response owner role (no personal name)<input id="cyberOwner" maxlength="80" placeholder="e.g. IT administrator"></label>
+<label>Containment actions completed<input id="cyberContainment" type="number" min="0" max="20" value="0"></label>
+<label>Recovery actions completed<input id="cyberRecovery" type="number" min="0" max="20" value="0"></label>
+</div>
+<button class="btn" type="button" onclick="cyberIncidentBuild()">Build response checklist</button><div id="cyberIncidentResult" class="sub" role="status" aria-live="polite"></div>
+<h3>🗂️ 2. Data Privacy & Retention Review</h3>
+<div class="grid">
+<label>Data category<select id="cyberDataType"><option>Customer / citizen records</option><option>Employee records</option><option>Financial / payment records</option><option>Health / sensitive records</option><option>Website / usage logs</option><option>Public information</option></select></label>
+<label>Purpose documented?<select id="cyberPurpose"><option value="no">No / unsure</option><option value="yes">Yes</option></select></label>
+<label>Access limited by role?<select id="cyberAccess"><option value="no">No / unsure</option><option value="yes">Yes</option></select></label>
+<label>Retention period defined?<select id="cyberRetention"><option value="no">No / unsure</option><option value="yes">Yes</option></select></label>
+<label>Deletion / archival process reviewed?<select id="cyberDeletion"><option value="no">No / unsure</option><option value="yes">Yes</option></select></label>
+<label>Incident / breach escalation route known?<select id="cyberBreachRoute"><option value="no">No / unsure</option><option value="yes">Yes</option></select></label>
+</div>
+<button class="btn" type="button" onclick="cyberPrivacyReview()">Review privacy controls</button><div id="cyberPrivacyResult" class="sub" role="status" aria-live="polite"></div>
+<h3>🖥️ 3. Digital Asset & Patch Management Planner</h3>
+<div class="grid">
+<label>Asset category<select id="cyberAssetType"><option>Workstation / laptop</option><option>Mobile device</option><option>Server / cloud workload</option><option>Network device</option><option>Business application</option></select></label>
+<label>Number of assets<input id="cyberAssetCount" type="number" min="1" max="1000000" value="25"></label>
+<label>Assets with supported software / firmware<input id="cyberSupported" type="number" min="0" max="1000000" value="22"></label>
+<label>Assets with current security updates<input id="cyberPatched" type="number" min="0" max="1000000" value="18"></label>
+<label>Assets with MFA where applicable<input id="cyberMfa" type="number" min="0" max="1000000" value="20"></label>
+<label>Verified backup coverage<input id="cyberBackup" type="number" min="0" max="1000000" value="19"></label>
+</div>
+<button class="btn" type="button" onclick="cyberAssetReview()">Calculate coverage gaps</button><div id="cyberAssetResult" class="sub" role="status" aria-live="polite"></div>
+<h3>🏢 4. Third-Party / Vendor Security Review</h3>
+<div class="grid">
+<label>Vendor service category<select id="cyberVendorType"><option>Cloud / hosting</option><option>Payroll / HR service</option><option>Payment / financial service</option><option>Customer support / CRM</option><option>IT maintenance / managed service</option><option>Other outsourced service</option></select></label>
+<label>Security responsibilities documented?<select id="cyberVendorRoles"><option value="no">No / unsure</option><option value="yes">Yes</option></select></label>
+<label>Access scope reviewed and minimized?<select id="cyberVendorAccess"><option value="no">No / unsure</option><option value="yes">Yes</option></select></label>
+<label>Incident notification terms reviewed?<select id="cyberVendorIncident"><option value="no">No / unsure</option><option value="yes">Yes</option></select></label>
+<label>Independent assurance / audit evidence reviewed?<select id="cyberVendorAudit"><option value="no">No / unsure</option><option value="yes">Yes</option></select></label>
+<label>Exit, data return and deletion terms reviewed?<select id="cyberVendorExit"><option value="no">No / unsure</option><option value="yes">Yes</option></select></label>
+</div>
+<button class="btn" type="button" onclick="cyberVendorReview()">Review vendor control gaps</button><div id="cyberVendorResult" class="sub" role="status" aria-live="polite"></div>
+<p class="sub">Defensive administration only. These checklists do not scan networks, test passwords, exploit systems, verify legal compliance, determine breach-notification deadlines or replace a qualified incident-response team, privacy officer, counsel or security assessment. For confirmed financial cyber fraud in India, contact your bank/payment provider immediately and call 1930; use the official National Cyber Crime Reporting Portal. For significant incidents, follow applicable CERT-In directions and current privacy / sector-specific law.</p>
 </section>
 
 
@@ -3279,6 +3322,10 @@ function erRecovery(){
  const [affected,life,urgency,dep,res]=v,score=life*5+urgency*4+dep*3+(6-res)*2,level=score>=55?'Critical':score>=40?'High':score>=25?'Moderate':'Routine';
  o.textContent=['RECOVERY PRIORITY INDICATOR','Service / asset: '+asset,'People affected: '+affected.toLocaleString('en-IN'),'Indicative priority score: '+score+'/70','Planning band: '+level,'Score is a discussion aid, not an official risk assessment. Human authorities must prioritise life safety, equity, vulnerable groups and verified conditions.'].join('\\n');o.style.display='block';
 }
+function cyberIncidentBuild(){const $=id=>document.getElementById(id),type=$('cyberIncidentType').value,date=$('cyberIncidentDate').value,impact=$('cyberImpact').value,owner=$('cyberOwner').value.trim()||'Unassigned role',c=Number($('cyberContainment').value),r=Number($('cyberRecovery').value),o=$('cyberIncidentResult');if(!Number.isInteger(c)||!Number.isInteger(r)||c<0||r<0||c>20||r>20){o.textContent='Action counts 0–20 ਦੇ ਵਿਚਕਾਰ ਭਰੋ।';return;}const actions=['Record time, affected service and observed symptoms using approved internal process.','Preserve relevant logs and evidence; restrict access to authorized responders.','Contain safely: isolate affected device/account only under your organization’s response procedure.','Reset compromised credentials from a trusted device; revoke sessions and enable MFA where appropriate.','Contact bank/payment provider immediately if money or payment credentials may be affected.','Assess data exposure and notify privacy, legal and security leads to determine applicable reporting duties.','Restore from verified clean backups and monitor for recurrence.','Document decisions, communications, lessons learned and follow-up actions.'];o.textContent='INCIDENT RESPONSE REGISTER (LOCAL DISPLAY ONLY)\\nCategory: '+type+'\\nDate: '+(date||'Not entered')+'\\nImpact: '+impact+'\\nOwner role: '+owner+'\\nContainment actions counted: '+c+' | Recovery actions counted: '+r+'\\n\\nSuggested checklist:\\n• '+actions.join('\\n• ')+'\\nDo not delay urgent containment or reporting while completing this worksheet.';}
+function cyberPrivacyReview(){const $=id=>document.getElementById(id),keys=['cyberPurpose','cyberAccess','cyberRetention','cyberDeletion','cyberBreachRoute'],labels=['Documented purpose and lawful basis','Role-based access and least privilege','Defined retention period and review','Secure deletion / archival process','Known incident escalation route'],missing=keys.filter(k=>$(k).value!=='yes'),o=$('cyberPrivacyResult');o.textContent='DATA PRIVACY CONTROL REVIEW\\nData category: '+$('cyberDataType').value+'\\nControls marked yes: '+(keys.length-missing.length)+' / '+keys.length+'\\n'+(missing.length?'Review these areas:\\n• '+keys.map((k,i)=>$(k).value==='yes'?null:labels[i]).filter(Boolean).join('\\n• '):'All listed controls marked yes; retain evidence and review periodically.')+'\\nThis self-assessment is not a legal compliance determination.';}
+function cyberAssetReview(){const $=id=>document.getElementById(id),keys=['cyberAssetCount','cyberSupported','cyberPatched','cyberMfa','cyberBackup'],v=keys.map(k=>Number($(k).value)),o=$('cyberAssetResult');if(v.some((n,i)=>$(keys[i]).value===''||!Number.isInteger(n)||n<0)||v[0]<1||v.slice(1).some(n=>n>v[0])){o.textContent='Asset count positive ਰੱਖੋ; coverage counts total assets ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋਣੇ ਚਾਹੀਦੇ।';return;}const [total,supported,patched,mfa,backup]=v,fmt=n=>n+' assets ('+(n/total*100).toFixed(1)+'%)';o.textContent='ASSET COVERAGE SUMMARY\\nAsset category: '+$('cyberAssetType').value+'\\nTotal assets: '+total+'\\nSupported software / firmware: '+fmt(supported)+'\\nCurrent security updates: '+fmt(patched)+'\\nMFA coverage where applicable: '+fmt(mfa)+'\\nVerified backup coverage: '+fmt(backup)+'\\nPrioritize unsupported and unpatched assets using vendor advisories and your approved change process. Counts are manually entered and not independently verified.';}
+function cyberVendorReview(){const $=id=>document.getElementById(id),keys=['cyberVendorRoles','cyberVendorAccess','cyberVendorIncident','cyberVendorAudit','cyberVendorExit'],labels=['Written security roles and responsibilities','Least-privilege vendor access','Incident notification and cooperation terms','Assurance / audit evidence','Exit, data return and deletion terms'],missing=keys.map((k,i)=>$(k).value==='yes'?null:labels[i]).filter(Boolean),o=$('cyberVendorResult');o.textContent='VENDOR SECURITY REVIEW\\nService: '+$('cyberVendorType').value+'\\nControls marked yes: '+(keys.length-missing.length)+' / '+keys.length+'\\n'+(missing.length?'Follow-up items:\\n• '+missing.join('\\n• '):'All listed controls marked yes; verify supporting evidence and contract wording.')+'\\nThis checklist is not a certification or vendor security audit.';}
 function cyberCheckMessage(){
  const raw=document.getElementById('cyberMessage').value.trim(),out=document.getElementById('cyberMessageResult');
  if(!raw){out.textContent='ਪਹਿਲਾਂ ਸ਼ੱਕੀ ਸੁਨੇਹੇ ਦਾ ਟੈਕਸਟ ਲਿਖੋ।';return;}

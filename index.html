@@ -2039,6 +2039,64 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <p class="sub">ਇਹ ਸਿਰਫ਼ administrative planning tool ਹੈ। ਇਹ diagnosis, triage, treatment, prescription, clinical staffing standard, medicine safety, infection-control protocol ਜਾਂ emergency decision ਨਹੀਂ ਦਿੰਦਾ। ਸਥਾਨਕ ਕਾਨੂੰਨ, clinical governance ਅਤੇ qualified healthcare professionals ਦੀਆਂ ਹਦਾਇਤਾਂ ਲਾਜ਼ਮੀ ਹਨ।</p></section>
 
 
+
+<section class="card" id="global-legal-services-law-compliance-documentation-centre" aria-labelledby="legalCentreTitle">
+<style>
+#global-legal-services-law-compliance-documentation-centre .law-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+#global-legal-services-law-compliance-documentation-centre label{display:block;font-weight:600;margin:8px 0}
+#global-legal-services-law-compliance-documentation-centre input,#global-legal-services-law-compliance-documentation-centre textarea,#global-legal-services-law-compliance-documentation-centre select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #9aa4b2;border-radius:8px}
+#global-legal-services-law-compliance-documentation-centre textarea{min-height:90px}
+#global-legal-services-law-compliance-documentation-centre button{margin:8px 6px 8px 0;padding:10px 14px;border-radius:8px;cursor:pointer}
+#global-legal-services-law-compliance-documentation-centre .law-result{padding:12px;margin-top:10px;border:1px solid #9aa4b2;border-radius:8px;overflow-wrap:anywhere;white-space:pre-wrap}
+</style>
+<h2 id="legalCentreTitle">⚖️ Global Legal Services, Law, Compliance &amp; Documentation AI Centre</h2>
+<p>Organize legal information, prepare first-draft correspondence and track compliance tasks across jurisdictions. Select the governing country/state and have every legal point checked against current official law and qualified local counsel.</p>
+<div class="law-grid">
+<div><h3>1. Formal Notice / Letter Draft Builder</h3>
+<label for="lawJurisdiction">Country / State / jurisdiction</label><input id="lawJurisdiction" type="text" placeholder="e.g. India, Punjab">
+<label for="lawSender">Sender name and address</label><textarea id="lawSender" placeholder="Your name and correspondence address"></textarea>
+<label for="lawRecipient">Recipient name and address</label><textarea id="lawRecipient" placeholder="Recipient details"></textarea>
+<label for="lawSubject">Subject</label><input id="lawSubject" type="text" placeholder="Brief subject">
+<label for="lawFacts">Facts and requested action</label><textarea id="lawFacts" placeholder="Write dates, events, supporting facts and what you request"></textarea>
+<label for="lawDays">Requested response period (days)</label><input id="lawDays" type="number" min="1" max="90" value="15">
+<button type="button" onclick="lawDraftNotice()">Prepare first draft</button><button type="button" onclick="lawCopy('lawNoticeResult')">Copy draft</button><div id="lawNoticeResult" class="law-result" role="status" aria-live="polite">Draft will appear here. Review all facts and legal references before sending.</div></div>
+<div><h3>2. Compliance Action Register</h3>
+<p>Use this checklist to record tasks; it does not determine which laws apply.</p>
+<label><input type="checkbox" class="law-task"> Identify applicable regulator and jurisdiction</label>
+<label><input type="checkbox" class="law-task"> Verify current statute, rules and amendments</label>
+<label><input type="checkbox" class="law-task"> Confirm licences, registrations and renewals</label>
+<label><input type="checkbox" class="law-task"> Review filing dates and responsible officer</label>
+<label><input type="checkbox" class="law-task"> Check contracts, notices and record retention</label>
+<label><input type="checkbox" class="law-task"> Document evidence and approval trail</label>
+<label><input type="checkbox" class="law-task"> Escalate unresolved legal risks to counsel</label>
+<button type="button" onclick="lawCompliance()">Update checklist status</button><div id="lawComplianceResult" class="law-result" role="status" aria-live="polite">No checklist status calculated yet.</div></div>
+<div><h3>3. Date &amp; Period Planner</h3>
+<label for="lawStart">Starting date</label><input id="lawStart" type="date">
+<label for="lawPeriod">Number of calendar days (user-entered)</label><input id="lawPeriod" type="number" min="0" max="36500" value="30">
+<label for="lawExclude">Planning convention</label><select id="lawExclude"><option value="0">Add days to start date</option><option value="1">Start counting from next day</option></select>
+<button type="button" onclick="lawDateCalc()">Calculate planning date</button><div id="lawDateResult" class="law-result" role="status" aria-live="polite">Enter a date and a period.</div></div>
+<div><h3>4. Contract &amp; Document Review Checklist</h3>
+<p>Mark each item after checking the underlying document and applicable law.</p>
+<label><input type="checkbox" class="law-contract"> Correct legal names, capacity and authority of parties</label>
+<label><input type="checkbox" class="law-contract"> Scope, deliverables, price and payment terms are clear</label>
+<label><input type="checkbox" class="law-contract"> Dates, renewal, termination and notice method reviewed</label>
+<label><input type="checkbox" class="law-contract"> Liability, indemnity, insurance and limitation clauses reviewed</label>
+<label><input type="checkbox" class="law-contract"> Confidentiality, privacy and intellectual property reviewed</label>
+<label><input type="checkbox" class="law-contract"> Dispute resolution, governing law and jurisdiction reviewed</label>
+<label><input type="checkbox" class="law-contract"> Signatures, stamp duty, witnesses and annexures checked</label>
+<button type="button" onclick="lawContract()">Review checklist status</button><div id="lawContractResult" class="law-result" role="status" aria-live="polite">No review status calculated yet.</div></div>
+</div>
+<p class="sub">Important: This centre provides administrative drafting and checklists, not legal representation or a legal opinion. A generated notice is only a first draft and does not establish a cause of action, satisfy mandatory service requirements or preserve limitation rights. Calendar-day calculations do not account for court holidays, statutory exclusions, service rules, extensions or jurisdiction-specific counting rules. Do not rely on this tool to calculate a filing deadline. Verify current official legislation, regulations, forms and procedures with the relevant authority and a qualified lawyer. Avoid entering confidential, privileged or sensitive personal information.</p>
+<script>
+function lawEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function lawDraftNotice(){const jurisdiction=document.getElementById('lawJurisdiction').value.trim(),sender=document.getElementById('lawSender').value.trim(),recipient=document.getElementById('lawRecipient').value.trim(),subject=document.getElementById('lawSubject').value.trim(),facts=document.getElementById('lawFacts').value.trim(),days=Number(document.getElementById('lawDays').value),o=document.getElementById('lawNoticeResult');if(!jurisdiction||!sender||!recipient||!subject||!facts||!Number.isInteger(days)||days<1||days>90){o.textContent='Please complete all fields and enter a response period from 1 to 90 days.';return;}const draft='DRAFT — FOR LEGAL REVIEW\nJurisdiction stated by user: '+jurisdiction+'\n\nFrom:\n'+sender+'\n\nTo:\n'+recipient+'\n\nSubject: '+subject+'\n\nDear Sir/Madam,\n\nI am writing regarding the following matter:\n'+facts+'\n\nI request that you review the matter and provide a written response / take the action described above within '+days+' days of receipt of this communication. Please preserve relevant records and provide copies of any documents relied upon.\n\nThis is a preliminary communication template. The sender should confirm the facts, legal basis, correct recipient, required form of notice, response period and valid method of service with a qualified lawyer before issuing it. No statutory claim or deadline is asserted by this template.\n\nYours faithfully,\n'+sender+'\n\nDate: __________\nEnclosures: __________';o.textContent=draft;}
+function lawCopy(id){const t=document.getElementById(id).textContent;if(!t||t.startsWith('Draft will')||t.startsWith('No ')){return;}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{const o=document.getElementById(id);o.textContent=t+'\n\n[Copied to clipboard]';}).catch(()=>{});}}
+function lawCompliance(){const a=[...document.querySelectorAll('#global-legal-services-law-compliance-documentation-centre .law-task')],done=a.filter(x=>x.checked).length;document.getElementById('lawComplianceResult').textContent=done+' of '+a.length+' administrative checklist items marked complete. '+(done===a.length?'All listed items marked; confirm evidence and applicability.':'Outstanding items: '+(a.length-done)+'. This is not a legal compliance certification.');}
+function lawContract(){const a=[...document.querySelectorAll('#global-legal-services-law-compliance-documentation-centre .law-contract')],done=a.filter(x=>x.checked).length;document.getElementById('lawContractResult').textContent=done+' of '+a.length+' review points marked. '+(done===a.length?'All points marked; obtain legal review before signing.':'Remaining review points: '+(a.length-done)+'. A completed checklist does not validate the contract.');}
+function lawDateCalc(){const date=document.getElementById('lawStart').value,days=Number(document.getElementById('lawPeriod').value),next=document.getElementById('lawExclude').value==='1',o=document.getElementById('lawDateResult');if(!date||!Number.isInteger(days)||days<0||days>36500){o.textContent='Enter a valid starting date and a whole number from 0 to 36,500.';return;}const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days+(next?1:0));o.textContent='Illustrative calendar date: '+d.toISOString().slice(0,10)+'. This is arithmetic only, not a legal limitation or filing deadline. Verify the applicable counting rule, holidays, service date and extensions with counsel or the competent authority.';}
+</script>
+</section>
+
 <section class="card" id="global-banking-finance-insurance-accounting-centre" aria-labelledby="financeCentreTitle">
 <style>
 #global-banking-finance-insurance-accounting-centre .fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}

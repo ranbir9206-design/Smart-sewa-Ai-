@@ -3319,6 +3319,36 @@ function tqOutcomeCalc(){const outcomes=tqNum('tqOutcomes'),covered=tqNum('tqCov
 <label><input type="checkbox" id="jrOnMentor"> Supervisor / mentor and first review date assigned</label>
 <label><input type="checkbox" id="jrOnDocs"> Required joining documents handled securely</label>
 </div><p><button type="button" onclick="jrOnboardingReview()">Review onboarding checklist</button></p><div id="jrOnboardingResult" class="result" role="status" aria-live="polite">Onboarding ਦੀ ਤਿਆਰੀ ਚੈੱਕ ਕਰੋ।</div>
+
+<h3>7. Attendance, Absence & Workforce Availability Dashboard</h3>
+<p class="sub">Aggregate counts only; do not enter employee names or individual attendance records.</p>
+<div class="grid">
+<label>Employees scheduled<input id="hrAttScheduled" type="number" min="0" max="10000000" value="100"></label>
+<label>Present / available<input id="hrAttPresent" type="number" min="0" max="10000000" value="92"></label>
+<label>Approved leave<input id="hrAttLeave" type="number" min="0" max="10000000" value="5"></label>
+<label>Unplanned absence<input id="hrAttAbsent" type="number" min="0" max="10000000" value="3"></label>
+<label>Reporting period (days)<input id="hrAttDays" type="number" min="1" max="366" value="1"></label>
+</div>
+<p><button type="button" onclick="hrAttendanceReview()">Review workforce availability</button></p><div id="hrAttendanceResult" class="result" role="status" aria-live="polite">Aggregate attendance summary will appear here.</div>
+<h3>8. Shift Coverage & Staffing Gap Planner</h3>
+<div class="grid">
+<label>Required staff per shift<input id="hrShiftRequired" type="number" min="0" max="1000000" value="20"></label>
+<label>Shift 1 assigned<input id="hrShiftOne" type="number" min="0" max="1000000" value="18"></label>
+<label>Shift 2 assigned<input id="hrShiftTwo" type="number" min="0" max="1000000" value="20"></label>
+<label>Shift 3 assigned<input id="hrShiftThree" type="number" min="0" max="1000000" value="16"></label>
+<label>Relief / reserve staff available<input id="hrShiftReserve" type="number" min="0" max="1000000" value="4"></label>
+</div>
+<p><button type="button" onclick="hrShiftCoverage()">Calculate shift coverage</button></p><div id="hrShiftResult" class="result" role="status" aria-live="polite">Shift-wise coverage and aggregate staffing gaps.</div>
+<h3>9. New-Hire 30–60–90 Day Onboarding Milestone Tracker</h3>
+<div class="grid">
+<label>New hires in cohort<input id="hrOnboardCohort" type="number" min="0" max="1000000" value="10"></label>
+<label>30-day check-ins completed<input id="hrOnboard30" type="number" min="0" max="1000000" value="8"></label>
+<label>60-day check-ins completed<input id="hrOnboard60" type="number" min="0" max="1000000" value="5"></label>
+<label>90-day check-ins completed<input id="hrOnboard90" type="number" min="0" max="1000000" value="2"></label>
+<label>Training plans assigned<input id="hrOnboardTraining" type="number" min="0" max="1000000" value="9"></label>
+<label>Mentors assigned<input id="hrOnboardMentor" type="number" min="0" max="1000000" value="10"></label>
+</div>
+<p><button type="button" onclick="hrOnboardingMilestones()">Review onboarding milestones</button></p><div id="hrOnboardResult" class="result" role="status" aria-live="polite">Cohort milestone progress will appear here.</div>
 <h3>Official employment & recruitment resources</h3><ul>
 <li><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">India National Career Service</a></li>
 <li><a href="https://www.ncs.gov.in/Pages/JobSeeker.aspx" target="_blank" rel="noopener noreferrer">NCS Jobseeker services</a></li>
@@ -4378,6 +4408,31 @@ function sdRenewalReview(){
  lines.push('Reminder: this page does not send notifications or verify certification validity. Confirm renewal rules and dates with the issuing organisation.');
  o.textContent=lines.join('\\n');o.style.display='block';
 }
+
+function hrAggNum(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)&&v>=0&&Number.isInteger(v)?v:null;}
+function hrAttendanceReview(){
+ const ids=['hrAttScheduled','hrAttPresent','hrAttLeave','hrAttAbsent','hrAttDays'],v=ids.map(hrAggNum),out=document.getElementById('hrAttendanceResult');
+ if(v.some(x=>x===null)||v.some(x=>x>1e7)||v[4]<1||v[4]>366){out.textContent='Enter valid whole-number counts and reporting days.';return;}
+ const [scheduled,present,leave,absent,days]=v;
+ if(present+leave+absent>scheduled){out.textContent='Present + approved leave + unplanned absence cannot exceed scheduled headcount.';return;}
+ const pct=scheduled?present/scheduled*100:0;
+ out.textContent='Scheduled headcount: '+scheduled+'\nPresent / available: '+present+' ('+pct.toFixed(2)+'% of scheduled)\nApproved leave: '+leave+'\nUnplanned absence: '+absent+'\nUnclassified / other: '+(scheduled-present-leave-absent)+'\nReporting days: '+days+'\nThis is an aggregate snapshot, not a statutory attendance or payroll calculation.';
+}
+function hrShiftCoverage(){
+ const ids=['hrShiftRequired','hrShiftOne','hrShiftTwo','hrShiftThree','hrShiftReserve'],v=ids.map(hrAggNum),out=document.getElementById('hrShiftResult');
+ if(v.some(x=>x===null)||v.some(x=>x>1e6)){out.textContent='Enter valid whole-number staffing counts.';return;}
+ const [req,a,b,c,res]=v,shifts=[a,b,c],gaps=shifts.map(x=>Math.max(0,req-x)),surplus=shifts.map(x=>Math.max(0,x-req)),totalGap=gaps.reduce((x,y)=>x+y,0);
+ out.textContent='Shift 1: '+a+'/'+req+' assigned; gap '+gaps[0]+'\nShift 2: '+b+'/'+req+' assigned; gap '+gaps[1]+'\nShift 3: '+c+'/'+req+' assigned; gap '+gaps[2]+'\nTotal shift gaps: '+totalGap+'\nRelief staff available: '+res+'\nIndicative remaining gap after reserve: '+Math.max(0,totalGap-res)+'\nCheck skills, rest periods, working-hour rules, safety, accessibility and collective agreements before rostering.';
+}
+function hrOnboardingMilestones(){
+ const ids=['hrOnboardCohort','hrOnboard30','hrOnboard60','hrOnboard90','hrOnboardTraining','hrOnboardMentor'],v=ids.map(hrAggNum),out=document.getElementById('hrOnboardResult');
+ if(v.some(x=>x===null)||v.some(x=>x>1e6)){out.textContent='Enter valid whole-number cohort counts.';return;}
+ const [n,d30,d60,d90,training,mentor]=v;
+ if([d30,d60,d90,training,mentor].some(x=>x>n)){out.textContent='Completed / assigned counts cannot exceed cohort size.';return;}
+ const p=x=>n?(x/n*100).toFixed(1)+'%':'Not applicable (empty cohort)';
+ out.textContent='Cohort size: '+n+'\n30-day check-ins: '+d30+' ('+p(d30)+')\n60-day check-ins: '+d60+' ('+p(d60)+')\n90-day check-ins: '+d90+' ('+p(d90)+')\nTraining plans assigned: '+training+' ('+p(training)+')\nMentors assigned: '+mentor+' ('+p(mentor)+')\nUse milestone completion to prompt supportive conversations, not as a standalone performance or termination decision.';
+}
+
 function jrAnalyse(){
  const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('jrResult');
  const ids=['jrVacancies','jrApplicants','jrShortlisted','jrInterviews','jrOffers','jrHires','jrBudget','jrSpend','jrSkills','jrExperience','jrCommunication','jrProblem','jrAssessment','jrTechnicalInterview','jrInterviewCommunication','jrInterviewProblem','jrReadiness'];

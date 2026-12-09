@@ -2796,6 +2796,34 @@ function tqOutcomeCalc(){const outcomes=tqNum('tqOutcomes'),covered=tqNum('tqCov
 <label>Average fare per passenger (₹)<input id="tmRailFare" type="number" min="0" max="10000000" step="0.01" value="150"></label>
 </div>
 <p><button type="button" onclick="tmAnalyse()">Generate mobility report</button> <button type="button" onclick="tmReset()">Reset</button></p><p><button type="button" onclick="tmRailAnalyse()">Calculate rail / transit capacity</button></p><div id="tmRailResult" class="result" role="status" aria-live="polite"></div><div id="tmResult" class="result" role="status" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ transport ਅਤੇ mobility report ਬਣਾਓ।</div>
+<h3>6. Automotive Workshop & Service Business Planner</h3><div class="grid">
+<label>Service jobs per month<input id="autoWorkshopJobs" type="number" min="0" max="1000000" value="180"></label>
+<label>Average labour charge per job (₹)<input id="autoLabourFee" type="number" min="0" max="10000000" value="900"></label>
+<label>Average parts revenue per job (₹)<input id="autoPartsRevenue" type="number" min="0" max="10000000" value="1400"></label>
+<label>Parts cost per job (₹)<input id="autoPartsCost" type="number" min="0" max="10000000" value="850"></label>
+<label>Monthly fixed operating cost (₹)<input id="autoFixedCost" type="number" min="0" max="100000000" value="120000"></label>
+<label>Other variable cost per job (₹)<input id="autoVariableCost" type="number" min="0" max="10000000" value="150"></label>
+</div>
+<h3>7. Spare Parts Inventory & Reorder Planner</h3><div class="grid">
+<label>Part / SKU name<input id="autoPartName" maxlength="100" placeholder="e.g. Oil filter"></label>
+<label>Average daily usage (units)<input id="autoDailyUse" type="number" min="0" max="1000000" step="0.1" value="12"></label>
+<label>Supplier lead time (days)<input id="autoLeadDays" type="number" min="0" max="3650" value="7"></label>
+<label>Safety stock (units)<input id="autoSafetyStock" type="number" min="0" max="10000000" value="30"></label>
+<label>Current stock (units)<input id="autoCurrentStock" type="number" min="0" max="10000000" value="95"></label>
+<label>Target stock cover (days)<input id="autoTargetCover" type="number" min="0" max="3650" value="21"></label>
+</div>
+<h3>8. EV Fleet Operating Cost Comparison</h3><div class="grid">
+<label>Monthly distance per vehicle (km)<input id="autoEvKm" type="number" min="0" max="1000000" value="1800"></label>
+<label>EV energy use (kWh/100 km)<input id="autoEvUse" type="number" min="0.1" max="1000" step="0.1" value="16"></label>
+<label>Electricity cost (₹/kWh)<input id="autoEvTariff" type="number" min="0" max="100000" step="0.01" value="8"></label>
+<label>ICE fuel efficiency (km/litre)<input id="autoIceEfficiency" type="number" min="0.1" max="1000" step="0.1" value="18"></label>
+<label>Fuel price (₹/litre)<input id="autoIceFuel" type="number" min="0" max="100000" step="0.01" value="100"></label>
+<label>Monthly EV maintenance (₹)<input id="autoEvMaint" type="number" min="0" max="10000000" value="900"></label>
+<label>Monthly ICE maintenance (₹)<input id="autoIceMaint" type="number" min="0" max="10000000" value="1800"></label>
+<label>Number of vehicles<input id="autoFleetCount" type="number" min="1" max="100000" value="10"></label>
+</div>
+<p><button type="button" onclick="autoWorkshopAnalyse()">Calculate workshop business</button> <button type="button" onclick="autoStockAnalyse()">Calculate spare-parts reorder</button> <button type="button" onclick="autoEvCompare()">Compare EV & ICE running costs</button></p>
+<div id="autoWorkshopResult" class="result" role="status" aria-live="polite"></div><div id="autoStockResult" class="result" role="status" aria-live="polite"></div><div id="autoEvResult" class="result" role="status" aria-live="polite"></div>
 <h3>Official transport & aviation resources</h3><ul>
 <li><a href="https://morth.nic.in/" target="_blank" rel="noopener noreferrer">Ministry of Road Transport & Highways</a></li>
 <li><a href="https://parivahan.gov.in/" target="_blank" rel="noopener noreferrer">Parivahan</a></li>
@@ -3532,6 +3560,24 @@ function reProjectControl(){
  const varianceDays=forecastDays-planned,varianceCost=forecastCost-budget;
  const lines=['CONSTRUCTION PROJECT CONTROL','Planned duration: '+planned+' days','Elapsed duration: '+elapsed+' days','Physical completion: '+progress.toFixed(1)+'%','Estimated total duration at current pace: '+(progress>0?forecastDays.toFixed(0)+' days':'Not available'),'Indicative remaining duration: '+(progress>0?remainingDays.toFixed(0)+' days':'Not available'),'Schedule variance against plan: '+(progress>0?(varianceDays>0?'+':'')+varianceDays.toFixed(0)+' days':'Not available'),'Approved budget: '+money(budget),'Actual cost to date: '+money(spent),'Indicative final cost at current spend pace: '+(progress>0?money(forecastCost):'Not available'),'Forecast budget variance: '+(progress>0?money(varianceCost):'Not available'),'Note: assumes work progress and spending continue at the same average rate; it does not account for scope changes, staged procurement, retention, taxes, claims or changing productivity.'];
  out.textContent=lines.join('\n');out.style.display='block';
+}
+function autoWorkshopAnalyse(){
+ const $=id=>document.getElementById(id),ids=['autoWorkshopJobs','autoLabourFee','autoPartsRevenue','autoPartsCost','autoFixedCost','autoVariableCost'],v=ids.map(id=>Number($(id).value)),out=$('autoWorkshopResult');
+ if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<Number($(ids[i]).min)||x>Number($(ids[i]).max))){out.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}
+ const [jobs,labour,partsRevenue,partsCost,fixed,variable]=v,revenue=jobs*(labour+partsRevenue),contribution=jobs*(labour+partsRevenue-partsCost-variable),profit=contribution-fixed,perJob=labour+partsRevenue-partsCost-variable,breakEven=perJob>0?Math.ceil(fixed/perJob):null;
+ out.textContent=['AUTOMOTIVE WORKSHOP MONTHLY SCENARIO','Estimated monthly revenue: ₹'+revenue.toLocaleString('en-IN',{maximumFractionDigits:0}),'Contribution after entered variable costs: ₹'+contribution.toLocaleString('en-IN',{maximumFractionDigits:0}),'Estimated operating surplus / deficit: ₹'+profit.toLocaleString('en-IN',{maximumFractionDigits:0}),'Break-even jobs/month: '+(breakEven===null?'Not reached with these assumptions':breakEven),'Scenario excludes taxes, finance, depreciation, warranty claims and seasonality.'];out.style.display='block';
+}
+function autoStockAnalyse(){
+ const $=id=>document.getElementById(id),ids=['autoDailyUse','autoLeadDays','autoSafetyStock','autoCurrentStock','autoTargetCover'],v=ids.map(id=>Number($(id).value)),out=$('autoStockResult');
+ if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<Number($(ids[i]).min)||x>Number($(ids[i]).max))){out.textContent='ਸਾਰੇ stock ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}
+ const [daily,lead,safety,current,cover]=v,reorder=daily*lead+safety,target=daily*cover+safety,order=Math.max(0,Math.ceil(target-current));
+ out.textContent=['SPARE PARTS INVENTORY ESTIMATE','Part: '+( $('autoPartName').value.trim()||'Not entered'),'Reorder point: '+reorder.toFixed(1)+' units','Current stock: '+current.toFixed(1)+' units','Suggested order quantity to target cover: '+order+' units','Stock status: '+(current<=reorder?'At / below reorder point':'Above reorder point'),'Use supplier lead times, minimum order quantities and critical-part controls verified by your parts manager.'];out.style.display='block';
+}
+function autoEvCompare(){
+ const $=id=>document.getElementById(id),ids=['autoEvKm','autoEvUse','autoEvTariff','autoIceEfficiency','autoIceFuel','autoEvMaint','autoIceMaint','autoFleetCount'],v=ids.map(id=>Number($(id).value)),out=$('autoEvResult');
+ if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<Number($(ids[i]).min)||x>Number($(ids[i]).max))||v[1]<=0||v[3]<=0){out.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਭਰੋ; EV consumption ਅਤੇ ICE fuel efficiency zero ਤੋਂ ਵੱਧ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';out.style.display='block';return;}
+ const [km,use,tariff,eff,fuel,evMaint,iceMaint,count]=v,evPer=km*use/100*tariff+evMaint,icePer=km/eff*fuel+iceMaint,delta=(icePer-evPer)*count;
+ out.textContent=['EV & ICE MONTHLY RUNNING-COST SCENARIO','EV energy + maintenance per vehicle: ₹'+evPer.toLocaleString('en-IN',{maximumFractionDigits:0}),'ICE fuel + maintenance per vehicle: ₹'+icePer.toLocaleString('en-IN',{maximumFractionDigits:0}),'Estimated fleet monthly difference (ICE minus EV): ₹'+delta.toLocaleString('en-IN',{maximumFractionDigits:0}),'Positive difference indicates lower entered EV running cost. Excludes purchase price, financing, charging infrastructure, battery replacement, taxes, resale and downtime; not a purchase recommendation.'];out.style.display='block';
 }
 function tmAnalyse(){
  const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('tmResult');

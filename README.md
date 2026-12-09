@@ -573,3 +573,14 @@ Enhanced the existing Global Government Services & Public Administration Centre 
 
 All figures are manually entered aggregate data. These tools do not file grievances or RTI requests, access government case records, decide statutory deadlines, determine eligibility, or certify accessibility / legal compliance. Do not enter citizen names, Aadhaar, addresses, phone numbers, case identifiers or sensitive records. Verify applicable service rules and official procedures with the responsible department.
 
+## HR, Employee Welfare & Workforce Management Enhancement
+
+Expanded the existing Company & HR Management section with:
+- Leave balance scenario planner (manual opening, credits, approved usage and pending requests).
+- Workforce shift coverage and staffing gap estimator.
+- Equal-weight KPI review summary with safeguards against automated employment decisions.
+- Aggregate training and skills coverage tracker.
+- Anonymous aggregate employee welfare pulse summary.
+
+These tools are planning aids only. They do not interpret service rules, approve leave, calculate statutory payroll/benefits, determine staffing safety, or make hiring/promotion/disciplinary decisions. Avoid entering employee names, IDs, medical details, bank data or other sensitive personal information. Validate applicable central/state labour law, service rules, standing orders, collective agreements and organizational policy.
+

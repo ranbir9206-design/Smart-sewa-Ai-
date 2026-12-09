@@ -524,3 +524,14 @@ Enhanced the existing transport and mobility centre (no duplicate centre) with:
 
 All tools are manual planning estimates. No live vehicle diagnostics, OEM service bulletins, parts catalogue, dealership/workshop management, charging network, fuel price, vehicle registry, telematics or fleet platform integration is connected. Verify OEM maintenance schedules, part compatibility, warranty, workshop licensing, environmental and road-safety requirements with qualified providers. EV/ICE comparison excludes vehicle purchase, financing, charging infrastructure, battery replacement, taxes, resale and downtime; it is not a vehicle purchase recommendation.
 
+## Global Mining, Minerals, Metals & Natural Resources AI Centre
+
+Added a dedicated centre alongside the existing transport, manufacturing and environment modules:
+- Mineral production scenario estimates contained and recovered tonnes, gross product value and entered processing/other costs from ore tonnage, grade and recovery assumptions.
+- Stockpile planner reconciles opening stock, receipts, dispatch and target closing inventory.
+- Site utility planner estimates monthly electricity and water consumption/cost from user-entered rates.
+- Rehabilitation budget planner estimates a basic area-rate budget plus contingency.
+- Official navigation to the Ministry of Mines, Indian Bureau of Mines, DGMS, MoEFCC and BIS.
+
+These are manual administrative estimates only. No live mine telemetry, geological model, assay/lab, commodity price, mineral auction, royalty, permit, environmental monitoring or dispatch integration is connected. Do not use them for mine design, blasting, ground control, ventilation, slope stability, tailings, water discharge, worker exposure or emergency decisions. Verify mineral rights, leases, permits, royalties, labour and environmental obligations with competent professionals and authorities.
+

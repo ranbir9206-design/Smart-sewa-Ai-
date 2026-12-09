@@ -535,3 +535,13 @@ Added a dedicated centre alongside the existing transport, manufacturing and env
 
 These are manual administrative estimates only. No live mine telemetry, geological model, assay/lab, commodity price, mineral auction, royalty, permit, environmental monitoring or dispatch integration is connected. Do not use them for mine design, blasting, ground control, ventilation, slope stability, tailings, water discharge, worker exposure or emergency decisions. Verify mineral rights, leases, permits, royalties, labour and environmental obligations with competent professionals and authorities.
 
+## Global Chemicals, Pharmaceuticals & Biotechnology AI Centre
+
+Added four non-clinical administrative planning tools:
+- Inventory visibility and reorder trigger estimate with optional earliest-expiry date entry and FEFO reminder; it does not establish shelf life, product quality or release status.
+- Quality record / CAPA administrative tracker with entered closure and overdue counts; not a formal QA decision or CAPA approval.
+- Laboratory and facility booked-hours utilization scenario; not method validation, instrument suitability or safe operating limits.
+- Regulatory submission / project milestone and budget progress tracker; it does not predict regulatory approval.
+
+No live ERP, LIMS, QMS, MES, pharmacovigilance, clinical-trial, regulator, laboratory instrument, supplier or validated batch-record integration is connected. Do not enter patient-identifiable or protected research information. These tools do not provide diagnosis, prescribing, formulation or synthesis instructions, chemical hazard assessments, GMP/GxP validation, batch release or regulatory approval. Follow current laws and qualified QA/QC, EHS and regulatory review.
+

@@ -1190,6 +1190,21 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </section>
 
 
+<section class="card" id="global-emergency-disaster-resilience-centre"><h2>🚨 Global Emergency, Disaster Preparedness & Community Resilience AI Centre</h2><p>ਸਕੂਲਾਂ, ਦਫ਼ਤਰਾਂ, ਪਿੰਡਾਂ, ਹਸਪਤਾਲਾਂ ਅਤੇ ਸੰਸਥਾਵਾਂ ਲਈ ਆਫ਼ਤ ਤਿਆਰੀ, ਸੁਰੱਖਿਅਤ ਆਸਰਾ ਸਮਰੱਥਾ, ਸਰੋਤਾਂ ਅਤੇ ਰਿਕਵਰੀ ਤਰਜੀਹ ਦੀ ਯੋਜਨਾ। ਇਹ defensive preparedness ਅਤੇ civilian resilience ਲਈ ਹੈ।</p>
+<h3>1. Emergency Supply & Preparedness Planner</h3><div class="grid">
+<label>ਲੋਕਾਂ ਦੀ ਗਿਣਤੀ<input id="erPeople" type="number" min="1" max="10000000" value="100"></label><label>ਤਿਆਰੀ ਦੇ ਦਿਨ<input id="erDays" type="number" min="1" max="365" value="3"></label><label>ਪਾਣੀ (ਲੀਟਰ / ਵਿਅਕਤੀ / ਦਿਨ)<input id="erWater" type="number" min="0" max="1000" step="0.1" value="3"></label><label>ਭੋਜਨ (meal / ਵਿਅਕਤੀ / ਦਿਨ)<input id="erMeals" type="number" min="0" max="20" step="0.1" value="3"></label><label>ਪਹਿਲਾਂ ਮੌਜੂਦ ਪਾਣੀ (ਲੀਟਰ)<input id="erStockWater" type="number" min="0" max="1000000000" value="300"></label><label>ਪਹਿਲਾਂ ਮੌਜੂਦ meal portions<input id="erStockMeals" type="number" min="0" max="1000000000" value="100"></label>
+</div><p><button type="button" onclick="erSupply()">Calculate emergency supplies</button></p><div id="erSupplyResult" class="result" role="status" aria-live="polite"></div>
+<h3>2. Temporary Shelter Capacity Planner</h3><div class="grid">
+<label>ਉਪਲਬਧ shelters<input id="erShelters" type="number" min="0" max="1000000" value="4"></label><label>ਹਰ shelter ਦੀ ਸੁਰੱਖਿਅਤ ਮਨਜ਼ੂਰ capacity<input id="erShelterCap" type="number" min="0" max="10000000" value="50"></label><label>ਲੋਕ ਜਿਨ੍ਹਾਂ ਨੂੰ ਆਸਰਾ ਚਾਹੀਦਾ<input id="erShelterNeed" type="number" min="0" max="100000000" value="180"></label><label>Accessible places reserved (capacity count)<input id="erAccessible" type="number" min="0" max="100000000" value="20"></label>
+</div><p><button type="button" onclick="erShelter()">Check shelter capacity</button></p><div id="erShelterResult" class="result" role="status" aria-live="polite"></div>
+<h3>3. Incident Response & Action Register</h3><div class="grid">
+<label>Incident / event reference<input id="erIncident" maxlength="100" placeholder="e.g. Flood readiness drill"></label><label>Incident category<select id="erCategory"><option>Flood / heavy rain</option><option>Heatwave</option><option>Fire / evacuation</option><option>Earthquake</option><option>Power / utility outage</option><option>Public health disruption</option><option>Other community emergency</option></select></label><label>Responsible team<input id="erTeam" maxlength="100" placeholder="e.g. Site response team"></label><label>Next review date<input id="erReview" type="date"></label>
+</div><p><button type="button" onclick="erIncidentLog()">Create action record</button></p><div id="erIncidentResult" class="result" role="status" aria-live="polite"></div>
+<h3>4. Recovery Priority Planner</h3><div class="grid">
+<label>Service / asset name<input id="erAsset" maxlength="120" placeholder="e.g. Drinking water supply"></label><label>People affected<input id="erAffected" type="number" min="0" max="100000000" value="500"></label><label>Life-safety impact (1–5)<input id="erLife" type="number" min="1" max="5" value="5"></label><label>Urgency (1–5)<input id="erUrgency" type="number" min="1" max="5" value="4"></label><label>Service dependency (1–5)<input id="erDependency" type="number" min="1" max="5" value="4"></label><label>Available recovery resources (1–5)<input id="erResources" type="number" min="1" max="5" value="3"></label>
+</div><p><button type="button" onclick="erRecovery()">Assess recovery priority</button></p><div id="erRecoveryResult" class="result" role="status" aria-live="polite"></div>
+<p class="sub">ਇਹ preparedness ਅਤੇ administrative planning tools ਹਨ; emergency dispatch, live incident feed, weather alerts, rescue routing, structural safety assessment ਜਾਂ official command system ਨਹੀਂ। ਅਸਲ ਸੰਕਟ ਵਿੱਚ ਸਥਾਨਕ ਪ੍ਰਸ਼ਾਸਨ ਅਤੇ ਐਮਰਜੈਂਸੀ ਸੇਵਾਵਾਂ ਦੀਆਂ ਹਦਾਇਤਾਂ ਮੰਨੋ। ਭਾਰਤ ਵਿੱਚ ਤੁਰੰਤ ਸਹਾਇਤਾ ਲਈ 112 ’ਤੇ ਕਾਲ ਕਰੋ। ਅਸਲ ਪਾਣੀ/ਭੋਜਨ ਦੀ ਲੋੜ, shelter occupancy ਅਤੇ accessibility ਨੂੰ ਸਥਾਨਕ ਅਧਿਕਾਰੀ ਅਤੇ ਸਿਹਤ/ਆਫ਼ਤ ਮਾਹਿਰ validate ਕਰਨ।</p>
+<ul><li><a href="https://ndma.gov.in/" target="_blank" rel="noopener">National Disaster Management Authority</a></li><li><a href="https://ndrf.gov.in/" target="_blank" rel="noopener">National Disaster Response Force</a></li><li><a href="https://112.gov.in/" target="_blank" rel="noopener">India Emergency Response Support System – 112</a></li><li><a href="https://www.mha.gov.in/" target="_blank" rel="noopener">Ministry of Home Affairs</a></li></ul></section>
 <section id="cyber-safety-centre" style="margin-top:24px" aria-labelledby="cyberSafetyTitle">
 <div class="tool">
 <h2 id="cyberSafetyTitle">🛡️ Smart Cyber Safety & Digital Protection Centre</h2>
@@ -2984,6 +2999,29 @@ function krCopySearch(){const q=window.smartSevaResearchQuery||'';if(!q)return;i
 function krEscape(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 
+function erSupply(){
+ const ids=['erPeople','erDays','erWater','erMeals','erStockWater','erStockMeals'],v=ids.map(id=>Number(document.getElementById(id).value)),o=document.getElementById('erSupplyResult'),max=[1e7,365,1000,20,1e9,1e9];
+ if(v.some((x,i)=>document.getElementById(ids[i]).value===''||!Number.isFinite(x)||x<0||x>max[i])||v[0]<1||v[1]<1){o.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';o.style.display='block';return;}
+ const [p,d,w,m,sw,sm]=v,needW=p*d*w,needM=p*d*m;
+ o.textContent=['EMERGENCY SUPPLY ESTIMATE','People: '+p.toLocaleString('en-IN')+' | Days: '+d,'Water required: '+needW.toLocaleString('en-IN',{maximumFractionDigits:1})+' L','Additional water to plan: '+Math.max(0,needW-sw).toLocaleString('en-IN',{maximumFractionDigits:1})+' L','Meal portions required: '+needM.toLocaleString('en-IN',{maximumFractionDigits:1}),'Additional meal portions to plan: '+Math.max(0,needM-sm).toLocaleString('en-IN',{maximumFractionDigits:1}),'Planning estimate only; validate locally for climate, age, health, sanitation and official guidance.'].join('\\n');o.style.display='block';
+}
+function erShelter(){
+ const ids=['erShelters','erShelterCap','erShelterNeed','erAccessible'],v=ids.map(id=>Number(document.getElementById(id).value)),o=document.getElementById('erShelterResult');
+ if(v.some((x,i)=>document.getElementById(ids[i]).value===''||!Number.isFinite(x)||x<0||x>1e8)||v[0]>1e6||v[1]>1e7||v[2]>1e8||v[3]>1e8||v[3]>v[0]*v[1]){o.textContent='ਸਹੀ ਅੰਕ ਭਰੋ; accessible capacity total shelter capacity ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੀ।';o.style.display='block';return;}
+ const [n,c,need,access]=v,total=n*c,accessible=Math.min(total,access);
+ o.textContent=['SHELTER CAPACITY ESTIMATE','Total stated shelter capacity: '+total.toLocaleString('en-IN'),'People needing shelter: '+need.toLocaleString('en-IN'),'Indicative capacity gap: '+Math.max(0,need-total).toLocaleString('en-IN'),'Accessible places entered: '+accessible.toLocaleString('en-IN'),'Capacity remaining: '+Math.max(0,total-need).toLocaleString('en-IN'),'Confirm occupancy limits, fire exits, sanitation, water, accessibility and site safety with responsible authorities.'].join('\\n');o.style.display='block';
+}
+function erIncidentLog(){
+ const title=document.getElementById('erIncident').value.trim(),team=document.getElementById('erTeam').value.trim(),date=document.getElementById('erReview').value,cat=document.getElementById('erCategory').value,o=document.getElementById('erIncidentResult');
+ if(!title||!team||!date){o.textContent='Incident reference, responsible team ਅਤੇ review date ਭਰੋ।';o.style.display='block';return;}
+ o.textContent=['INCIDENT ACTION RECORD','Reference: '+title,'Category: '+cat,'Responsible team: '+team,'Next review: '+date,'Action: Confirm official alert status, account for people, record verified needs, assign tasks, and update the authorised incident lead.','This record is displayed locally only; it is not transmitted, saved to a response agency or monitored.'].join('\\n');o.style.display='block';
+}
+function erRecovery(){
+ const ids=['erAffected','erLife','erUrgency','erDependency','erResources'],v=ids.map(id=>Number(document.getElementById(id).value)),o=document.getElementById('erRecoveryResult'),asset=document.getElementById('erAsset').value.trim();
+ if(!asset||v.some((x,i)=>document.getElementById(ids[i]).value===''||!Number.isFinite(x)||x<0||(i>0&&(x<1||x>5))||x>1e8)){o.textContent='Asset name ਅਤੇ ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';o.style.display='block';return;}
+ const [affected,life,urgency,dep,res]=v,score=life*5+urgency*4+dep*3+(6-res)*2,level=score>=55?'Critical':score>=40?'High':score>=25?'Moderate':'Routine';
+ o.textContent=['RECOVERY PRIORITY INDICATOR','Service / asset: '+asset,'People affected: '+affected.toLocaleString('en-IN'),'Indicative priority score: '+score+'/70','Planning band: '+level,'Score is a discussion aid, not an official risk assessment. Human authorities must prioritise life safety, equity, vulnerable groups and verified conditions.'].join('\\n');o.style.display='block';
+}
 function cyberCheckMessage(){
  const raw=document.getElementById('cyberMessage').value.trim(),out=document.getElementById('cyberMessageResult');
  if(!raw){out.textContent='ਪਹਿਲਾਂ ਸ਼ੱਕੀ ਸੁਨੇਹੇ ਦਾ ਟੈਕਸਟ ਲਿਖੋ।';return;}

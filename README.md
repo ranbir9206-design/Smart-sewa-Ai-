@@ -554,3 +554,13 @@ The existing Global Banking, Finance, Insurance & Accounting Centre now includes
 
 These are illustrative arithmetic tools, not actuarial opinions, pricing or underwriting recommendations, solvency calculations, statutory reserve valuations or regulatory submissions. They do not use validated claims triangles, policy-level data, discounting, inflation, reinsurance, exposure mix or jurisdiction-specific actuarial assumptions. Use aggregated non-identifiable data and obtain qualified actuarial review. No live insurer, claims, policy administration, reinsurance or regulator integration is connected.
 
+## Cybersecurity, Data Privacy & Digital Risk Centre Enhancement
+
+Enhanced the existing Smart Cyber Safety Centre with four defensive administrative tools:
+- Cyber incident response and recovery checklist builder (local display only).
+- Data privacy and retention control self-review.
+- Digital asset, patch, MFA and backup coverage planner.
+- Third-party / vendor security control review.
+
+The tools are manual self-assessment aids, not network scanners, penetration tests, forensic analysis, legal compliance determinations or breach-notification deadline calculators. No live endpoint, SIEM, identity, cloud, vulnerability, vendor-risk or incident-management integrations are connected. Avoid entering credentials, personal data, secrets or confidential incident evidence. In India, urgent financial cyber fraud should be reported to the bank/payment provider and 1930; consult current CERT-In directions and applicable sectoral/privacy law with qualified responders.
+

@@ -3083,6 +3083,57 @@ function thAnalyse(){
 function thReset(){[['thTrip',''],['thPeople',1],['thDays',1],['thDaily',0],['thTransport',0],['thStay',0],['thOther',0],['thHotel',''],['thRooms',0],['thOccupied',0],['thAdr',0],['thPeriod',1],['thHotelOther',0],['thHotelCost',0],['thPackage',''],['thGuests',0],['thPrice',0],['thFixed',0],['thVariable',0],['thMarketing',0],['thDemand',0],['thCapacity',1],['thStaff',0],['thStaffCost',0]].forEach(([id,v])=>document.getElementById(id).value=v);const out=document.getElementById('thResult');out.textContent='ਅੰਕੜੇ ਭਰ ਕੇ travel ਅਤੇ hospitality report ਬਣਾਓ।';out.style.display='none';}
 
 </script>
+
+<section id="global-retail-commerce-centre" class="card" aria-labelledby="retailCentreTitle">
+<style>
+#global-retail-commerce-centre .retail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+#global-retail-commerce-centre label{display:block;font-weight:600;margin:8px 0}
+#global-retail-commerce-centre input,#global-retail-commerce-centre select,#global-retail-commerce-centre textarea{width:100%;padding:10px;border:1px solid #9aa4b2;border-radius:8px}
+#global-retail-commerce-centre button{margin:8px 6px 8px 0;padding:10px 14px;border-radius:8px;cursor:pointer}
+#global-retail-commerce-centre .retail-result{padding:12px;margin-top:10px;border:1px solid #9aa4b2;border-radius:8px;overflow-wrap:anywhere}
+</style>
+<h2 id="retailCentreTitle">Global Retail, E-Commerce, Shopping &amp; Consumer Services Centre</h2>
+<p>AI-assisted planning tools for shops, online sellers, retailers, wholesalers and customer-service teams. Estimates use figures entered by the user; no live marketplace, payment, inventory or courier account is connected.</p>
+<div class="retail-grid">
+<div><h3>1. Inventory &amp; Reorder Planner</h3>
+<label for="retailDailySales">Average units sold per day</label><input id="retailDailySales" type="number" min="0" step="any" value="10">
+<label for="retailLeadDays">Supplier lead time (days)</label><input id="retailLeadDays" type="number" min="0" step="any" value="7">
+<label for="retailSafety">Safety stock (units)</label><input id="retailSafety" type="number" min="0" step="any" value="20">
+<label for="retailStock">Current stock (units)</label><input id="retailStock" type="number" min="0" step="any" value="50">
+<button type="button" onclick="retailInventoryCalc()">Calculate reorder</button><div id="retailInventoryResult" class="retail-result" aria-live="polite">Enter stock details to estimate reorder point.</div></div>
+<div><h3>2. Product Pricing &amp; Margin</h3>
+<label for="retailCost">Product cost per unit (₹)</label><input id="retailCost" type="number" min="0" step="any">
+<label for="retailPackaging">Packaging / fulfilment per unit (₹)</label><input id="retailPackaging" type="number" min="0" step="any" value="0">
+<label for="retailFees">Marketplace / payment fee (%)</label><input id="retailFees" type="number" min="0" max="99" step="any" value="0">
+<label for="retailMargin">Target net margin (%)</label><input id="retailMargin" type="number" min="0" max="99" step="any" value="20">
+<button type="button" onclick="retailPricingCalc()">Estimate selling price</button><div id="retailPricingResult" class="retail-result" aria-live="polite">Enter costs and target margin.</div></div>
+<div><h3>3. Order Fulfilment Cost</h3>
+<label for="retailOrderValue">Order value (₹)</label><input id="retailOrderValue" type="number" min="0" step="any">
+<label for="retailShipping">Shipping cost (₹)</label><input id="retailShipping" type="number" min="0" step="any" value="0">
+<label for="retailHandling">Packing / handling (₹)</label><input id="retailHandling" type="number" min="0" step="any" value="0">
+<label for="retailReturnRate">Expected return rate (%)</label><input id="retailReturnRate" type="number" min="0" max="100" step="any" value="0">
+<button type="button" onclick="retailFulfilmentCalc()">Calculate order cost</button><div id="retailFulfilmentResult" class="retail-result" aria-live="polite">Enter order and fulfilment details.</div></div>
+<div><h3>4. Customer Service Reply Assistant</h3>
+<label for="retailIssue">Customer issue</label><select id="retailIssue"><option value="delay">Delivery delay</option><option value="damaged">Damaged / defective product</option><option value="refund">Refund request</option><option value="return">Return / exchange request</option><option value="general">General product enquiry</option></select>
+<label for="retailCustomerNote">Order reference and relevant details (avoid personal / payment data)</label><textarea id="retailCustomerNote" rows="3" maxlength="800" placeholder="Add only non-sensitive details"></textarea>
+<button type="button" onclick="retailDraftReply()">Draft response</button><div id="retailReplyResult" class="retail-result" aria-live="polite">A response draft will appear here. Verify policy and order facts before sending.</div></div>
+</div>
+<div class="retail-result"><h3>5. Retail AI Companion</h3>
+<label for="retailAiQuestion">Ask about retail operations, e-commerce, customer experience or store management</label><textarea id="retailAiQuestion" rows="3" maxlength="1800" placeholder="Ask a question..."></textarea>
+<button type="button" id="retailAiButton" onclick="retailAskAI()">Ask AI</button><div id="retailAiResult" aria-live="polite"></div>
+<p class="sub">Live AI requires the configured server-side /api/chat backend. Do not enter customer names, addresses, passwords, card details or other sensitive information.</p></div>
+<p class="sub">Planning estimates only. Confirm applicable GST, consumer-protection, product-safety, privacy, marketplace, packaging and e-commerce rules using current official guidance. This module does not execute orders, collect payments or issue refunds.</p>
+</section>
+<script>
+function retailNum(id){return Number(document.getElementById(id).value);}
+function retailMoney(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);}
+function retailInventoryCalc(){const d=retailNum('retailDailySales'),l=retailNum('retailLeadDays'),s=retailNum('retailSafety'),q=retailNum('retailStock'),o=document.getElementById('retailInventoryResult');if([d,l,s,q].some(x=>!Number.isFinite(x)||x<0||x>1e9)){o.textContent='Enter valid non-negative values.';return;}const point=d*l+s,reorder=Math.max(0,Math.ceil(point-q));o.textContent='Reorder point: '+Math.ceil(point)+' units. Suggested replenishment now: '+reorder+' units. Estimated stock cover: '+(d>0?(q/d).toFixed(1)+' days':'Not available when daily sales are zero')+'.';}
+function retailPricingCalc(){const c=retailNum('retailCost'),p=retailNum('retailPackaging'),f=retailNum('retailFees'),m=retailNum('retailMargin'),o=document.getElementById('retailPricingResult');if([c,p,f,m].some(x=>!Number.isFinite(x)||x<0)||f>=100||m>=100||c+p>1e10){o.textContent='Enter valid costs; fee and target margin must be below 100%.';return;}const price=(c+p)/(1-f/100-m/100),fee=price*f/100,profit=price-fee-c-p;o.textContent='Suggested price: '+retailMoney(price)+' | Estimated fee: '+retailMoney(fee)+' | Contribution after entered costs: '+retailMoney(profit)+'. Excludes taxes and other unentered costs.';}
+function retailFulfilmentCalc(){const v=['retailOrderValue','retailShipping','retailHandling','retailReturnRate'].map(retailNum),o=document.getElementById('retailFulfilmentResult');if(v.some(x=>!Number.isFinite(x)||x<0)||v[3]>100){o.textContent='Enter valid non-negative amounts and a return rate from 0 to 100%.';return;}const [value,ship,handling,rate]=v;o.textContent='Direct fulfilment cost: '+retailMoney(ship+handling)+' | Cost per ₹100 of order value: '+(value>0?retailMoney((ship+handling)/value*100):'Not available')+' | Expected return exposure (order value × return rate): '+retailMoney(value*rate/100)+'. This is a planning estimate, not a refund or loss forecast.';}
+function retailDraftReply(){const issue=document.getElementById('retailIssue').value,note=document.getElementById('retailCustomerNote').value.trim(),o=document.getElementById('retailReplyResult');const messages={delay:'Thank you for contacting us. We are sorry your delivery is taking longer than expected. We will check the latest verified shipment status and share an update. Thank you for your patience.',damaged:'We are sorry the item arrived damaged or defective. Please follow our verified return or replacement process. Our team will review the available order details and explain the next steps.',refund:'Thank you for your refund request. We will review it against the applicable return policy and verified order status, then share the expected next steps and timeline.',return:'Thank you for contacting us about a return or exchange. We will check the product eligibility and applicable policy and guide you through the next steps.',general:'Thank you for your enquiry. We will confirm the product details and current availability before advising you.'};o.textContent=messages[issue]+(note?'\n\nReference details: '+note:'')+'\n\nPlease verify the order, policy and promised timeline before sending.';}
+async function retailAskAI(){const q=document.getElementById('retailAiQuestion').value.trim(),o=document.getElementById('retailAiResult'),b=document.getElementById('retailAiButton');if(!q||q.length>1800){o.textContent='Enter a question of up to 1800 characters.';return;}b.disabled=true;o.textContent='Preparing AI response…';try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'You are the SMART SEVA AI retail and e-commerce operations assistant. Give practical, structured guidance; distinguish assumptions from verified facts; remind the user to verify current local laws and platform policies. Do not claim access to live orders, inventory, payments or marketplaces. Answer in the selected app language. User question: '+q,language:document.getElementById('lang')?.value||'en'})});const data=await r.json();if(!r.ok)throw new Error(data.error||'AI service unavailable');o.textContent=data.reply||'No response received.';}catch(e){o.textContent='AI backend is not currently reachable: '+e.message+'. This feature requires the deployed /api/chat endpoint and configured provider secret.';}finally{b.disabled=false;}}
+</script>
+
 </body></html>');
  w.document.close();status.textContent='Print window ਖੁੱਲ੍ਹ ਗਈ। ਉੱਥੇ Save as PDF ਚੁਣੋ।';
 }

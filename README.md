@@ -428,3 +428,10 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Calculations use manually entered figures only. No bank, payment, credit-bureau, insurer, accounting, tax-authority or investment-platform integration is connected.
 - Not financial, investment, credit, tax, insurance-underwriting or legal advice. Users should verify lender terms, policy wording, accounting treatment and local regulatory requirements with qualified providers. Never enter passwords, PINs, card details, account numbers or one-time passcodes.
 
+
+## Global Legal Services, Law, Compliance & Documentation AI Centre
+
+- Adds a first-draft formal notice/letter builder, a general compliance action checklist, a user-entered calendar-period planner and a contract/document review checklist.
+- Outputs are administrative aids only. They do not determine applicable law, establish legal rights, constitute legal advice, validate contracts, calculate statutory limitation periods or guarantee valid service.
+- Verify current legislation, amendments, regulator guidance, local filing/service requirements and deadlines with official authorities and qualified local counsel. Avoid entering confidential, privileged or sensitive personal information.
+

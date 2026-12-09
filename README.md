@@ -606,6 +606,16 @@ Added manual planning aids:
 
 Eligibility, qualifying service, promotion, MACP, pay fixation, pension and settlement must be verified against current employer-specific rules and competent-authority records. The tools do not process confidential employee records or make official determinations.
 
+## Global Employee Learning, Training, Skills Development & Career Growth Enhancement
+
+Enhanced the existing Global Skill Development, Professional Training & Certification Centre (no duplicate centre) with:
+- Learning pathway milestone and weekly pace review.
+- Training cohort seat and trainer-capacity scenario planner.
+- Certification renewal preparation date and mentoring/action due-date review.
+- Existing skill self-assessment, course budget, training-hour and career development planner remain available.
+
+All figures and dates are user-entered planning aids. The tools do not verify qualifications, accreditation, certificate validity, course quality, trainer competence, or legal renewal requirements. They do not send reminders or connect to LMS, examination, credential issuer, employer HR or training-provider systems. Verify requirements with the issuing body and use accessible, inclusive training practices. Avoid entering learner identities or sensitive personal information.
+
 ## Global Employee Grievance, Disciplinary Proceedings, Appeals & Legal Protection Centre
 
 Added employee-facing administrative preparation tools:

@@ -2760,6 +2760,27 @@ function tqOutcomeCalc(){const outcomes=tqNum('tqOutcomes'),covered=tqNum('tqCov
 <label>Next practical project / milestone<input id="sdMilestone" maxlength="180" placeholder="Build a portfolio project"></label>
 </div>
 <p><button type="button" onclick="sdAnalyse()">Generate skill & training plan</button> <button type="button" onclick="sdReset()">Reset</button></p><div id="sdResult" class="result" role="status" aria-live="polite">ਆਪਣੀ ਜਾਣਕਾਰੀ ਭਰ ਕੇ development plan ਬਣਾਓ।</div>
+<h3>Learning Pathway & Milestone Tracker</h3><div class="grid">
+<label>Pathway / course stage<input id="sdPathName" maxlength="120" placeholder="e.g. Data analytics foundation"></label>
+<label>Milestones planned<input id="sdPathTotal" type="number" min="1" max="500" value="8"></label>
+<label>Milestones completed<input id="sdPathDone" type="number" min="0" max="500" value="2"></label>
+<label>Target weeks remaining<input id="sdPathWeeks" type="number" min="1" max="520" value="6"></label>
+<label>Study hours available per week<input id="sdPathHours" type="number" min="1" max="100" value="5"></label>
+</div><p><button type="button" onclick="sdPathwayReview()">Review learning pathway</button></p><div id="sdPathResult" class="result" role="status" aria-live="polite">Milestone progress ਅਤੇ ਹਫ਼ਤਾਵਾਰੀ pace ਵੇਖੋ।</div>
+<h3>Training Cohort & Capacity Planner</h3><div class="grid">
+<label>Available seats<input id="sdCohortSeats" type="number" min="0" max="100000" value="30"></label>
+<label>Registered learners<input id="sdCohortRegistered" type="number" min="0" max="100000" value="24"></label>
+<label>Trainers available<input id="sdCohortTrainers" type="number" min="0" max="10000" value="2"></label>
+<label>Learners per trainer (planning assumption)<input id="sdCohortRatio" type="number" min="1" max="500" value="15"></label>
+<label>Sessions planned<input id="sdCohortSessions" type="number" min="0" max="10000" value="8"></label>
+</div><p><button type="button" onclick="sdCohortReview()">Calculate cohort capacity</button></p><div id="sdCohortResult" class="result" role="status" aria-live="polite">Training seats ਅਤੇ trainer capacity ਦਾ ਅੰਦਾਜ਼ਾ।</div>
+<h3>Certification Renewal & Mentoring Action Planner</h3><div class="grid">
+<label>Certification renewal / expiry date<input id="sdRenewDate" type="date"></label>
+<label>Preparation lead time (days)<input id="sdRenewLead" type="number" min="0" max="3650" value="60"></label>
+<label>Next mentoring / review action<input id="sdMentorAction" maxlength="180" placeholder="e.g. Review portfolio project"></label>
+<label>Action due date<input id="sdMentorDate" type="date"></label>
+<label>Progress status<select id="sdMentorStatus"><option>Not started</option><option>In progress</option><option>Waiting for feedback</option><option>Completed</option></select></label>
+</div><p><button type="button" onclick="sdRenewalReview()">Review renewal & action dates</button></p><div id="sdRenewResult" class="result" role="status" aria-live="polite">ਆਪਣੀਆਂ ਤਾਰੀਖਾਂ ਭਰ ਕੇ reminder planning ਵੇਖੋ।</div>
 <h3>Official learning & career resources</h3><ul>
 <li><a href="https://www.skillindiadigital.gov.in/" target="_blank" rel="noopener noreferrer">Skill India Digital Hub</a></li>
 <li><a href="https://nsdcindia.org/" target="_blank" rel="noopener noreferrer">National Skill Development Corporation</a></li>
@@ -3833,6 +3854,28 @@ function sdAnalyse(){
 }
 function sdReset(){['sdGoal','sdCourse','sdProvider','sdDate','sdMilestone'].forEach(id=>document.getElementById(id).value='');[['sdExperience',0],['sdTechnical',0],['sdDigital',0],['sdCommunication',0],['sdProblem',0],['sdTeamwork',0],['sdHours',40],['sdCompletedHours',0],['sdFee',0],['sdBudget',0],['sdWeekly',5]].forEach(([id,n])=>document.getElementById(id).value=n);document.getElementById('sdStatus').selectedIndex=0;document.getElementById('sdPriority').value='Medium';const out=document.getElementById('sdResult');out.textContent='ਆਪਣੀ ਜਾਣਕਾਰੀ ਭਰ ਕੇ development plan ਬਣਾਓ।';out.style.display='none';}
 
+function sdPathwayReview(){
+ const $=id=>document.getElementById(id),total=Number($('sdPathTotal').value),done=Number($('sdPathDone').value),weeks=Number($('sdPathWeeks').value),hours=Number($('sdPathHours').value),o=$('sdPathResult');
+ if(!Number.isInteger(total)||total<1||total>500||!Number.isInteger(done)||done<0||done>total||!Number.isInteger(weeks)||weeks<1||weeks>520||!Number.isFinite(hours)||hours<1||hours>100){o.textContent='Milestones ਅਤੇ weekly hours ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ; completed milestones total ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੇ।';o.style.display='block';return;}
+ const remaining=total-done,pct=done/total*100,perWeek=remaining/weeks;
+ o.textContent='LEARNING PATHWAY REVIEW\\nPathway: '+($('sdPathName').value.trim()||'Not entered')+'\\nProgress: '+done+'/'+total+' milestones ('+pct.toFixed(1)+'%)\\nRemaining milestones: '+remaining+'\\nRequired pace: '+perWeek.toFixed(1)+' milestones/week\\nAvailable study time: '+(weeks*hours)+' hours across '+weeks+' weeks\\nSuggested review: split the remaining milestones into weekly deliverables and review evidence at each checkpoint.\\nThis is a self-managed plan, not a course accreditation or completion verification.';o.style.display='block';
+}
+function sdCohortReview(){
+ const $=id=>document.getElementById(id),ids=['sdCohortSeats','sdCohortRegistered','sdCohortTrainers','sdCohortRatio','sdCohortSessions'],v=ids.map(id=>Number($(id).value)),o=$('sdCohortResult');
+ if(v.some((n,i)=>$(ids[i]).value===''||!Number.isInteger(n)||n<Number($(ids[i]).min)||n>Number($(ids[i]).max))){o.textContent='ਸਾਰੇ cohort ਅੰਕ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਪੂਰੇ ਅੰਕਾਂ ਵਿੱਚ ਭਰੋ।';o.style.display='block';return;}
+ const [seats,registered,trainers,ratio,sessions]=v,trainerCap=trainers*ratio,capacity=Math.min(seats,trainerCap),gap=Math.max(0,registered-capacity),vacant=Math.max(0,capacity-registered);
+ o.textContent='TRAINING COHORT CAPACITY\\nAvailable seats: '+seats+'\\nRegistered learners: '+registered+'\\nTrainer-supported capacity: '+trainerCap+'\\nIndicative cohort capacity: '+capacity+'\\nCapacity gap: '+gap+' learners\\nIndicative spare places: '+vacant+'\\nSessions planned: '+sessions+'\\nReview accessibility, subject expertise, room/equipment limits and learner support before confirming a cohort. Trainer ratio is an entered planning assumption, not a prescribed standard.';o.style.display='block';
+}
+function sdRenewalReview(){
+ const $=id=>document.getElementById(id),o=$('sdRenewResult'),lead=Number($('sdRenewLead').value);
+ if(!Number.isInteger(lead)||lead<0||lead>3650){o.textContent='Preparation lead time 0–3650 ਦਿਨਾਂ ਵਿੱਚ ਭਰੋ।';o.style.display='block';return;}
+ const parse=id=>{const s=$(id).value;if(!s)return null;const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d);},today=new Date(),todayUTC=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()),renew=parse('sdRenewDate'),due=parse('sdMentorDate'),lines=['RENEWAL & DEVELOPMENT ACTION REVIEW'];
+ if(renew===null)lines.push('Certification renewal date: Not entered');else{const days=Math.ceil((renew-todayUTC)/86400000);lines.push('Renewal / expiry date: '+$('sdRenewDate').value,'Days until date: '+days,days<0?'Status: date has passed — contact the issuing body to confirm current validity.':days<=lead?'Status: preparation window reached — verify official renewal requirements.':'Status: within entered planning horizon; schedule a review '+lead+' days before the date.');}
+ lines.push('Next action: '+($('sdMentorAction').value.trim()||'Not entered'),'Action due: '+($('sdMentorDate').value||'Not entered'),'Action status: '+$('sdMentorStatus').value);
+ if(due!==null){const days=Math.ceil((due-todayUTC)/86400000);lines.push('Days until action due: '+days,days<0?'Action date has passed; review the plan.':days===0?'Action is due today.':'Keep the action in the learning calendar.');}
+ lines.push('Reminder: this page does not send notifications or verify certification validity. Confirm renewal rules and dates with the issuing organisation.');
+ o.textContent=lines.join('\\n');o.style.display='block';
+}
 function jrAnalyse(){
  const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('jrResult');
  const ids=['jrVacancies','jrApplicants','jrShortlisted','jrInterviews','jrOffers','jrHires','jrBudget','jrSpend','jrSkills','jrExperience','jrCommunication','jrProblem','jrAssessment','jrTechnicalInterview','jrInterviewCommunication','jrInterviewProblem','jrReadiness'];

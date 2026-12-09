@@ -22,3 +22,5 @@ jobs:
           node-version: 22
       - name: Verify modules, shared AI and API syntax
         run: node scripts/verify-project.mjs
+      - name: Test AI and research API safety paths
+        run: node --test test/*.test.mjs

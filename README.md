@@ -584,3 +584,14 @@ Expanded the existing Company & HR Management section with:
 
 These tools are planning aids only. They do not interpret service rules, approve leave, calculate statutory payroll/benefits, determine staffing safety, or make hiring/promotion/disciplinary decisions. Avoid entering employee names, IDs, medical details, bank data or other sensitive personal information. Validate applicable central/state labour law, service rules, standing orders, collective agreements and organizational policy.
 
+## Global Payroll, Salary, Pension, Provident Fund & Employee Benefits Centre
+
+Added configurable, manual planning tools:
+- Gross-to-net salary component estimator.
+- User-configured employee and employer provident-fund contribution estimator.
+- Employer payroll cost scenario planner.
+- Payroll gross-to-net/payment-file reconciliation.
+- Simplified retirement corpus withdrawal and income scenario.
+
+These tools do not encode or certify statutory rates, eligibility, wage ceilings, tax treatment, pension rights or official account balances. Users must verify current jurisdiction- and scheme-specific rules. Never enter personal identifiers, bank credentials or sensitive employee records.
+

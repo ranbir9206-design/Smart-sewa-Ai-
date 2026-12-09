@@ -905,7 +905,31 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <div class="tool"><h3>📣 Artist / Film Promotion Planner</h3><label for="mfAudience">Target audience</label><input id="mfAudience" maxlength="140" placeholder="ਜਿਵੇਂ Punjabi music fans"><label for="mfPlatforms">ਮੁੱਖ platform</label><select id="mfPlatforms"><option>YouTube & Music Streaming</option><option>Instagram / Short Video</option><option>OTT / Film Festivals</option><option>Live Events & Radio</option><option>Multi-platform Campaign</option></select><label for="mfLaunch">ਲਾਂਚ ਦਾ ਟੀਚਾ</label><select id="mfLaunch"><option>Audience awareness</option><option>Streams / Views</option><option>Ticket sales</option><option>Distribution / Licensing deal</option><option>Artist / Brand growth</option></select><button class="btn" type="button" onclick="mfMakePromoPlan()">Promotion Plan ਬਣਾਓ</button><div id="mfPromoOut" class="result" aria-live="polite"></div></div>
 </div>
 <div class="notice">ਇਹ industry planning tools ਹਨ—ਕਿਸੇ record label, studio, OTT, cinema chain ਜਾਂ distributor ਨਾਲ live integration ਨਹੀਂ ਅਤੇ views, streams ਜਾਂ revenue ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ।</div>
-</section>
+<div class="tool" id="mf-creative-ops-toolkit" style="margin-top:16px"><h3>🎬 Advanced Creative Production & Release Toolkit</h3>
+<p class="sub">Production scheduling, release planning ਅਤੇ ticket/streaming break-even ਦਾ ਅੰਦਾਜ਼ਾ।</p>
+<h4>1. Production Schedule & Crew Cost Planner</h4><div class="grid">
+<label>Project title<input id="mfOpsTitle" maxlength="140" placeholder="Film / music video / album"></label>
+<label>Production days<input id="mfOpsDays" type="number" min="1" max="10000" value="12"></label>
+<label>Crew members<input id="mfOpsCrew" type="number" min="0" max="100000" value="20"></label>
+<label>Average crew cost per person/day (₹)<input id="mfOpsDaily" type="number" min="0" max="100000000" value="2500"></label>
+<label>Equipment / location cost per day (₹)<input id="mfOpsEquipment" type="number" min="0" max="100000000" value="15000"></label>
+<label>Post-production cost (₹)<input id="mfOpsPost" type="number" min="0" max="100000000000" value="100000"></label>
+<label>Schedule buffer (%)<input id="mfOpsBuffer" type="number" min="0" max="100" value="15"></label></div>
+<button class="btn" type="button" onclick="mfPlanProduction()">Production estimate ਬਣਾਓ</button><div id="mfOpsResult" class="result" role="status" aria-live="polite"></div>
+<h4>2. Release Campaign Planner</h4><div class="grid">
+<label>Release date<input id="mfReleaseDate" type="date"></label>
+<label>Campaign duration (days)<input id="mfReleaseDays" type="number" min="1" max="365" value="30"></label>
+<label>Campaign budget (₹)<input id="mfReleaseBudget" type="number" min="0" max="100000000000" value="50000"></label>
+<label>Primary platform<select id="mfReleasePlatform"><option>YouTube / Video</option><option>Music streaming services</option><option>OTT / Cinema</option><option>Social media</option><option>Live events</option><option>Multi-platform</option></select></label>
+<label>Campaign objective<select id="mfReleaseGoal"><option>Awareness and reach</option><option>Streams / views</option><option>Ticket sales</option><option>Subscribers / followers</option><option>Licensing / distribution leads</option></select></label>
+</div><button class="btn" type="button" onclick="mfBuildReleasePlan()">Release calendar ਬਣਾਓ</button><div id="mfReleasePlan" class="result" role="status" aria-live="polite"></div>
+<h4>3. Break-even Ticket / Stream Scenario</h4><div class="grid">
+<label>Recoverable project cost (₹)<input id="mfBreakCost" type="number" min="0" max="100000000000" value="500000"></label>
+<label>Average ticket / stream revenue per unit (₹)<input id="mfBreakRate" type="number" min="0.0001" max="100000000" step="0.01" value="150"></label>
+<label>Rights holder share after platform / distributor (%)<input id="mfBreakShare" type="number" min="0.01" max="100" step="0.1" value="60"></label>
+<label>Expected units (tickets / streams)<input id="mfBreakUnits" type="number" min="0" max="100000000000" value="10000"></label>
+</div><button class="btn" type="button" onclick="mfBreakEven()">Break-even scenario ਕੱਢੋ</button><div id="mfBreakResult" class="result" role="status" aria-live="polite"></div>
+<p class="sub">ਇਹ planning estimates ਹਨ। Streaming payouts ਬਹੁਤ ਵੱਖਰੇ ਹੋ ਸਕਦੇ ਹਨ ਅਤੇ per-stream rate ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ। Tax, rights ownership, minimum guarantees, refunds, marketing, distributor waterfall ਅਤੇ contract terms ਨੂੰ ਵੱਖਰੇ ਤੌਰ 'ਤੇ verify ਕਰੋ।</p></div></section>
 
 
 <section id="family-life-centre">
@@ -4186,6 +4210,26 @@ function entCalcKpi(){
  const name=document.getElementById('entKpiName').value.trim()||'KPI',target=Number(document.getElementById('entKpiTarget').value),actual=Number(document.getElementById('entKpiActual').value),out=document.getElementById('entKpiOut');
  if(!Number.isFinite(target)||!Number.isFinite(actual)||target<=0||actual<0){out.textContent='ਸਹੀ positive target ਅਤੇ zero ਜਾਂ ਵੱਧ actual ਦਰਜ ਕਰੋ।';return;}
  out.textContent=name+': '+(actual/target*100).toFixed(1)+'% of target\nGap: '+(target-actual).toLocaleString('en-IN');
+}
+function mfPlanProduction(){
+ const ids=['mfOpsDays','mfOpsCrew','mfOpsDaily','mfOpsEquipment','mfOpsPost','mfOpsBuffer'],v=ids.map(id=>Number(document.getElementById(id).value)),o=document.getElementById('mfOpsResult'),title=document.getElementById('mfOpsTitle').value.trim(),max=[10000,100000,1e8,1e8,1e11,100];
+ if(!title||v.some((x,i)=>document.getElementById(ids[i]).value===''||!Number.isFinite(x)||x<0||x>max[i])||v[0]<1){o.textContent='Project title ਅਤੇ ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';o.style.display='block';return;}
+ const [days,crew,daily,equipment,post,buffer]=v,labour=days*crew*daily,locations=days*equipment,base=labour+locations+post,total=base*(1+buffer/100),extra=Math.ceil(days*buffer/100);
+ o.textContent=['PRODUCTION ESTIMATE','Project: '+title,'Planned shoot / production days: '+days,'Crew labour estimate: ₹'+labour.toLocaleString('en-IN'),'Equipment / location estimate: ₹'+locations.toLocaleString('en-IN'),'Post-production: ₹'+post.toLocaleString('en-IN'),'Base estimate: ₹'+base.toLocaleString('en-IN'),'With '+buffer+'% cost buffer: ₹'+total.toLocaleString('en-IN'),'Indicative schedule buffer: '+extra+' additional day(s)','Does not include every possible permit, insurance, travel, tax, overtime or contingency risk.'].join('\\n');o.style.display='block';
+}
+function mfBuildReleasePlan(){
+ const date=document.getElementById('mfReleaseDate').value,days=Number(document.getElementById('mfReleaseDays').value),budget=Number(document.getElementById('mfReleaseBudget').value),platform=document.getElementById('mfReleasePlatform').value,goal=document.getElementById('mfReleaseGoal').value,o=document.getElementById('mfReleasePlan');
+ if(!date||!Number.isInteger(days)||days<1||days>365||!Number.isFinite(budget)||budget<0||budget>1e11){o.textContent='Valid release date, campaign duration ਅਤੇ budget ਭਰੋ।';o.style.display='block';return;}
+ const start=new Date(date+'T12:00:00');if(Number.isNaN(start.getTime())){o.textContent='Release date ਸਹੀ ਨਹੀਂ।';o.style.display='block';return;}
+ const fmt=d=>d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}),shift=n=>{const d=new Date(start);d.setDate(d.getDate()+n);return fmt(d);},alloc=[.15,.25,.25,.20,.15],labels=['Audience research & teaser assets','Teaser / trailer and pre-save or event setup','Main launch and creator / press outreach','Community engagement and performance review','Follow-up content and campaign report'];
+ const lines=labels.map((label,i)=>{const day=Math.round(-days+(days*i/4));return shift(day)+' — '+label+' | Suggested allocation ₹'+(budget*alloc[i]).toLocaleString('en-IN',{maximumFractionDigits:0});});
+ o.textContent=['RELEASE CAMPAIGN DRAFT','Release date: '+fmt(start),'Campaign window: '+shift(-days)+' to '+fmt(start),'Platform: '+platform,'Objective: '+goal,'Total budget: ₹'+budget.toLocaleString('en-IN'),'Suggested milestones:',...lines,'Calendar is a planning draft; confirm rights clearance, deliverables, platform lead times and launch approvals.'].join('\\n');o.style.display='block';
+}
+function mfBreakEven(){
+ const ids=['mfBreakCost','mfBreakRate','mfBreakShare','mfBreakUnits'],v=ids.map(id=>Number(document.getElementById(id).value)),o=document.getElementById('mfBreakResult');
+ if(v.some((x,i)=>document.getElementById(ids[i]).value===''||!Number.isFinite(x)||x<0)||v[1]<=0||v[2]<=0||v[2]>100||v[0]>1e11||v[3]>1e11){o.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';o.style.display='block';return;}
+ const [cost,rate,share,units]=v,net=rate*share/100,required=Math.ceil(cost/net),projected=units*net,profit=projected-cost;
+ o.textContent=['BREAK-EVEN SCENARIO','Recoverable cost: ₹'+cost.toLocaleString('en-IN'),'Gross revenue per unit: ₹'+rate.toLocaleString('en-IN',{maximumFractionDigits:4}),'Rights-holder share: '+share+'%','Estimated retained revenue per unit: ₹'+net.toLocaleString('en-IN',{maximumFractionDigits:4}),'Units needed to cover entered cost: '+required.toLocaleString('en-IN'),'At entered '+units.toLocaleString('en-IN')+' units, estimated retained revenue: ₹'+projected.toLocaleString('en-IN',{maximumFractionDigits:2}),'Indicative surplus / shortfall: ₹'+profit.toLocaleString('en-IN',{maximumFractionDigits:2}),'Illustrative only; actual streaming rates, ticket net receipts and contract deductions vary.'].join('\\n');o.style.display='block';
 }
 function mfMakeMusicPlan(){
  const type=document.getElementById('mfMusicType').value,stage=document.getElementById('mfMusicStage').value,budget=Number(document.getElementById('mfMusicBudget').value);

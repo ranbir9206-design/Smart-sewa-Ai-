@@ -715,3 +715,15 @@ Expanded the existing Global Jobs, Recruitment & Employment Management Centre (n
 - New-hire 30 / 60 / 90-day onboarding milestone and mentor / training tracker.
 
 Use aggregate, non-identifiable data only. These tools do not connect to attendance devices, HRMS, payroll, applicant tracking systems or government databases. They do not establish statutory attendance, wages, overtime, leave entitlement or labour-law compliance. Shift plans must be reviewed against applicable working-hour, rest, safety, accessibility and collective-agreement requirements. Do not use aggregate indicators or interview scores as standalone hiring, disciplinary, promotion or termination decisions; keep accountable human review and fair, job-related criteria.
+
+
+## Smart City, Smart Village, Panchayat & Public Infrastructure Centre
+
+Added a dedicated centre with five manual planning tools:
+- Community water demand, usable supply and indicative distribution-loss balance.
+- Solid-waste collection, source-segregation and processing-capacity review.
+- Streetlight energy use, indicative electricity cost and repair backlog.
+- Public asset maintenance workload, urgent-case count and indicative budget gap.
+- Aggregate civic grievance and public-works follow-up summary.
+
+Includes links to official Indian public-service resources such as eGramSwaraj, Ministry of Panchayati Raj, Jal Jeevan Mission, Swachh Bharat Mission (Gramin), MoHUA and Smart Cities Mission. The centre has no live GIS, utility meter, municipal, tender, grievance, eGramSwaraj or government-record integration. Estimates are planning aids only; they are not engineering certification, water-quality assessment, statutory service-level reporting, land/title determination, procurement approval or official grievance records. Use aggregate non-identifiable data and verify decisions with the competent authority.

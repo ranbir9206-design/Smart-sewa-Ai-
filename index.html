@@ -2821,6 +2821,32 @@ function taxComplianceReview(){
  o.textContent='Checklist progress: '+done+'/'+checks.length+' items marked. '+(done===checks.length?'All listed preparation items are marked; professional review and portal validation remain necessary.':'Outstanding items: '+(checks.length-done)+'.')+' A tick does not establish statutory compliance.';
 }
 
+
+function payNum(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)&&v>=0?v:null;}
+function payFmt(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}
+function paySettlementCalc(){
+ const ids=['payGross','payRefund','payMdrRate','payTaxRate','payChargebacks','payReserve','payBankCredit'],v=ids.map(payNum),o=document.getElementById('paySettlementOut');
+ if(v.some(x=>x===null)||[0,1,4,5,6].some(i=>v[i]>1e12)||v[2]>100||v[3]>100){o.textContent='Enter valid non-negative amounts and fee / tax rates from 0–100%.';return;}
+ const [gross,refund,mdr,tax,chargebacks,reserve,bank]=v,feeBase=Math.max(0,gross-refund),fee=feeBase*mdr/100,feeTax=fee*tax/100,expected=feeBase-fee-feeTax-chargebacks-reserve,diff=bank-expected;
+ o.textContent='Gross collections: '+payFmt(gross)+'\nRefunds / reversals: '+payFmt(refund)+'\nEstimated merchant fee: '+payFmt(fee)+'\nTax on fee at entered rate: '+payFmt(feeTax)+'\nChargebacks + reserves: '+payFmt(chargebacks+reserve)+'\nExpected settlement: '+payFmt(expected)+'\nActual bank credit: '+payFmt(bank)+'\nBank less expected: '+payFmt(diff)+' '+(Math.abs(diff)<0.01?'(matched within rounding)':diff>0?'(higher than estimate)':'(shortfall to investigate)')+'.\nCheck transaction-level statement, settlement batches, timing, taxes and provider contract.';
+}
+function upiReconcileCalc(){
+ const ids=['upiExpectedCount','upiReportedCount','upiExpectedAmount','upiReportedAmount'],v=ids.map(payNum),o=document.getElementById('upiReconOut');
+ if(v.some(x=>x===null)||v.slice(0,2).some(x=>!Number.isInteger(x)||x>1e9)||v.slice(2).some(x=>x>1e12)){o.textContent='Enter whole transaction counts and valid aggregate amounts.';return;}
+ const [ec,rc,ea,ra]=v;
+ o.textContent='Transaction count difference (reported − expected): '+(rc-ec)+'\nAmount difference (reported − expected): '+payFmt(ra-ea)+'\n'+(rc===ec&&Math.abs(ra-ea)<0.01?'Aggregate totals match.':'Aggregate mismatch found; investigate pending, failed, reversed, duplicate or delayed transactions.')+'\nNever rely on screenshots or payer messages alone; verify the credited transaction in the official bank / provider record. Do not enter UPI IDs or personal transaction details here.';
+}
+function paymentChannelCompare(){
+ const ids=['channelVolume','channelCount','channelA','channelAFixed','channelB','channelBFixed'],v=ids.map(payNum),o=document.getElementById('channelCompareOut');
+ if(v.some(x=>x===null)||v[0]>1e12||v[1]>1e9||v[1]%1!==0||v[2]>100||v[4]>100||v[3]>1e9||v[5]>1e9){o.textContent='Enter valid volume, whole transaction count, fixed fees and rates from 0–100%.';return;}
+ const [volume,count,ra,fa,rb,fb]=v,a=volume*ra/100+fa,b=volume*rb/100+fb;
+ o.textContent='Channel A estimated fee: '+payFmt(a)+'\nChannel B estimated fee: '+payFmt(b)+'\nDifference: '+payFmt(Math.abs(a-b))+'\n'+(a<b?'Channel A has lower entered cost.':b<a?'Channel B has lower entered cost.':'Both entered costs are equal.')+'\nThis excludes any minimum fee, per-transaction charge, taxes, chargebacks, settlement delay, hardware and contract-specific conditions not entered.';
+}
+function paymentSafetyReview(){
+ const checks=[...document.querySelectorAll('#paymentSafetyChecks input[type="checkbox"]')],done=checks.filter(x=>x.checked).length,o=document.getElementById('paymentSafetyOut');
+ o.textContent='Security steps marked: '+done+'/'+checks.length+'. '+(done===checks.length?'All checklist items marked; continue monitoring and follow bank / regulator instructions.':'Remaining items: '+(checks.length-done)+'.')+' This does not detect fraud or secure an account automatically.';
+}
+
 function finNum(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)?v:null;}
 function finMoney(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}
 function finEmiCalc(){const p=finNum('finPrincipal'),annual=finNum('finRate'),years=finNum('finYears'),fees=finNum('finFees'),o=document.getElementById('finEmiResult');if([p,annual,years,fees].some(v=>v===null)||p<=0||annual<0||annual>100||years<=0||years>50||fees<0){o.textContent='Principal positive, term 0–50 years, rate 0–100% ਅਤੇ fees zero ਜਾਂ positive ਹੋਣ।';return;}const n=Math.round(years*12),r=annual/1200,emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1),total=emi*n;o.textContent='Estimated monthly EMI: '+finMoney(emi)+'. Total scheduled instalments: '+finMoney(total)+'. Estimated interest: '+finMoney(total-p)+'. Principal plus entered one-time fees: '+finMoney(p+fees)+'. Illustrative total outflow: '+finMoney(total+fees)+'. Actual lender schedule and APR may differ.';}
@@ -2894,6 +2920,54 @@ function finCoverCalc(){const need=finNum('finNeed'),existing=finNum('finExistin
 </div>
 <button type="button" onclick="credChecklistReview()">Review Application Preparation</button><div id="credChecklistOut" class="fin-result" role="status" aria-live="polite">Checklist is not a credit score or approval.</div>
 <p class="sub">These additions are planning aids, not credit scoring, lending decisions, loan offers, eligibility rulings or financial advice. Actual APR and total cost can include compounding conventions, insurance, taxes, variable-rate resets, late fees and lender-specific terms not modelled here. Never pay an agent for guaranteed approval or share OTPs, PINs, passwords or full card/bank credentials. Use regulated lenders and verify current government assistance terms from official sources.</p>
+
+<h3>12. Digital Payments & Merchant Settlement Reconciliation</h3>
+<div class="fin-grid"><div>
+<label for="payGross">Gross digital collections (₹)</label><input id="payGross" type="number" min="0" max="1000000000000" step="any">
+<label for="payRefund">Refunds / reversals (₹)</label><input id="payRefund" type="number" min="0" max="1000000000000" step="any">
+<label for="payMdrRate">Merchant fee / MDR rate (%) — enter contract rate</label><input id="payMdrRate" type="number" min="0" max="100" step="any">
+<label for="payTaxRate">Tax on fee (%) — enter verified rate</label><input id="payTaxRate" type="number" min="0" max="100" step="any">
+<label for="payChargebacks">Chargebacks / disputes withheld (₹)</label><input id="payChargebacks" type="number" min="0" max="1000000000000" step="any">
+<label for="payReserve">Other reserves / adjustments (₹)</label><input id="payReserve" type="number" min="0" max="1000000000000" step="any">
+<label for="payBankCredit">Actual bank settlement credited (₹)</label><input id="payBankCredit" type="number" min="0" max="1000000000000" step="any">
+<button type="button" onclick="paySettlementCalc()">Reconcile settlement</button><div id="paySettlementOut" class="fin-result" role="status" aria-live="polite">Enter payment aggregator statement totals and bank credit.</div>
+</div>
+<div>
+<h4>UPI / QR Transaction Count & Amount Reconciliation</h4>
+<label for="upiExpectedCount">Expected successful transaction count</label><input id="upiExpectedCount" type="number" min="0" max="1000000000" step="1">
+<label for="upiReportedCount">Bank / app reported successful count</label><input id="upiReportedCount" type="number" min="0" max="1000000000" step="1">
+<label for="upiExpectedAmount">Expected successful amount (₹)</label><input id="upiExpectedAmount" type="number" min="0" max="1000000000000" step="any">
+<label for="upiReportedAmount">Bank / app reported amount (₹)</label><input id="upiReportedAmount" type="number" min="0" max="1000000000000" step="any">
+<button type="button" onclick="upiReconcileCalc()">Compare UPI totals</button><div id="upiReconOut" class="fin-result" role="status" aria-live="polite">Compare aggregate totals only.</div>
+</div>
+<div>
+<h4>Payment Channel Cost Comparison</h4>
+<label for="channelVolume">Monthly transaction value (₹)</label><input id="channelVolume" type="number" min="0" max="1000000000000" step="any">
+<label for="channelCount">Monthly transaction count</label><input id="channelCount" type="number" min="0" max="1000000000" step="1">
+<label for="channelA">Channel A percentage fee (enter contract rate)</label><input id="channelA" type="number" min="0" max="100" step="any">
+<label for="channelAFixed">Channel A fixed monthly / other fee (₹)</label><input id="channelAFixed" type="number" min="0" max="1000000000" step="any">
+<label for="channelB">Channel B percentage fee (enter contract rate)</label><input id="channelB" type="number" min="0" max="100" step="any">
+<label for="channelBFixed">Channel B fixed monthly / other fee (₹)</label><input id="channelBFixed" type="number" min="0" max="1000000000" step="any">
+<button type="button" onclick="paymentChannelCompare()">Compare entered costs</button><div id="channelCompareOut" class="fin-result" role="status" aria-live="polite">Use only actual provider contract rates.</div>
+</div>
+</div>
+<div class="tool" style="margin-top:14px">
+<h3>🔐 Digital Banking & Payment Security Checklist</h3>
+<div id="paymentSafetyChecks">
+<label><input type="checkbox"> Verify bank, payment provider and merchant support contact through official sources</label>
+<label><input type="checkbox"> Enable device lock, app updates and account security alerts</label>
+<label><input type="checkbox"> Never share UPI PIN, OTP, card PIN, CVV or passwords</label>
+<label><input type="checkbox"> Check recipient name and amount before authorising a payment</label>
+<label><input type="checkbox"> Never scan an unknown QR code to receive money or install remote-access apps on request</label>
+<label><input type="checkbox"> Reconcile payment references and bank statement using secure authorised records</label>
+<label><input type="checkbox"> For suspected fraud, contact bank / payment provider immediately through official channels</label>
+<label><input type="checkbox"> Report cyber financial fraud promptly through the official national cybercrime helpline / portal</label>
+<label><input type="checkbox"> Preserve transaction reference, time and evidence without sharing credentials</label>
+</div>
+<button type="button" onclick="paymentSafetyReview()">Review security readiness</button><div id="paymentSafetyOut" class="fin-result" role="status" aria-live="polite">Security checklist is a preparedness aid.</div>
+<p class="sub">In India, report suspected cyber financial fraud immediately to the bank/payment provider and use the official National Cyber Crime Reporting Portal or helpline 1930. Do not wait for a reconciliation exercise. Never share UPI PIN, OTP, CVV, password or remote-access codes with anyone.</p>
+</div>
+<p class="sub">Payment calculators are manual estimates only. Merchant fees, GST treatment, settlement timing, chargeback rules and UPI / card / wallet terms depend on provider contracts and current regulations. No live UPI, NPCI, bank, payment gateway, card network, wallet, QR or merchant-account connection exists; the page cannot initiate, receive, reverse or trace a payment. Use official provider statements for reconciliation.</p>
 </section>
 
 <section class="card" id="global-teaching-assessment-quality-centre" aria-labelledby="teachingQualityTitle">

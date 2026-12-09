@@ -2040,6 +2040,57 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 
 
 
+
+<section class="card" id="global-agriculture-farming-dairy-agritech-centre" aria-labelledby="agriCentreTitle">
+<style>
+#global-agriculture-farming-dairy-agritech-centre .agri-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+#global-agriculture-farming-dairy-agritech-centre label{display:block;font-weight:600;margin:8px 0}
+#global-agriculture-farming-dairy-agritech-centre input,#global-agriculture-farming-dairy-agritech-centre select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #9aa4b2;border-radius:8px}
+#global-agriculture-farming-dairy-agritech-centre button{margin:8px 6px 8px 0;padding:10px 14px;border-radius:8px;cursor:pointer}
+#global-agriculture-farming-dairy-agritech-centre .agri-result{padding:12px;margin-top:10px;border:1px solid #9aa4b2;border-radius:8px;overflow-wrap:anywhere;white-space:pre-line}
+</style>
+<h2 id="agriCentreTitle">🌾 Global Agriculture, Farming, Dairy &amp; AgriTech AI Centre</h2>
+<p>Practical planning calculators for crop economics, irrigation, dairy operations and farm machinery. Use local agronomy advice, soil tests, weather information and official agriculture guidance before acting.</p>
+<div class="agri-grid">
+<div><h3>1. Crop Yield &amp; Farm Profit Estimator</h3>
+<label for="agriArea">Cultivated area (acres)</label><input id="agriArea" type="number" min="0" step="any" value="5">
+<label for="agriYield">Expected yield (quintals per acre)</label><input id="agriYield" type="number" min="0" step="any" value="18">
+<label for="agriPrice">Expected sale price per quintal (₹)</label><input id="agriPrice" type="number" min="0" step="any" value="2200">
+<label for="agriSeed">Seed cost (₹ total)</label><input id="agriSeed" type="number" min="0" step="any" value="5000">
+<label for="agriFert">Fertilizer &amp; soil inputs (₹ total)</label><input id="agriFert" type="number" min="0" step="any" value="12000">
+<label for="agriLabour">Labour, machinery &amp; other costs (₹ total)</label><input id="agriLabour" type="number" min="0" step="any" value="18000">
+<button type="button" onclick="agriCropCalc()">Estimate crop economics</button><div id="agriCropResult" class="agri-result" role="status" aria-live="polite">Enter crop and cost assumptions.</div></div>
+<div><h3>2. Irrigation Water Requirement Estimator</h3>
+<label for="agriWaterArea">Area (acres)</label><input id="agriWaterArea" type="number" min="0" step="any" value="2">
+<label for="agriDepth">Net irrigation depth (mm)</label><input id="agriDepth" type="number" min="0" max="1000" step="any" value="25">
+<label for="agriEfficiency">Overall application efficiency (%)</label><input id="agriEfficiency" type="number" min="1" max="100" step="any" value="70">
+<button type="button" onclick="agriWaterCalc()">Estimate water volume</button><div id="agriWaterResult" class="agri-result" role="status" aria-live="polite">Enter field area, depth and efficiency.</div></div>
+<div><h3>3. Dairy Daily Production &amp; Feed Cost</h3>
+<label for="agriAnimals">Number of milking animals</label><input id="agriAnimals" type="number" min="0" step="1" value="10">
+<label for="agriMilk">Average milk per animal per day (litres)</label><input id="agriMilk" type="number" min="0" step="any" value="12">
+<label for="agriMilkPrice">Milk selling price per litre (₹)</label><input id="agriMilkPrice" type="number" min="0" step="any" value="38">
+<label for="agriFeed">Feed cost per animal per day (₹)</label><input id="agriFeed" type="number" min="0" step="any" value="180">
+<label for="agriOther">Other daily dairy costs (₹)</label><input id="agriOther" type="number" min="0" step="any" value="250">
+<button type="button" onclick="agriDairyCalc()">Estimate daily dairy margin</button><div id="agriDairyResult" class="agri-result" role="status" aria-live="polite">Enter daily production and cost assumptions.</div></div>
+<div><h3>4. Farm Machinery Cost Planner</h3>
+<label for="agriMachineCost">Machine purchase cost (₹)</label><input id="agriMachineCost" type="number" min="0" step="any" value="800000">
+<label for="agriResidual">Estimated residual value (₹)</label><input id="agriResidual" type="number" min="0" step="any" value="100000">
+<label for="agriLife">Useful life (years)</label><input id="agriLife" type="number" min="1" max="50" step="1" value="10">
+<label for="agriUse">Annual machine use (hours)</label><input id="agriUse" type="number" min="1" step="any" value="600">
+<label for="agriFuel">Fuel, repair and operating cost per hour (₹)</label><input id="agriFuel" type="number" min="0" step="any" value="450">
+<button type="button" onclick="agriMachineCalc()">Estimate hourly ownership cost</button><div id="agriMachineResult" class="agri-result" role="status" aria-live="polite">Enter machine ownership and operating assumptions.</div></div>
+</div>
+<p class="sub">Important: These are simplified estimates, not agronomic prescriptions, veterinary advice, guaranteed crop returns, procurement prices or loan/insurance recommendations. Crop yield and price vary by variety, soil, weather, pests, quality, market access and season. Irrigation calculation assumes 1 mm over 1 acre = approximately 4.0469 cubic metres and does not calculate crop evapotranspiration or effective rainfall. Dairy results exclude dry animals, replacement stock, veterinary costs unless entered, labour and capital costs. Machinery depreciation uses straight-line assumptions and excludes financing, taxes, downtime and resale uncertainty. Consult local agricultural universities, KVKs, veterinary professionals and official advisories.</p>
+<script>
+function agriVal(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)?v:null;}
+function agriRs(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}
+function agriCropCalc(){const v=['agriArea','agriYield','agriPrice','agriSeed','agriFert','agriLabour'].map(agriVal),o=document.getElementById('agriCropResult');if(v.some(x=>x===null)||v.some(x=>x<0)||v[0]<=0){o.textContent='Area must be positive; yield, price and costs must be zero or positive.';return;}const [area,yieldA,price,seed,fert,labour]=v,qty=area*yieldA,revenue=qty*price,cost=seed+fert+labour,margin=revenue-cost;o.textContent='Estimated total production: '+qty.toLocaleString('en-IN',{maximumFractionDigits:2})+' quintals. Gross sales: '+agriRs(revenue)+'. Entered costs: '+agriRs(cost)+'. Indicative margin before omitted costs/taxes: '+agriRs(margin)+'. Break-even sale price: '+agriRs(qty?cost/qty:0)+' per quintal.';}
+function agriWaterCalc(){const v=['agriWaterArea','agriDepth','agriEfficiency'].map(agriVal),o=document.getElementById('agriWaterResult');if(v.some(x=>x===null)||v[0]<=0||v[1]<0||v[1]>1000||v[2]<=0||v[2]>100){o.textContent='Area must be positive, depth 0–1000 mm and efficiency 1–100%.';return;}const [acres,mm,eff]=v,net=acres*4.0468564224*mm,gross=net/(eff/100);o.textContent='Net field water volume: '+net.toLocaleString('en-IN',{maximumFractionDigits:2})+' m³. Approximate gross supply requirement at entered efficiency: '+gross.toLocaleString('en-IN',{maximumFractionDigits:2})+' m³ ('+(gross*1000).toLocaleString('en-IN',{maximumFractionDigits:0})+' litres). This is a volume conversion, not a crop irrigation schedule.';}
+function agriDairyCalc(){const v=['agriAnimals','agriMilk','agriMilkPrice','agriFeed','agriOther'].map(agriVal),o=document.getElementById('agriDairyResult');if(v.some(x=>x===null)||!Number.isInteger(v[0])||v.some(x=>x<0)){o.textContent='Animal count must be a whole non-negative number; other inputs must be non-negative.';return;}const [animals,milk,price,feed,other]=v,litres=animals*milk,income=litres*price,feedCost=animals*feed,total=feedCost+other;o.textContent='Estimated daily milk: '+litres.toLocaleString('en-IN',{maximumFractionDigits:2})+' litres. Gross milk revenue: '+agriRs(income)+'. Entered feed and other costs: '+agriRs(total)+'. Indicative daily balance before omitted costs: '+agriRs(income-total)+'.';}
+function agriMachineCalc(){const v=['agriMachineCost','agriResidual','agriLife','agriUse','agriFuel'].map(agriVal),o=document.getElementById('agriMachineResult');if(v.some(x=>x===null)||v[0]<0||v[1]<0||v[1]>v[0]||!Number.isInteger(v[2])||v[2]<1||v[2]>50||v[3]<=0||v[4]<0){o.textContent='Check costs, residual value (not above purchase cost), useful life (1–50 whole years), annual hours and operating cost.';return;}const [cost,residual,life,hours,operating]=v,annual=(cost-residual)/life,hourly=annual/hours+operating;o.textContent='Estimated straight-line annual depreciation: '+agriRs(annual)+'. Ownership cost per operating hour: '+agriRs(annual/hours)+'. Total estimated cost per operating hour including entered running cost: '+agriRs(hourly)+'. Excludes financing, insurance, taxes, downtime and major repairs not included in hourly cost.';}
+</script>
+</section>
+
 <section class="card" id="global-legal-services-law-compliance-documentation-centre" aria-labelledby="legalCentreTitle">
 <style>
 #global-legal-services-law-compliance-documentation-centre .law-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}

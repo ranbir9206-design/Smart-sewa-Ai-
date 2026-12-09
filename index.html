@@ -2619,6 +2619,71 @@ function lawDateCalc(){const date=document.getElementById('lawStart').value,days
 </div>
 </section>
 
+
+<section class="card" id="global-data-analytics-bi-ai-automation-centre" aria-labelledby="analyticsCentreTitle">
+<h2 id="analyticsCentreTitle">📊 Global Data Analytics, Business Intelligence, AI Automation & Decision Support Centre</h2>
+<p>Practical planning tools for teams, companies, departments and organizations. Enter aggregate, non-sensitive figures to explore performance, trends, automation opportunities and structured decisions.</p>
+<div class="fin-grid">
+<div><h3>1. KPI Performance Dashboard</h3>
+<label for="biKpiName">KPI / metric name</label><input id="biKpiName" type="text" maxlength="100" placeholder="e.g. Monthly service completion">
+<label for="biKpiTarget">Target value</label><input id="biKpiTarget" type="number" step="any">
+<label for="biKpiActual">Actual value</label><input id="biKpiActual" type="number" step="any">
+<label for="biKpiDirection">Performance direction</label><select id="biKpiDirection"><option value="higher">Higher is better</option><option value="lower">Lower is better</option></select>
+<button type="button" onclick="biKpiReview()">Review KPI</button><div class="fin-result" id="biKpiOut" role="status" aria-live="polite">Enter a target and actual value.</div>
+</div>
+<div><h3>2. Period-over-Period Trend Analysis</h3>
+<label for="biTrendPrevious">Previous period value</label><input id="biTrendPrevious" type="number" step="any">
+<label for="biTrendCurrent">Current period value</label><input id="biTrendCurrent" type="number" step="any">
+<label for="biTrendUnit">Metric / unit</label><input id="biTrendUnit" type="text" maxlength="80" placeholder="e.g. monthly sales (₹)">
+<button type="button" onclick="biTrendReview()">Analyse change</button><div class="fin-result" id="biTrendOut" role="status" aria-live="polite">Enter two comparable periods.</div>
+</div>
+<div><h3>3. AI Automation Opportunity & ROI Planner</h3>
+<label for="biAutoTasks">Tasks per month</label><input id="biAutoTasks" type="number" min="0" max="100000000" step="1">
+<label for="biAutoMinutes">Minutes per task before automation</label><input id="biAutoMinutes" type="number" min="0" max="1000000" step="any">
+<label for="biAutoSaved">Expected minutes saved per task</label><input id="biAutoSaved" type="number" min="0" max="1000000" step="any">
+<label for="biAutoRate">Loaded labour cost per hour (₹)</label><input id="biAutoRate" type="number" min="0" max="100000000" step="any">
+<label for="biAutoCost">Monthly automation cost (₹)</label><input id="biAutoCost" type="number" min="0" max="1000000000000" step="any">
+<button type="button" onclick="biAutomationCalc()">Estimate automation value</button><div class="fin-result" id="biAutoOut" role="status" aria-live="polite">Use realistic measured task volumes and time savings.</div>
+</div>
+<div><h3>4. Weighted Decision Support Matrix</h3>
+<p class="sub">Compare three options against three criteria. Scores and weights are your own assumptions.</p>
+<label for="biWeight1">Criterion 1 weight (%)</label><input id="biWeight1" type="number" min="0" max="100" value="40">
+<label for="biWeight2">Criterion 2 weight (%)</label><input id="biWeight2" type="number" min="0" max="100" value="35">
+<label for="biWeight3">Criterion 3 weight (%)</label><input id="biWeight3" type="number" min="0" max="100" value="25">
+<label for="biOption1">Option A name</label><input id="biOption1" type="text" maxlength="60" value="Option A">
+<label for="biA1">A — criterion 1 score (0–10)</label><input id="biA1" type="number" min="0" max="10" value="8">
+<label for="biA2">A — criterion 2 score (0–10)</label><input id="biA2" type="number" min="0" max="10" value="7">
+<label for="biA3">A — criterion 3 score (0–10)</label><input id="biA3" type="number" min="0" max="10" value="8">
+<label for="biOption2">Option B name</label><input id="biOption2" type="text" maxlength="60" value="Option B">
+<label for="biB1">B — criterion 1 score</label><input id="biB1" type="number" min="0" max="10" value="7">
+<label for="biB2">B — criterion 2 score</label><input id="biB2" type="number" min="0" max="10" value="9">
+<label for="biB3">B — criterion 3 score</label><input id="biB3" type="number" min="0" max="10" value="7">
+<label for="biOption3">Option C name</label><input id="biOption3" type="text" maxlength="60" value="Option C">
+<label for="biC1">C — criterion 1 score</label><input id="biC1" type="number" min="0" max="10" value="6">
+<label for="biC2">C — criterion 2 score</label><input id="biC2" type="number" min="0" max="10" value="8">
+<label for="biC3">C — criterion 3 score</label><input id="biC3" type="number" min="0" max="10" value="9">
+<button type="button" onclick="biDecisionCalc()">Compare options</button><div class="fin-result" id="biDecisionOut" role="status" aria-live="polite">Scores are decision aids, not automatic decisions.</div>
+</div>
+</div>
+<div class="tool" style="margin-top:14px">
+<h3>🛡️ Data Quality, Governance & Responsible AI Checklist</h3>
+<div id="biGovernanceChecks">
+<label><input type="checkbox"> Business question, KPI definition, owner and reporting period documented</label>
+<label><input type="checkbox"> Source systems, extraction date and data lineage recorded</label>
+<label><input type="checkbox"> Missing values, duplicates, outliers and units checked</label>
+<label><input type="checkbox"> Access is role-based and only necessary data is used</label>
+<label><input type="checkbox"> Personal, employee, health, financial and confidential data minimized or removed</label>
+<label><input type="checkbox"> Model assumptions, limitations, version and validation recorded</label>
+<label><input type="checkbox"> Human review and appeal route retained for consequential decisions</label>
+<label><input type="checkbox"> Outputs tested for bias, errors, drift and security risks</label>
+<label><input type="checkbox"> Retention, consent, lawful purpose and deletion requirements reviewed</label>
+<label><input type="checkbox"> Decision owner approves actions; AI output is not treated as unquestionable fact</label>
+</div>
+<button type="button" onclick="biGovernanceReview()">Review governance readiness</button><div class="fin-result" id="biGovernanceOut" role="status" aria-live="polite">Mark completed governance steps.</div>
+</div>
+<p class="sub">These are local, user-entered planning calculations. They do not connect to databases, spreadsheets, ERP, CRM, BI platforms or AI model APIs, and do not execute workflow automation. Do not enter personal, confidential, regulated or identifiable records. Validate source data and assumptions; retain accountable human review for employment, credit, healthcare, legal, public-service and other high-impact decisions.</p>
+</section>
+
 <section class="card" id="global-tax-gst-income-compliance-centre" aria-labelledby="taxCentreTitle">
 <h2 id="taxCentreTitle">🧾 Global Taxation, GST, Income Tax & Compliance Centre</h2>
 <p>Tax-planning and reconciliation tools for individuals, businesses and finance teams. India-oriented examples are provided, but users must select and verify the rules applicable to their jurisdiction, tax year, transaction and taxpayer category.</p>
@@ -2821,6 +2886,39 @@ function taxComplianceReview(){
  o.textContent='Checklist progress: '+done+'/'+checks.length+' items marked. '+(done===checks.length?'All listed preparation items are marked; professional review and portal validation remain necessary.':'Outstanding items: '+(checks.length-done)+'.')+' A tick does not establish statutory compliance.';
 }
 
+
+
+function biNum(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)?v:null;}
+function biMoney(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}
+function biKpiReview(){
+ const t=biNum('biKpiTarget'),a=biNum('biKpiActual'),out=document.getElementById('biKpiOut'),higher=document.getElementById('biKpiDirection').value==='higher';
+ if(t===null||a===null||t<0||a<0){out.textContent='Enter non-negative target and actual values.';return;}
+ const pct=t===0?(a===0?100:null):a/t*100,good=higher?a>=t:a<=t;
+ out.textContent='KPI: '+(document.getElementById('biKpiName').value.trim()||'Unnamed metric')+'\nTarget: '+t.toLocaleString('en-IN')+'\nActual: '+a.toLocaleString('en-IN')+'\nTarget attainment: '+(pct===null?'Not defined when target is zero and actual is positive':pct.toFixed(2)+'%')+'\nStatus: '+(good?'Target met / exceeded':'Target not met')+'. Confirm metric definition and reporting period.';
+}
+function biTrendReview(){
+ const p=biNum('biTrendPrevious'),c=biNum('biTrendCurrent'),out=document.getElementById('biTrendOut');
+ if(p===null||c===null){out.textContent='Enter both period values.';return;}
+ const diff=c-p,pct=p===0?(c===0?0:null):diff/Math.abs(p)*100;
+ out.textContent='Metric: '+(document.getElementById('biTrendUnit').value.trim()||'Entered metric')+'\nAbsolute change: '+diff.toLocaleString('en-IN')+'\nPercentage change: '+(pct===null?'Not defined because previous period is zero':pct.toFixed(2)+'%')+'\nDirection: '+(diff>0?'Increase':diff<0?'Decrease':'No change')+'. An increase is not necessarily positive; interpret using the KPI definition and context.';
+}
+function biAutomationCalc(){
+ const ids=['biAutoTasks','biAutoMinutes','biAutoSaved','biAutoRate','biAutoCost'],v=ids.map(biNum),out=document.getElementById('biAutoOut');
+ if(v.some(x=>x===null||x<0)||v[0]>1e8||v[1]>1e6||v[2]>1e6||v[3]>1e8||v[4]>1e12||v[2]>v[1]){out.textContent='Enter valid non-negative inputs; saved minutes cannot exceed current task time.';return;}
+ const [tasks,mins,saved,rate,cost]=v,hours=tasks*saved/60,value=hours*rate,net=value-cost;
+ out.textContent='Estimated hours released per month: '+hours.toLocaleString('en-IN',{maximumFractionDigits:2})+'\nIndicative labour capacity value: '+biMoney(value)+'\nMonthly automation cost: '+biMoney(cost)+'\nIndicative net monthly value: '+biMoney(net)+'\nSimple benefit / cost: '+(cost===0?'Not defined when cost is zero':(value/cost).toFixed(2)+'x')+'\nThis is not guaranteed cash savings; include setup, support, error handling, controls and quality impacts in a business case.';
+}
+function biDecisionCalc(){
+ const weights=[1,2,3].map(i=>biNum('biWeight'+i)),out=document.getElementById('biDecisionOut');
+ const rows=['A','B','C'].map(k=>({name:document.getElementById('biOption'+k).value.trim()||'Option '+k,scores:[1,2,3].map(i=>biNum('bi'+k+i))}));
+ if(weights.some(x=>x===null||x<0||x>100)||Math.abs(weights.reduce((a,b)=>a+b,0)-100)>0.001||rows.some(r=>r.scores.some(x=>x===null||x<0||x>10))){out.textContent='Weights must total exactly 100%; every score must be between 0 and 10.';return;}
+ const ranked=rows.map(r=>({...r,total:r.scores.reduce((s,x,i)=>s+x*weights[i],0)/100})).sort((a,b)=>b.total-a.total);
+ out.textContent=ranked.map((r,i)=>(i+1)+'. '+r.name+': '+r.total.toFixed(2)+'/10').join('\n')+'\nHighest weighted score: '+ranked[0].name+'. Review sensitivity to weights, evidence, risks and stakeholder impact before deciding.';
+}
+function biGovernanceReview(){
+ const items=[...document.querySelectorAll('#biGovernanceChecks input[type="checkbox"]')],done=items.filter(x=>x.checked).length,out=document.getElementById('biGovernanceOut');
+ out.textContent='Governance items marked: '+done+'/'+items.length+'. '+(done===items.length?'All listed checks marked; ongoing monitoring, approvals and audits still apply.':'Outstanding checks: '+(items.length-done)+'.')+' Checklist completion is not a certification.';
+}
 
 function payNum(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)&&v>=0?v:null;}
 function payFmt(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}

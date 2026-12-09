@@ -2038,6 +2038,56 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 <h3>Official healthcare resources</h3><ul><li><a href="https://www.mohfw.gov.in/" target="_blank" rel="noopener">Ministry of Health & Family Welfare, India</a></li><li><a href="https://www.nha.gov.in/" target="_blank" rel="noopener">National Health Authority</a></li><li><a href="https://www.nabh.co/" target="_blank" rel="noopener">NABH quality and accreditation</a></li><li><a href="https://www.who.int/" target="_blank" rel="noopener">World Health Organization</a></li><li><a href="https://cdsco.gov.in/" target="_blank" rel="noopener">Central Drugs Standard Control Organisation</a></li></ul>
 <p class="sub">ਇਹ ਸਿਰਫ਼ administrative planning tool ਹੈ। ਇਹ diagnosis, triage, treatment, prescription, clinical staffing standard, medicine safety, infection-control protocol ਜਾਂ emergency decision ਨਹੀਂ ਦਿੰਦਾ। ਸਥਾਨਕ ਕਾਨੂੰਨ, clinical governance ਅਤੇ qualified healthcare professionals ਦੀਆਂ ਹਦਾਇਤਾਂ ਲਾਜ਼ਮੀ ਹਨ।</p></section>
 
+
+<section class="card" id="global-banking-finance-insurance-accounting-centre" aria-labelledby="financeCentreTitle">
+<style>
+#global-banking-finance-insurance-accounting-centre .fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+#global-banking-finance-insurance-accounting-centre label{display:block;font-weight:600;margin:8px 0}
+#global-banking-finance-insurance-accounting-centre input,#global-banking-finance-insurance-accounting-centre select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #9aa4b2;border-radius:8px}
+#global-banking-finance-insurance-accounting-centre button{margin:8px 6px 8px 0;padding:10px 14px;border-radius:8px;cursor:pointer}
+#global-banking-finance-insurance-accounting-centre .fin-result{padding:12px;margin-top:10px;border:1px solid #9aa4b2;border-radius:8px;overflow-wrap:anywhere;white-space:pre-line}
+</style>
+<h2 id="financeCentreTitle">🏦 Global Banking, Finance, Insurance &amp; Accounting AI Centre</h2>
+<p>Administrative and educational calculators for households, businesses, finance teams, insurers and service providers. Enter illustrative figures only; these tools do not connect to bank accounts, credit bureaus, insurers, payment rails or tax authorities.</p>
+<div class="fin-grid">
+<div><h3>1. Loan EMI &amp; Repayment Estimator</h3>
+<label for="finPrincipal">Loan principal</label><input id="finPrincipal" type="number" min="0" step="any" value="500000">
+<label for="finRate">Annual interest rate (%)</label><input id="finRate" type="number" min="0" max="100" step="any" value="9.5">
+<label for="finYears">Loan term (years)</label><input id="finYears" type="number" min="0" max="50" step="any" value="5">
+<label for="finFees">One-time fees / charges</label><input id="finFees" type="number" min="0" step="any" value="5000">
+<button type="button" onclick="finEmiCalc()">Calculate EMI</button><div id="finEmiResult" class="fin-result" role="status" aria-live="polite">Enter loan assumptions.</div></div>
+<div><h3>2. Business Cash Flow Planner</h3>
+<label for="finOpening">Opening cash balance</label><input id="finOpening" type="number" step="any" value="250000">
+<label for="finInflow">Expected cash inflows</label><input id="finInflow" type="number" min="0" step="any" value="600000">
+<label for="finOperating">Operating payments</label><input id="finOperating" type="number" min="0" step="any" value="280000">
+<label for="finPayroll">Payroll payments</label><input id="finPayroll" type="number" min="0" step="any" value="180000">
+<label for="finDebt">Debt / finance payments</label><input id="finDebt" type="number" min="0" step="any" value="50000">
+<label for="finOther">Other payments</label><input id="finOther" type="number" min="0" step="any" value="20000">
+<button type="button" onclick="finCashCalc()">Project closing cash</button><div id="finCashResult" class="fin-result" role="status" aria-live="polite">Enter cash-flow estimates.</div></div>
+<div><h3>3. Budget &amp; Expense Variance</h3>
+<label for="finBudget">Approved budget</label><input id="finBudget" type="number" min="0" step="any" value="100000">
+<label for="finActual">Actual expenditure</label><input id="finActual" type="number" min="0" step="any" value="92000">
+<label for="finRevenue">Actual revenue / income</label><input id="finRevenue" type="number" min="0" step="any" value="125000">
+<label for="finExpected">Budgeted revenue / income</label><input id="finExpected" type="number" min="0" step="any" value="120000">
+<button type="button" onclick="finVarianceCalc()">Calculate variance</button><div id="finVarianceResult" class="fin-result" role="status" aria-live="polite">Enter budget and actual figures.</div></div>
+<div><h3>4. Insurance Coverage Gap Estimator</h3>
+<label for="finNeed">Estimated financial protection need</label><input id="finNeed" type="number" min="0" step="any" value="5000000">
+<label for="finExisting">Existing eligible cover</label><input id="finExisting" type="number" min="0" step="any" value="2000000">
+<label for="finLiability">Outstanding liabilities to consider</label><input id="finLiability" type="number" min="0" step="any" value="1000000">
+<label for="finAssets">Other resources considered</label><input id="finAssets" type="number" min="0" step="any" value="500000">
+<button type="button" onclick="finCoverCalc()">Estimate indicative gap</button><div id="finCoverResult" class="fin-result" role="status" aria-live="polite">Enter high-level planning figures.</div></div>
+</div>
+<p class="sub">Illustrative calculations only, not financial, investment, credit, tax, insurance-underwriting or legal advice. EMI excludes variable-rate changes, detailed amortisation conventions, taxes and lender-specific charges. Cash-flow estimates depend on timing and collectability. Insurance needs depend on policy wording, exclusions, dependants, assets, liabilities and local rules. Verify all terms with regulated financial institutions or qualified professionals; never share account numbers, passwords, PINs, card details or one-time passcodes.</p>
+<script>
+function finNum(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)?v:null;}
+function finMoney(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}
+function finEmiCalc(){const p=finNum('finPrincipal'),annual=finNum('finRate'),years=finNum('finYears'),fees=finNum('finFees'),o=document.getElementById('finEmiResult');if([p,annual,years,fees].some(v=>v===null)||p<=0||annual<0||annual>100||years<=0||years>50||fees<0){o.textContent='Principal positive, term 0–50 years, rate 0–100% ਅਤੇ fees zero ਜਾਂ positive ਹੋਣ।';return;}const n=Math.round(years*12),r=annual/1200,emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1),total=emi*n;o.textContent='Estimated monthly EMI: '+finMoney(emi)+'. Total scheduled instalments: '+finMoney(total)+'. Estimated interest: '+finMoney(total-p)+'. Principal plus entered one-time fees: '+finMoney(p+fees)+'. Illustrative total outflow: '+finMoney(total+fees)+'. Actual lender schedule and APR may differ.';}
+function finCashCalc(){const opening=finNum('finOpening'),vals=['finInflow','finOperating','finPayroll','finDebt','finOther'].map(finNum),o=document.getElementById('finCashResult');if(opening===null||vals.some(v=>v===null)||vals.slice(1).some(v=>v<0)||vals[0]<0){o.textContent='Opening cash must be a valid number; inflows and payments must be zero or positive.';return;}const [inflow,operating,payroll,debt,other]=vals,out=operating+payroll+debt+other,net=inflow-out,closing=opening+net;o.textContent='Total expected inflows: '+finMoney(inflow)+'. Total planned payments: '+finMoney(out)+'. Net cash movement: '+finMoney(net)+'. Projected closing cash: '+finMoney(closing)+'. '+(closing<0?'Warning: projected cash deficit of '+finMoney(-closing)+'.':'Projected balance is non-negative.')+' Check due dates, restricted cash, taxes and uncertain receipts.';}
+function finVarianceCalc(){const budget=finNum('finBudget'),actual=finNum('finActual'),revenue=finNum('finRevenue'),expected=finNum('finExpected'),o=document.getElementById('finVarianceResult');if([budget,actual,revenue,expected].some(v=>v===null)||[budget,actual,revenue,expected].some(v=>v<0)){o.textContent='All budget and actual figures must be zero or positive.';return;}const expense=budget-actual,rev=revenue-expected;o.textContent='Expense variance (budget minus actual): '+finMoney(expense)+'. '+(expense>=0?'Under budget.':'Over budget.')+' Expense variance: '+(budget?((actual-budget)/budget*100).toFixed(2)+'% against budget':'Budget percentage not available')+'. Revenue variance: '+finMoney(rev)+'. '+(rev>=0?'Revenue above budget.':'Revenue below budget.')+'. Review accounting period, accruals and classification before reporting.';}
+function finCoverCalc(){const need=finNum('finNeed'),existing=finNum('finExisting'),liability=finNum('finLiability'),assets=finNum('finAssets'),o=document.getElementById('finCoverResult');if([need,existing,liability,assets].some(v=>v===null)||[need,existing,liability,assets].some(v=>v<0)){o.textContent='All protection planning figures must be zero or positive.';return;}const indicative=Math.max(0,need+liability-assets-existing);o.textContent='Indicative additional cover gap: '+finMoney(indicative)+'. Inputs: estimated need '+finMoney(need)+', liabilities '+finMoney(liability)+', other resources '+finMoney(assets)+', existing cover '+finMoney(existing)+'. This simplified estimate is not a recommended sum assured or insurance quote; check policy eligibility, exclusions, limits, affordability and independent professional advice.';}
+</script>
+</section>
+
 <section class="card" id="global-teaching-assessment-quality-centre" aria-labelledby="teachingQualityTitle">
 <style>
 #global-teaching-assessment-quality-centre .tq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}

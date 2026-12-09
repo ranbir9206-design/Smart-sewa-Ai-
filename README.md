@@ -461,3 +461,11 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Telecom site energy estimator calculates indicative electricity and generator fuel costs from entered load, hours and rates.
 - Manual estimates only: no live operator billing, SIM/subscriber records, network monitoring, coverage maps, speed tests, tower telemetry or SLA verification. Never enter OTPs, passwords or private subscriber data.
 - Railway and public transit capacity planner estimates daily seat capacity, passenger load factor, demand gap, passenger-kilometres and indicative gross fare revenue from user-entered assumptions. It is not a timetable, train-path, rolling-stock safety or operational planning system.
+
+## Global Emergency, Disaster Preparedness & Community Resilience AI Centre
+
+- Emergency supply planner estimates water and meal requirements from user-entered population, days and per-person assumptions.
+- Shelter capacity planner compares stated capacity, demand and accessible places; local authorities must validate safe occupancy and accessibility.
+- Incident action register creates a local on-screen record with category, responsible team and review date; it does not transmit or store an alert.
+- Recovery priority indicator helps structure administrative discussion using affected population, life-safety impact, urgency, service dependency and resource availability. It is not an official risk score.
+- Civilian preparedness only. No live dispatch, emergency alerts, rescue routing, surveillance, defence operations or agency integrations. In India, call 112 for immediate emergency assistance and follow official authorities.

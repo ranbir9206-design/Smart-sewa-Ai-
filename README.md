@@ -751,3 +751,11 @@ Includes links to official Indian public-service resources such as eGramSwaraj, 
 - All outputs are user-entered planning estimates; staffing capacity and service targets are assumptions, not legal, labour, fire, accessibility or safety standards.
 - No live airline, hotel, OTA, booking, payment, weather, visa, border, destination-safety, PMS, channel-manager or housekeeping system integration is connected. Results are displayed locally and are not booking or transaction records.
 - Confirm current entry requirements, travel advisories, accessibility, insurance, cancellation conditions and local regulations with official sources and providers before travel.
+
+
+## Global Retail, E-Commerce, Shopping & Consumer Services Centre — Enhancements
+- Expanded the existing centre with returns / refunds / exchange analytics, promotion campaign return scenarios, and aggregate customer repeat-purchase / loyalty summaries.
+- Existing inventory reorder, product pricing and margin, order fulfilment costing, customer-service reply drafting and contextual AI companion tools remain in place.
+- All calculations use manually entered aggregate figures. Campaign attribution, incremental lift, retention causality, taxes, fees and marketplace policies are not independently verified.
+- No live store POS, inventory, marketplace, advertising, payment, refund, CRM, loyalty, courier or customer-account integration is connected. Results are displayed locally and do not execute transactions.
+- Avoid entering customer names, addresses, contact details, payment data or other personal information. Verify consumer-protection, product-safety, GST, privacy, advertising and platform rules using current official guidance.

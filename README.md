@@ -291,6 +291,16 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - The shared contextual AI companion is attached by the common module installer; actual AI replies require the configured central `/api/chat` backend and server-side `OPENAI_API_KEY`.
 
 
+### Global Jobs, Recruitment & Employment Management Centre — Advanced Toolkit
+
+Enhanced the existing recruitment centre (no duplicate centre) with:
+- Weekly job-seeker application target, response, interview and follow-up activity review.
+- Aggregate recruitment channel conversion and placement follow-up summary.
+- New-employee / placement onboarding readiness checklist covering role clarity, written terms, policy explanation, access, induction, mentorship and secure document handling.
+- Existing vacancy funnel, budget, role-skill self-assessment and structured interview scorecard remain available.
+
+All tools use manually entered aggregate or non-sensitive planning data. They do not provide live job vacancies, verify employers, submit applications, store CVs, contact recruiters, place candidates, run background checks, determine employment eligibility or make automated hiring decisions. Verify vacancies through official employer channels, protect candidate data, apply consistent job-related criteria and follow current labour, accessibility, privacy and equal-opportunity requirements. No live ATS, NCS, employer HR, payroll or recruitment platform integration is connected.
+
 ## Global Government Services & Public Administration Centre
 
 - Aggregate department/service request dashboard: received, resolved, pending and overdue counts, with resolution and overdue rates.

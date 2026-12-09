@@ -564,3 +564,12 @@ Enhanced the existing Smart Cyber Safety Centre with four defensive administrati
 
 The tools are manual self-assessment aids, not network scanners, penetration tests, forensic analysis, legal compliance determinations or breach-notification deadline calculators. No live endpoint, SIEM, identity, cloud, vulnerability, vendor-risk or incident-management integrations are connected. Avoid entering credentials, personal data, secrets or confidential incident evidence. In India, urgent financial cyber fraud should be reported to the bank/payment provider and 1930; consult current CERT-In directions and applicable sectoral/privacy law with qualified responders.
 
+## Government & Citizen Services Centre Enhancement
+
+Enhanced the existing Global Government Services & Public Administration Centre with:
+- Grievance / public-request ageing buckets and escalation overview.
+- Aggregate citizen feedback and satisfaction summary.
+- Inclusive public-service accessibility and privacy checklist.
+
+All figures are manually entered aggregate data. These tools do not file grievances or RTI requests, access government case records, decide statutory deadlines, determine eligibility, or certify accessibility / legal compliance. Do not enter citizen names, Aadhaar, addresses, phone numbers, case identifiers or sensitive records. Verify applicable service rules and official procedures with the responsible department.
+

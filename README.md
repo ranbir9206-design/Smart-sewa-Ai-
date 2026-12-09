@@ -452,3 +452,11 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Adds solar PV capacity, panel-count and approximate site-area planning using entered daily demand, peak-sun-hours and performance ratio.
 - Adds battery nominal-capacity and module-count estimation using critical load, backup duration, depth of discharge and system efficiency.
 - Manual estimates only: no utility meter, DISCOM billing, live solar irradiance/weather, grid approval, subsidy, net-metering or battery telemetry integration. Obtain qualified electrical/structural review and verify current local utility rules before installation.
+
+## Global Telecom, Internet, Mobile Networks & Digital Communication AI Centre
+
+- Data usage estimator models video and other monthly consumption against an entered data allowance.
+- Network capacity planner estimates aggregate bandwidth and approximate concurrent-user capacity from user-entered bandwidth and utilisation assumptions.
+- Service availability calculator compares reported downtime with an entered SLA availability target; it does not determine contractual compensation rights.
+- Telecom site energy estimator calculates indicative electricity and generator fuel costs from entered load, hours and rates.
+- Manual estimates only: no live operator billing, SIM/subscriber records, network monitoring, coverage maps, speed tests, tower telemetry or SLA verification. Never enter OTPs, passwords or private subscriber data.

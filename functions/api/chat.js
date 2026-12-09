@@ -17,10 +17,12 @@ function json(data, status, headers = {}) {
 function detectDomain(message) {
   const text = message.toLowerCase();
   const rules = [
-    ["employee_hr", /\b(salary|pay|leave|pension|gratuity|employee|service book|hr|payroll|increment|da|hra)\b|ਤਨਖਾਹ|ਛੁੱਟੀ|ਪੈਨਸ਼ਨ|ਕਰਮਚਾਰੀ|ਹਿੰਦੀ|वेतन|छुट्टी|कर्मचारी/],
-    ["law_public_services", /\b(law|legal|court|complaint|grievance|government|panchayat|rule|act|rights|scheme)\b|ਕਾਨੂੰਨ|ਅਦਾਲਤ|ਸ਼ਿਕਾਇਤ|ਸਰਕਾਰੀ|ਨਿਯਮ|ਹੱਕ|ਕਾਨੂੰਨੀ|कानून|शिकायत/],
+    ["employee_hr", /\b(salary|pay|leave|pension|gratuity|employee|service book|hr|payroll|increment|da|hra)\b|ਤਨਖਾਹ|ਛੁੱਟੀ|ਪੈਨਸ਼ਨ|ਕਰਮਚਾਰੀ|वेतन|छुट्टी|कर्मचारी/],
+    ["law_public_services", /\b(law|legal|court|complaint|grievance|government|panchayat|rule|act|rights|scheme)\b|ਕਾਨੂੰਨ|ਅਦਾਲਤ|ਸ਼ਿਕਾਇਤ|ਸਰਕਾਰੀ|ਨਿਯਮ|ਹੱਕ|कानून|शिकायत/],
     ["business_company", /\b(business|startup|company|enterprise|msme|profit|marketing|compliance|factory)\b|ਕਾਰੋਬਾਰ|ਕੰਪਨੀ|ਮੁਨਾਫ਼ਾ|ਉਦਯੋਗ|व्यापार|कंपनी/],
-    ["healthcare", /\\b(hospital|healthcare|clinic|patient|medical|nurse|doctor|bed occupancy|pharmacy)\\b|ਸਿਹਤ|ਹਸਪਤਾਲ|ਮਰੀਜ਼|ਡਾਕਟਰ|अस्पताल|स्वास्थ्य/],\n    ["environment_sustainability", /\\b(environment|climate|carbon footprint|emissions|pollution|recycling|sustainability|renewable|water conservation)\\b|ਵਾਤਾਵਰਣ|ਜਲਵਾਯੂ|ਪ੍ਰਦੂਸ਼ਣ|ਰੀਸਾਈਕਲ|पర్యावरण|जलवायु|प्रदूषण/],\n    ["agriculture", /\b(farm|farming|crop|agriculture|soil|irrigation|tractor|dairy|fertilizer)\b|ਖੇਤੀ|ਫਸਲ|ਮਿੱਟੀ|ਸਿੰਚਾਈ|ਕਿਸਾਨ|खेती|फसल|किसान/],
+    ["healthcare", /\b(hospital|healthcare|clinic|patient|medical|nurse|doctor|bed occupancy|pharmacy)\b|ਸਿਹਤ|ਹਸਪਤਾਲ|ਮਰੀਜ਼|ਡਾਕਟਰ|अस्पताल|स्वास्थ्य/],
+    ["environment_sustainability", /\b(environment|climate|carbon footprint|emissions|pollution|recycling|sustainability|renewable|water conservation)\b|ਵਾਤਾਵਰਣ|ਜਲਵਾਯੂ|ਪ੍ਰਦੂਸ਼ਣ|ਰੀਸਾਈਕਲ|पर्यावरण|जलवायु|प्रदूषण/],
+    ["agriculture", /\b(farm|farming|crop|agriculture|soil|irrigation|tractor|dairy|fertilizer)\b|ਖੇਤੀ|ਫਸਲ|ਮਿੱਟੀ|ਸਿੰਚਾਈ|ਕਿਸਾਨ|खेती|फसल|किसान/],
     ["share_market", /\b(share market|stock|shares|nse|bse|ipo|mutual fund|etf|equity|portfolio|investment)\b|ਸ਼ੇਅਰ|ਸਟਾਕ|ਨਿਵੇਸ਼|ਮਿਊਚੁਅਲ ਫੰਡ|शेयर|निवेश/],
     ["music_film", /\b(music|song|singer|film|movie|cinema|ott|script|copyright|royalty)\b|ਸੰਗੀਤ|ਗਾਣਾ|ਫਿਲਮ|ਗੀਤ|ਕਾਪੀਰਾਈਟ|संगीत|फिल्म/],
     ["education_career", /\b(exam|study|school|college|career|job|resume|interview|recruitment)\b|ਇਮਤਿਹਾਨ|ਪੜ੍ਹਾਈ|ਨੌਕਰੀ|ਕੈਰੀਅਰ|परीक्षा|पढ़ाई|नौकरी/],
@@ -33,10 +35,12 @@ function detectDomain(message) {
 function domainGuidance(domains) {
   const guidance = {
     employee_hr: "For employment/HR: ask for country, state, employer type and applicable service rules when material. Never invent circular numbers, leave entitlements or calculations. Show assumptions and formulae.",
-    law_public_services: "For legal/public-service topics: provide general information, identify jurisdiction and effective date, prioritize official legislation and government sources, and recommend qualified legal review for case-specific action.",
-    business_company: "For business/company topics: distinguish assumptions from verified company facts; show costs, risks and alternatives; do not fabricate audited financials or regulatory status.",
-    healthcare: "For healthcare administration: protect patient privacy, do not diagnose or prescribe, and defer clinical decisions to qualified professionals and local protocols.",\n    environment_sustainability: "For environment and climate: distinguish user-entered estimates from verified measurements; state methodology and emission-factor uncertainty; do not claim regulatory compliance or carbon-credit eligibility.",\n    agriculture: "For agriculture: ask for region, crop, season, soil and water context if needed. Prefer local agricultural universities and official advisories; do not prescribe chemicals or exact doses without authoritative label/advisory support.",
-    share_market: "For markets: education and general analysis only, not personalized buy/sell instructions or guaranteed returns. Never invent live prices, ratios or filings. Explain risk, diversification and source/date limitations; suggest a SEBI-registered investment adviser for personalized advice.",
+    law_public_services: "For legal/public-service topics: identify jurisdiction and effective date, prioritize official legislation and government sources, and recommend qualified legal review for case-specific action.",
+    business_company: "For business/company topics: distinguish assumptions from verified facts; show costs, risks and alternatives; do not fabricate audited financials or regulatory status.",
+    healthcare: "For healthcare administration: protect patient privacy, do not diagnose or prescribe, and defer clinical decisions to qualified professionals and local protocols.",
+    environment_sustainability: "For environment and climate: distinguish user-entered estimates from verified measurements; state methodology and emission-factor uncertainty; do not claim regulatory compliance or carbon-credit eligibility.",
+    agriculture: "For agriculture: ask for region, crop, season, soil and water context if needed. Prefer local agricultural universities and official advisories; do not prescribe chemicals or exact doses without authoritative label/advisory support.",
+    share_market: "For markets: education and general analysis only, not personalized buy/sell instructions or guaranteed returns. Never invent live prices, ratios or filings. Explain risk and source/date limitations; suggest a SEBI-registered investment adviser for personalized advice.",
     music_film: "For music/film: cover creative, production and business planning while flagging copyright, licensing, consent and rights-clearance needs.",
     education_career: "For education/career: give practical learning plans and distinguish official eligibility criteria from general preparation suggestions.",
     future_technology: "For emerging technology: distinguish deployed capabilities, prototypes, research proposals and speculation. Never claim mind-reading, operational brain chips or space-settlement capability without evidence.",
@@ -44,7 +48,6 @@ function domainGuidance(domains) {
   };
   return domains.map(name => guidance[name]).join("\n");
 }
-
 function validHistory(value) {
   if (!Array.isArray(value)) return [];
   let remaining = MAX_HISTORY_CHARS;

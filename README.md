@@ -647,3 +647,14 @@ Enhanced the existing Global Startup, Investment & Partnership Centre (no duplic
 - Existing launch planning, investor-readiness self-assessment, partner due-diligence checklist and official resource links remain available.
 
 These are manual planning aids only. They do not determine Udyam or Startup India status, scheme eligibility, creditworthiness, loan sanction, subsidy approval, valuation or investment returns. Scheme rules, limits, interest rates, collateral/guarantee terms and application windows change; verify current details directly with official portals and the chosen lender. No lender, credit bureau, bank account, government scheme, investor or grant application integration is connected. Never enter passwords, OTPs, bank account numbers or identity-document numbers.
+
+
+## Global Banking, Credit & Financial Assistance Enhancement
+
+Enhanced the existing Global Banking, Finance, Insurance & Accounting Centre (no duplicate centre) with:
+- Household / business loan affordability and monthly budget-impact scenario.
+- Side-by-side comparison of two loan offers using entered principal, annual rate, term and upfront fees.
+- Business loan debt-service coverage (DSCR) scenario using user-entered monthly operating cash and existing/proposed debt service.
+- Credit and financial-assistance application preparation checklist covering records, credit report, APR, charges, rate resets, collateral and lender verification.
+
+All outputs are simplified estimates and manual checklists. They do not generate credit scores, determine eligibility, approve loans, provide an offer, or assess creditworthiness. Loan costs may also include compounding conventions, insurance, taxes, variable-rate resets, penalties and lender-specific charges not captured here. Verify current terms directly with regulated lenders and official government / regulator portals. No bank, credit bureau, lender, payment, or government scheme integration is connected. Never enter OTPs, PINs, passwords, card details or full bank credentials.

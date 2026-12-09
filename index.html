@@ -2037,6 +2037,60 @@ body.dark-mode .card p,body.dark-mode .sub{color:#bdc9d8}
 </div><p><button type="button" onclick="hcAnalyse()">Analyse facility operations</button> <button type="button" onclick="hcReset()">Reset</button></p><div id="hcResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ operational estimate ਬਣਾਓ।</div>
 <h3>Official healthcare resources</h3><ul><li><a href="https://www.mohfw.gov.in/" target="_blank" rel="noopener">Ministry of Health & Family Welfare, India</a></li><li><a href="https://www.nha.gov.in/" target="_blank" rel="noopener">National Health Authority</a></li><li><a href="https://www.nabh.co/" target="_blank" rel="noopener">NABH quality and accreditation</a></li><li><a href="https://www.who.int/" target="_blank" rel="noopener">World Health Organization</a></li><li><a href="https://cdsco.gov.in/" target="_blank" rel="noopener">Central Drugs Standard Control Organisation</a></li></ul>
 <p class="sub">ਇਹ ਸਿਰਫ਼ administrative planning tool ਹੈ। ਇਹ diagnosis, triage, treatment, prescription, clinical staffing standard, medicine safety, infection-control protocol ਜਾਂ emergency decision ਨਹੀਂ ਦਿੰਦਾ। ਸਥਾਨਕ ਕਾਨੂੰਨ, clinical governance ਅਤੇ qualified healthcare professionals ਦੀਆਂ ਹਦਾਇਤਾਂ ਲਾਜ਼ਮੀ ਹਨ।</p></section>
+
+<section class="card" id="global-teaching-assessment-quality-centre" aria-labelledby="teachingQualityTitle">
+<style>
+#global-teaching-assessment-quality-centre .tq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+#global-teaching-assessment-quality-centre label{display:block;font-weight:600;margin:8px 0}
+#global-teaching-assessment-quality-centre input,#global-teaching-assessment-quality-centre select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #9aa4b2;border-radius:8px}
+#global-teaching-assessment-quality-centre button{margin:8px 6px 8px 0;padding:10px 14px;border-radius:8px;cursor:pointer}
+#global-teaching-assessment-quality-centre .tq-result{padding:12px;margin-top:10px;border:1px solid #9aa4b2;border-radius:8px;overflow-wrap:anywhere}
+</style>
+<h2 id="teachingQualityTitle">📚 Global Teaching, Assessment &amp; Academic Quality Centre</h2>
+<p>Teacher and academic-team planning tools for lesson design, assessment blueprints, weighted grading and learning-outcome coverage. Use anonymised or sample data only; do not enter student names, IDs, contact details or private education records.</p>
+<div class="tq-grid">
+<div><h3>1. Lesson &amp; Teaching Plan</h3>
+<label for="tqSubject">Subject / course</label><input id="tqSubject" maxlength="100" placeholder="e.g. Mathematics">
+<label for="tqTopic">Lesson topic</label><input id="tqTopic" maxlength="140" placeholder="Topic or unit">
+<label for="tqMinutes">Available lesson time (minutes)</label><input id="tqMinutes" type="number" min="1" max="600" value="50">
+<label for="tqIntro">Introduction (%)</label><input id="tqIntro" type="number" min="0" max="100" value="10">
+<label for="tqTeach">Instruction / demonstration (%)</label><input id="tqTeach" type="number" min="0" max="100" value="50">
+<label for="tqPractice">Guided practice (%)</label><input id="tqPractice" type="number" min="0" max="100" value="25">
+<label for="tqReview">Review / assessment (%)</label><input id="tqReview" type="number" min="0" max="100" value="15">
+<button type="button" onclick="tqLessonCalc()">Build lesson timeline</button><div id="tqLessonResult" class="tq-result" role="status" aria-live="polite">Enter lesson details and time allocation.</div></div>
+<div><h3>2. Weighted Grade Calculator</h3>
+<label for="tqAssess1">Assessment 1 score (%)</label><input id="tqAssess1" type="number" min="0" max="100" step="any" value="78">
+<label for="tqWeight1">Assessment 1 weight (%)</label><input id="tqWeight1" type="number" min="0" max="100" step="any" value="20">
+<label for="tqAssess2">Assessment 2 score (%)</label><input id="tqAssess2" type="number" min="0" max="100" step="any" value="84">
+<label for="tqWeight2">Assessment 2 weight (%)</label><input id="tqWeight2" type="number" min="0" max="100" step="any" value="30">
+<label for="tqAssess3">Assessment 3 score (%)</label><input id="tqAssess3" type="number" min="0" max="100" step="any" value="72">
+<label for="tqWeight3">Assessment 3 weight (%)</label><input id="tqWeight3" type="number" min="0" max="100" step="any" value="50">
+<button type="button" onclick="tqGradeCalc()">Calculate weighted result</button><div id="tqGradeResult" class="tq-result" role="status" aria-live="polite">Enter scores and weights; weights must total 100%.</div></div>
+<div><h3>3. Assessment Blueprint</h3>
+<label for="tqTotalMarks">Total assessment marks</label><input id="tqTotalMarks" type="number" min="1" max="100000" value="100">
+<label for="tqRecall">Knowledge / recall (%)</label><input id="tqRecall" type="number" min="0" max="100" value="20">
+<label for="tqUnderstand">Understanding (%)</label><input id="tqUnderstand" type="number" min="0" max="100" value="30">
+<label for="tqApply">Application (%)</label><input id="tqApply" type="number" min="0" max="100" value="30">
+<label for="tqAnalyse">Analysis / evaluation (%)</label><input id="tqAnalyse" type="number" min="0" max="100" value="20">
+<button type="button" onclick="tqBlueprintCalc()">Generate marks blueprint</button><div id="tqBlueprintResult" class="tq-result" role="status" aria-live="polite">Allocate percentages; total must equal 100%.</div></div>
+<div><h3>4. Learning Outcome Coverage</h3>
+<label for="tqOutcomes">Learning outcomes planned</label><input id="tqOutcomes" type="number" min="0" max="1000" value="8">
+<label for="tqCovered">Outcomes assessed / covered</label><input id="tqCovered" type="number" min="0" max="1000" value="6">
+<label for="tqActivities">Learning activities mapped</label><input id="tqActivities" type="number" min="0" max="10000" value="10">
+<label for="tqMapped">Activities mapped to outcomes</label><input id="tqMapped" type="number" min="0" max="10000" value="8">
+<label for="tqTarget">Coverage target (%)</label><input id="tqTarget" type="number" min="0" max="100" value="90">
+<button type="button" onclick="tqOutcomeCalc()">Review outcome coverage</button><div id="tqOutcomeResult" class="tq-result" role="status" aria-live="polite">Enter curriculum mapping counts.</div></div>
+</div>
+<p class="sub">These tools support lesson and assessment planning only. Weighted scores do not determine official grades unless adopted by the institution. Assessment blueprints are not validated exam papers, and outcome coverage does not prove learning or accreditation compliance. Follow institutional policy, accessibility requirements, curriculum standards and qualified academic review.</p>
+<script>
+function tqNum(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)&&v>=0?v:null;}
+function tqLessonCalc(){const subject=document.getElementById('tqSubject').value.trim()||'Unspecified subject',topic=document.getElementById('tqTopic').value.trim()||'Unspecified topic',mins=tqNum('tqMinutes'),vals=['tqIntro','tqTeach','tqPractice','tqReview'].map(tqNum),o=document.getElementById('tqLessonResult');if(mins===null||mins<1||mins>600||vals.some(v=>v===null)||Math.abs(vals.reduce((a,b)=>a+b,0)-100)>0.001){o.textContent='Time 1–600 minutes ਹੋਵੇ ਅਤੇ lesson percentages ਦਾ ਜੋੜ 100% ਹੋਵੇ।';return;}const labels=['Introduction','Instruction / demonstration','Guided practice','Review / assessment'];let elapsed=0,lines=labels.map((name,i)=>{const duration=mins*vals[i]/100,start=elapsed;elapsed+=duration;return name+': '+start.toFixed(0)+'–'+elapsed.toFixed(0)+' min ('+duration.toFixed(1)+' min)';});o.textContent=subject+' — '+topic+'\n'+lines.join('\n')+'\nAdapt timing to learner needs, accessibility and class discussion.';}
+function tqGradeCalc(){const scores=['tqAssess1','tqAssess2','tqAssess3'].map(tqNum),weights=['tqWeight1','tqWeight2','tqWeight3'].map(tqNum),o=document.getElementById('tqGradeResult');if(scores.some(v=>v===null||v>100)||weights.some(v=>v===null||v>100)||Math.abs(weights.reduce((a,b)=>a+b,0)-100)>0.001){o.textContent='Scores ਅਤੇ weights 0–100% ਹੋਣ; weights ਦਾ ਜੋੜ 100% ਹੋਣਾ ਲਾਜ਼ਮੀ ਹੈ।';return;}const result=scores.reduce((sum,v,i)=>sum+v*weights[i]/100,0);o.textContent='Weighted result: '+result.toFixed(2)+'%. Contribution by assessment: '+scores.map((v,i)=>(v*weights[i]/100).toFixed(2)).join('%, ')+'%. Apply the institution’s rounding, moderation, pass and reassessment rules separately.';}
+function tqBlueprintCalc(){const total=tqNum('tqTotalMarks'),parts=['tqRecall','tqUnderstand','tqApply','tqAnalyse'].map(tqNum),o=document.getElementById('tqBlueprintResult');if(total===null||total<1||!Number.isInteger(total)||parts.some(v=>v===null||v>100)||Math.abs(parts.reduce((a,b)=>a+b,0)-100)>0.001){o.textContent='Total marks positive whole number ਹੋਣ ਅਤੇ blueprint percentages ਦਾ ਜੋੜ 100% ਹੋਵੇ।';return;}const names=['Knowledge / recall','Understanding','Application','Analysis / evaluation'];o.textContent=names.map((n,i)=>n+': '+(total*parts[i]/100).toFixed(2)+' marks ('+parts[i]+'%)').join('\n')+'\nThis is a planning distribution; review difficulty, syllabus coverage and accessibility before use.';}
+function tqOutcomeCalc(){const outcomes=tqNum('tqOutcomes'),covered=tqNum('tqCovered'),activities=tqNum('tqActivities'),mapped=tqNum('tqMapped'),target=tqNum('tqTarget'),o=document.getElementById('tqOutcomeResult');if([outcomes,covered,activities,mapped,target].some(v=>v===null)||!Number.isInteger(outcomes)||!Number.isInteger(covered)||!Number.isInteger(activities)||!Number.isInteger(mapped)||target>100||covered>outcomes||mapped>activities){o.textContent='Check counts: whole numbers required, covered cannot exceed outcomes and mapped cannot exceed activities.';return;}const coverage=outcomes?covered/outcomes*100:0,map=activities?mapped/activities*100:0;o.textContent='Outcome coverage: '+coverage.toFixed(1)+'% (target '+target+'%): '+(coverage>=target?'Target reached.':'Below target by '+(target-coverage).toFixed(1)+' percentage points.')+'\nActivities mapped: '+map.toFixed(1)+'%. Review any uncovered outcomes and ensure each is assessed with an appropriate method. Coverage counts do not measure mastery.';}
+</script>
+</section>
+
 <section class="card" id="global-university-management-centre"><h2>🎓 Global University & Higher Education Management Centre</h2><p>University planning ਲਈ admissions, fee affordability, attendance, academic progress ਅਤੇ placement readiness ਦੇ calculators। ਅਸਲ eligibility ਅਤੇ policies ਸੰਸਥਾ ਦੇ ਅਧਿਕਾਰਤ ਨਿਯਮਾਂ ਨਾਲ verify ਕਰੋ।</p>
 <h3>Admission & Eligibility Planning</h3><div class="grid">
 <label>University / Institution<input id="uniName" maxlength="100" placeholder="University name"></label>

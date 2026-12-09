@@ -595,3 +595,14 @@ Added configurable, manual planning tools:
 
 These tools do not encode or certify statutory rates, eligibility, wage ceilings, tax treatment, pension rights or official account balances. Users must verify current jurisdiction- and scheme-specific rules. Never enter personal identifiers, bank credentials or sensitive employee records.
 
+## Government Employee Service Rules, Promotions, Increments & Retirement Management Centre
+
+Added manual planning aids:
+- Inclusive calendar service timeline with user-entered exclusion days (not a qualifying-service ruling).
+- Compound-rate pay progression illustration (not an official pay-matrix fixation).
+- Promotion / MACP document-readiness checklist.
+- Service book and pay-fixation record audit checklist.
+- Retirement and settlement readiness tracker.
+
+Eligibility, qualifying service, promotion, MACP, pay fixation, pension and settlement must be verified against current employer-specific rules and competent-authority records. The tools do not process confidential employee records or make official determinations.
+

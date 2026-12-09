@@ -727,3 +727,11 @@ Added a dedicated centre with five manual planning tools:
 - Aggregate civic grievance and public-works follow-up summary.
 
 Includes links to official Indian public-service resources such as eGramSwaraj, Ministry of Panchayati Raj, Jal Jeevan Mission, Swachh Bharat Mission (Gramin), MoHUA and Smart Cities Mission. The centre has no live GIS, utility meter, municipal, tender, grievance, eGramSwaraj or government-record integration. Estimates are planning aids only; they are not engineering certification, water-quality assessment, statutory service-level reporting, land/title determination, procurement approval or official grievance records. Use aggregate non-identifiable data and verify decisions with the competent authority.
+
+
+## Global Defence, Police, Law Enforcement & Public Safety Administration AI Centre
+- Added a local public-safety incident register template with status and administrative review dates.
+- Added aggregate service-performance indicators, staff training coverage/budget estimates, and a rights-based governance checklist.
+- Scope is non-operational administration and community safety. It does not provide tactical deployment, surveillance, individual risk scoring, or automated enforcement decisions.
+- Entries and calculations are browser-local display only; no case-management, police, emergency dispatch, identity, evidence, or government database integration is connected. Do not enter sensitive personal or operational details.
+- Metrics and budgets are user-entered planning estimates, not official service standards, legal certification, or procurement quotes. Real incidents must be handled through the competent local authority and applicable emergency channels.

@@ -407,3 +407,10 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Tools run locally using user-entered figures. No live GPS/maps, carrier booking, customs, ERP, WMS, telematics, proof-of-delivery or marketplace integration is connected.
 - Estimates are not binding freight tariffs or delivery guarantees. Users must verify actual contracts, chargeable weight, permits, safety requirements, customs rules, insurance and applicable regulations.
 
+
+## Global Healthcare, Hospitals & Medical Administration AI Centre
+
+- Adds aggregate bed-occupancy and patient-flow estimates, clinic appointment-capacity planning, a configurable non-clinical staff workload estimator, and medical-supply reorder planning.
+- Uses manually entered, non-identifying operational figures only. No patient records, EMR/HIS, laboratory, pharmacy, medical-device, live bed-board or procurement integration is connected.
+- Not a clinical decision-support tool: it does not diagnose, triage, prescribe or recommend treatment. Staffing ratios are assumptions, not clinical standards; qualified healthcare leadership and applicable privacy, licensing, infection-control, biomedical-waste and safety rules govern real operations.
+

@@ -759,3 +759,11 @@ Includes links to official Indian public-service resources such as eGramSwaraj, 
 - All calculations use manually entered aggregate figures. Campaign attribution, incremental lift, retention causality, taxes, fees and marketplace policies are not independently verified.
 - No live store POS, inventory, marketplace, advertising, payment, refund, CRM, loyalty, courier or customer-account integration is connected. Results are displayed locally and do not execute transactions.
 - Avoid entering customer names, addresses, contact details, payment data or other personal information. Verify consumer-protection, product-safety, GST, privacy, advertising and platform rules using current official guidance.
+
+
+## Global Education, Schools, Universities & Research Management — Enhancements
+- University centre: added an admissions seat / application and faculty-supported capacity planner, plus a scholarship fund allocation scenario with reserve and award estimates.
+- School centre: added an aggregate learning-support capacity planner to estimate weekly support slots and resource gaps without profiling individual learners.
+- Existing university admission/fee/attendance/placement, school classroom/attendance/fee/learning, teaching assessment and online learning/research tools remain in place.
+- All new tools use manually entered planning assumptions. They do not determine admission eligibility, allocate or sanction scholarships, assess individual children, certify learning outcomes, or replace institutional policies.
+- No live SIS, LMS, ERP, admissions portal, examination board, scholarship database, identity system or research-library account is connected. Avoid entering student names, IDs, contact details, grades linked to identifiable learners, or sensitive information.

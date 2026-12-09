@@ -3213,7 +3213,22 @@ function tqOutcomeCalc(){const outcomes=tqNum('tqOutcomes'),covered=tqNum('tqCov
 </div>
 <p><button type="button" onclick="uniAnalyse()">Analyse university plan</button> <button type="button" onclick="uniReset()">Reset</button></p><div id="uniResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ university planning report ਬਣਾਓ।</div>
 <h3>Official higher education resources</h3><ul><li><a href="https://www.ugc.gov.in/" target="_blank" rel="noopener">University Grants Commission (UGC)</a></li><li><a href="https://www.education.gov.in/" target="_blank" rel="noopener">Ministry of Education, India</a></li><li><a href="https://www.aicte-india.org/" target="_blank" rel="noopener">AICTE</a></li><li><a href="https://www.naac.gov.in/" target="_blank" rel="noopener">NAAC</a></li><li><a href="https://www.nirfindia.org/" target="_blank" rel="noopener">NIRF</a></li><li><a href="https://scholarships.gov.in/" target="_blank" rel="noopener">National Scholarship Portal</a></li></ul>
-<p class="sub">ਇਹ planning estimates ਹਨ, admission offer, official merit list, scholarship sanction, attendance eligibility, GPA/CGPA conversion ਜਾਂ placement guarantee ਨਹੀਂ। University prospectus, current regulations ਅਤੇ authorised offices ਤੋਂ ਪੁਸ਼ਟੀ ਕਰੋ।</p></section>
+<p class="sub">ਇਹ planning estimates ਹਨ, admission offer, official merit list, scholarship sanction, attendance eligibility, GPA/CGPA conversion ਜਾਂ placement guarantee ਨਹੀਂ। University prospectus, current regulations ਅਤੇ authorised offices ਤੋਂ ਪੁਸ਼ਟੀ ਕਰੋ।</p>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Advanced: Admissions Capacity &amp; Faculty Workload Planner</h3>
+<label for="uniIntakeSeats">Available intake seats</label><input id="uniIntakeSeats" type="number" min="0" value="240">
+<label for="uniApplications">Applications received</label><input id="uniApplications" type="number" min="0" value="720">
+<label for="uniFaculty">Teaching faculty available</label><input id="uniFaculty" type="number" min="0" value="24">
+<label for="uniStudentsPerFaculty">Planning students per faculty member</label><input id="uniStudentsPerFaculty" type="number" min="1" value="20">
+<button type="button" onclick="uniCapacityCalc()">Calculate capacity</button><div id="uniCapacityResult" class="result" aria-live="polite"></div></div>
+<div class="card"><h3>Advanced: Scholarship Fund Allocation Planner</h3>
+<label for="uniFund">Total scholarship fund (₹)</label><input id="uniFund" type="number" min="0" step="any" value="1200000">
+<label for="uniApplicantsAid">Eligible applicants (planning count)</label><input id="uniApplicantsAid" type="number" min="0" value="80">
+<label for="uniAvgAward">Proposed average award (₹)</label><input id="uniAvgAward" type="number" min="0" step="any" value="15000">
+<label for="uniReserve">Reserve percentage (%)</label><input id="uniReserve" type="number" min="0" max="100" step="any" value="10">
+<button type="button" onclick="uniScholarshipCalc()">Plan scholarship allocation</button><div id="uniScholarshipResult" class="result" aria-live="polite"></div>
+<p class="sub">Planning only; not an eligibility decision or scholarship sanction.</p></div>
+</div></section>
 <section class="card" id="global-school-digital-learning-centre"><h2>🏫 Global School & Digital Learning Management Centre</h2><p>School operations ਲਈ class capacity, attendance, fee planning, exam performance ਅਤੇ homework progress ਦੇ calculators। ਇੱਥੇ ਬੱਚਿਆਂ ਦੇ ਪੂਰੇ ਨਾਂ, ਪਤੇ, contact details ਜਾਂ ਹੋਰ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਨਾ ਭਰੋ।</p>
 <h3>Classroom & Student Planning</h3><div class="grid">
 <label>School / Campus<input id="schCampus" maxlength="100" placeholder="School name"></label>
@@ -3243,7 +3258,14 @@ function tqOutcomeCalc(){const outcomes=tqNum('tqOutcomes'),covered=tqNum('tqCov
 </div>
 <p><button type="button" onclick="schAnalyse()">Generate school report</button> <button type="button" onclick="schReset()">Reset</button></p><div id="schResult" class="result" aria-live="polite">ਅੰਕੜੇ ਭਰ ਕੇ school planning report ਬਣਾਓ।</div>
 <h3>Official education resources</h3><ul><li><a href="https://www.education.gov.in/" target="_blank" rel="noopener">Ministry of Education, India</a></li><li><a href="https://www.cbse.gov.in/" target="_blank" rel="noopener">CBSE</a></li><li><a href="https://ncert.nic.in/" target="_blank" rel="noopener">NCERT</a></li><li><a href="https://samagra.education.gov.in/" target="_blank" rel="noopener">Samagra Shiksha</a></li><li><a href="https://www.unesco.org/en/education" target="_blank" rel="noopener">UNESCO Education</a></li></ul>
-<p class="sub">ਇਹ ਸਿਰਫ਼ school administration ਅਤੇ learning progress planning ਲਈ ਹੈ। ਇਹ official attendance register, report card, board result, fee demand notice, student assessment ਜਾਂ school safety approval ਨਹੀਂ। ਸੰਸਥਾ ਦੇ ਨਿਯਮ ਅਤੇ ਅਧਿਕਾਰਤ records ਹੀ ਅੰਤਿਮ ਹਨ।</p></section>
+<p class="sub">ਇਹ ਸਿਰਫ਼ school administration ਅਤੇ learning progress planning ਲਈ ਹੈ। ਇਹ official attendance register, report card, board result, fee demand notice, student assessment ਜਾਂ school safety approval ਨਹੀਂ। ਸੰਸਥਾ ਦੇ ਨਿਯਮ ਅਤੇ ਅਧਿਕਾਰਤ records ਹੀ ਅੰਤਿਮ ਹਨ।</p>
+<div class="grid" style="margin-top:16px"><div class="card"><h3>Advanced: Aggregate Learning Support Planner</h3>
+<label for="schLearnersReviewed">Learners reviewed (aggregate count)</label><input id="schLearnersReviewed" type="number" min="0" value="120">
+<label for="schBelowTarget">Learners below learning target</label><input id="schBelowTarget" type="number" min="0" value="24">
+<label for="schSupportSlots">Weekly support slots available</label><input id="schSupportSlots" type="number" min="0" value="30">
+<label for="schSlotsPerLearner">Suggested support slots per learner</label><input id="schSlotsPerLearner" type="number" min="1" value="2">
+<button type="button" onclick="schSupportCalc()">Plan learning support</button><div id="schSupportResult" class="result" aria-live="polite"></div>
+<p class="sub">Use aggregate counts only. This tool does not diagnose learning needs or make decisions about individual children.</p></div></div></section>
 <section class="card" id="global-online-learning-library-research-centre"><h2>🌐 Global Online Learning, E-Library & Research Centre</h2><p>Online course planning, reading progress ਅਤੇ research project organization ਲਈ learning workspace। ਕੋਈ account ਜਾਂ student identity data ਨਾ ਭਰੋ।</p>
 <h3>Online Learning Plan</h3><div class="grid">
 <label>Course / Subject<input id="olCourse" maxlength="120" placeholder="e.g. Python basics"></label>
@@ -6148,5 +6170,11 @@ function calculateMockScore(){
  const score=correct*positive-wrong*negative,accuracy=attempt?correct/attempt*100:0,attemptRate=attempt/total*100;
  out.innerHTML='<h4>Mock Test ਨਤੀਜਾ</h4><p>ਕੁੱਲ ਅੰਕ: <strong>'+score.toFixed(2)+'</strong></p><p>Accuracy: <strong>'+accuracy.toFixed(2)+'%</strong></p><p>Attempt Rate: <strong>'+attemptRate.toFixed(2)+'%</strong></p><p>ਛੱਡੇ ਪ੍ਰਸ਼ਨ: <strong>'+(total-attempt)+'</strong></p>';
 }
+</script>
+
+<script>
+function uniCapacityCalc(){const g=id=>Number(document.getElementById(id).value),v=['uniIntakeSeats','uniApplications','uniFaculty','uniStudentsPerFaculty'].map(g),o=document.getElementById('uniCapacityResult');if(v.some(x=>!Number.isFinite(x)||x<0)||v[3]<1){o.textContent='Enter valid non-negative values and a student-to-faculty planning ratio above zero.';return;}const [seats,apps,faculty,ratio]=v,capacity=faculty*ratio;o.textContent='Application-to-seat ratio: '+(seats? (apps/seats).toFixed(2)+' : 1':'Not available (no seats entered)')+' | Indicative seat coverage: '+Math.min(apps,seats)+' applicants | Faculty-supported planning capacity: '+capacity+' learners | Faculty capacity gap vs seats: '+Math.max(0,seats-capacity)+' learners. Actual admissions must follow published rules and approved staffing norms.';}
+function uniScholarshipCalc(){const g=id=>Number(document.getElementById(id).value),v=['uniFund','uniApplicantsAid','uniAvgAward','uniReserve'].map(g),o=document.getElementById('uniScholarshipResult');if(v.some(x=>!Number.isFinite(x)||x<0)||v[3]>100){o.textContent='Enter valid amounts and reserve percentage from 0 to 100.';return;}const [fund,count,award,reserve]=v,available=fund*(1-reserve/100),required=count*award;o.textContent='Available after reserve: '+retailMoney(available)+' | Proposed awards total: '+retailMoney(required)+' | Indicative fund balance: '+retailMoney(available-required)+' | Maximum full awards at proposed amount: '+(award>0?Math.floor(available/award):'Not available (award is zero)')+'. Apply published eligibility, equity, award caps and approval rules before allocation.';}
+function schSupportCalc(){const g=id=>Number(document.getElementById(id).value),v=['schLearnersReviewed','schBelowTarget','schSupportSlots','schSlotsPerLearner'].map(g),o=document.getElementById('schSupportResult');if(v.some(x=>!Number.isFinite(x)||x<0)||v[1]>v[0]||v[3]<1){o.textContent='Check counts: learners below target cannot exceed learners reviewed; slots per learner must be at least one.';return;}const [reviewed,below,slots,per]=v,needed=below*per;o.textContent='Learners below target: '+below+' ('+(reviewed?100*below/reviewed:0).toFixed(1)+'% of reviewed group) | Suggested weekly slots: '+needed+' | Available slots: '+slots+' | Indicative slot gap: '+Math.max(0,needed-slots)+'. Use teacher judgement and accessible, supportive approaches; do not label or rank individual learners.';}
 </script>
 </body></html>

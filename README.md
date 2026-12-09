@@ -767,3 +767,12 @@ Includes links to official Indian public-service resources such as eGramSwaraj, 
 - Existing university admission/fee/attendance/placement, school classroom/attendance/fee/learning, teaching assessment and online learning/research tools remain in place.
 - All new tools use manually entered planning assumptions. They do not determine admission eligibility, allocate or sanction scholarships, assess individual children, certify learning outcomes, or replace institutional policies.
 - No live SIS, LMS, ERP, admissions portal, examination board, scholarship database, identity system or research-library account is connected. Avoid entering student names, IDs, contact details, grades linked to identifiable learners, or sensitive information.
+
+
+## Global Healthcare, Hospitals & Medical Administration Centre — Enhancements
+- Added an aggregate diagnostic service capacity and queue planning estimator.
+- Added a medical equipment availability and preventive-maintenance overview.
+- Added an anonymous patient-experience and complaint-resolution summary dashboard.
+- Existing bed occupancy, clinic capacity, staff coverage and medical-supply reorder planners remain available.
+- These are administrative planning estimates only. They do not triage, diagnose, prescribe, prioritise patients, determine safe staffing, certify equipment, or assess clinical outcomes.
+- No live HIS / EMR, laboratory, pharmacy, diagnostic device, equipment maintenance, appointment or patient-feedback system is connected. Use anonymous aggregate data only; never enter patient identifiers or health records.

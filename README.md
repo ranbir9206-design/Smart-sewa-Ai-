@@ -693,3 +693,15 @@ Expanded the existing Global Banking, Finance, Insurance & Accounting Centre (no
 - Digital banking and payment security readiness checklist, including prompt fraud-reporting reminders.
 
 These are offline, manual planning tools. They do not connect to UPI, NPCI, banks, cards, wallets, payment gateways or merchant accounts; cannot initiate, receive, reverse or trace payments; and do not verify transaction authenticity. Fees, tax treatment and settlement rules must be checked against the provider's current contract and applicable rules. Never enter UPI PIN, OTP, CVV, passwords, full card details or bank credentials. For suspected cyber financial fraud in India, contact the bank / provider immediately and use official cybercrime reporting channels, including 1930.
+
+
+## Global Data Analytics, Business Intelligence, AI Automation & Decision Support Centre
+
+Added:
+- KPI target-versus-actual performance review with configurable higher/lower-is-better direction.
+- Period-over-period trend comparison with absolute and percentage change.
+- Automation opportunity and monthly capacity-value estimator based on user-entered task volume, time saved, labour cost and automation cost.
+- Three-option weighted decision matrix with user-defined criteria weights and scores.
+- Data quality, governance, privacy, responsible-AI and human-review checklist.
+
+All calculations are local, manual, assumption-based planning aids. No database, spreadsheet, ERP, CRM, BI platform, workflow engine or AI model API is connected by these tools. No automated consequential decisions are made. Do not enter personal, employee, health, financial, confidential or identifiable records. Validate source data, assumptions and outputs; maintain accountable human review, especially for high-impact decisions.

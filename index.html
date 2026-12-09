@@ -2559,6 +2559,68 @@ function lawDateCalc(){const date=document.getElementById('lawStart').value,days
 </script>
 </section>
 
+
+<section class="card" id="global-tax-gst-income-compliance-centre" aria-labelledby="taxCentreTitle">
+<h2 id="taxCentreTitle">🧾 Global Taxation, GST, Income Tax & Compliance Centre</h2>
+<p>Tax-planning and reconciliation tools for individuals, businesses and finance teams. India-oriented examples are provided, but users must select and verify the rules applicable to their jurisdiction, tax year, transaction and taxpayer category.</p>
+<div class="fin-grid">
+<div><h3>1. GST Amount & Invoice Split Calculator</h3>
+<label for="taxGstBase">Taxable value (₹)</label><input id="taxGstBase" type="number" min="0" max="1000000000000" step="any">
+<label for="taxGstRate">GST rate (%) — enter verified rate</label><input id="taxGstRate" type="number" min="0" max="100" step="any">
+<label for="taxGstType">Transaction type</label><select id="taxGstType"><option value="intra">Intra-state (CGST + SGST)</option><option value="inter">Inter-state (IGST)</option></select>
+<label for="taxGstInclusive">Price includes GST?</label><select id="taxGstInclusive"><option value="no">No — add GST to taxable value</option><option value="yes">Yes — extract GST from total</option></select>
+<button type="button" onclick="taxGstCalc()">Calculate GST</button><div id="taxGstOut" class="fin-result" role="status" aria-live="polite">Enter transaction values.</div>
+</div>
+<div><h3>2. GST Output–Input Tax Credit Reconciliation</h3>
+<label for="taxGstSales">Output GST liability (₹)</label><input id="taxGstSales" type="number" min="0" max="1000000000000" step="any">
+<label for="taxGstCredit">Eligible input tax credit as verified (₹)</label><input id="taxGstCredit" type="number" min="0" max="1000000000000" step="any">
+<label for="taxGstPaid">GST already paid / adjusted (₹)</label><input id="taxGstPaid" type="number" min="0" max="1000000000000" step="any">
+<button type="button" onclick="taxGstReconcile()">Reconcile entered figures</button><div id="taxGstReconOut" class="fin-result" role="status" aria-live="polite">Enter reconciled ledger totals.</div>
+</div>
+<div><h3>3. TDS Scenario Estimator</h3>
+<label for="taxTdsAmount">Payment amount (₹)</label><input id="taxTdsAmount" type="number" min="0" max="1000000000000" step="any">
+<label for="taxTdsRate">Applicable TDS rate (%) — verify first</label><input id="taxTdsRate" type="number" min="0" max="100" step="any">
+<label for="taxTdsThreshold">Applicable threshold (₹), if any</label><input id="taxTdsThreshold" type="number" min="0" max="1000000000000" step="any" value="0">
+<label for="taxTdsBasis">Threshold handling</label><select id="taxTdsBasis"><option value="full">If threshold crossed, apply rate to full payment</option><option value="excess">If threshold crossed, apply rate only to amount above threshold</option></select>
+<button type="button" onclick="taxTdsCalc()">Estimate TDS</button><div id="taxTdsOut" class="fin-result" role="status" aria-live="polite">Enter payment and verified assumptions.</div>
+<p class="sub">Select the correct section, payee status, PAN status, timing and threshold treatment from current law before using any estimate.</p>
+</div>
+<div><h3>4. Provisional Income Tax Scenario</h3>
+<label for="taxIncome">Estimated taxable income (₹)</label><input id="taxIncome" type="number" min="0" max="1000000000000" step="any">
+<label for="taxEffectiveRate">User-entered effective tax rate (%)</label><input id="taxEffectiveRate" type="number" min="0" max="100" step="any">
+<label for="taxRelief">Estimated credits / tax already paid (₹)</label><input id="taxRelief" type="number" min="0" max="1000000000000" step="any" value="0">
+<button type="button" onclick="taxIncomeCalc()">Estimate provisional tax</button><div id="taxIncomeOut" class="fin-result" role="status" aria-live="polite">Enter taxable income and a verified effective rate.</div>
+<p class="sub">This does not calculate statutory slabs, deductions, rebates, surcharge, cess, special-rate income or regime eligibility.</p>
+</div>
+</div>
+<div class="tool" style="margin-top:14px">
+<h3>📋 Tax Filing & Compliance Readiness Checklist</h3>
+<div id="taxComplianceChecks" class="checklist">
+<label><input type="checkbox"> Correct taxpayer, entity type, jurisdiction and financial / tax year confirmed</label>
+<label><input type="checkbox"> Sales, purchase, credit-note and debit-note records reconciled</label>
+<label><input type="checkbox"> GST returns, books and portal statements compared</label>
+<label><input type="checkbox"> Input tax credit eligibility and supporting invoices reviewed</label>
+<label><input type="checkbox"> TDS sections, rates, thresholds and deposit records verified</label>
+<label><input type="checkbox"> Bank statements, receipts and expense ledgers reconciled</label>
+<label><input type="checkbox"> Tax payments, advance tax and withholding credits checked</label>
+<label><input type="checkbox"> Deductions, exemptions and supporting evidence reviewed</label>
+<label><input type="checkbox"> Applicable due dates and extensions checked on official portal</label>
+<label><input type="checkbox"> Return reviewed by responsible person / qualified tax professional</label>
+</div>
+<button type="button" onclick="taxComplianceReview()">Review filing readiness</button><div id="taxComplianceOut" class="fin-result" role="status" aria-live="polite">Checklist is a preparation aid only.</div>
+</div>
+<div class="tool" style="margin-top:14px">
+<h3>🌐 Official Tax & Compliance Resources</h3>
+<ul>
+<li><a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">GST Portal</a> — GST returns, registration and taxpayer services.</li>
+<li><a href="https://www.incometax.gov.in/" target="_blank" rel="noopener noreferrer">Income Tax e-Filing Portal</a> — returns, tax payments and official guidance.</li>
+<li><a href="https://www.cbic.gov.in/" target="_blank" rel="noopener noreferrer">CBIC</a> — central indirect-tax and customs information.</li>
+<li><a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer">India Code</a> — legislation and statutory texts.</li>
+</ul>
+<p class="sub">Rates, thresholds, forms, return periods, exemptions, deductions, filing dates and rules can change and depend on the facts. These tools do not determine legal tax liability, create or file returns, validate invoices, or connect to tax portals. Confirm current official rules and consult a qualified tax professional. Do not enter PAN, Aadhaar, GSTIN credentials, bank details, passwords or OTPs into this planning interface.</p>
+</div>
+</section>
+
 <section class="card" id="global-banking-finance-insurance-accounting-centre" aria-labelledby="financeCentreTitle">
 <style>
 #global-banking-finance-insurance-accounting-centre .fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
@@ -2635,6 +2697,39 @@ function credDscr(){
 function credChecklistReview(){
  const checks=[...document.querySelectorAll('#credChecklist input[type="checkbox"]')],done=checks.filter(x=>x.checked).length,o=document.getElementById('credChecklistOut');
  o.textContent='Checklist progress: '+done+'/'+checks.length+' items marked. '+(done===checks.length?'All listed preparation items are marked; lender-specific requirements still apply.':'Outstanding items: '+(checks.length-done)+'.')+' A tick does not verify authenticity, eligibility, creditworthiness or approval.';
+}
+
+
+function taxVal(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)&&v>=0?v:null;}
+function taxFmt(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}
+function taxGstCalc(){
+ const base=taxVal('taxGstBase'),rate=taxVal('taxGstRate'),o=document.getElementById('taxGstOut');
+ if(base===null||rate===null||base>1e12||rate>100){o.textContent='Enter valid taxable value and GST rate (0–100%).';return;}
+ const inclusive=document.getElementById('taxGstInclusive').value==='yes',factor=rate/100,taxable=inclusive?base/(1+factor):base,gst=taxable*factor,total=inclusive?base:base+gst,inter=document.getElementById('taxGstType').value==='inter';
+ o.textContent='Taxable value: '+taxFmt(taxable)+'\nGST total: '+taxFmt(gst)+'\n'+(inter?'IGST: '+taxFmt(gst):'CGST: '+taxFmt(gst/2)+'\nSGST: '+taxFmt(gst/2))+'\nInvoice total: '+taxFmt(total)+'\nIllustrative arithmetic only; verify classification, place of supply and applicable rate.';
+}
+function taxGstReconcile(){
+ const v=['taxGstSales','taxGstCredit','taxGstPaid'].map(taxVal),o=document.getElementById('taxGstReconOut');
+ if(v.some(x=>x===null)||v.some(x=>x>1e12)){o.textContent='Enter valid non-negative reconciled amounts.';return;}
+ const [liability,credit,paid]=v,net=liability-credit-paid;
+ o.textContent='Entered output GST: '+taxFmt(liability)+'\nEntered eligible ITC: '+taxFmt(credit)+'\nEntered payments / adjustments: '+taxFmt(paid)+'\nIndicative balance: '+taxFmt(Math.abs(net))+' '+(net>0?'remaining payable':net<0?'excess credit / payment for review':'fully matched')+'.\nDo not treat credits as eligible until portal records, invoices, restrictions and statutory conditions are verified.';
+}
+function taxTdsCalc(){
+ const amount=taxVal('taxTdsAmount'),rate=taxVal('taxTdsRate'),threshold=taxVal('taxTdsThreshold'),o=document.getElementById('taxTdsOut');
+ if([amount,rate,threshold].some(x=>x===null)||[amount,threshold].some(x=>x>1e12)||rate>100){o.textContent='Enter valid amount, threshold and rate (0–100%).';return;}
+ let base=amount>=threshold&&amount>0?(document.getElementById('taxTdsBasis').value==='excess'?Math.max(0,amount-threshold):amount):0;
+ const tds=base*rate/100;
+ o.textContent='Entered payment: '+taxFmt(amount)+'\nAssumed deduction base: '+taxFmt(base)+'\nEstimated TDS: '+taxFmt(tds)+'\nIndicative net payment: '+taxFmt(amount-tds)+'\nThreshold and rate are user-selected assumptions; confirm section-specific legal treatment, timing, PAN status and exceptions.';
+}
+function taxIncomeCalc(){
+ const income=taxVal('taxIncome'),rate=taxVal('taxEffectiveRate'),paid=taxVal('taxRelief'),o=document.getElementById('taxIncomeOut');
+ if([income,rate,paid].some(x=>x===null)||[income,paid].some(x=>x>1e12)||rate>100||paid>1e12){o.textContent='Enter valid income, effective rate and tax credits.';return;}
+ const gross=income*rate/100,net=gross-paid;
+ o.textContent='Taxable income entered: '+taxFmt(income)+'\nProvisional tax at entered effective rate: '+taxFmt(gross)+'\nTax credits / paid entered: '+taxFmt(paid)+'\nIndicative balance: '+taxFmt(Math.abs(net))+' '+(net>0?'potentially payable':net<0?'potential excess credit for reconciliation':'no balance under these assumptions')+'.\nThis is not a statutory slab calculation or tax demand.';
+}
+function taxComplianceReview(){
+ const checks=[...document.querySelectorAll('#taxComplianceChecks input[type="checkbox"]')],done=checks.filter(x=>x.checked).length,o=document.getElementById('taxComplianceOut');
+ o.textContent='Checklist progress: '+done+'/'+checks.length+' items marked. '+(done===checks.length?'All listed preparation items are marked; professional review and portal validation remain necessary.':'Outstanding items: '+(checks.length-done)+'.')+' A tick does not establish statutory compliance.';
 }
 
 function finNum(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)?v:null;}

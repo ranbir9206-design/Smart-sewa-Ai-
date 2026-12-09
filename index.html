@@ -3162,6 +3162,60 @@ function foodSupplyCalc(){
 </script>
 
 
+
+<section id="global-logistics-supply-chain-centre" class="card" aria-labelledby="logisticsCentreTitle">
+<style>
+#global-logistics-supply-chain-centre .log-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+#global-logistics-supply-chain-centre label{display:block;font-weight:600;margin:8px 0}
+#global-logistics-supply-chain-centre input,#global-logistics-supply-chain-centre select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #9aa4b2;border-radius:8px}
+#global-logistics-supply-chain-centre button{margin:8px 6px 8px 0;padding:10px 14px;border-radius:8px;cursor:pointer}
+#global-logistics-supply-chain-centre .log-result{padding:12px;margin-top:10px;border:1px solid #9aa4b2;border-radius:8px;overflow-wrap:anywhere}
+</style>
+<h2 id="logisticsCentreTitle">🚚 Global Logistics, Warehousing, Transportation &amp; Supply Chain AI Centre</h2>
+<p>AI-assisted planning for transport operators, fleet managers, warehouses, distributors, exporters, importers and delivery teams. All estimates use manually entered data; no live GPS, maps, carrier, customs, warehouse-management, ERP or marketplace account is connected.</p>
+<div class="log-grid">
+<div><h3>1. Freight Cost &amp; Shipment Quote</h3>
+<label for="logDistance">Distance (km)</label><input id="logDistance" type="number" min="0" step="any" value="250">
+<label for="logWeight">Chargeable weight (kg)</label><input id="logWeight" type="number" min="0" step="any" value="1000">
+<label for="logRate">Rate per tonne-km (₹)</label><input id="logRate" type="number" min="0" step="any" value="2.5">
+<label for="logHandling">Handling / loading cost (₹)</label><input id="logHandling" type="number" min="0" step="any" value="1500">
+<label for="logOther">Other charges (₹)</label><input id="logOther" type="number" min="0" step="any" value="500">
+<label for="logMargin">Target markup (%)</label><input id="logMargin" type="number" min="0" max="500" step="any" value="15">
+<button type="button" onclick="logFreightCalc()">Estimate freight quote</button><div id="logFreightResult" class="log-result" role="status" aria-live="polite">Enter shipment details.</div></div>
+<div><h3>2. Fleet &amp; Fuel Efficiency</h3>
+<label for="logVehicle">Vehicle / fleet ID</label><input id="logVehicle" type="text" maxlength="60" placeholder="e.g. Truck 01">
+<label for="logKm">Distance travelled (km)</label><input id="logKm" type="number" min="0" step="any" value="600">
+<label for="logFuel">Fuel consumed (litres)</label><input id="logFuel" type="number" min="0" step="any" value="120">
+<label for="logFuelPrice">Fuel price per litre (₹)</label><input id="logFuelPrice" type="number" min="0" step="any" value="95">
+<label for="logLoad">Payload carried (tonnes)</label><input id="logLoad" type="number" min="0" step="any" value="8">
+<button type="button" onclick="logFleetCalc()">Calculate fleet efficiency</button><div id="logFleetResult" class="log-result" role="status" aria-live="polite">Enter vehicle and fuel details.</div></div>
+<div><h3>3. Warehouse Reorder &amp; Stock Cover</h3>
+<label for="logSku">SKU / item name</label><input id="logSku" type="text" maxlength="80" placeholder="Enter stock item">
+<label for="logStock">Available stock (units)</label><input id="logStock" type="number" min="0" step="any" value="350">
+<label for="logDaily">Average daily dispatch (units)</label><input id="logDaily" type="number" min="0" step="any" value="25">
+<label for="logLead">Supplier lead time (days)</label><input id="logLead" type="number" min="0" step="any" value="8">
+<label for="logSafety">Safety stock (units)</label><input id="logSafety" type="number" min="0" step="any" value="50">
+<label for="logOrder">Standard order quantity (units)</label><input id="logOrder" type="number" min="0" step="any" value="500">
+<button type="button" onclick="logWarehouseCalc()">Calculate stock &amp; reorder</button><div id="logWarehouseResult" class="log-result" role="status" aria-live="polite">Enter warehouse stock details.</div></div>
+<div><h3>4. Delivery SLA &amp; Fulfilment</h3>
+<label for="logOrders">Total shipments / orders</label><input id="logOrders" type="number" min="0" step="1" value="500">
+<label for="logOnTime">Delivered on time</label><input id="logOnTime" type="number" min="0" step="1" value="455">
+<label for="logDamaged">Damaged / failed deliveries</label><input id="logDamaged" type="number" min="0" step="1" value="12">
+<label for="logTarget">On-time target (%)</label><input id="logTarget" type="number" min="0" max="100" step="any" value="95">
+<label for="logReturn">Returned shipments</label><input id="logReturn" type="number" min="0" step="1" value="18">
+<button type="button" onclick="logSlaCalc()">Calculate delivery performance</button><div id="logSlaResult" class="log-result" role="status" aria-live="polite">Enter delivery performance figures.</div></div>
+</div>
+<p class="sub">These are indicative planning calculations, not freight tariffs or delivery guarantees. Actual freight billing may use volumetric weight, minimum charges, tolls, fuel surcharges, taxes, insurance, accessorials, route restrictions and contract terms. Check permits, vehicle fitness, driver hours, load limits, dangerous-goods rules, customs/export-import requirements and insurance with competent authorities and providers. No route optimization, live tracking, electronic proof of delivery or automated warehouse control is active.</p>
+<script>
+function logNum(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)&&v>=0?v:null;}
+function logMoney(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}
+function logFreightCalc(){const x=['logDistance','logWeight','logRate','logHandling','logOther','logMargin'].map(logNum),o=document.getElementById('logFreightResult');if(x.some(v=>v===null)||x[5]>500){o.textContent='Valid non-negative values ਭਰੋ; markup 0–500% ਹੋਵੇ।';return;}const [km,kg,rate,handling,other,markup]=x,tonnes=kg/1000,base=km*tonnes*rate+handling+other,quote=base*(1+markup/100);o.textContent='Weight: '+tonnes.toFixed(3)+' tonnes. Indicative base cost: '+logMoney(base)+'. Quote with '+markup.toFixed(1)+'% markup: '+logMoney(quote)+'. Actual chargeable weight and contract charges may differ.';}
+function logFleetCalc(){const km=logNum('logKm'),fuel=logNum('logFuel'),price=logNum('logFuelPrice'),load=logNum('logLoad'),o=document.getElementById('logFleetResult'),name=document.getElementById('logVehicle').value.trim()||'Unspecified vehicle';if([km,fuel,price,load].some(v=>v===null)||km===0||fuel===0){o.textContent='Distance ਅਤੇ fuel consumption zero ਤੋਂ ਵੱਧ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';return;}o.textContent='Vehicle: '+name+'. Fuel efficiency: '+(km/fuel).toFixed(2)+' km/l. Fuel cost: '+logMoney(fuel*price)+'. Fuel cost per km: '+logMoney(fuel*price/km)+'. Payload productivity: '+(load*km).toFixed(2)+' tonne-km. This estimate excludes empty running, idling, maintenance, tyres, tolls and route conditions.';}
+function logWarehouseCalc(){const stock=logNum('logStock'),daily=logNum('logDaily'),lead=logNum('logLead'),safety=logNum('logSafety'),order=logNum('logOrder'),o=document.getElementById('logWarehouseResult'),sku=document.getElementById('logSku').value.trim()||'Unspecified SKU';if([stock,daily,lead,safety,order].some(v=>v===null)){o.textContent='ਸਾਰੇ stock values zero ਜਾਂ positive ਭਰੋ।';return;}const cover=daily>0?stock/daily:null,point=daily*lead+safety,shortfall=Math.max(0,point-stock),orders=order>0?Math.ceil(shortfall/order):null;o.textContent='Item: '+sku+'. Stock cover: '+(cover===null?'No daily dispatch entered':cover.toFixed(1)+' days')+'. Reorder trigger: '+point.toFixed(2)+' units. Replenishment to trigger: '+shortfall.toFixed(2)+' units. Standard order batches needed: '+(orders===null?'Enter a positive order quantity':orders)+'. Does not account for expiry, batch allocation, seasonality, reserved stock or supplier variability.';}
+function logSlaCalc(){const n=logNum('logOrders'),ontime=logNum('logOnTime'),damaged=logNum('logDamaged'),target=logNum('logTarget'),ret=logNum('logReturn'),o=document.getElementById('logSlaResult');if([n,ontime,damaged,target,ret].some(v=>v===null)||!Number.isInteger(n)||!Number.isInteger(ontime)||!Number.isInteger(damaged)||!Number.isInteger(ret)||target>100||ontime>n||damaged>n||ret>n){o.textContent='Check counts: use whole numbers, each count cannot exceed total shipments, target 0–100%.';return;}if(n===0){o.textContent='Total shipments must be greater than zero.';return;}const rate=ontime/n*100,damage=damaged/n*100,returns=ret/n*100;o.textContent='On-time delivery: '+rate.toFixed(2)+'% (target '+target.toFixed(1)+'%): '+(rate>=target?'Target achieved.':'Below target by '+(target-rate).toFixed(2)+' percentage points.')+' Damage/failure rate: '+damage.toFixed(2)+'%. Return rate: '+returns.toFixed(2)+'%. Check whether damaged, failed and returned categories overlap before combining them.';}
+</script>
+</section>
+
 <section id="global-manufacturing-industrial-centre" class="card" aria-labelledby="mfgCentreTitle">
 <style>
 #global-manufacturing-industrial-centre .mfg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}

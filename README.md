@@ -682,3 +682,14 @@ Added a planning centre with:
 - Official India discovery and programme portals: myScheme, National Portal of India, National Scholarship Portal, DBT Bharat, PM-KISAN and Ministry of MSME.
 
 The tools do not confirm eligibility, sanction, selection, benefit entitlement or disbursement, and do not submit applications or connect to government databases. Scheme conditions, application windows, caps, documents and availability must be verified against the latest official notification and responsible department. Never enter passwords, OTPs, Aadhaar/PAN numbers or bank credentials into the planning interface.
+
+
+## Banking, Digital Payments, UPI, FinTech & Financial Services Enhancements
+
+Expanded the existing Global Banking, Finance, Insurance & Accounting Centre (no duplicate centre) with:
+- Merchant settlement reconciliation using gross collections, refunds, user-entered merchant fee / tax rates, chargebacks, reserves and actual bank credit.
+- UPI / QR aggregate transaction-count and amount reconciliation.
+- Payment-channel cost comparison using provider-contract fee assumptions.
+- Digital banking and payment security readiness checklist, including prompt fraud-reporting reminders.
+
+These are offline, manual planning tools. They do not connect to UPI, NPCI, banks, cards, wallets, payment gateways or merchant accounts; cannot initiate, receive, reverse or trace payments; and do not verify transaction authenticity. Fees, tax treatment and settlement rules must be checked against the provider's current contract and applicable rules. Never enter UPI PIN, OTP, CVV, passwords, full card details or bank credentials. For suspected cyber financial fraud in India, contact the bank / provider immediately and use official cybercrime reporting channels, including 1930.

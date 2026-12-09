@@ -2834,6 +2834,46 @@ function tqOutcomeCalc(){const outcomes=tqNum('tqOutcomes'),covered=tqNum('tqCov
 <li><a href="https://www.icao.int/" target="_blank" rel="noopener noreferrer">International Civil Aviation Organization</a></li>
 </ul>
 <p class="sub">Estimates use manually entered values. No live GPS, traffic, fuel prices, toll rates, vehicle registration, charging-network, airline schedule, flight tracking or maintenance-system integration is connected. Aviation figures are commercial capacity estimates only—not flight planning, airworthiness, crew duty, dispatch or operational safety guidance. Follow applicable transport laws and certified professional advice.</p></section>
+<section class="card" id="global-mining-minerals-metals-natural-resources-centre">
+<h2>⛏️ Global Mining, Minerals, Metals & Natural Resources AI Centre</h2>
+<p>Mining, mineral processing, metals operations, material inventory, energy and water-cost scenarios ਲਈ administrative planning tools. ਇਹ tools certified mine design, geotechnical engineering ਜਾਂ operational safety systems ਨਹੀਂ ਹਨ।</p>
+<h3>1. Mineral Production & Recovery Estimator</h3><div class="grid">
+<label>Ore processed (tonnes)<input id="mineOreTonnes" type="number" min="0" max="1000000000" step="0.1" value="1000"></label>
+<label>Head grade (%)<input id="mineHeadGrade" type="number" min="0" max="100" step="0.001" value="2"></label>
+<label>Processing recovery (%)<input id="mineRecovery" type="number" min="0" max="100" step="0.1" value="85"></label>
+<label>Saleable product price (₹/tonne)<input id="mineProductPrice" type="number" min="0" max="1000000000" step="0.01" value="5000"></label>
+<label>Processing cost (₹/ore tonne)<input id="mineProcessingCost" type="number" min="0" max="100000000" step="0.01" value="900"></label>
+<label>Other operating cost (₹)<input id="mineOtherCost" type="number" min="0" max="1000000000000" value="150000"></label>
+</div>
+<h3>2. Mineral Stockpile & Dispatch Planner</h3><div class="grid">
+<label>Opening stock (tonnes)<input id="mineOpeningStock" type="number" min="0" max="1000000000" step="0.1" value="500"></label>
+<label>Production received (tonnes)<input id="mineReceived" type="number" min="0" max="1000000000" step="0.1" value="250"></label>
+<label>Dispatch quantity (tonnes)<input id="mineDispatch" type="number" min="0" max="1000000000" step="0.1" value="300"></label>
+<label>Target closing stock (tonnes)<input id="mineTargetStock" type="number" min="0" max="1000000000" step="0.1" value="400"></label>
+</div>
+<h3>3. Mine / Processing Site Energy & Water Cost Planner</h3><div class="grid">
+<label>Electricity use (kWh/day)<input id="mineKwhDay" type="number" min="0" max="1000000000" step="0.1" value="12000"></label>
+<label>Electricity tariff (₹/kWh)<input id="minePowerTariff" type="number" min="0" max="100000" step="0.01" value="8"></label>
+<label>Water use (m³/day)<input id="mineWaterDay" type="number" min="0" max="100000000" step="0.1" value="300"></label>
+<label>Water cost (₹/m³)<input id="mineWaterRate" type="number" min="0" max="10000000" step="0.01" value="35"></label>
+<label>Operating days per month<input id="mineDays" type="number" min="0" max="31" value="26"></label>
+</div>
+<h3>4. Site Rehabilitation Budget Planner</h3><div class="grid">
+<label>Area to rehabilitate (hectares)<input id="mineRehabArea" type="number" min="0" max="10000000" step="0.1" value="12"></label>
+<label>Estimated rehabilitation rate (₹/hectare)<input id="mineRehabRate" type="number" min="0" max="100000000" value="250000"></label>
+<label>Contingency (%)<input id="mineRehabBuffer" type="number" min="0" max="100" step="0.1" value="15"></label>
+</div>
+<p><button type="button" onclick="mineProductionAnalyse()">Calculate production & recovery</button> <button type="button" onclick="mineStockAnalyse()">Calculate stockpile</button> <button type="button" onclick="mineUtilitiesAnalyse()">Calculate energy & water costs</button> <button type="button" onclick="mineRehabAnalyse()">Calculate rehabilitation budget</button></p>
+<div id="mineProductionResult" class="result" role="status" aria-live="polite"></div><div id="mineStockResult" class="result" role="status" aria-live="polite"></div><div id="mineUtilitiesResult" class="result" role="status" aria-live="polite"></div><div id="mineRehabResult" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Safety and compliance: never use these estimates for mine design, blasting, ground control, ventilation, slope stability, tailings dams, water discharge, worker exposure or emergency decisions. Obtain competent engineering and environmental review; verify leases, permits, mineral rights, royalties, labour and environmental approvals with relevant authorities.</p>
+<h3>Official resources</h3><ul>
+<li><a href="https://mines.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Mines, Government of India</a></li>
+<li><a href="https://ibm.gov.in/" target="_blank" rel="noopener noreferrer">Indian Bureau of Mines</a></li>
+<li><a href="https://dgms.gov.in/" target="_blank" rel="noopener noreferrer">Directorate General of Mines Safety</a></li>
+<li><a href="https://moef.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Environment, Forest and Climate Change</a></li>
+<li><a href="https://bis.gov.in/" target="_blank" rel="noopener noreferrer">Bureau of Indian Standards</a></li>
+</ul>
+</section>
 <section class="card" id="global-tourism-travel-hotels-hospitality-management-centre"><h2>🌍 Global Tourism, Travel, Hotels & Hospitality Management Centre</h2><p>Trip budget, hotel occupancy, tour package profitability ਅਤੇ hospitality planning ਲਈ manual tools. Live flight/hotel availability, booking, visa decision ਜਾਂ travel-safety feed ਨਾਲ ਕੋਈ connection ਨਹੀਂ।</p>
 <h3>1. Travel Budget & Trip Planner</h3><div class="grid">
 <label>Trip / destination name<input id="thTrip" maxlength="120" placeholder="e.g. Himachal family trip"></label>
@@ -3578,6 +3618,30 @@ function autoEvCompare(){
  if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<Number($(ids[i]).min)||x>Number($(ids[i]).max))||v[1]<=0||v[3]<=0){out.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਭਰੋ; EV consumption ਅਤੇ ICE fuel efficiency zero ਤੋਂ ਵੱਧ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';out.style.display='block';return;}
  const [km,use,tariff,eff,fuel,evMaint,iceMaint,count]=v,evPer=km*use/100*tariff+evMaint,icePer=km/eff*fuel+iceMaint,delta=(icePer-evPer)*count;
  out.textContent=['EV & ICE MONTHLY RUNNING-COST SCENARIO','EV energy + maintenance per vehicle: ₹'+evPer.toLocaleString('en-IN',{maximumFractionDigits:0}),'ICE fuel + maintenance per vehicle: ₹'+icePer.toLocaleString('en-IN',{maximumFractionDigits:0}),'Estimated fleet monthly difference (ICE minus EV): ₹'+delta.toLocaleString('en-IN',{maximumFractionDigits:0}),'Positive difference indicates lower entered EV running cost. Excludes purchase price, financing, charging infrastructure, battery replacement, taxes, resale and downtime; not a purchase recommendation.'];out.style.display='block';
+}
+function mineProductionAnalyse(){
+ const $=id=>document.getElementById(id),ids=['mineOreTonnes','mineHeadGrade','mineRecovery','mineProductPrice','mineProcessingCost','mineOtherCost'],v=ids.map(id=>Number($(id).value)),out=$('mineProductionResult');
+ if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<Number($(ids[i]).min)||x>Number($(ids[i]).max))){out.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}
+ const [ore,grade,recovery,price,processing,other]=v,contained=ore*grade/100,recovered=contained*recovery/100,revenue=recovered*price,cost=ore*processing+other;
+ out.textContent=['MINERAL PRODUCTION SCENARIO','Ore processed: '+ore.toLocaleString('en-IN')+' tonnes','Contained mineral (grade-based estimate): '+contained.toFixed(2)+' tonnes','Recovered product estimate: '+recovered.toFixed(2)+' tonnes','Indicative gross product value: ₹'+revenue.toLocaleString('en-IN',{maximumFractionDigits:0}),'Entered processing + other costs: ₹'+cost.toLocaleString('en-IN',{maximumFractionDigits:0}),'Indicative difference before omitted costs/taxes/royalties: ₹'+(revenue-cost).toLocaleString('en-IN',{maximumFractionDigits:0}),'Assumes recovered tonnes can be priced at the entered unit price; verify concentrate/product quality, payability and commercial terms.'].join('\n');out.style.display='block';
+}
+function mineStockAnalyse(){
+ const $=id=>document.getElementById(id),ids=['mineOpeningStock','mineReceived','mineDispatch','mineTargetStock'],v=ids.map(id=>Number($(id).value)),out=$('mineStockResult');
+ if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<0||x>1e9)){out.textContent='ਸਾਰੇ stock ਅੰਕ zero ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਅਤੇ ਮਨਜ਼ੂਰ ਸੀਮਾ ਵਿੱਚ ਭਰੋ।';out.style.display='block';return;}
+ const [opening,received,dispatch,target]=v,available=opening+received,closing=available-dispatch,variance=closing-target;
+ out.textContent=['MINERAL STOCKPILE & DISPATCH','Available stock: '+available.toLocaleString('en-IN')+' tonnes','Estimated closing stock: '+closing.toLocaleString('en-IN')+' tonnes','Target closing stock: '+target.toLocaleString('en-IN')+' tonnes','Difference from target: '+variance.toLocaleString('en-IN')+' tonnes','Dispatch exceeds available stock: '+(closing<0?'Yes — correct the dispatch plan':'No')].join('\n');out.style.display='block';
+}
+function mineUtilitiesAnalyse(){
+ const $=id=>document.getElementById(id),ids=['mineKwhDay','minePowerTariff','mineWaterDay','mineWaterRate','mineDays'],v=ids.map(id=>Number($(id).value)),out=$('mineUtilitiesResult');
+ if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<Number($(ids[i]).min)||x>Number($(ids[i]).max))){out.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}
+ const [kwh,power,water,waterRate,days]=v,energy=kwh*power*days,waterCost=water*waterRate*days;
+ out.textContent=['SITE ENERGY & WATER COST SCENARIO','Monthly electricity use: '+(kwh*days).toLocaleString('en-IN')+' kWh','Monthly electricity cost: ₹'+energy.toLocaleString('en-IN',{maximumFractionDigits:0}),'Monthly water use: '+(water*days).toLocaleString('en-IN')+' m³','Monthly water cost: ₹'+waterCost.toLocaleString('en-IN',{maximumFractionDigits:0}),'Combined entered utility cost: ₹'+(energy+waterCost).toLocaleString('en-IN',{maximumFractionDigits:0}),'Excludes demand charges, taxes, treatment, pumping, discharge fees and fixed charges.'].join('\n');out.style.display='block';
+}
+function mineRehabAnalyse(){
+ const $=id=>document.getElementById(id),ids=['mineRehabArea','mineRehabRate','mineRehabBuffer'],v=ids.map(id=>Number($(id).value)),out=$('mineRehabResult');
+ if(v.some((x,i)=>$(ids[i]).value===''||!Number.isFinite(x)||x<Number($(ids[i]).min)||x>Number($(ids[i]).max))){out.textContent='ਸਾਰੇ ਅੰਕ ਸਹੀ ਸੀਮਾਵਾਂ ਅੰਦਰ ਭਰੋ।';out.style.display='block';return;}
+ const [area,rate,buffer]=v,base=area*rate,total=base*(1+buffer/100);
+ out.textContent=['SITE REHABILITATION BUDGET SCENARIO','Area: '+area.toLocaleString('en-IN')+' hectares','Base estimate: ₹'+base.toLocaleString('en-IN',{maximumFractionDigits:0}),'Contingency: ₹'+(total-base).toLocaleString('en-IN',{maximumFractionDigits:0}),'Indicative total: ₹'+total.toLocaleString('en-IN',{maximumFractionDigits:0}),'Planning allowance only; does not define statutory closure obligations, remediation scope or environmental clearance conditions.'].join('\n');out.style.display='block';
 }
 function tmAnalyse(){
  const $=id=>document.getElementById(id),n=id=>Number($(id).value),out=$('tmResult');

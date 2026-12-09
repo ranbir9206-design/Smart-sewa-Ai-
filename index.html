@@ -2604,6 +2604,39 @@ function riskMoney(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigi
 function riskClaimsCalc(){const exposure=riskNum('riskExposure'),claims=riskNum('riskClaims'),severity=riskNum('riskSeverity'),expense=riskNum('riskExpense'),o=document.getElementById('riskClaimsResult');if([exposure,claims,severity,expense].some(v=>v===null)||exposure<=0){o.textContent='Exposure must be positive; remaining values must be within their displayed limits.';return;}const frequency=claims/exposure*100,loss=claims*severity,expected=loss+expense;o.textContent='Aggregate scenario only\\nClaim frequency: '+frequency.toFixed(2)+' claims per 100 exposure units\\nExpected claims cost: '+riskMoney(loss)+'\\nClaims plus entered expenses: '+riskMoney(expected)+'\\nAverage claims cost per exposure unit: '+riskMoney(expected/exposure)+'\\nNot a pricing or underwriting recommendation.';}
 function riskRatioCalc(){const premium=riskNum('riskPremium'),claims=riskNum('riskIncurred'),expense=riskNum('riskUnderwritingExpense'),o=document.getElementById('riskRatioResult');if([premium,claims,expense].some(v=>v===null)||premium<=0){o.textContent='Earned premium must be positive; claims and expenses must be valid non-negative amounts.';return;}const loss=claims/premium*100,expenseRatio=expense/premium*100,combined=loss+expenseRatio;o.textContent='Loss ratio: '+loss.toFixed(2)+'%\\nExpense ratio: '+expenseRatio.toFixed(2)+'%\\nSimplified combined ratio: '+combined.toFixed(2)+'%\\nA ratio above 100% indicates claims plus entered expenses exceed earned premium in this simplified scenario. Check accounting definitions, reinsurance and business mix before interpretation.';}
 function riskReserveCalc(){const opening=riskNum('riskOpenReserve'),incurred=riskNum('riskNewClaims'),paid=riskNum('riskPaid'),adjustment=riskNum('riskAdjustment'),o=document.getElementById('riskReserveResult');if([opening,incurred,paid,adjustment].some(v=>v===null)){o.textContent='Reserve values must be valid numbers within displayed limits.';return;}const closing=opening+incurred-paid+adjustment;o.textContent='Illustrative closing reserve: '+riskMoney(closing)+'\\nCalculation: opening reserve + new incurred estimate − claims paid + manual adjustment.\\n'+(closing<0?'Warning: negative result; review inputs and accounting treatment.':'Result is a mechanical scenario, not an actuarial reserve opinion or statutory provision.');}
+
+function credNum(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)&&v>=0?v:null;}
+function credRupees(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}
+function credAffordability(){
+ const ids=['credIncome','credLiving','credExisting','credNew'],v=ids.map(credNum),o=document.getElementById('credAffordOut');
+ if(v.some(x=>x===null)||v.some(x=>x>1e12)||v[0]<=0){o.textContent='Take-home income must be positive; all other amounts must be valid non-negative values.';return;}
+ const [income,living,existing,proposed]=v,available=income-living-existing-proposed,allDebt=existing+proposed,ratio=allDebt/income*100;
+ o.textContent='Monthly balance after entered commitments: '+credRupees(available)+'\nTotal monthly debt repayments: '+credRupees(allDebt)+'\nDebt repayments / take-home income: '+ratio.toFixed(1)+'%\n'+(available<0?'Warning: entered commitments exceed take-home income.':'Positive balance under the entered assumptions; keep an emergency buffer and allow for irregular costs.')+'\nThis is not a lender affordability test or approval threshold.';
+}
+function credOffer(prefix){
+ const ids=[prefix+'Principal',prefix+'Rate',prefix+'Years',prefix+'Fee'],v=ids.map(credNum);
+ if(v.some(x=>x===null)||v[0]<=0||v[1]>100||v[2]<=0||v[2]>50||v[3]>1e9)return null;
+ const [p,rate,years,fee]=v,n=Math.max(1,Math.round(years*12)),r=rate/1200,emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ return {emi,total:emi*n+fee,interest:emi*n-p,fee,n};
+}
+function credCompareLoans(){
+ const a=credOffer('credA'),b=credOffer('credB'),o=document.getElementById('credCompareOut');
+ if(!a||!b){o.textContent='Both offers require positive loan amounts and terms, rates from 0–100%, and valid fees.';return;}
+ o.textContent='Offer A — EMI: '+credRupees(a.emi)+', estimated total incl. entered fees: '+credRupees(a.total)+', interest: '+credRupees(a.interest)+'.\nOffer B — EMI: '+credRupees(b.emi)+', estimated total incl. entered fees: '+credRupees(b.total)+', interest: '+credRupees(b.interest)+'.\nDifference in estimated total: '+credRupees(Math.abs(a.total-b.total))+'. '+(a.total<b.total?'Offer A is lower under these entered assumptions.':b.total<a.total?'Offer B is lower under these entered assumptions.':'Both are equal under these entered assumptions.')+'\nCompare the same loan amount and period; check APR, insurance, taxes, rate resets, fees and all contract terms before deciding.';
+}
+function credDscr(){
+ const v=['credOperatingCash','credCurrentDebt','credProposedDebt'].map(credNum),o=document.getElementById('credDscrOut');
+ if(v.some(x=>x===null)||v.some(x=>x>1e12)){o.textContent='Enter valid non-negative amounts.';return;}
+ const [cash,current,proposed]=v,total=current+proposed;
+ if(total===0){o.textContent='Total monthly debt service is zero; DSCR is not defined for this scenario.';return;}
+ const ratio=cash/total;
+ o.textContent='Indicative monthly DSCR: '+ratio.toFixed(2)+'x\nCash available for debt service: '+credRupees(cash)+'\nTotal existing + proposed debt service: '+credRupees(total)+'\n'+(ratio<1?'Entered cash available is below scheduled debt service.':ratio<1.25?'Coverage is positive but may provide limited buffer.':'Coverage exceeds 1.25x under entered assumptions; lender criteria vary.')+'\nUse consistent cash-flow definitions and periods. This is not a bank covenant or credit decision.';
+}
+function credChecklistReview(){
+ const checks=[...document.querySelectorAll('#credChecklist input[type="checkbox"]')],done=checks.filter(x=>x.checked).length,o=document.getElementById('credChecklistOut');
+ o.textContent='Checklist progress: '+done+'/'+checks.length+' items marked. '+(done===checks.length?'All listed preparation items are marked; lender-specific requirements still apply.':'Outstanding items: '+(checks.length-done)+'.')+' A tick does not verify authenticity, eligibility, creditworthiness or approval.';
+}
+
 function finNum(id){const e=document.getElementById(id),v=Number(e.value);return e.value.trim()!==''&&Number.isFinite(v)?v:null;}
 function finMoney(v){return '₹'+v.toLocaleString('en-IN',{maximumFractionDigits:2});}
 function finEmiCalc(){const p=finNum('finPrincipal'),annual=finNum('finRate'),years=finNum('finYears'),fees=finNum('finFees'),o=document.getElementById('finEmiResult');if([p,annual,years,fees].some(v=>v===null)||p<=0||annual<0||annual>100||years<=0||years>50||fees<0){o.textContent='Principal positive, term 0–50 years, rate 0–100% ਅਤੇ fees zero ਜਾਂ positive ਹੋਣ।';return;}const n=Math.round(years*12),r=annual/1200,emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1),total=emi*n;o.textContent='Estimated monthly EMI: '+finMoney(emi)+'. Total scheduled instalments: '+finMoney(total)+'. Estimated interest: '+finMoney(total-p)+'. Principal plus entered one-time fees: '+finMoney(p+fees)+'. Illustrative total outflow: '+finMoney(total+fees)+'. Actual lender schedule and APR may differ.';}
@@ -2630,6 +2663,53 @@ function finCoverCalc(){const need=finNum('finNeed'),existing=finNum('finExistin
 <label for="riskAdjustment">Manual reserve adjustment (+/- ₹)</label><input id="riskAdjustment" type="number" min="-1000000000000" max="1000000000000" value="250000"></div></div>
 <button type="button" onclick="riskReserveCalc()">Project closing reserve</button><div id="riskReserveResult" class="fin-result" role="status" aria-live="polite">Enter aggregate reserve assumptions.</div>
 <p class="sub">Actuarial and insurance-risk tools are simplified scenario calculators only. They do not estimate claim probability from validated experience data, set premium rates, determine solvency capital, establish statutory technical provisions, value reinsurance, or approve reserves. Results omit development triangles, discounting, inflation, exposure mix, policy terms, expenses allocation, uncertainty and jurisdiction-specific rules. Use qualified actuaries and follow current IRDAI / applicable regulator requirements. Use only aggregated, non-identifiable data.</p>
+
+<h3>8. Loan Affordability & Monthly Budget Check</h3>
+<div class="fin-grid"><div>
+<label for="credIncome">Monthly take-home income (₹)</label><input id="credIncome" type="number" min="0" max="1000000000" step="any">
+<label for="credLiving">Essential monthly household / business commitments (₹)</label><input id="credLiving" type="number" min="0" max="1000000000" step="any">
+<label for="credExisting">Existing monthly loan repayments (₹)</label><input id="credExisting" type="number" min="0" max="1000000000" step="any">
+<label for="credNew">Proposed new monthly EMI (₹)</label><input id="credNew" type="number" min="0" max="1000000000" step="any">
+</div></div>
+<button type="button" onclick="credAffordability()">Check Budget Impact</button><div id="credAffordOut" class="fin-result" role="status" aria-live="polite">Enter monthly cash-flow figures.</div>
+<h3>9. Compare Two Loan Offers</h3>
+<div class="fin-grid">
+<div><h4>Offer A</h4>
+<label for="credAPrincipal">Loan amount (₹)</label><input id="credAPrincipal" type="number" min="1" max="100000000000" step="any">
+<label for="credARate">Annual interest rate (%)</label><input id="credARate" type="number" min="0" max="100" step="any">
+<label for="credAYears">Term (years)</label><input id="credAYears" type="number" min="0.1" max="50" step="any">
+<label for="credAFee">Total upfront fees / compulsory charges (₹)</label><input id="credAFee" type="number" min="0" max="1000000000" step="any">
+</div>
+<div><h4>Offer B</h4>
+<label for="credBPrincipal">Loan amount (₹)</label><input id="credBPrincipal" type="number" min="1" max="100000000000" step="any">
+<label for="credBRate">Annual interest rate (%)</label><input id="credBRate" type="number" min="0" max="100" step="any">
+<label for="credBYears">Term (years)</label><input id="credBYears" type="number" min="0.1" max="50" step="any">
+<label for="credBFee">Total upfront fees / compulsory charges (₹)</label><input id="credBFee" type="number" min="0" max="1000000000" step="any">
+</div></div>
+<button type="button" onclick="credCompareLoans()">Compare Total Repayment</button><div id="credCompareOut" class="fin-result" role="status" aria-live="polite">Enter comparable loan offers.</div>
+<h3>10. Business Loan Debt-Service Coverage Scenario</h3>
+<div class="fin-grid"><div>
+<label for="credOperatingCash">Monthly cash available for debt service (₹)</label><input id="credOperatingCash" type="number" min="0" max="100000000000" step="any">
+<label for="credCurrentDebt">Existing monthly principal + interest payments (₹)</label><input id="credCurrentDebt" type="number" min="0" max="100000000000" step="any">
+<label for="credProposedDebt">Proposed new monthly principal + interest (₹)</label><input id="credProposedDebt" type="number" min="0" max="100000000000" step="any">
+</div></div>
+<button type="button" onclick="credDscr()">Calculate Indicative DSCR</button><div id="credDscrOut" class="fin-result" role="status" aria-live="polite">Enter operating cash and debt-service assumptions.</div>
+<h3>11. Credit & Financial Assistance Application Checklist</h3>
+<div id="credChecklist" class="checklist">
+<label><input type="checkbox"> Applicant identity and business constitution documents checked securely</label>
+<label><input type="checkbox"> PAN / applicable tax registration and address proof verified</label>
+<label><input type="checkbox"> Bank statements and existing liabilities reconciled</label>
+<label><input type="checkbox"> Income proof / audited financial statements available</label>
+<label><input type="checkbox"> Credit report obtained directly from an authorised bureau, if relevant</label>
+<label><input type="checkbox"> Purpose, amount, quotations and use-of-funds documented</label>
+<label><input type="checkbox"> Interest rate, APR, fees, insurance and penalties reviewed</label>
+<label><input type="checkbox"> Floating-rate reset, prepayment and foreclosure terms checked</label>
+<label><input type="checkbox"> Collateral, guarantor and guarantee scheme terms clarified</label>
+<label><input type="checkbox"> Lender / scheme verified through official regulator or government portal</label>
+<label><input type="checkbox"> Repayment schedule stress-tested for income or sales disruption</label>
+</div>
+<button type="button" onclick="credChecklistReview()">Review Application Preparation</button><div id="credChecklistOut" class="fin-result" role="status" aria-live="polite">Checklist is not a credit score or approval.</div>
+<p class="sub">These additions are planning aids, not credit scoring, lending decisions, loan offers, eligibility rulings or financial advice. Actual APR and total cost can include compounding conventions, insurance, taxes, variable-rate resets, late fees and lender-specific terms not modelled here. Never pay an agent for guaranteed approval or share OTPs, PINs, passwords or full card/bank credentials. Use regulated lenders and verify current government assistance terms from official sources.</p>
 </section>
 
 <section class="card" id="global-teaching-assessment-quality-centre" aria-labelledby="teachingQualityTitle">

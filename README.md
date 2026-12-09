@@ -475,3 +475,12 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Waste circularity planner checks entered organic/recyclable/residual streams, current recovery and target diversion gap.
 - Renewable energy savings scenario estimates simple bill offset, net annual savings and simple payback from user-entered assumptions. It is not an engineering design or investment recommendation.
 - All are indicative calculators, not verified environmental inventories, potable-water assessments, legal waste classification, carbon-credit validation or live sensor/utility integrations.
+
+## Science, Research, Innovation & Space Technology Toolkit
+
+Added to the existing Global Innovation Lab:
+- Experimental design draft calculator estimates replicate counts and a simple cost envelope; it does not calculate statistical power, determine sample size or replace ethics/safety review.
+- R&D budget planner estimates team labour, equipment, testing and contingency from user-entered figures.
+- Technology Readiness Level review note records a user-selected TRL, evidence reference and reviewer; it does not certify readiness.
+- Educational space payload mass and energy budget calculator performs simplified arithmetic only. It is not launch, orbital, thermal, radiation, flight or mission-safety engineering.
+- No live telescope, satellite, lab, patent, grant or research database integrations are connected by these tools.

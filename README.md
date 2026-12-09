@@ -392,3 +392,11 @@ The interface offers Punjabi, Hindi and English selection. The chosen language i
 - Official navigation to FSSAI, MoFPI, AGMARKNET, APEDA, NIFTEM and National Centre for Cold-chain Development.
 - Manual estimates only: no live POS, restaurant booking, food-delivery marketplace, payment gateway, supplier, cold-chain sensor, traceability, stock database or live market-price integration.
 - Verify current FSSAI licensing, hygiene, allergen, labelling, weights-and-measures, labour, fire and local permission requirements with official authorities. Do not enter customer personal/payment data or confidential supplier information.
+
+
+## Global Manufacturing & Industrial Management Centre
+
+- Adds a production capacity and target-coverage planner, unit-cost/contribution/break-even estimator, Overall Equipment Effectiveness (OEE) calculator, and maintenance-interval/spare-parts planning aid.
+- Calculations run locally from user-entered assumptions; no ERP, PLC, SCADA, machine telemetry, robotics, supplier, predictive-maintenance or live factory integration is connected.
+- Safety-critical work must follow OEM instructions, competent engineering review, site risk assessments and applicable occupational, environmental and machine-safety requirements. The tools do not replace industrial controls or safety procedures.
+

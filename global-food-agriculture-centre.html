@@ -74,6 +74,27 @@ footer{text-align:center;padding:24px;color:var(--muted)}
 <button type="button" onclick="askFoodAI()">Ask AI Assistant</button><div id="aiOut" class="result" role="status" aria-live="polite"></div>
 </section>
 <p class="notice">Privacy: inputs are processed in this page and are not saved by this module. The AI question is sent to the configured SMART SEVA AI backend. Do not enter customer identities, bank credentials, health records, employee records or confidential business information.</p>
+
+<section class="tool" id="water-calendar-planner">
+<h2>💧 Irrigation Water & Crop Calendar Planner</h2>
+<p class="muted">ਆਪਣੇ ਖੇਤ ਦੇ ਖੇਤਰ ਅਤੇ ਯੋਜਨਾਬੱਧ ਪਾਣੀ ਦੀ ਗਹਿਰਾਈ ਅਨੁਸਾਰ ਲਗਭਗ ਪਾਣੀ ਦੀ ਮਾਤਰਾ ਅਤੇ ਫਸਲ ਦੀ ਮਿਤੀ-ਯੋਜਨਾ ਬਣਾਓ। ਇਹ ਸਿੰਚਾਈ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ; ਸਥਾਨਕ ਮਿੱਟੀ, ਮੌਸਮ ਅਤੇ ਖੇਤੀ ਮਾਹਿਰ ਦੀ ਸਲਾਹ ਲਾਜ਼ਮੀ ਹੈ।</p>
+<div class="grid">
+<div><h3>💦 ਪਾਣੀ ਦੀ ਮਾਤਰਾ</h3>
+<label for="irrArea">ਖੇਤ ਦਾ ਖੇਤਰ (ਏਕੜ)</label><input id="irrArea" type="number" min="0.01" max="100000" step="0.01" value="1">
+<label for="irrDepth">ਇੱਕ ਵਾਰ ਪਾਣੀ ਦੀ ਗਹਿਰਾਈ (mm)</label><input id="irrDepth" type="number" min="0" max="500" step="1" value="25">
+<label for="irrEvents">ਹਫ਼ਤੇ ਵਿੱਚ ਸਿੰਚਾਈ ਦੀ ਗਿਣਤੀ</label><input id="irrEvents" type="number" min="0" max="14" step="1" value="1">
+<button type="button" onclick="calculateIrrigation()">ਪਾਣੀ ਦਾ ਅੰਦਾਜ਼ਾ ਕੱਢੋ</button>
+<div id="irrResult" class="result" role="status" aria-live="polite"></div>
+</div>
+<div><h3>🗓️ ਫਸਲ ਦੀ ਮਿਤੀ-ਯੋਜਨਾ</h3>
+<label for="cropName">ਫਸਲ ਦਾ ਨਾਮ</label><input id="cropName" maxlength="60" placeholder="ਉਦਾਹਰਨ: ਕਣਕ">
+<label for="sowDate">ਬਿਜਾਈ ਦੀ ਮਿਤੀ</label><input id="sowDate" type="date">
+<label for="cropDays">ਯੋਜਨਾਬੱਧ ਮਿਆਦ (ਦਿਨ)</label><input id="cropDays" type="number" min="1" max="600" value="150">
+<button type="button" onclick="calculateCropCalendar()">ਮਿਤੀਆਂ ਬਣਾਓ</button>
+<div id="cropCalendarResult" class="result" role="status" aria-live="polite"></div>
+</div></div>
+<p class="muted">ਗਣਨਾ: 1 ਏਕੜ = 4,046.856 m²; 1 mm ਪਾਣੀ = 1 ਲੀਟਰ ਪ੍ਰਤੀ m². ਅਸਲ ਖੇਤ ਵਿੱਚ ਪੰਪ, ਨਹਿਰ, ਮਿੱਟੀ ਅਤੇ ਸਿੰਚਾਈ ਕੁਸ਼ਲਤਾ ਕਾਰਨ ਮਾਤਰਾ ਵੱਖ ਹੋ ਸਕਦੀ ਹੈ।</p>
+</section>
 </main><footer>SMART SEVA AI • Global Food & Agriculture Centre • Planning prototype</footer>
 <script>
 'use strict';
@@ -87,5 +108,21 @@ function checkSafety(){const all=[...document.querySelectorAll('#safetyChecks in
 function dairyPlan(){try{const l=num('litres'),p=num('milkprice'),f=num('feed'),o=num('dairyother'),rev=l*p,net=rev-f-o;show('dairyOut',`Daily revenue: ${money(rev)}\nDaily indicative margin: ${money(net)}\n30-day indicative margin: ${money(net*30)}\nExcludes animal health, labour, depreciation, loan costs and seasonal variation.`)}catch(e){show('dairyOut',e.message)}}
 function inventoryPlan(){try{const d=num('demand'),l=num('lead'),b=num('buffer'),s=num('stock'),rp=d*l+b,order=Math.max(0,rp-s);show('inventoryOut',`Reorder point: ${rp.toFixed(2)} units\nSuggested replenishment to reach reorder point: ${order.toFixed(2)} units\nReview expiry, minimum order quantity, shelf life and supplier variability before ordering.`)}catch(e){show('inventoryOut',e.message)}}
 async function askFoodAI(){const q=document.getElementById('aiQuestion').value.trim();if(q.length<8){show('aiOut','Please enter a more detailed question.');return}const out=document.getElementById('aiOut');show('aiOut','Connecting to SMART SEVA AI…');try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,language:'pa',context:'Global Food, Restaurants, Agriculture & Food Supply Centre. Provide practical planning guidance, state assumptions, avoid inventing live prices or legal/food-safety requirements, and recommend checking official sources.'})});const data=await res.json();if(!res.ok)throw new Error(data.error||'AI service unavailable.');out.textContent=data.reply||data.answer||'No response was returned.'}catch(e){out.textContent=e.message+' Live AI requires a deployed backend and configured server-side API key.'}}
+
+function calculateIrrigation(){
+ const area=Number(document.getElementById('irrArea').value),depth=Number(document.getElementById('irrDepth').value),events=Number(document.getElementById('irrEvents').value),out=document.getElementById('irrResult');
+ if(!Number.isFinite(area)||!Number.isFinite(depth)||!Number.isInteger(events)||area<=0||area>100000||depth<0||depth>500||events<0||events>14){out.textContent='ਕਿਰਪਾ ਕਰਕੇ ਖੇਤਰ, ਗਹਿਰਾਈ ਅਤੇ ਹਫ਼ਤਾਵਾਰੀ ਗਿਣਤੀ ਦੀ ਸਹੀ ਕੀਮਤ ਭਰੋ।';out.style.display='block';return;}
+ const one=area*4046.8564224*depth,weekly=one*events;
+ out.style.display='block';out.textContent='ਇੱਕ ਸਿੰਚਾਈ ਲਈ ਸਿਧਾਂਤਕ ਪਾਣੀ: '+Math.round(one).toLocaleString('en-IN')+' ਲੀਟਰ ('+(one/1000).toFixed(2)+' m³) । ਹਫ਼ਤੇ ਦਾ ਅੰਦਾਜ਼ਾ: '+Math.round(weekly).toLocaleString('en-IN')+' ਲੀਟਰ ('+(weekly/1000).toFixed(2)+' m³). ਇਹ gross field estimate ਹੈ; ਸਿੰਚਾਈ ਕੁਸ਼ਲਤਾ ਅਤੇ ਸਥਾਨਕ ਲੋੜ ਮੁਤਾਬਕ ਅਸਲ ਮਾਤਰਾ ਬਦਲੇਗੀ।';
+}
+function calculateCropCalendar(){
+ const name=document.getElementById('cropName').value.trim(),raw=document.getElementById('sowDate').value,days=Number(document.getElementById('cropDays').value),out=document.getElementById('cropCalendarResult');
+ if(!name||!raw||!Number.isInteger(days)||days<1||days>600){out.style.display='block';out.textContent='ਫਸਲ ਦਾ ਨਾਮ, ਬਿਜਾਈ ਦੀ ਮਿਤੀ ਅਤੇ 1 ਤੋਂ 600 ਦਿਨਾਂ ਵਿਚਕਾਰ ਮਿਆਦ ਭਰੋ।';return;}
+ const start=new Date(raw+'T12:00:00');if(Number.isNaN(start.getTime())){out.style.display='block';out.textContent='ਸਹੀ ਬਿਜਾਈ ਮਿਤੀ ਚੁਣੋ।';return;}
+ const fmt=d=>d.toLocaleDateString('pa-IN',{day:'numeric',month:'long',year:'numeric'});
+ const stages=[['ਸ਼ੁਰੂਆਤੀ ਸਮੀਖਿਆ',Math.round(days*.1)],['ਵਿਚਕਾਰਲੀ ਸਮੀਖਿਆ',Math.round(days*.5)],['ਪੱਕਣ ਤੋਂ ਪਹਿਲਾਂ ਸਮੀਖਿਆ',Math.round(days*.85)],['ਦਰਜ ਕੀਤੀ ਮਿਆਦ ਦਾ ਅੰਤ',days]];
+ const rows=stages.map(([label,offset])=>{const d=new Date(start);d.setDate(d.getDate()+offset);return label+': '+fmt(d)+' (ਬਿਜਾਈ ਤੋਂ '+offset+' ਦਿਨ ਬਾਅਦ)';});
+ out.style.display='block';out.textContent=name+' ਲਈ ਯੋਜਨਾਤਮਕ ਮਿਤੀਆਂ:\n'+rows.join('\n')+'\nਇਹ ਸਿਰਫ਼ ਕੈਲੰਡਰ ਯਾਦ-ਦਿਹਾਨੀ ਹੈ; ਕਿਸਮ, ਮੌਸਮ ਅਤੇ ਖੇਤੀਬਾੜੀ ਵਿਭਾਗ ਦੀ ਸਲਾਹ ਅਨੁਸਾਰ ਪੜਾਅ ਬਦਲ ਸਕਦੇ ਹਨ।';
+}
 </script>
 </body></html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183b63">
+<title>Global Transport, Logistics & Supply Chain AI Centre | SMART SEVA AI</title>
+<style>
+:root{--navy:#183b63;--blue:#2672a8;--gold:#f2bd50;--ink:#1d2b3d;--muted:#64748b;--bg:#f3f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Noto Sans Gurmukhi",sans-serif}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:22px max(5vw,18px) 36px}
+header nav{display:flex;gap:18px;flex-wrap:wrap}header a{color:#fff;text-decoration:none}.hero{max-width:1050px;margin:24px auto 0}.hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:8px 0}.hero p{max-width:850px;color:#e3edf8}
+main{max-width:1100px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0}
+.card{background:#fff;border:1px solid #e1e8f0;border-radius:14px;padding:18px;box-shadow:0 5px 18px #17385c09}.card h2,.card h3{margin-top:0}
+.field{margin:10px 0}.field label{display:block;font-weight:650;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button,.btn{display:inline-block;border:0;border-radius:9px;background:var(--gold);color:#182c49;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer;min-height:44px}
+.result{display:none;margin-top:12px;padding:13px;background:#edf6ff;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}
+.notice{background:#fff8e8;border-left:4px solid var(--gold);padding:13px;border-radius:8px}
+.sub{color:var(--muted);font-size:.94rem}footer{text-align:center;padding:24px;color:var(--muted)}
+@media(max-width:600px){main{padding:14px}.card{padding:15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body>
+<header><nav><a href="index.html">← SMART SEVA AI Home</a><a href="#tools">Logistics Tools</a><a href="#assistant">AI Assistant</a></nav>
+<div class="hero"><div>GLOBAL SERVICES • TRANSPORT, MOVEMENT & SUPPLY CHAINS</div>
+<h1>🚚 Global Transport, Logistics & Supply Chain AI Centre</h1>
+<p>Transport operators, delivery businesses, fleet managers, warehouse teams, exporters and small businesses ਲਈ ਲਾਗਤ, ਸਮਰੱਥਾ, delivery ਅਤੇ supply-chain planning ਦੇ ਸਧਾਰਨ ਟੂਲ।</p></div></header>
+<main>
+<section class="notice"><strong>ਮਹੱਤਵਪੂਰਨ:</strong> ਇਹ planning prototype ਹੈ। ਇਹ live GPS, traffic, route optimization, carrier booking, customs filing, shipment tracking ਜਾਂ regulatory compliance service ਨਹੀਂ ਹੈ। ਸਾਰੇ ਨਤੀਜੇ ਤੁਹਾਡੇ ਦਿੱਤੇ ਅੰਕੜਿਆਂ ਦੇ ਅਨੁਮਾਨ ਹਨ।</section>
+<section id="tools"><h2>📊 Transport & Logistics Planning Tools</h2><div class="grid">
+<article class="card"><h3>⛽ Fuel Cost & Trip Budget</h3>
+<div class="row"><div class="field"><label for="distance">Distance (km)</label><input id="distance" type="number" min="0" max="10000000" step="any" value="250"></div><div class="field"><label for="mileage">Vehicle mileage (km/litre)</label><input id="mileage" type="number" min="0.01" max="1000" step="any" value="12"></div></div>
+<div class="row"><div class="field"><label for="fuelPrice">Fuel price (₹/litre)</label><input id="fuelPrice" type="number" min="0" max="100000" step="any" value="95"></div><div class="field"><label for="toll">Toll / parking (₹)</label><input id="toll" type="number" min="0" max="100000000" step="any" value="300"></div></div>
+<div class="field"><label for="otherTrip">Other trip costs (₹)</label><input id="otherTrip" type="number" min="0" max="100000000" step="any" value="0"></div>
+<button type="button" onclick="fuelCalc()">Trip cost ਕੱਢੋ</button><div id="fuelOut" class="result" role="status" aria-live="polite"></div></article>
+<article class="card"><h3>📦 Delivery Price & Contribution</h3>
+<div class="row"><div class="field"><label for="deliveryRevenue">Delivery charge received (₹)</label><input id="deliveryRevenue" type="number" min="0" step="any" value="180"></div><div class="field"><label for="deliveryDistance">Distance (km)</label><input id="deliveryDistance" type="number" min="0" step="any" value="20"></div></div>
+<div class="row"><div class="field"><label for="costPerKm">Vehicle cost per km (₹)</label><input id="costPerKm" type="number" min="0" step="any" value="8"></div><div class="field"><label for="handling">Handling / labour (₹)</label><input id="handling" type="number" min="0" step="any" value="25"></div></div>
+<div class="field"><label for="platformCost">Platform / other fee (₹)</label><input id="platformCost" type="number" min="0" step="any" value="10"></div>
+<button type="button" onclick="deliveryCalc()">Contribution ਕੱਢੋ</button><div id="deliveryOut" class="result" role="status" aria-live="polite"></div></article>
+<article class="card"><h3>🚛 Fleet Utilisation Planner</h3>
+<div class="row"><div class="field"><label for="fleetTotal">Total vehicles</label><input id="fleetTotal" type="number" min="1" step="1" value="20"></div><div class="field"><label for="fleetActive">Vehicles in operation</label><input id="fleetActive" type="number" min="0" step="1" value="15"></div></div>
+<div class="row"><div class="field"><label for="fleetCapacity">Average capacity per vehicle (tonnes)</label><input id="fleetCapacity" type="number" min="0" step="any" value="5"></div><div class="field"><label for="fleetLoad">Average load per active vehicle (tonnes)</label><input id="fleetLoad" type="number" min="0" step="any" value="3.5"></div></div>
+<button type="button" onclick="fleetCalc()">Fleet utilisation ਵੇਖੋ</button><div id="fleetOut" class="result" role="status" aria-live="polite"></div></article>
+<article class="card"><h3>🌱 Transport Emissions Estimate</h3>
+<div class="row"><div class="field"><label for="emissionDistance">Distance (km)</label><input id="emissionDistance" type="number" min="0" step="any" value="300"></div><div class="field"><label for="emissionFactor">Emission factor (kg CO₂e/litre)</label><input id="emissionFactor" type="number" min="0" step="any" value="2.68"></div></div>
+<div class="row"><div class="field"><label for="emissionMileage">Mileage (km/litre)</label><input id="emissionMileage" type="number" min="0.01" step="any" value="12"></div><div class="field"><label for="payload">Payload carried (tonnes)</label><input id="payload" type="number" min="0" step="any" value="2"></div></div>
+<button type="button" onclick="emissionsCalc()">Estimate emissions</button><div id="emissionsOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Default factor is an illustrative diesel-style value, not a verified factor for every fuel, vehicle or reporting standard. Change it to the factor applicable to your methodology.</p></article>
+<article class="card"><h3>🏬 Warehouse Space Planner</h3>
+<div class="row"><div class="field"><label for="warehouseArea">Usable floor area (m²)</label><input id="warehouseArea" type="number" min="0" step="any" value="1000"></div><div class="field"><label for="storageArea">Storage area share (%)</label><input id="storageArea" type="number" min="0" max="100" step="any" value="65"></div></div>
+<div class="row"><div class="field"><label for="palletArea">Area per pallet position (m²)</label><input id="palletArea" type="number" min="0.01" step="any" value="1.5"></div><div class="field"><label for="pallets">Current pallet positions used</label><input id="pallets" type="number" min="0" step="1" value="300"></div></div>
+<button type="button" onclick="warehouseCalc()">Storage capacity ਕੱਢੋ</button><div id="warehouseOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">Aisles, fire exits, loading areas, rack design, height and safety clearances affect real capacity.</p></article>
+<article class="card"><h3>🧾 Shipment Readiness Checklist</h3>
+<div id="shipmentChecks">
+<label><input type="checkbox"> Sender and receiver details verified</label><br>
+<label><input type="checkbox"> Goods description, quantity and weight checked</label><br>
+<label><input type="checkbox"> Packaging and handling requirements checked</label><br>
+<label><input type="checkbox"> Invoice, e-way bill or customs documents checked where applicable</label><br>
+<label><input type="checkbox"> Insurance and liability terms reviewed</label><br>
+<label><input type="checkbox"> Delivery window and contact details confirmed</label><br>
+<label><input type="checkbox"> Restricted-goods and safety requirements checked</label><br>
+<label><input type="checkbox"> Proof-of-delivery process agreed</label>
+</div><button type="button" onclick="checkShipment()">Checklist status ਵੇਖੋ</button><div id="checkOut" class="result" role="status" aria-live="polite"></div></article>
+</div></section>
+<section class="card"><h2>🌐 Official Reference Sources</h2>
+<ul><li><a href="https://morth.nic.in/" target="_blank" rel="noopener noreferrer">Ministry of Road Transport & Highways, India</a></li><li><a href="https://www.indiapost.gov.in/" target="_blank" rel="noopener noreferrer">India Post</a></li><li><a href="https://www.icegate.gov.in/" target="_blank" rel="noopener noreferrer">ICEGATE – Indian Customs</a></li><li><a href="https://www.dgft.gov.in/" target="_blank" rel="noopener noreferrer">Directorate General of Foreign Trade</a></li><li><a href="https://unece.org/transport" target="_blank" rel="noopener noreferrer">UNECE Transport</a></li></ul>
+<p class="sub">ਇਹ official reference links ਹਨ; ਲਾਗੂ ਨਿਯਮ, permits, taxes, safety ਅਤੇ documentation shipment ਦੀ ਕਿਸਮ ਅਤੇ jurisdiction ਅਨੁਸਾਰ verify ਕਰੋ।</p></section>
+<section id="assistant" class="card"><h2>🤖 Transport & Supply Chain AI Companion</h2>
+<p class="sub">ਸਵਾਲ SMART SEVA AI central chat API ਨੂੰ ਭੇਜਿਆ ਜਾਵੇਗਾ। Live AI ਲਈ Cloudflare Pages Functions deployment ਅਤੇ server-side API key ਲੋੜੀਂਦੀ ਹੈ।</p>
+<div class="field"><label for="language">ਜਵਾਬ ਦੀ ਭਾਸ਼ਾ</label><select id="language"><option value="pa">ਪੰਜਾਬੀ</option><option value="hi">हिन्दी</option><option value="en">English</option></select></div>
+<div class="field"><label for="question">ਆਪਣਾ ਸਵਾਲ</label><textarea id="question" rows="4" maxlength="4000" placeholder="ਜਿਵੇਂ: ਮੇਰੇ ਛੋਟੇ delivery business ਲਈ route, fuel ਅਤੇ delivery cost ਕਿਵੇਂ plan ਕਰਾਂ?"></textarea></div>
+<button type="button" id="askButton" onclick="askAI()">AI ਤੋਂ ਪੁੱਛੋ</button><div id="aiOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">ਗੁਪਤ ਜਾਣਕਾਰੀ, customer addresses, phone numbers, passwords, OTP ਜਾਂ confidential shipment documents ਨਾ ਭੇਜੋ।</p></section>
+</main><footer>SMART SEVA AI • Global Transport, Logistics & Supply Chain Centre • Planning prototype</footer>
+<script>
+'use strict';
+const getNum=id=>{const el=document.getElementById(id),n=Number(el.value);if(!el.value.trim()||!Number.isFinite(n)||n<0||!el.checkValidity())throw Error('ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਅੰਕ ਸਹੀ ਭਰੋ।');return n};
+const show=(id,msg)=>{const el=document.getElementById(id);el.textContent=msg;el.style.display='block'};
+const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+function fuelCalc(){try{const d=getNum('distance'),m=getNum('mileage'),p=getNum('fuelPrice'),t=getNum('toll'),o=getNum('otherTrip');if(m<=0)throw Error('Mileage zero ਤੋਂ ਵੱਧ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।');const litres=d/m,fuel=litres*p,total=fuel+t+o;show('fuelOut',`Fuel required: ${litres.toFixed(2)} litres\nFuel cost: ${money(fuel)}\nTotal trip budget: ${money(total)}\nਇਹ ਦਿੱਤੇ ਅੰਕਾਂ ਅਨੁਸਾਰ ਅੰਦਾਜ਼ਾ ਹੈ; ਵਾਪਸੀ ਦਾ ਸਫ਼ਰ ਵੱਖਰਾ ਜੋੜੋ ਜੇ ਲੋੜ ਹੋਵੇ।`)}catch(e){show('fuelOut',e.message)}}
+function deliveryCalc(){try{const r=getNum('deliveryRevenue'),d=getNum('deliveryDistance'),c=getNum('costPerKm'),h=getNum('handling'),f=getNum('platformCost'),cost=d*c+h+f,net=r-cost;show('deliveryOut',`Estimated delivery cost: ${money(cost)}\nContribution after listed costs: ${money(net)}\n${net<0?'ਇਸ order ਉੱਤੇ ਦਿੱਤੇ ਖਰਚੇ ਆਮਦਨ ਤੋਂ ਵੱਧ ਹਨ।':'Fuel/vehicle cost, handling ਅਤੇ fees ਤੋਂ ਬਾਅਦ ਬਚਤ ਦਾ ਅੰਦਾਜ਼ਾ।'}\nTax, fixed overhead, returns ਅਤੇ unpaid waiting time ਸ਼ਾਮਲ ਨਹੀਂ।`)}catch(e){show('deliveryOut',e.message)}}
+function fleetCalc(){try{const total=getNum('fleetTotal'),active=getNum('fleetActive'),cap=getNum('fleetCapacity'),load=getNum('fleetLoad');if(!Number.isInteger(total)||!Number.isInteger(active)||total<1||active>total||load>cap)throw Error('Vehicles whole numbers ਹੋਣ; active fleet total ਤੋਂ ਵੱਧ ਜਾਂ load capacity ਤੋਂ ਵੱਧ ਨਾ ਹੋਵੇ।');const available=active*cap,used=active*load;show('fleetOut',`Fleet availability: ${(active/total*100).toFixed(1)}%\nAvailable active capacity: ${available.toFixed(2)} tonnes\nLoaded capacity: ${used.toFixed(2)} tonnes\nLoad utilisation: ${available? (used/available*100).toFixed(1):'0.0'}%\nIdle vehicles: ${total-active}`)}catch(e){show('fleetOut',e.message)}}
+function emissionsCalc(){try{const d=getNum('emissionDistance'),f=getNum('emissionFactor'),m=getNum('emissionMileage'),p=getNum('payload');if(m<=0)throw Error('Mileage zero ਤੋਂ ਵੱਧ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।');const litres=d/m,kg=litres*f,tkm=d*p;show('emissionsOut',`Fuel estimate: ${litres.toFixed(2)} litres\nEstimated emissions: ${kg.toFixed(2)} kg CO₂e\nEmissions per tonne-km: ${tkm>0?(kg/tkm).toFixed(4)+' kg CO₂e/t-km':'Not available (payload is zero)'}\nਇਹ simplified estimate ਹੈ; empty return trips, vehicle class, fuel blend ਅਤੇ lifecycle emissions ਵੱਖਰੇ ਹੋ ਸਕਦੇ ਹਨ।`)}catch(e){show('emissionsOut',e.message)}}
+function warehouseCalc(){try{const a=getNum('warehouseArea'),s=getNum('storageArea'),p=getNum('palletArea'),u=getNum('pallets');if(s>100||p<=0||!Number.isInteger(u))throw Error('Storage share 0–100%, pallet area positive ਅਤੇ used positions whole number ਹੋਣ।');const usable=a*s/100,capacity=Math.floor(usable/p);show('warehouseOut',`Indicative storage area: ${usable.toFixed(2)} m²\nIndicative pallet positions: ${capacity}\nCurrently used: ${u}\nRemaining indicative positions: ${Math.max(0,capacity-u)}\n${u>capacity?'Entered used positions exceed this simplified estimate.':'Actual layout and safety clearances must be assessed.'}`)}catch(e){show('warehouseOut',e.message)}}
+function checkShipment(){const items=[...document.querySelectorAll('#shipmentChecks input[type=checkbox]')],done=items.filter(x=>x.checked).length;show('checkOut',`Completed: ${done} of ${items.length}\nRemaining checks: ${items.length-done}\nਇਹ reminder checklist ਹੈ, legal clearance ਜਾਂ shipment approval ਨਹੀਂ।`)}
+async function askAI(){const q=document.getElementById('question').value.trim(),lang=document.getElementById('language').value,btn=document.getElementById('askButton');if(!q){show('aiOut','ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ।');return}btn.disabled=true;btn.textContent='ਜਵਾਬ ਆ ਰਿਹਾ ਹੈ…';show('aiOut','SMART SEVA AI ਨਾਲ ਸੰਪਰਕ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…');try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,language:lang})});const data=await response.json().catch(()=>({}));if(!response.ok)throw Error(data.error||'AI ਸੇਵਾ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ। Backend deployment ਦੀ ਜਾਂਚ ਕਰੋ।');if(typeof data.reply!=='string'||!data.reply.trim())throw Error('AI ਵੱਲੋਂ ਖਾਲੀ ਜਵਾਬ ਆਇਆ।');show('aiOut',data.reply)}catch(e){show('aiOut',e.message+'\nਇਹ ਪੇਜ planning tools ਵਜੋਂ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ; live AI ਲਈ backend ਚਾਲੂ ਹੋਣਾ ਲਾਜ਼ਮੀ ਹੈ।')}finally{btn.disabled=false;btn.textContent='AI ਤੋਂ ਪੁੱਛੋ'}}
+</script></body></html>

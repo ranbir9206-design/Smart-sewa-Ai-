@@ -61,3 +61,97 @@ test("research returns an explicit insufficient-evidence result when search has 
     globalThis.fetch = originalFetch;
   }
 });
+
+
+test("chat routes Punjabi, Hindi and English questions to the matching AI domains", async () => {
+  const originalFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, options) => {
+    calls.push({ url, payload: JSON.parse(options.body) });
+    return new Response(JSON.stringify({ choices: [{ message: { content: "Mock SMART SEVA reply" } }] }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" }
+    });
+  };
+  const samples = [
+    { language: "pa", message: "ਮੇਰੀ ਤਨਖਾਹ ਅਤੇ ਛੁੱਟੀ ਦੇ ਨਿਯਮ ਸਮਝਾਓ", domain: "employee_hr", promptLanguage: "Punjabi" },
+    { language: "hi", message: "मुझे बैंक और बीमा की जानकारी चाहिए", domain: "banking_financial_services", promptLanguage: "Hindi" },
+    { language: "en", message: "Help me plan tourism and hotel services", domain: "tourism_hospitality", promptLanguage: "English" },
+    { language: "en", message: "Explain retail e-commerce inventory", domain: "retail_consumer_services", promptLanguage: "English" },
+    { language: "pa", message: "ਬਿਜਲੀ ਅਤੇ ਊਰਜਾ ਬਚਤ ਬਾਰੇ ਦੱਸੋ", domain: "energy_utilities", promptLanguage: "Punjabi" },
+    { language: "hi", message: "परिवहन और लॉजिस्टिक्स समझाइए", domain: "transport_logistics", promptLanguage: "Hindi" }
+  ];
+  try {
+    for (const sample of samples) {
+      const response = await chat.onRequestPost({
+        request: post("https://app.example/api/chat", { message: sample.message, language: sample.language }),
+        env: { OPENAI_API_KEY: "test-only-placeholder" }
+      });
+      assert.equal(response.status, 200, sample.domain);
+      const data = await response.json();
+      assert.equal(data.reply, "Mock SMART SEVA reply");
+      assert.ok(data.domains.includes(sample.domain), sample.domain);
+    }
+    assert.equal(calls.length, samples.length);
+    for (let index = 0; index < samples.length; index += 1) {
+      assert.match(calls[index].payload.messages[0].content, new RegExp(samples[index].promptLanguage));
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("chat can identify more than one topic in a single question", async () => {
+  const originalFetch = globalThis.fetch;
+  let sentPayload;
+  globalThis.fetch = async (_url, options) => {
+    sentPayload = JSON.parse(options.body);
+    return new Response(JSON.stringify({ choices: [{ message: { content: "Combined guidance" } }] }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" }
+    });
+  };
+  try {
+    const response = await chat.onRequestPost({
+      request: post("https://app.example/api/chat", { message: "Help with employee salary and legal court rules", language: "en" }),
+      env: { OPENAI_API_KEY: "test-only-placeholder" }
+    });
+    assert.equal(response.status, 200);
+    const data = await response.json();
+    assert.ok(data.domains.includes("employee_hr"));
+    assert.ok(data.domains.includes("law_public_services"));
+    assert.match(sentPayload.messages[0].content, /employee_hr/);
+    assert.match(sentPayload.messages[0].content, /law_public_services/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("chat converts provider failures into a safe 502 response", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("provider unavailable", { status: 429 });
+  try {
+    const response = await chat.onRequestPost({
+      request: post("https://app.example/api/chat", { message: "Hello", language: "en" }),
+      env: { OPENAI_API_KEY: "test-only-placeholder" }
+    });
+    assert.equal(response.status, 502);
+    assert.match((await response.json()).error, /provider error/i);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("chat preflight allows the same origin and blocks an unapproved origin", async () => {
+  const sameOrigin = await chat.onRequestOptions({
+    request: new Request("https://app.example/api/chat", { method: "OPTIONS", headers: { Origin: "https://app.example" } }),
+    env: {}
+  });
+  const foreignOrigin = await chat.onRequestOptions({
+    request: new Request("https://app.example/api/chat", { method: "OPTIONS", headers: { Origin: "https://evil.example" } }),
+    env: {}
+  });
+  assert.equal(sameOrigin.status, 204);
+  assert.equal(sameOrigin.headers.get("Access-Control-Allow-Origin"), "https://app.example");
+  assert.equal(foreignOrigin.status, 403);
+});

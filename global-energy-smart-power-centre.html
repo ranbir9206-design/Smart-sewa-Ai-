@@ -13,6 +13,20 @@
 <article class="card"><h3>🔌 Backup Power Runtime Estimator</h3><div class="row"><div class="field"><label for="capacity">Battery capacity (Wh)</label><input id="capacity" type="number" min="0" max="100000000" step="any" value="2000"></div><div class="field"><label for="load">Total connected load (W)</label><input id="load" type="number" min="0" max="10000000" step="any" value="300"></div></div><div class="row"><div class="field"><label for="usable">Usable battery fraction (%)</label><input id="usable" type="number" min="1" max="100" step="any" value="80"></div><div class="field"><label for="eff">Inverter efficiency (%)</label><input id="eff" type="number" min="1" max="100" step="any" value="90"></div></div><button onclick="backup()">Estimate runtime</button><div id="backupOut" class="result" role="status" aria-live="polite"></div><p class="sub">Check battery chemistry, manufacturer limits, surge loads, ventilation and qualified installation.</p></article>
 <article class="card"><h3>💡 Energy Saving Action Checklist</h3><div id="saveChecks"><label><input type="checkbox"> Replace inefficient lighting with suitable LEDs</label><br><label><input type="checkbox"> Set cooling/heating to efficient, comfortable settings</label><br><label><input type="checkbox"> Clean filters and maintain appliances</label><br><label><input type="checkbox"> Switch off idle equipment where appropriate</label><br><label><input type="checkbox"> Review monthly kWh usage and bill trends</label><br><label><input type="checkbox"> Check insulation, shading and air leakage</label><br><label><input type="checkbox"> Evaluate efficient motors and power-factor correction professionally</label><br><label><input type="checkbox"> Compare verified renewable-energy options</label></div><button class="secondary" onclick="savingsChecklist()">Review checklist</button><div id="checkOut" class="result" role="status" aria-live="polite"></div></article>
 </div></section>
+
+<section class="card" id="energy-savings-tracker">
+<h2>📉 Monthly Energy Savings & Emissions Tracker</h2>
+<p class="sub">ਆਪਣੀ ਪਿਛਲੀ ਅਤੇ ਮੌਜੂਦਾ ਬਿਜਲੀ ਖਪਤ ਦੀ ਤੁਲਨਾ ਕਰੋ। ਇਹ ਅਸਲ ਬਿੱਲ ਜਾਂ smart-meter data ਨਾਲ ਭਰਿਆ ਜਾਵੇ ਤਾਂ ਵਧੀਆ ਨਤੀਜਾ ਦੇਵੇਗਾ।</p>
+<div class="grid">
+<div class="field"><label for="previousUnits">ਪਿਛਲੀ ਮਹੀਨਾਵਾਰ ਖਪਤ (kWh)</label><input id="previousUnits" type="number" min="0" max="100000000" step="any" value="500"></div>
+<div class="field"><label for="currentUnits">ਮੌਜੂਦਾ ਮਹੀਨਾਵਾਰ ਖਪਤ (kWh)</label><input id="currentUnits" type="number" min="0" max="100000000" step="any" value="420"></div>
+<div class="field"><label for="trackerRate">ਔਸਤ ਬਿਜਲੀ ਦਰ (₹/kWh)</label><input id="trackerRate" type="number" min="0" max="100000" step="any" value="6"></div>
+<div class="field"><label for="trackerFactor">Emission factor (kg CO₂e/kWh)</label><input id="trackerFactor" type="number" min="0" max="10" step="any" value="0.7"></div>
+</div>
+<button type="button" onclick="trackEnergySavings()">ਤੁਲਨਾ ਅਤੇ ਬੱਚਤ ਕੱਢੋ</button>
+<div id="trackerOut" class="result" role="status" aria-live="polite"></div>
+<p class="sub">ਇਹ ਸਧਾਰਨ ਤੁਲਨਾ ਹੈ; ਮੌਸਮ, ਘਰ/ਕਾਰੋਬਾਰ ਦੇ ਵਰਤੋਂ-ਘੰਟੇ, tariff slabs, fixed charges ਅਤੇ ਬਿੱਲ ਦੀ ਮਿਆਦ ਵੱਖ ਹੋਣ ਨਾਲ ਨਤੀਜਾ ਬਦਲ ਸਕਦਾ ਹੈ।</p>
+</section>
 <section class="card"><h2>🌐 Official Energy Reference Portals</h2><ul><li><a href="https://powermin.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Power, India</a></li><li><a href="https://cea.nic.in/" target="_blank" rel="noopener noreferrer">Central Electricity Authority</a></li><li><a href="https://mnre.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of New and Renewable Energy</a></li><li><a href="https://www.beeindia.gov.in/" target="_blank" rel="noopener noreferrer">Bureau of Energy Efficiency</a></li><li><a href="https://pserc.gov.in/" target="_blank" rel="noopener noreferrer">Punjab State Electricity Regulatory Commission</a></li><li><a href="https://www.pstcl.org/" target="_blank" rel="noopener noreferrer">Punjab State Transmission Corporation</a></li><li><a href="https://www.iea.org/" target="_blank" rel="noopener noreferrer">International Energy Agency</a></li></ul><p class="sub">Reference links only; this prototype is not connected to these agencies.</p></section>
 <section id="assistant" class="card"><h2>🤖 Energy & Power AI Companion</h2><p class="sub">Questions are sent to the existing SMART SEVA AI chat API. Live answers require the deployed backend and server-side API key.</p><div class="field"><label for="question">Your question</label><textarea id="question" rows="4" maxlength="2000" placeholder="Ask about energy budgeting, solar planning, appliance efficiency or power backup. Do not enter private or confidential data."></textarea></div><button onclick="askAI()">Ask AI Assistant</button><div id="aiOut" class="result" role="status" aria-live="polite"></div></section>
 <p class="notice">Privacy: calculators run in this page and do not save entries. AI questions are sent to the configured SMART SEVA AI backend. Do not submit passwords, account numbers, meter identifiers, personal addresses or confidential records.</p></main><footer>SMART SEVA AI • Global Energy & Smart Power Centre • Planning prototype</footer>
@@ -28,4 +42,21 @@ function carbon(){try{const u=val('carbonUnits'),f=val('factor'),m=u*f;out('carb
 function backup(){try{const c=val('capacity'),l=val('load'),u=val('usable'),e=val('eff');if(l<=0||u<=0||u>100||e<=0||e>100)throw Error('Load must be positive; percentages must be between 1 and 100.');const h=c*u/100*e/100/l;out('backupOut',`Estimated runtime: ${h.toFixed(2)} hours (${(h*60).toFixed(0)} minutes)\nAssumes constant load and entered usable capacity/efficiency. Real runtime may be lower.`)}catch(e){out('backupOut',e.message)}}
 function savingsChecklist(){const a=[...document.querySelectorAll('#saveChecks input')],n=a.filter(x=>x.checked).length;out('checkOut',`${n} of ${a.length} actions marked complete. Track actual kWh before and after changes to estimate savings.`)}
 async function askAI(){const q=document.getElementById('question').value.trim();if(q.length<8){out('aiOut','Please enter a more detailed question.');return}out('aiOut','Connecting to SMART SEVA AI…');try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,language:'pa',context:'Global Energy, Electricity, Renewable Energy and Smart Power Management Centre. Give practical general planning help, show assumptions, do not invent current tariffs/subsidies or approve electrical designs. Emphasize qualified licensed professionals and official regulator/distribution utility verification for safety, grid connection and legal matters.'})});const d=await r.json();if(!r.ok)throw Error(d.error||'AI service unavailable.');out('aiOut',d.reply||d.answer||'No response was returned.')}catch(e){out('aiOut',e.message+' Live AI requires the deployed backend and configured server-side API key.')}}
+
+function trackEnergySavings(){
+ try{
+  const before=val('previousUnits'),now=val('currentUnits'),rate=val('trackerRate'),factor=val('trackerFactor');
+  const delta=before-now,percent=before>0?delta/before*100:null,monthlyMoney=delta*rate,annualMoney=monthlyMoney*12,avoided=delta*factor;
+  const direction=delta>0?'ਖਪਤ ਘਟੀ':delta<0?'ਖਪਤ ਵਧੀ':'ਖਪਤ ਵਿੱਚ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ';
+  const lines=[
+   direction+': '+Math.abs(delta).toFixed(2)+' kWh',
+   'ਬਦਲਾਅ: '+(percent===null?'ਪਿਛਲੀ ਖਪਤ 0 ਹੋਣ ਕਰਕੇ ਪ੍ਰਤੀਸ਼ਤ ਨਹੀਂ ਕੱਢਿਆ ਜਾ ਸਕਦਾ':(percent>=0?'-':'+')+Math.abs(percent).toFixed(2)+'%',
+   'ਅੰਦਾਜ਼ਨ ਮਹੀਨਾਵਾਰ energy-cost ਫਰਕ: '+rs(monthlyMoney),
+   'ਇਸੇ ਫਰਕ ਨਾਲ 12 ਮਹੀਨਿਆਂ ਦਾ ਅੰਦਾਜ਼ਾ: '+rs(annualMoney),
+   'ਅੰਦਾਜ਼ਨ ਮਹੀਨਾਵਾਰ emissions ਫਰਕ: '+avoided.toFixed(2)+' kg CO₂e',
+   'ਧਿਆਨ: ਰਕਮ ਸਿਰਫ਼ energy-rate ਅਧਾਰਿਤ ਹੈ; fixed charges, taxes ਅਤੇ slab changes ਸ਼ਾਮਲ ਨਹੀਂ।'
+  ];
+  out('trackerOut',lines.join('\n'));
+ }catch(e){out('trackerOut',e.message)}
+}
 </script></body></html>

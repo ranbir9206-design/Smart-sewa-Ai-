@@ -26,6 +26,9 @@ function detectDomain(message) {
     ["share_market", /\b(share market|stock|shares|nse|bse|ipo|mutual fund|etf|equity|portfolio|investment)\b|ਸ਼ੇਅਰ|ਸਟਾਕ|ਨਿਵੇਸ਼|ਮਿਊਚੁਅਲ ਫੰਡ|शेयर|निवेश/],
     ["music_film", /\b(music|song|singer|film|movie|cinema|ott|script|copyright|royalty)\b|ਸੰਗੀਤ|ਗਾਣਾ|ਫਿਲਮ|ਗੀਤ|ਕਾਪੀਰਾਈਟ|संगीत|फिल्म/],
     ["education_career", /\b(exam|study|school|college|career|job|resume|interview|recruitment)\b|ਇਮਤਿਹਾਨ|ਪੜ੍ਹਾਈ|ਨੌਕਰੀ|ਕੈਰੀਅਰ|परीक्षा|पढ़ाई|नौकरी/],
+    ["tourism_hospitality", /\b(tourism|travel|hotel|hospitality|tourist|itinerary|visa|booking|accommodation)\b|ਸੈਰ-ਸਪਾਟਾ|ਯਾਤਰਾ|ਹੋਟਲ|पर्यटन|यात्रा|होटल/],
+    ["retail_consumer_services", /\b(retail|e-commerce|ecommerce|shopping|consumer|customer service|inventory|refund|returns|delivery)\b|ਖਰੀਦਦਾਰੀ|ਵਪਾਰ|ਗਾਹਕ|ਰਿਟੇਲ|ऑनलाइन खरीदारी|उपभोक्ता|ग्राहक/],
+    ["energy_utilities", /\b(energy|electricity|power|solar|renewable energy|electricity bill|energy saving)\b|ਊਰਜਾ|ਬਿਜਲੀ|ਸੂਰਜੀ|ऊर्जा|बिजली|सौर ऊर्जा/],
     ["future_technology", /\b(ai|artificial intelligence|robot|brain computer|chip|space|mars|moon|technology|automation)\b|ਤਕਨਾਲੋਜੀ|ਦਿਮਾਗ|ਅੰਤਰਿਕਸ਼|ਮੰਗਲ|ਚੰਦਰਮਾ|तकनीक|अंतरिक्ष/]
   ];
   const matches = rules.filter(([, pattern]) => pattern.test(text)).map(([name]) => name);
@@ -43,6 +46,9 @@ function domainGuidance(domains) {
     share_market: "For markets: education and general analysis only, not personalized buy/sell instructions or guaranteed returns. Never invent live prices, ratios or filings. Explain risk and source/date limitations; suggest a SEBI-registered investment adviser for personalized advice.",
     music_film: "For music/film: cover creative, production and business planning while flagging copyright, licensing, consent and rights-clearance needs.",
     education_career: "For education/career: give practical learning plans and distinguish official eligibility criteria from general preparation suggestions.",
+    tourism_hospitality: "For tourism and travel: ask for destination, dates, budget, nationality and relevant accessibility needs when material. Visa, entry, safety and booking rules must be checked against current official sources; never guarantee admission or availability.",
+    retail_consumer_services: "For retail and consumer services: distinguish estimates from actual prices, stock and delivery availability. Explain consumer rights carefully and direct disputes to the relevant official consumer-protection channel; do not promise refunds or outcomes.",
+    energy_utilities: "For energy and utilities: show assumptions and units in savings estimates; distinguish user-entered bills from verified tariffs. Do not claim grid connection, subsidy eligibility or regulatory compliance without current official confirmation.",
     future_technology: "For emerging technology: distinguish deployed capabilities, prototypes, research proposals and speculation. Never claim mind-reading, operational brain chips or space-settlement capability without evidence.",
     general: "For general questions: be practical, concise and transparent about uncertainty."
   };
